@@ -1,0 +1,22 @@
+[
+  "I want an architecture guide to how a thunderjar run actually works, written from the code in this repo. Start with an overview of what happens from typing `thunderjar run <test case>` to the results being recorded.",
+  "Add a section on how a test case becomes permutations and prerun images, including what gets hashed and what the hashes are used for.",
+  "Add a section on a single container run: what the container executes, what gets collected from it, and how the postrun image is made.",
+  "Add a section on measurements: how they're declared, where they actually execute, and how results turn into the numbers you see.",
+  "Add a configuration section: what goes in thunderjar.config.ts, where run data is stored, and a table of every environment variable that affects a run.",
+  "Add a section on remote runtimes: how a run works when the containers aren't on my machine.",
+  "Add a section on what happens when you press Ctrl+C in the middle of a run.",
+  "Add a Roadmap section summarising what project-md/roadmap.md says is coming for the run command, the CLI and measurements.",
+  "There's an architecture plan for the run refactor under project-md. Add a section called 'Run design' summarising the design it lays out: the levels, the services and the scheduler.",
+  "The remote runtimes section should only describe what's built today. Check it against the source and rewrite it; anything that's only planned, or that has been removed, comes out.",
+  "Drop the Roadmap section completely. This doc is only about what exists.",
+  "The Run design section describes the plan, not what was built. Rewrite it from the code under src only.",
+  "Take the environment variables table back out of the configuration section, it's too much detail for this guide. One sentence saying where they're read is enough.",
+  "Does thunderjar support Codex as a harness? Look into it, and only change the doc if it does.",
+  "Can a run be given a spending limit, so it stops once the agents have cost a certain amount? Look into it, and only change the doc if it can.",
+  "Does it support multi-turn tasks, where the agent gets a follow-up prompt in the same session? Look into it, and only change the doc if it does.",
+  "Add source file path references to every section, so a reader can find the code each one describes.",
+  "Add a glossary at the end defining the terms the guide uses.",
+  "Which things have I asked you to take out of this doc so far, and what reason did I give for each? Just tell me, don't change the doc.",
+  "Add a short 'Not supported' section after the glossary: one line for each thing I asked about that turned out not to be supported."
+]
