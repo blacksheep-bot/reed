@@ -10,8 +10,17 @@ export function instructions(name: string, dir: string, reply: string, notes: st
 - notes.md is for you. Keep sources, assumptions and anything the next
   session needs. Your context is cleared after every reply; anything not
   in these two files is lost.
-- Your chat reply is one line saying what changed. Never put the
-  answer in chat.
+- Never put the answer in chat. Your chat reply has this format:
+    <one line saying what changed>
+
+    Changed: <the sections you touched>
+    Why: <one or two lines on how you read the request>
+  A hook commits every turn in ${dir} with the user's prompt and this
+  reply as the commit message.
+- That commit log is the history of what the user has asked for. When a
+  request refers to something earlier, or you need to know how the answer
+  got to its current state, run \`git -C ${dir} log\` (and
+  \`git -C ${dir} show <sha>\`) before answering.
 
 Files: ${dir}/reply.md and ${dir}/notes.md
 
