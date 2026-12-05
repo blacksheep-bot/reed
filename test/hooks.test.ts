@@ -69,3 +69,39 @@ test("fragments: rebuilt in document order, injected least-recently-touched firs
   const ctx: string = run("hooks/session-start.ts", { source: "startup" }).hookSpecificOutput.additionalContext;
   expect(ctx.indexOf("fragments/reply/a.md")).toBeLessThan(ctx.indexOf("fragments/reply/b.md"));
 });
+
+test("stop records the agent reply in <session>/replies/", () => {
+  const { writeFileSync, readdirSync } = require("node:fs");
+  ups("/reed-new s");
+  run("hooks/session-start.ts", { source: "clear" });
+  run("hooks/stop.ts", {}); // priming -> idle
+  const t = join(dir, "t.jsonl");
+  writeFileSync(t, [
+    { type: "user", message: { content: "compare cars" } },
+    { type: "assistant", message: { content: [{ type: "text", text: "Updated reply.md with a table." }] } },
+  ].map((e) => JSON.stringify(e)).join("\n"));
+  run("hooks/stop.ts", { transcript_path: t });
+  const rdir = join(dir, "project-md/sessions/s/replies");
+  const files = readdirSync(rdir).sort();
+  expect(files.length).toBe(2);
+  expect(files[0]).toContain("priming");
+  const body = readFileSync(join(rdir, files[1]), "utf8");
+  expect(body).toContain("compare cars");
+  expect(body).toContain("Updated reply.md with a table.");
+});
+
+test("reed-fork hands the agent instructions and switches to the new session", () => {
+  expect(ups("/reed-fork x do it").reason).toContain("No reed session to fork");
+  expect(ups("/reed-fork x").reason).toContain("Usage");
+  ups("/reed-new a");
+  run("hooks/session-start.ts", { source: "clear" });
+  run("hooks/stop.ts", {}); // priming -> idle
+  const out = ups("/reed-fork b just the costs table");
+  const ctx = out.hookSpecificOutput.additionalContext;
+  expect(ctx).toContain("brand new reply.md");
+  expect(ctx).toContain("just the costs table");
+  expect(ctx).toContain("project-md/sessions/a/notes.md");
+  expect(existsSync(join(dir, "project-md/sessions/b"))).toBe(true);
+  expect(state()).toEqual({ activeSession: "b", phase: "idle" });
+  expect(ups("/reed-fork a again").reason).toContain("already exists");
+});

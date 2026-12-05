@@ -4,15 +4,19 @@ Claude Code answers in a living `reply.md` and resets to a fresh, primed session
 Built from the spec "Living Reply Doc: tmux reset wrapper for Claude Code".
 
 ## Use
+In any project:
 ```bash
-bin/reed            # tmux session "reed" running claude in this repo
+bunx github:blacksheep-bot/reed init   # installs hooks into .claude/ (merges settings.json)
+bunx github:blacksheep-bot/reed        # tmux session "reed" running claude here
 ```
+Or, inside this repo: `bin/reed`.
 Then `/reed-new <name>`, open `project-md/sessions/<name>/reply.md` in a markdown preview, and prompt away.
-`/reed-switch <name>` changes session.
+`/reed-switch <name>` changes session. `/reed-fork <name> <instructions>` starts a new session from the current one: the agent writes a brand new `reply.md` for your instructions and carries over only the relevant notes, then reed resets into the new session. Its replies are saved in the new session's `replies/`.
 
 ## Pieces
 - `.claude/settings.json` — UserPromptSubmit, Stop, SessionStart hooks + status line (needs `bun`).
 - `src/hooks/*` — hook logic; state in `.reed/state.json` (gitignored), log in `.reed/reed.log`.
+- `<session>/replies/` — every agent reply (with its prompt) is saved here by the Stop hook as `<timestamp>.md`, so you can see what is happening.
 - `bin/reset.sh` — `C-u`, `/clear`, priming prompt via `tmux send-keys`. Tune delay with `REED_DELAY`.
 - `.reed-rc.ts` — `sessionsRoot`.
 
