@@ -19,6 +19,12 @@ function run(script: string, input: object, env: Record<string, string> = {}) {
   return out ? JSON.parse(out) : null;
 }
 const state = () => JSON.parse(readFileSync(join(dir, ".reed/state.json"), "utf8"));
+/** Simulate the restart: a session that starts while a reset is in flight is the priming turn. */
+const prime = () => {
+  const p = join(dir, ".reed/state.json");
+  writeFileSync(p, JSON.stringify({ ...JSON.parse(readFileSync(p, "utf8")), phase: "resetting" }));
+  run("hooks/session-start.ts", { source: "startup" });
+};
 const ups = (prompt: string) => run("hooks/user-prompt-submit.ts", { prompt });
 
 test("blocks prompts with no session", () => {
@@ -40,23 +46,24 @@ test("validation errors", () => {
   expect(ups("/reed-switch a").reason).toBe("Switched to a.");
 });
 
-test("session-start injects files and enters priming on clear", () => {
+test("session-start enters priming only during a reset", () => {
   ups("/reed-new s");
-  const out = run("hooks/session-start.ts", { source: "clear" });
-  expect(out.hookSpecificOutput.additionalContext).toContain('reed session "s"');
+  expect(run("hooks/session-start.ts", { source: "startup" })).toBeNull();
+  expect(state().phase).toBe("idle");
+  prime();
   expect(state().phase).toBe("priming");
 });
 
 test("stop: priming -> idle (loop guard); idle without pane stays idle", () => {
   ups("/reed-new s");
-  run("hooks/session-start.ts", { source: "clear" });
+  prime();
   run("hooks/stop.ts", {});
   expect(state().phase).toBe("idle");
   run("hooks/stop.ts", {});
   expect(state().phase).toBe("idle"); // TMUX_PANE unset -> reset skipped
 });
 
-test("fragments: rebuilt in document order, injected least-recently-touched first", () => {
+test("fragments: rebuilt in document order; system prompt keeps unchanged fragments above the boundary", () => {
   ups("/reed-new s");
   const f = join(dir, "project-md/sessions/s/fragments/reply");
   writeFileSync(join(f, "a.md"), "## A\none");
@@ -66,14 +73,26 @@ test("fragments: rebuilt in document order, injected least-recently-touched firs
   expect(readFileSync(join(dir, "project-md/sessions/s/reply.md"), "utf8")).toBe("## B\ntwo\n\n## A\none\n");
   writeFileSync(join(f, "b.md"), "## B\nchanged");
   run("hooks/stop.ts", {});
-  const ctx: string = run("hooks/session-start.ts", { source: "startup" }).hookSpecificOutput.additionalContext;
-  expect(ctx.indexOf("fragments/reply/a.md")).toBeLessThan(ctx.indexOf("fragments/reply/b.md"));
+  // Once a.md has sat unchanged for three turns it goes above the cache boundary; b.md stays below.
+  run("hooks/stop.ts", {});
+  writeFileSync(join(f, "b.md"), "## B\nchanged twice");
+  run("hooks/stop.ts", {});
+  const sp = readFileSync(join(dir, ".reed/system-prompt.md"), "utf8");
+  const at = (t: string) => sp.indexOf(t);
+  expect(at("fragments/reply/a.md")).toBeGreaterThan(0);
+  expect(at("fragments/reply/a.md")).toBeLessThan(at("__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__"));
+  expect(at("__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__")).toBeLessThan(at("fragments/reply/b.md"));
+  // Editing the hot fragment leaves everything above the boundary byte-identical.
+  const head = sp.slice(0, at("__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__"));
+  writeFileSync(join(f, "b.md"), "## B\nchanged again");
+  run("hooks/stop.ts", {});
+  expect(readFileSync(join(dir, ".reed/system-prompt.md"), "utf8").startsWith(head + "__SYSTEM")).toBe(true);
 });
 
 test("stop records the agent reply in <session>/replies/", () => {
   const { writeFileSync, readdirSync } = require("node:fs");
   ups("/reed-new s");
-  run("hooks/session-start.ts", { source: "clear" });
+  prime();
   run("hooks/stop.ts", {}); // priming -> idle
   const t = join(dir, "t.jsonl");
   writeFileSync(t, [
@@ -94,7 +113,7 @@ test("reed-fork hands the agent instructions and switches to the new session", (
   expect(ups("/reed-fork x do it").reason).toContain("No reed session to fork");
   expect(ups("/reed-fork x").reason).toContain("Usage");
   ups("/reed-new a");
-  run("hooks/session-start.ts", { source: "clear" });
+  prime();
   run("hooks/stop.ts", {}); // priming -> idle
   const out = ups("/reed-fork b just the costs table");
   const ctx = out.hookSpecificOutput.additionalContext;
