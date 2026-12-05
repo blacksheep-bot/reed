@@ -1,0 +1,382 @@
+You are working in reed session "bookings" at /home/user/.reed/sessions/bookings.
+
+- The user's answer lives as fragment files in /home/user/.reed/sessions/bookings/fragments/reply/, one
+  `##` section per file (the first fragment may hold the title and intro).
+  A hook rebuilds reply.md from them after every turn. Never edit reply.md
+  or notes.md directly; only edit, create or delete fragment files.
+- The answer is the current state, not a transcript. Edit fragments in
+  place: fold new requests into the existing structure (add a column, fix a
+  row) rather than appending sections.
+- To add a section, create a new fragment file and add its filename to
+  fragments/reply/order.txt on the line where it should appear. order.txt
+  is the document order, one filename per line.
+- /home/user/.reed/sessions/bookings/fragments/notes/ works the same way and is for you. Keep sources,
+  assumptions and anything the next session needs, one topic per fragment.
+  Your context is cleared after every reply; anything not in a fragment is
+  lost.
+- Your chat reply is one line saying what changed. Never put the answer in
+  chat.
+
+For reference, the source of the reed tool that manages this session follows.
+
+=== README.md ===
+# blacksheep-bot — `reed`
+
+Claude Code answers in a living `reply.md` and resets to a fresh, primed session after every reply.
+Built from the spec "Living Reply Doc: tmux reset wrapper for Claude Code".
+
+## Use
+In any project:
+```bash
+bunx github:blacksheep-bot/reed init   # installs hooks into .claude/ (merges settings.json)
+bunx github:blacksheep-bot/reed        # tmux session "reed" running claude here
+```
+Or, inside this repo: `bin/reed`.
+Then `/reed-new <name>`, open `project-md/sessions/<name>/reply.md` in a markdown preview, and prompt away.
+`/reed-switch <name>` changes session. `/reed-fork <name> <instructions>` starts a new session from the current one: the agent writes a brand new `reply.md` for your instructions and carries over only the relevant notes, then reed resets into the new session. Its replies are saved in the new session's `replies/`.
+
+## Pieces
+- `.claude/settings.json` — UserPromptSubmit, Stop, SessionStart hooks + status line (needs `bun`).
+- `src/hooks/*` — hook logic; state in `.reed/state.json` (gitignored), log in `.reed/reed.log`.
+- `<session>/replies/` — every agent reply (with its prompt) is saved here by the Stop hook as `<timestamp>.md`, so you can see what is happening.
+- `bin/reset.sh` — `C-u`, `/clear`, priming prompt via `tmux send-keys`. Tune delay with `REED_DELAY`.
+- `.reed-rc.ts` — `sessionsRoot`.
+
+## Still to verify against a real Claude Code (from the spec)
+- Stop/SessionStart fire after a tmux-sent `/clear`; SessionStart `source: clear` context survives into priming.
+- UserPromptSubmit sees slash commands (stub files in `.claude/commands/` are the fallback).
+- Prompts sent during priming are queued; cache hits after priming (`cache_read_input_tokens`).
+
+=== .claude/commands/reed-new.md ===
+---
+description: Create a reed session (handled by a hook)
+argument-hint: <name>
+---
+Handled by the reed UserPromptSubmit hook. If you see this, reply: "reed hook not installed."
+
+=== .claude/commands/reed-fork.md ===
+---
+description: Start a new reed session from this one, with a fresh reply.md (set up by a hook)
+argument-hint: <name> <instructions>
+---
+/reed-fork $ARGUMENTS
+
+Follow the "reed fork" instructions in your context. If there are none, reply: "reed hook not installed."
+
+=== src/fragments.ts ===
+// Fragments are the source of truth. reply.md / notes.md are build output.
+import { createHash } from "node:crypto";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { readOr } from "./state";
+
+export const KINDS = ["reply", "notes"] as const;
+export type Kind = (typeof KINDS)[number];
+export interface Touch { turn: number; files: Record<string, { hash: string; turn: number }> }
+
+export const fragDir = (session: string, kind: Kind) => join(session, "fragments", kind);
+const touchPath = (session: string) => join(session, "fragments", ".touch.json");
+const hash = (s: string) => createHash("sha1").update(s).digest("hex");
+
+export function initFragments(session: string) {
+  for (const k of KINDS) {
+    mkdirSync(fragDir(session, k), { recursive: true });
+    writeFileSync(join(fragDir(session, k), "order.txt"), "");
+  }
+  build(session);
+}
+
+/** Fragment filenames in document order: order.txt first, unlisted files after, alphabetically. */
+export function listFragments(session: string, kind: Kind): string[] {
+  let files: string[] = [];
+  try { files = readdirSync(fragDir(session, kind)).filter((f) => f.endsWith(".md")).sort(); } catch {}
+  const order = readOr(join(fragDir(session, kind), "order.txt")).split("\n").map((l) => l.trim());
+  const listed = [...new Set(order)].filter((f) => files.includes(f));
+  return [...listed, ...files.filter((f) => !listed.includes(f))];
+}
+
+/** Rebuild reply.md and notes.md from fragments, in document order. */
+export function build(session: string) {
+  for (const k of KINDS) {
+    const parts = listFragments(session, k)
+      .map((f) => readOr(join(fragDir(session, k), f)).trim())
+      .filter(Boolean);
+    writeFileSync(join(session, `${k}.md`), parts.length ? parts.join("\n\n") + "\n" : "");
+  }
+}
+
+export function readTouch(session: string): Touch {
+  try { return JSON.parse(readOr(touchPath(session))); } catch { return { turn: 0, files: {} }; }
+}
+
+/** Advance the turn counter and stamp every fragment whose content changed. */
+export function recordTouches(session: string): Touch {
+  const prev = readTouch(session);
+  const next: Touch = { turn: prev.turn + 1, files: {} };
+  for (const k of KINDS)
+    for (const f of listFragments(session, k)) {
+      const key = `${k}/${f}`;
+      const h = hash(readOr(join(fragDir(session, k), f)));
+      const old = prev.files[key];
+      next.files[key] = old && old.hash === h ? old : { hash: h, turn: next.turn };
+    }
+  writeFileSync(touchPath(session), JSON.stringify(next, null, 2) + "\n");
+  return next;
+}
+
+/** All fragments, least recently touched first, so the stable ones form a cacheable prefix. */
+export function injectionOrder(session: string): { key: string; content: string }[] {
+  const touch = readTouch(session);
+  const all = KINDS.flatMap((k) => listFragments(session, k).map((f) => `${k}/${f}`));
+  const turnOf = (key: string) => touch.files[key]?.turn ?? touch.turn + 1;
+  return all
+    .sort((a, b) => turnOf(a) - turnOf(b) || a.localeCompare(b))
+    .map((key) => ({ key, content: readOr(join(session, "fragments", key)).trim() }));
+}
+
+=== src/hooks/session-start.ts ===
+import { join } from "node:path";
+import { readState, readStdin, sessionsRoot, writeState } from "../state";
+import { injectionOrder, listFragments } from "../fragments";
+
+export function instructions(name: string, dir: string): string {
+  return `You are working in reed session "${name}" at ${dir}.
+
+- The user's answer lives as fragment files in ${dir}/fragments/reply/, one
+  \`##\` section per file (the first fragment may hold the title and intro).
+  A hook rebuilds reply.md from them after every turn. Never edit reply.md
+  or notes.md directly; only edit, create or delete fragment files.
+- The answer is the current state, not a transcript. Edit fragments in
+  place: fold new requests into the existing structure (add a column, fix a
+  row) rather than appending sections.
+- To add a section, create a new fragment file and add its filename to
+  fragments/reply/order.txt on the line where it should appear. order.txt
+  is the document order, one filename per line.
+- ${dir}/fragments/notes/ works the same way and is for you. Keep sources,
+  assumptions and anything the next session needs, one topic per fragment.
+  Your context is cleared after every reply; anything not in a fragment is
+  lost.
+- Your chat reply is one line saying what changed. Never put the answer in
+  chat.
+
+The fragments follow, least recently changed first. That is NOT document
+order; the document order is listed at the end.`;
+}
+
+const input = await readStdin();
+const { activeSession } = readState();
+if (activeSession) {
+  const dir = join(await sessionsRoot(), activeSession);
+  const frags = injectionOrder(dir).map((f) => `--- fragments/${f.key} ---\n${f.content}`);
+  const order = (["reply", "notes"] as const).map((k) => `${k} order: ${listFragments(dir, k).join(", ") || "(empty)"}`);
+  const ctx = [instructions(activeSession, dir), ...frags, order.join("\n")].join("\n\n");
+  if (input.source === "clear") writeState({ phase: "priming" });
+  console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: ctx } }));
+}
+
+=== src/hooks/stop.ts ===
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { PRIME_PROMPT, log, readState, readStdin, sessionsRoot, writeState } from "../state";
+import { build, recordTouches } from "../fragments";
+import { startReset } from "../reset";
+
+function readTranscript(path?: string): any[] {
+  if (!path) return [];
+  try {
+    return readFileSync(path, "utf8").trim().split("\n").flatMap((l) => {
+      try { return [JSON.parse(l)]; } catch { return []; }
+    });
+  } catch { return []; }
+}
+
+const textOf = (c: any): string =>
+  typeof c === "string" ? c : Array.isArray(c) ? c.filter((p: any) => p.type === "text").map((p: any) => p.text).join("\n") : "";
+
+/** Last real user prompt text from the transcript. */
+export function lastUserPrompt(entries: any[]): string {
+  for (const e of [...entries].reverse()) {
+    if (e.type !== "user") continue;
+    const t = textOf(e.message?.content);
+    if (t) return t;
+  }
+  return "";
+}
+
+/** Assistant text written since the last user prompt. */
+export function lastAssistantReply(entries: any[]): string {
+  const out: string[] = [];
+  for (const e of [...entries].reverse()) {
+    if (e.type === "user" && textOf(e.message?.content)) break;
+    if (e.type === "assistant") {
+      const t = textOf(e.message?.content);
+      if (t) out.unshift(t);
+    }
+  }
+  return out.join("\n\n");
+}
+
+/** Save the agent's reply to <session>/replies/<timestamp>.md so the user can follow along. */
+async function recordReply(session: string, prompt: string, reply: string, priming: boolean) {
+  try {
+    const dir = join(await sessionsRoot(), session, "replies");
+    mkdirSync(dir, { recursive: true });
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+    const body = `# ${stamp}${priming ? " (priming)" : ""}\n\n## Prompt\n\n${prompt}\n\n## Reply\n\n${reply}\n`;
+    writeFileSync(join(dir, `${stamp}${priming ? "-priming" : ""}.md`), body);
+  } catch (e) {
+    log(`recordReply failed: ${e}`);
+  }
+}
+
+const input = await readStdin();
+const state = readState();
+const entries = readTranscript(input.transcript_path);
+const prompt = lastUserPrompt(entries);
+const wasPriming = state.phase === "priming" || prompt.startsWith(PRIME_PROMPT.slice(0, 20));
+
+if (state.activeSession) {
+  const reply = input.last_assistant_message ?? lastAssistantReply(entries);
+  await recordReply(state.activeSession, prompt, reply, wasPriming);
+}
+
+if (wasPriming) writeState({ phase: "idle" });
+else if (state.phase === "idle" && state.activeSession) {
+  const dir = join(await sessionsRoot(), state.activeSession);
+  if (existsSync(dir)) { build(dir); recordTouches(dir); }
+  if (startReset()) writeState({ phase: "resetting" });
+}
+
+=== src/hooks/user-prompt-submit.ts ===
+import { existsSync, mkdirSync } from "node:fs";
+import { initFragments } from "../fragments";
+import { join } from "node:path";
+import { PRIME_PROMPT, SLUG, readState, readStdin, sessionsRoot, writeState } from "../state";
+import { startReset } from "../reset";
+
+const CMD = /^\/(reed-new|reed-switch)\s+(\S+)$/;
+const FORK = /^\/reed-fork\s+(\S+)\s+([\s\S]+)$/;
+const block = (reason: string) => { console.log(JSON.stringify({ decision: "block", reason })); };
+const context = (ctx: string) => {
+  console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "UserPromptSubmit", additionalContext: ctx } }));
+};
+
+export function forkInstructions(from: string, fromDir: string, name: string, dir: string, ask: string): string {
+  return `reed fork: the user is starting a new session "${name}" from "${from}".
+
+Write the new session's fragment files (one \`##\` section per file, filenames
+listed in order.txt in document order), then reply with one line saying what you wrote:
+- ${dir}/fragments/reply/: fragments for a brand new reply.md that answers the
+  user's instructions below. Do not copy the old reply over; reuse only what
+  these instructions need.
+- ${dir}/fragments/notes/: only the notes from ${fromDir}/notes.md that are
+  relevant to the new session, plus anything the next session needs from this one.
+
+Leave the files in ${fromDir} unchanged. After this reply the context is cleared
+and the session continues in "${name}".
+
+User's instructions:
+${ask.trim()}`;
+}
+
+const input = await readStdin();
+const prompt: string = (input.prompt ?? "").trim();
+const root = await sessionsRoot();
+const m = prompt.match(CMD);
+const f = prompt.match(FORK);
+
+if (m) {
+  const [, cmd, name] = m;
+  const dir = join(root, name);
+  if (!SLUG.test(name)) block(`Invalid session name "${name}". Use lowercase letters, digits and hyphens.`);
+  else if (cmd === "reed-new" && existsSync(dir)) block(`Session "${name}" already exists. Use /reed-switch ${name}.`);
+  else if (cmd === "reed-switch" && !existsSync(dir)) block(`No session "${name}" at ${dir}.`);
+  else {
+    if (cmd === "reed-new") {
+      mkdirSync(dir, { recursive: true });
+      initFragments(dir);
+    }
+    writeState({ activeSession: name, phase: "idle" });
+    if (startReset()) writeState({ phase: "resetting" });
+    block(cmd === "reed-new" ? `Created and switched to ${name}.` : `Switched to ${name}.`);
+  }
+} else if (f) {
+  const [, name, ask] = f;
+  const dir = join(root, name);
+  const from = readState().activeSession;
+  if (!SLUG.test(name)) block(`Invalid session name "${name}". Use lowercase letters, digits and hyphens.`);
+  else if (existsSync(dir)) block(`Session "${name}" already exists. Use /reed-switch ${name}.`);
+  else if (!from) block("No reed session to fork. Run /reed-new <name>.");
+  else {
+    mkdirSync(dir, { recursive: true });
+    initFragments(dir);
+    // The agent writes the files this turn; Stop then resets into the new session.
+    writeState({ activeSession: name, phase: "idle" });
+    context(forkInstructions(from, join(root, from), name, dir, ask));
+  }
+} else if (/^\/reed-(new|switch|fork)\b/.test(prompt)) {
+  block("Usage: /reed-new <name>, /reed-switch <name> or /reed-fork <name> <instructions>");
+} else if (prompt !== PRIME_PROMPT) {
+  const { activeSession } = readState();
+  if (!activeSession) block("No reed session. Run /reed-new <name>.");
+  else if (!existsSync(join(root, activeSession))) block(`No reed session: ${join(root, activeSession)} is missing. Run /reed-new <name>.`);
+}
+
+=== src/state.ts ===
+import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+
+export type Phase = "idle" | "resetting" | "priming";
+export interface State { activeSession: string | null; phase: Phase }
+
+export const PRIME_PROMPT = 'reed: session ready. Reply "ack" only. Do nothing else.';
+export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function projectDir(): string {
+  return resolve(process.env.CLAUDE_PROJECT_DIR ?? process.cwd());
+}
+
+export async function sessionsRoot(root = projectDir()): Promise<string> {
+  let rel = "project-md/sessions";
+  const rc = join(root, ".reed-rc.ts");
+  if (existsSync(rc)) {
+    const mod = await import(rc);
+    if (mod.default?.sessionsRoot) rel = mod.default.sessionsRoot;
+  }
+  return resolve(root, rel);
+}
+
+const statePath = (root = projectDir()) => join(root, ".reed", "state.json");
+
+export function readState(root = projectDir()): State {
+  try {
+    const s = JSON.parse(readFileSync(statePath(root), "utf8"));
+    return { activeSession: s.activeSession ?? null, phase: s.phase ?? "idle" };
+  } catch {
+    return { activeSession: null, phase: "idle" };
+  }
+}
+
+export function writeState(patch: Partial<State>, root = projectDir()): State {
+  const next = { ...readState(root), ...patch };
+  mkdirSync(join(root, ".reed"), { recursive: true });
+  writeFileSync(statePath(root), JSON.stringify(next, null, 2) + "\n");
+  return next;
+}
+
+export function log(msg: string, root = projectDir()) {
+  mkdirSync(join(root, ".reed"), { recursive: true });
+  appendFileSync(join(root, ".reed", "reed.log"), `${new Date().toISOString()} ${msg}\n`);
+}
+
+export async function readStdin(): Promise<any> {
+  const text = await Bun.stdin.text();
+  try { return text.trim() ? JSON.parse(text) : {}; } catch { return {}; }
+}
+
+export function readOr(path: string): string {
+  try { return readFileSync(path, "utf8"); } catch { return ""; }
+}
+
+
+The fragments follow in the first user message.

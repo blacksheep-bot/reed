@@ -1,0 +1,54 @@
+
+concept-fragments scale 1  (doc tokens summed over 10 turns, mean of 3 runs; $ doc-only)
+L1 end      total   68313 read       0 written   68313 oracle       0  $0.1708 vs nocache $0.1366
+L2 end      total   68240 read       0 written   68240 oracle   17442  $0.1706 vs nocache $0.1365
+L2 even     total   68240 read   12741 written   55499 oracle   17442  $0.1400 vs nocache $0.1365
+L2 recency  total   68240 read    2795 written   65446 oracle   17442  $0.1639 vs nocache $0.1365
+L3 end      total   68240 read    3262 written   64979 oracle   14028  $0.1628 vs nocache $0.1365
+L3 even     total   68240 read   10541 written   57700 oracle   14028  $0.1453 vs nocache $0.1365
+L3 recency  total   68240 read   10652 written   57589 oracle   14028  $0.1450 vs nocache $0.1365
+
+concept-fragments scale 10  (doc tokens summed over 10 turns, mean of 3 runs; $ doc-only)
+L1 end      total  695575 read       0 written  695575 oracle       0  $1.7389 vs nocache $1.3911
+L2 end      total  695502 read       0 written  695502 oracle  168897  $1.7388 vs nocache $1.3910
+L2 even     total  695502 read  122592 written  572910 oracle  168897  $1.4445 vs nocache $1.3910
+L2 recency  total  695502 read   26779 written  668723 oracle  168897  $1.6745 vs nocache $1.3910
+L3 end      total  695502 read   33274 written  662228 oracle  136460  $1.6589 vs nocache $1.3910
+L3 even     total  695502 read  102199 written  593304 oracle  136460  $1.4935 vs nocache $1.3910
+L3 recency  total  695502 read  104201 written  591301 oracle  136460  $1.4887 vs nocache $1.3910
+
+concept-note-votes scale 1  (doc tokens summed over 10 turns, mean of 3 runs; $ doc-only)
+L1 end      total   59749 read       0 written   59749 oracle       0  $0.1494 vs nocache $0.1195
+L2 end      total   59679 read       0 written   59679 oracle    7831  $0.1492 vs nocache $0.1194
+L2 even     total   59679 read    6393 written   53286 oracle    7831  $0.1339 vs nocache $0.1194
+L2 recency  total   59679 read       0 written   59679 oracle    7831  $0.1492 vs nocache $0.1194
+L3 end      total   59679 read    3256 written   56423 oracle   10560  $0.1414 vs nocache $0.1194
+L3 even     total   59679 read    6925 written   52754 oracle   10560  $0.1326 vs nocache $0.1194
+L3 recency  total   59679 read   10314 written   49365 oracle   10560  $0.1244 vs nocache $0.1194
+
+concept-note-votes scale 10  (doc tokens summed over 10 turns, mean of 3 runs; $ doc-only)
+L1 end      total  621796 read       0 written  621796 oracle       0  $1.5545 vs nocache $1.2436
+L2 end      total  621726 read       0 written  621726 oracle   78887  $1.5543 vs nocache $1.2435
+L2 even     total  621726 read   64403 written  557324 oracle   78887  $1.3997 vs nocache $1.2435
+L2 recency  total  621726 read       0 written  621726 oracle   78887  $1.5543 vs nocache $1.2435
+L3 end      total  621726 read   34356 written  587370 oracle  105160  $1.4719 vs nocache $1.2435
+L3 even     total  621726 read   70181 written  551545 oracle  105160  $1.3859 vs nocache $1.2435
+L3 recency  total  621726 read  102850 written  518876 oracle  105160  $1.3075 vs nocache $1.2435
+
+concept-combined scale 1  (doc tokens summed over 10 turns, mean of 3 runs; $ doc-only)
+L1 end      total   73753 read       0 written   73753 oracle       0  $0.1844 vs nocache $0.1475
+L2 end      total   73664 read       0 written   73664 oracle   11062  $0.1842 vs nocache $0.1473
+L2 even     total   73664 read    5452 written   68212 oracle   11062  $0.1711 vs nocache $0.1473
+L2 recency  total   73664 read     493 written   73171 oracle   11062  $0.1830 vs nocache $0.1473
+L3 end      total   73664 read    8373 written   65291 oracle   14274  $0.1641 vs nocache $0.1473
+L3 even     total   73664 read   11306 written   62358 oracle   14274  $0.1570 vs nocache $0.1473
+L3 recency  total   73664 read   11211 written   62453 oracle   14274  $0.1573 vs nocache $0.1473
+
+concept-combined scale 10  (doc tokens summed over 10 turns, mean of 3 runs; $ doc-only)
+L1 end      total  754528 read       0 written  754528 oracle       0  $1.8863 vs nocache $1.5091
+L2 end      total  754439 read       0 written  754439 oracle  110994  $1.8861 vs nocache $1.5089
+L2 even     total  754439 read   52859 written  701580 oracle  110994  $1.7592 vs nocache $1.5089
+L2 recency  total  754439 read    4733 written  749707 oracle  110994  $1.8747 vs nocache $1.5089
+L3 end      total  754439 read   87719 written  666720 oracle  143878  $1.6756 vs nocache $1.5089
+L3 even     total  754439 read  115544 written  638896 oracle  143878  $1.6088 vs nocache $1.5089
+L3 recency  total  754439 read  114974 written  639466 oracle  143878  $1.6102 vs nocache $1.5089

@@ -1,0 +1,239 @@
+{
+ "arm": "concept-fragments",
+ "run": "2",
+ "scale": 1,
+ "layout": "L1",
+ "policy": "end",
+ "model": "claude-sonnet-5-5",
+ "nonce": "78a6bcfafb8ce5272c54163e",
+ "requests": [
+  {
+   "turn": 1,
+   "id": "msg_011ChhvXazs9J1E5MTuTKnJf",
+   "stop_reason": "max_tokens",
+   "ms": 801,
+   "startedAt": 1796443803016,
+   "usage": {
+    "input_tokens": 79,
+    "cache_creation_input_tokens": 6874,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 6874,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "marks": [],
+   "nBlocks": 0,
+   "estDocTokens": 0,
+   "estTailTokens": 73
+  },
+  {
+   "turn": 2,
+   "id": "msg_011ChhvXePG6rg8Xn2xrwSp7",
+   "stop_reason": "max_tokens",
+   "ms": 890,
+   "startedAt": 1796443803817,
+   "usage": {
+    "input_tokens": 88,
+    "cache_creation_input_tokens": 3387,
+    "cache_read_input_tokens": 6874,
+    "output_tokens": 1,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 3387,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "marks": [
+    1
+   ],
+   "nBlocks": 1,
+   "estDocTokens": 3385,
+   "estTailTokens": 84
+  },
+  {
+   "turn": 3,
+   "id": "msg_011ChhvXiEgriwWyELdBNtVJ",
+   "stop_reason": "max_tokens",
+   "ms": 749,
+   "startedAt": 1796443804708,
+   "usage": {
+    "input_tokens": 97,
+    "cache_creation_input_tokens": 5128,
+    "cache_read_input_tokens": 6874,
+    "output_tokens": 1,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5128,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "marks": [
+    1
+   ],
+   "nBlocks": 1,
+   "estDocTokens": 5126,
+   "estTailTokens": 93
+  },
+  {
+   "turn": 4,
+   "id": "msg_011ChhvXmSAzFxgeFUU8jLCE",
+   "stop_reason": "max_tokens",
+   "ms": 892,
+   "startedAt": 1796443805457,
+   "usage": {
+    "input_tokens": 116,
+    "cache_creation_input_tokens": 6026,
+    "cache_read_input_tokens": 6874,
+    "output_tokens": 1,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 6026,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "marks": [
+    1
+   ],
+   "nBlocks": 1,
+   "estDocTokens": 6024,
+   "estTailTokens": 112
+  },
+  {
+   "turn": 5,
+   "id": "msg_011ChhvXqDdYqLKLY8zKiNEZ",
+   "stop_reason": "max_tokens",
+   "ms": 807,
+   "startedAt": 1796443806350,
+   "usage": {
+    "input_tokens": 115,
+    "cache_creation_input_tokens": 7290,
+    "cache_read_input_tokens": 6874,
+    "output_tokens": 1,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 7290,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "marks": [
+    1
+   ],
+   "nBlocks": 1,
+   "estDocTokens": 7288,
+   "estTailTokens": 111
+  },
+  {
+   "turn": 6,
+   "id": "msg_011ChhvXtdX3Lweb3e6JV5Ep",
+   "stop_reason": "max_tokens",
+   "ms": 918,
+   "startedAt": 1796443807158,
+   "usage": {
+    "input_tokens": 119,
+    "cache_creation_input_tokens": 7369,
+    "cache_read_input_tokens": 6874,
+    "output_tokens": 1,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 7369,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "marks": [
+    1
+   ],
+   "nBlocks": 1,
+   "estDocTokens": 7367,
+   "estTailTokens": 115
+  },
+  {
+   "turn": 7,
+   "id": "msg_011ChhvXxfrTFkb92pZ7PaA8",
+   "stop_reason": "max_tokens",
+   "ms": 984,
+   "startedAt": 1796443808076,
+   "usage": {
+    "input_tokens": 134,
+    "cache_creation_input_tokens": 10252,
+    "cache_read_input_tokens": 6874,
+    "output_tokens": 1,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 10252,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "marks": [
+    1
+   ],
+   "nBlocks": 1,
+   "estDocTokens": 10250,
+   "estTailTokens": 130
+  },
+  {
+   "turn": 8,
+   "id": "msg_011ChhvY2jgHv6C1D8fEUG7R",
+   "stop_reason": "max_tokens",
+   "ms": 844,
+   "startedAt": 1796443809061,
+   "usage": {
+    "input_tokens": 114,
+    "cache_creation_input_tokens": 9241,
+    "cache_read_input_tokens": 6874,
+    "output_tokens": 1,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 9241,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "marks": [
+    1
+   ],
+   "nBlocks": 1,
+   "estDocTokens": 9239,
+   "estTailTokens": 110
+  },
+  {
+   "turn": 9,
+   "id": "msg_011ChhvY6Nx1pkMJ77BoZYjD",
+   "stop_reason": "max_tokens",
+   "ms": 933,
+   "startedAt": 1796443809906,
+   "usage": {
+    "input_tokens": 130,
+    "cache_creation_input_tokens": 11486,
+    "cache_read_input_tokens": 6874,
+    "output_tokens": 1,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 11486,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "marks": [
+    1
+   ],
+   "nBlocks": 1,
+   "estDocTokens": 11484,
+   "estTailTokens": 126
+  },
+  {
+   "turn": 10,
+   "id": "msg_011ChhvYAQJ3vP1egJRCndQo",
+   "stop_reason": "max_tokens",
+   "ms": 1006,
+   "startedAt": 1796443810839,
+   "usage": {
+    "input_tokens": 155,
+    "cache_creation_input_tokens": 13154,
+    "cache_read_input_tokens": 6874,
+    "output_tokens": 1,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 13154,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "marks": [
+    1
+   ],
+   "nBlocks": 1,
+   "estDocTokens": 13152,
+   "estTailTokens": 151
+  }
+ ]
+}
