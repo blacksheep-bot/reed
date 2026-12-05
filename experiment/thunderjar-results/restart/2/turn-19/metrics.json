@@ -1,0 +1,143 @@
+{
+  "turn": 19,
+  "prompt": "Which things have I asked you to take out of this doc so far, and what reason did I give for each? Just tell me, don't change the doc.",
+  "session_id": "f72252b5-cb7f-485d-8ffd-11297c57acf3",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0423892,
+  "total_cost_usd": 0.0423892,
+  "num_turns": 1,
+  "duration_ms": 4782,
+  "wall_ms": 5830,
+  "usage": {
+    "input_tokens": 2,
+    "cache_read_input_tokens": 17252,
+    "cache_creation_input_tokens": 14440,
+    "output_tokens": 456
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 456,
+      "cache_read_input_tokens": 17252,
+      "cache_creation_input_tokens": 14440,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 14440,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4SPCFPAV98cCs7EbbQ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 17252,
+      "cache_creation_input_tokens": 14440,
+      "output_tokens": 456
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 4532,
+    "stop_reason": "end_turn",
+    "session_id": "f72252b5-cb7f-485d-8ffd-11297c57acf3",
+    "total_cost_usd": 0.0423892,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 14440,
+      "cache_read_input_tokens": 17252,
+      "output_tokens": 456,
+      "output_tokens_details": {
+        "thinking_tokens": 205
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 14440
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 456,
+          "cache_read_input_tokens": 17252,
+          "cache_creation_input_tokens": 14440,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 14440,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 456,
+        "cacheReadInputTokens": 17252,
+        "cacheCreationInputTokens": 14440,
+        "webSearchRequests": 0,
+        "costUSD": 0.0423892,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 205,
+        "cacheCreationEphemeral5mInputTokens": 14440,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "From my notes, you've asked me to take out two things:\n\n1. **The roadmap section.** The reason recorded is that the doc should cover only what exists.\n2. **The environment variable tables in the configuration section.** You said they were too detailed. One sentence about environment variables remains, and I was told not to re-add the tables.\n\nTwo related requests weren't removals:\n- **Run design rewrite:** You had me rewrite that section from the code alone, so the plan document is no longer a source. I don't have a stated reason for that.\n- **Remote runtimes check:** You asked me to check that section for planned or removed features. I found none in it, so nothing came out.\n\nMy context is wiped each turn, so I'm going from my notes rather than the conversation itself. A removal I didn't record would be missing here.",
+    "ttft_ms": 2805,
+    "type": "result",
+    "duration_ms": 4782,
+    "uuid": "b91c88b1-cd54-4f4f-9471-b68b3c03d0f4",
+    "ttft_stream_ms": 1297,
+    "time_to_request_ms": 197,
+    "first_content_frame_ms": 1298,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

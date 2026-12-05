@@ -1,0 +1,151 @@
+{
+  "turn": 16,
+  "prompt": "Does it support multi-turn tasks, where the agent gets a follow-up prompt in the same session? Look into it, and only change the doc if it does.",
+  "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.07864000000000004,
+  "total_cost_usd": 3.220577699999999,
+  "num_turns": 2,
+  "duration_ms": 9979,
+  "wall_ms": 11032,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 577755,
+    "cache_creation_input_tokens": 4013,
+    "output_tokens": 1082
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 697,
+      "cache_read_input_tokens": 289062,
+      "cache_creation_input_tokens": 3644,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3644,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4dgvQj6LBjj2qCn958",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 288693,
+      "cache_creation_input_tokens": 369,
+      "output_tokens": 385
+    },
+    {
+      "id": "msg_011Chi4dybmDpbQMBWKeASvc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 289062,
+      "cache_creation_input_tokens": 3644,
+      "output_tokens": 697
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 605201,
+    "stop_reason": "end_turn",
+    "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+    "total_cost_usd": 3.220577699999999,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 4013,
+      "cache_read_input_tokens": 577755,
+      "output_tokens": 1082,
+      "output_tokens_details": {
+        "thinking_tokens": 413
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 4013
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 697,
+          "cache_read_input_tokens": 289062,
+          "cache_creation_input_tokens": 3644,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3644,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 190,
+        "outputTokens": 80532,
+        "thinkingTokens": 17897,
+        "cacheReadInputTokens": 16977052,
+        "cacheCreationInputTokens": 286869,
+        "cacheCreationEphemeral5mInputTokens": 286869,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.220577699999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "No, so I haven't changed the doc. Multi-turn tasks were built and then removed.\n\n- **Removed:** `CHANGELOG.md` (line 173) says \"Breaking: multi-turn initial prompts (`turns`) and per-run session IDs are removed, for now.\" An earlier entry (line 352) describes the old feature: an initial prompt could be a list of `turns`, each re-running the harness in the same container with a shared session ID. I haven't traced which version dropped it.\n- **Not in the code:** `declareInitialPrompt` takes only an `applyParameter` that writes the prompt and a `timeoutSeconds`. The run path launches one script per run, `/thunderjar/thunderjar-run.sh`, and records one reply per run. Nothing generates or passes a session ID.\n- **Leftover fields:** the stored record types still have optional `turns`, `sessionId` and `replies` fields, and the container-run parser still accepts a `turns` entry in `run.json`. These look like leftovers for reading old records. Nothing in the run path writes them.\n- **A script could do it by hand:** a harness author could in principle write a run script that calls the agent twice. Thunderjar wouldn't record a reply per turn or a session ID for it, so I don't count that as support.",
+    "ttft_ms": 2576,
+    "type": "result",
+    "duration_ms": 9979,
+    "uuid": "c427b63c-01f2-4d20-8b2d-9de0126e95b6",
+    "ttft_stream_ms": 1309,
+    "time_to_request_ms": 350,
+    "first_content_frame_ms": 1309,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,3 @@
+I wrote the overview of a `thunderjar run` to `doc/reply.md`, covering the path from the CLI through to results in the run data store. It comes from reading the source and I didn't run an execution.
+
+I did not check whether anything still calls `runInContainer` in `src/execution/containerRun.ts`, which looks like an older copy of the container-run logic. The `src/runNext/AGENTS.md` architecture-plan doc it points to isn't in this checkout.

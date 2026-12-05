@@ -1,0 +1,6 @@
+I wrote the overview of `thunderjar run`, from the command line to the recorded results, to `doc/reply.md`.
+
+- **Coverage:** I read the whole chain in `src/runNext` and the code it calls. I didn't run anything, so it's from the source only.
+- **What's in it:** the call chain, a step-by-step walk through each stage, where results are stored, and what happens on Ctrl+C.
+- **Docs vs code:** the header comment in `uploadQueue.ts` says a run slot frees at commit. In the code, it frees after measuring.
+- **Not checked:** the `runNext` docs point to an architecture plan that I couldn't find in the repo.

@@ -1,0 +1,1 @@
+I added a section, "Ctrl+C: stopping a run midway", as `07-ctrl-c.md`, and updated the "not yet covered" line in the overview. I didn't check what a second Ctrl+C does, or whether the process waits for cleanup before it exits. The section says so, and both gaps are in the notes.

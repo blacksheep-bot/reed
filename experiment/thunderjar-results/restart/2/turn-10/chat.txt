@@ -1,0 +1,10 @@
+I checked the remote runtimes section against the source. It already matched what's built, and nothing in it was planned or removed, so I made no cuts. I corrected the Fly example and tightened the intro. I only read the code and didn't run anything.
+
+- **Fly concurrency:** container and build concurrency are both `FLYIO_INSTANCE_SIZE` (default 16) times `CONCURRENCY_RATIO` (default 2). The old text said "CPU count times a ratio".
+- **Fly example:** it now says `THUNDERJAR_REMOTE=1` also selects Postgres for run data, and `THUNDERJAR_RUN_DATA=sqlite` keeps the local SQLite file. It also says the config sets no hooks, because the client starts the machine itself.
+- **Fly idle handling:** a detached `watch` process stops the machine after `FLY_SLEEP_MINUTES` of idle and destroys it after `FLY_DESTROY_MINUTES`. Idle means no running containers and no `docker` command in flight.
+- **Intro:** `imageStore: null` with a runtime is a config error, and the runtime command is read from the config at startup.
+
+I also looked for the removed runner mode and the `--local` flag, which the source marks as removed, and neither appears in the section.
+
+I added the check to the notes fragment.

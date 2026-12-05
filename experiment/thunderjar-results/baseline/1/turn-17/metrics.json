@@ -1,0 +1,167 @@
+{
+  "turn": 17,
+  "prompt": "Add source file path references to every section, so a reader can find the code each one describes.",
+  "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.16802589999999995,
+  "total_cost_usd": 3.2558344999999997,
+  "num_turns": 4,
+  "duration_ms": 24641,
+  "wall_ms": 25842,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 1170409,
+    "cache_creation_input_tokens": 4934,
+    "output_tokens": 3863
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 195,
+      "cache_read_input_tokens": 294902,
+      "cache_creation_input_tokens": 452,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 452,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3jZQGco8gy9KQi5W3p",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 290420,
+      "cache_creation_input_tokens": 318,
+      "output_tokens": 3184
+    },
+    {
+      "id": "msg_011Chi3kpk39UG4evScQyTf8",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 290738,
+      "cache_creation_input_tokens": 3611,
+      "output_tokens": 238
+    },
+    {
+      "id": "msg_011Chi3m2MHLa7z6hY9E2dqa",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 294349,
+      "cache_creation_input_tokens": 553,
+      "output_tokens": 246
+    },
+    {
+      "id": "msg_011Chi3mCCNRsfHg9ALxvBZG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 294902,
+      "cache_creation_input_tokens": 452,
+      "output_tokens": 195
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 665022,
+    "stop_reason": "end_turn",
+    "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+    "total_cost_usd": 3.2558344999999997,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 4934,
+      "cache_read_input_tokens": 1170409,
+      "output_tokens": 3863,
+      "output_tokens_details": {
+        "thinking_tokens": 1107
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 4934
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 195,
+          "cache_read_input_tokens": 294902,
+          "cache_creation_input_tokens": 452,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 452,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 188,
+        "outputTokens": 88656,
+        "thinkingTokens": 16541,
+        "cacheReadInputTokens": 16451060,
+        "cacheCreationInputTokens": 289517,
+        "cacheCreationEphemeral5mInputTokens": 289517,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.2558344999999997,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Every section of `reply.md` (1 to 8) now opens with a `> **Source:**` line listing the main files it describes. Each lists 9 to 17 files, from `src/` and, for sections 5 and 6, the repo's own `.thunderjar/` config and Fly client. I checked that every listed path exists.\n\nI also fixed bare paths in the body text, such as `execution/runScript.ts`, so they now read `src/execution/runScript.ts`, matching the paths in the Source lines.\n\nThe Source lines are file-level, not line numbers, so a line edit in the source won't make them stale.",
+    "ttft_ms": 7269,
+    "type": "result",
+    "duration_ms": 24641,
+    "uuid": "9920f216-e54a-4d6d-bfb7-155faaf3c931",
+    "ttft_stream_ms": 1198,
+    "time_to_request_ms": 341,
+    "first_content_frame_ms": 1199,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

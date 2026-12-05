@@ -1,0 +1,7 @@
+Not as a built-in harness, so I haven't changed the doc. The doc doesn't mention Codex anywhere.
+
+- **No built-in support:** `src/helpers/harness/` has only `claudeCode`, `copilot` and `opencode`, and `src/` has no reference to Codex.
+- **Support was dropped:** `CHANGELOG.md` has an entry (commit 28142a6) saying "Drop Codex support". `init` no longer scaffolds a Codex starter harness, and `thunderjar capture` no longer takes `--harness codex`. I couldn't look up that commit, since it isn't in this checkout's history.
+- **You can still declare it yourself:** the same entry says to declare Codex with `declareHarness`. `skills/tj-harness-model/SKILL.md` has a worked example that installs `@openai/codex` and runs `codex exec` on OpenRouter. I read that example but haven't run it.
+
+A planned `codex()` helper (task 3853) is also still listed as a to-do in the project notes, so nothing built-in is coming from there yet.

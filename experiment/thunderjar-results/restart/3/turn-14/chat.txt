@@ -1,0 +1,6 @@
+Not as a built-in. I didn't change the doc.
+
+- **Dropped:** the CHANGELOG (commit 28142a6) says Codex support was removed. `init` no longer scaffolds a Codex starter harness, and `thunderjar capture` no longer takes `--harness codex`. Only `claudeCode()` ships as a helper, and the roadmap lists `codex` helpers as not yet shipped.
+- **Still possible:** you can run Codex by declaring your own harness with `declareHarness`. `skills/tj-harness-model/SKILL.md` has an example that installs `@openai/codex` and runs `codex exec` against OpenRouter. The CHANGELOG also mentions pair names like `codex-0.166.0/openai/gpt-6.1-sol/high`.
+
+The doc doesn't list harnesses, so this doesn't contradict it. I read these files for the answer and did not run Codex through Thunderjar.

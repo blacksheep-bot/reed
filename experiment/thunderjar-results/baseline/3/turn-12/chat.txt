@@ -1,0 +1,10 @@
+The Run design section in `doc/reply.md` is rewritten from the code under `src/` only, and nothing from the plan document remains. I read the code but didn't run a `thunderjar run`, and I only spot-checked the wiring details (for example, that `fs` is passed in but unused by the run path).
+
+It covers:
+- the three levels and `runPermutation`, with what each takes and returns
+- the three data shapes: `TestCaseConfig`, `Manifest` and `RunRecord`
+- the services, as a table of each one's interface and use in a run, plus the DI conventions
+- the run state and displayer
+- the scheduler, upload queue and how `runManifest` wires them
+
+I haven't re-read the finished section against the whole doc, so check it for repeats of the earlier sections 1 to 7.

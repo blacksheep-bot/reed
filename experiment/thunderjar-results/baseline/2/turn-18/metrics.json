@@ -1,0 +1,151 @@
+{
+  "turn": 18,
+  "prompt": "Add a glossary at the end defining the terms the guide uses.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1049595000000001,
+  "total_cost_usd": 3.393134199999999,
+  "num_turns": 2,
+  "duration_ms": 25128,
+  "wall_ms": 26223,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 597790,
+    "cache_creation_input_tokens": 3809,
+    "output_tokens": 3565
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 234,
+      "cache_read_input_tokens": 299053,
+      "cache_creation_input_tokens": 3493,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3493,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4fnTLuNMMqsLreFg8F",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 298737,
+      "cache_creation_input_tokens": 316,
+      "output_tokens": 3331
+    },
+    {
+      "id": "msg_011Chi4hRfFdXhXe6qVhFyCo",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 299053,
+      "cache_creation_input_tokens": 3493,
+      "output_tokens": 234
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 647022,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 3.393134199999999,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 3809,
+      "cache_read_input_tokens": 597790,
+      "output_tokens": 3565,
+      "output_tokens_details": {
+        "thinking_tokens": 390
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 3809
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 234,
+          "cache_read_input_tokens": 299053,
+          "cache_creation_input_tokens": 3493,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3493,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 188,
+        "outputTokens": 88188,
+        "thinkingTokens": 21552,
+        "cacheReadInputTokens": 17691057,
+        "cacheCreationInputTokens": 296709,
+        "cacheCreationEphemeral5mInputTokens": 296709,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.393134199999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Glossary\" at the end of `doc/reply.md`. It is an alphabetical table of about 60 terms the guide uses: axis, permutation, manifest, pre-run and post-run image, image store, runtime, the three hashes, measurement, instrument, metric, score, stat, stale, the run outcomes, force quit, warm-up and so on. It has a **Code:** line like the other sections.\n\nI wrote each definition from what the guide already says, so none adds a claim the guide doesn't make. I didn't re-check the definitions against the source. A few terms are close in meaning (permutation hash against image hash, and \"outcome\", which covers both a run's and an instrument's). Say if you want those spelled out more.",
+    "ttft_ms": 4055,
+    "type": "result",
+    "duration_ms": 25128,
+    "uuid": "5dd3e329-4465-4f4b-b9f6-474eb99375fc",
+    "ttft_stream_ms": 1181,
+    "time_to_request_ms": 356,
+    "first_content_frame_ms": 1182,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

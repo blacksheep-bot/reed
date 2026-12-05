@@ -1,0 +1,8 @@
+I added a section, "Inside a single container run", to `doc/reply.md`, just before "Where results end up". I read the code but didn't run anything.
+
+It covers three things:
+- **What the container executes:** the `docker run` shape, the timed wrapper script around `thunderjar-run.sh`, and how start detection, the timeout and `notStarted` work.
+- **What gets collected:** the three files read out of the container, and how each becomes the execution timing, the raw result, stderr, `reply` and `tokenCosts`.
+- **How the post-run image is made:** the `docker commit` with its `ENTRYPOINT`, `CMD` and `ENV` changes, and the secret search over the committed files.
+
+I didn't confirm what `thunderjar-run.sh` itself does with `prompt.txt` for each harness. The section only says where the prompt and model files are written.

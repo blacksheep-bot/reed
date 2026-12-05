@@ -1,0 +1,49 @@
+{
+  "turn": 10,
+  "files": {
+    "reply/01-overview.md": {
+      "hash": "edbc8ffce95aaa28fe8e3199c0086408c1c70ab8",
+      "turn": 1
+    },
+    "reply/02-permutations-and-images.md": {
+      "hash": "d543269b0d5ac77c08cf4beda8d907de9821bba9",
+      "turn": 2
+    },
+    "reply/03-one-container-run.md": {
+      "hash": "6077e2feb15223a52966a0266ec6521af427beeb",
+      "turn": 3
+    },
+    "reply/04-measurements.md": {
+      "hash": "91a569b84538cdeea04de78d3bccdff5be54f202",
+      "turn": 4
+    },
+    "reply/05-configuration.md": {
+      "hash": "0e800f7d72ee8f817f1d551cffc8b8fa575e1012",
+      "turn": 5
+    },
+    "reply/06-remote-runtimes.md": {
+      "hash": "929730401c37ba165431a415c4a5c880a9c8585d",
+      "turn": 10
+    },
+    "reply/07-ctrl-c.md": {
+      "hash": "e79b7c90e68d15f805a708b242020e31125f9e07",
+      "turn": 7
+    },
+    "reply/09-run-design.md": {
+      "hash": "e1184e18845ef031a574fcce2740cb88903b8358",
+      "turn": 9
+    },
+    "reply/08-roadmap.md": {
+      "hash": "5208338787ea850f6568e188b39472d1bf679722",
+      "turn": 8
+    },
+    "notes/01-sources.md": {
+      "hash": "3512981d36edaaaaa33a44b5f6563cdc83f96efb",
+      "turn": 10
+    },
+    "notes/02-run-design.md": {
+      "hash": "9418de17cdde985efc74f64f3edcc483f29188ca",
+      "turn": 9
+    }
+  }
+}

@@ -1,0 +1,3 @@
+I added a section, "One container run: from prerun image to postrun image", as `03-one-container-run.md`. It covers what the container executes, what gets collected, how the postrun image is made, and the possible outcomes. I read the code but didn't run anything.
+
+Two things in it I haven't confirmed. The local tag of the postrun image is the stored-tag pattern from section 2, not checked against `images.ts`. I also didn't open any harness's run script, so what the harness script runs inside the container is described only from what `timedRun()` calls.

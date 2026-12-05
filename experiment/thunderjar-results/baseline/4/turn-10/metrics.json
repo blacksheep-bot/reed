@@ -1,0 +1,183 @@
+{
+  "turn": 10,
+  "prompt": "The remote runtimes section should only describe what's built today. Check it against the source and rewrite it; anything that's only planned, or that has been removed, comes out.",
+  "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.28482989999999964,
+  "total_cost_usd": 2.418224499999999,
+  "num_turns": 7,
+  "duration_ms": 64863,
+  "wall_ms": 65935,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 1505634,
+    "cache_creation_input_tokens": 17965,
+    "output_tokens": 8933
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 561,
+      "cache_read_input_tokens": 260598,
+      "cache_creation_input_tokens": 514,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 514,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4QhrcGoakMMFHGoDcM",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 243147,
+      "cache_creation_input_tokens": 508,
+      "output_tokens": 560
+    },
+    {
+      "id": "msg_011Chi4R7g5J8LrGr1jhkPLr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 243655,
+      "cache_creation_input_tokens": 3756,
+      "output_tokens": 2712
+    },
+    {
+      "id": "msg_011Chi4Sd4BpQr9LLhL4AmbF",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 247411,
+      "cache_creation_input_tokens": 6897,
+      "output_tokens": 833
+    },
+    {
+      "id": "msg_011Chi4TAzZDoKo6NAWE7dhG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 254308,
+      "cache_creation_input_tokens": 2207,
+      "output_tokens": 3799
+    },
+    {
+      "id": "msg_011Chi4UqKRtGybXNTUvYk9Y",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 256515,
+      "cache_creation_input_tokens": 4083,
+      "output_tokens": 468
+    },
+    {
+      "id": "msg_011Chi4V9e138R9qvQaDxS6j",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 260598,
+      "cache_creation_input_tokens": 514,
+      "output_tokens": 561
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 494167,
+    "stop_reason": "end_turn",
+    "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+    "total_cost_usd": 2.418224499999999,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 17965,
+      "cache_read_input_tokens": 1505634,
+      "output_tokens": 8933,
+      "output_tokens_details": {
+        "thinking_tokens": 3992
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 17965
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 561,
+          "cache_read_input_tokens": 260598,
+          "cache_creation_input_tokens": 514,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 514,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 144,
+        "outputTokens": 66596,
+        "thinkingTokens": 14209,
+        "cacheReadInputTokens": 11137890,
+        "cacheCreationInputTokens": 255275,
+        "cacheCreationEphemeral5mInputTokens": 255275,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.418224499999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I rewrote the \"Remote runtimes\" section in `doc/reply.md` after checking each claim against the source.\n\n**Taken out:**\n- The `--local` flag. I found no such flag in the source.\n- My guess that this repo's `beforeExecution` and `afterExecution` hooks drive the Fly client. This repo's own config sets no hooks, and its `runtime.command` points straight at the Fly client script. I replaced the guess with a short worked example of that config.\n- The \"Unchecked\" subsection, including the registry-behaviour remark, which wasn't backed by anything in the code.\n\n**Corrected:**\n- **`purge`:** it never touches a remote runtime's daemon. It removes images from your local daemon and the image store only. My earlier text implied otherwise, and I fixed the same claim in the Ctrl+C section.\n- **`doctor`:** it also checks that a Postgres run data store is reachable and has its tables.\n- **Concurrency order:** `--concurrency`, then `THUNDERJAR_CONCURRENCY`, then `runtime.concurrency`, then 1.\n- **Prerun builds:** the runtime skips the build if it already holds the local tag.\n- **Secrets:** the runtime's daemon necessarily receives them to start the container. They are scrubbed from the committed image.\n- **Never-started containers:** such a container is removed and its `docker run` client stopped.\n\nI read only the header of the Fly client script, not its code, so the example describes it only as that header does.\n\nThe \"Configuration\" section still mentions the removed `runner` option and the deprecated `beforeRun` and `afterRun` names. I left those alone because you asked about the remote section only.\n\nI haven't committed anything.",
+    "ttft_ms": 4858,
+    "type": "result",
+    "duration_ms": 64863,
+    "uuid": "3b52bfff-203a-46aa-9345-acaf0c91e5ef",
+    "ttft_stream_ms": 1300,
+    "time_to_request_ms": 374,
+    "first_content_frame_ms": 1300,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

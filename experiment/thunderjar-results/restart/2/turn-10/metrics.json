@@ -1,0 +1,223 @@
+{
+  "turn": 10,
+  "prompt": "The remote runtimes section should only describe what's built today. Check it against the source and rewrite it; anything that's only planned, or that has been removed, comes out.",
+  "session_id": "d3ac5a98-b1ba-4c10-a61e-8e42d31bebac",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.27099180000000006,
+  "total_cost_usd": 0.27099180000000006,
+  "num_turns": 17,
+  "duration_ms": 54062,
+  "wall_ms": 55180,
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 486678,
+    "cache_creation_input_tokens": 60452,
+    "output_tokens": 7115
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 439,
+      "cache_read_input_tokens": 59154,
+      "cache_creation_input_tokens": 1298,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1298,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4DDGLkVRFrJ9T57n6q",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 30530,
+      "output_tokens": 362
+    },
+    {
+      "id": "msg_011Chi4DRkBGsMTaNbyrsm4L",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30530,
+      "cache_creation_input_tokens": 3615,
+      "output_tokens": 249
+    },
+    {
+      "id": "msg_011Chi4DcLQwPKoDPJ5VZLaL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 34145,
+      "cache_creation_input_tokens": 5775,
+      "output_tokens": 854
+    },
+    {
+      "id": "msg_011Chi4E4ajPccBWuJj6BWpD",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 39920,
+      "cache_creation_input_tokens": 5975,
+      "output_tokens": 643
+    },
+    {
+      "id": "msg_011Chi4ET1rYy25VG7jkuhJx",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 45895,
+      "cache_creation_input_tokens": 4965,
+      "output_tokens": 421
+    },
+    {
+      "id": "msg_011Chi4Ej22TWeKT827EhCsT",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 50860,
+      "cache_creation_input_tokens": 2513,
+      "output_tokens": 1101
+    },
+    {
+      "id": "msg_011Chi4FNQZtcdfKVdoomBbh",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 53373,
+      "cache_creation_input_tokens": 2633,
+      "output_tokens": 1623
+    },
+    {
+      "id": "msg_011Chi4GARXHp3Dwu3n59Fqg",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 56006,
+      "cache_creation_input_tokens": 2101,
+      "output_tokens": 191
+    },
+    {
+      "id": "msg_011Chi4GKZwTVGeamw12zf3H",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 58107,
+      "cache_creation_input_tokens": 581,
+      "output_tokens": 186
+    },
+    {
+      "id": "msg_011Chi4GUqo2hDXYQEH16Jsy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 58688,
+      "cache_creation_input_tokens": 466,
+      "output_tokens": 1046
+    },
+    {
+      "id": "msg_011Chi4Gu9HLsTWSL28TdiGT",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 59154,
+      "cache_creation_input_tokens": 1298,
+      "output_tokens": 439
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 53426,
+    "stop_reason": "end_turn",
+    "session_id": "d3ac5a98-b1ba-4c10-a61e-8e42d31bebac",
+    "total_cost_usd": 0.27099180000000006,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 60452,
+      "cache_read_input_tokens": 486678,
+      "output_tokens": 7115,
+      "output_tokens_details": {
+        "thinking_tokens": 2099
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 60452
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 439,
+          "cache_read_input_tokens": 59154,
+          "cache_creation_input_tokens": 1298,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1298,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 7115,
+        "cacheReadInputTokens": 486678,
+        "cacheCreationInputTokens": 60452,
+        "webSearchRequests": 0,
+        "costUSD": 0.27099180000000006,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2099,
+        "cacheCreationEphemeral5mInputTokens": 60452,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 17,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I checked the remote runtimes section against the source. It already matched what's built, and nothing in it was planned or removed, so I made no cuts. I corrected the Fly example and tightened the intro. I only read the code and didn't run anything.\n\n- **Fly concurrency:** container and build concurrency are both `FLYIO_INSTANCE_SIZE` (default 16) times `CONCURRENCY_RATIO` (default 2). The old text said \"CPU count times a ratio\".\n- **Fly example:** it now says `THUNDERJAR_REMOTE=1` also selects Postgres for run data, and `THUNDERJAR_RUN_DATA=sqlite` keeps the local SQLite file. It also says the config sets no hooks, because the client starts the machine itself.\n- **Fly idle handling:** a detached `watch` process stops the machine after `FLY_SLEEP_MINUTES` of idle and destroys it after `FLY_DESTROY_MINUTES`. Idle means no running containers and no `docker` command in flight.\n- **Intro:** `imageStore: null` with a runtime is a config error, and the runtime command is read from the config at startup.\n\nI also looked for the removed runner mode and the `--local` flag, which the source marks as removed, and neither appears in the section.\n\nI added the check to the notes fragment.",
+    "ttft_ms": 1500,
+    "type": "result",
+    "duration_ms": 54062,
+    "uuid": "56d006c5-80de-4c6e-b13b-a6c0315b7fd0",
+    "ttft_stream_ms": 1308,
+    "time_to_request_ms": 198,
+    "first_content_frame_ms": 1308,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "turn": 15,
+  "prompt": "Can a run be given a spending limit, so it stops once the agents have cost a certain amount? Look into it, and only change the doc if it can.",
+  "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.09847779999999995,
+  "total_cost_usd": 3.141937699999999,
+  "num_turns": 3,
+  "duration_ms": 9435,
+  "wall_ms": 10583,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 863018,
+    "cache_creation_input_tokens": 1448,
+    "output_tokens": 854
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 320,
+      "cache_read_input_tokens": 288127,
+      "cache_creation_input_tokens": 566,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 566,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4cv88PtA75PF9zgK9Y",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 287245,
+      "cache_creation_input_tokens": 401,
+      "output_tokens": 255
+    },
+    {
+      "id": "msg_011Chi4d8oNbmEt4hdTCyzQN",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 287646,
+      "cache_creation_input_tokens": 481,
+      "output_tokens": 279
+    },
+    {
+      "id": "msg_011Chi4dM9HGW7vUMAYdwwqo",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 288127,
+      "cache_creation_input_tokens": 566,
+      "output_tokens": 320
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 595681,
+    "stop_reason": "end_turn",
+    "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+    "total_cost_usd": 3.141937699999999,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 1448,
+      "cache_read_input_tokens": 863018,
+      "output_tokens": 854,
+      "output_tokens_details": {
+        "thinking_tokens": 102
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 1448
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 320,
+          "cache_read_input_tokens": 288127,
+          "cache_creation_input_tokens": 566,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 566,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 184,
+        "outputTokens": 79450,
+        "thinkingTokens": 17484,
+        "cacheReadInputTokens": 16399297,
+        "cacheCreationInputTokens": 282856,
+        "cacheCreationEphemeral5mInputTokens": 282856,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.141937699999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "No, a run can't be given a spending limit, so I haven't changed the doc.\n\n- **No option or setting:** `run` has no cost flag and no config field. Its options are `--dry-run`, `--build-only`, `--concurrency`, `--timings`, `--image-prefix`, `--data-dir`, `--json` and the override lists. Searching `src/` for a cost limit, budget or cap finds nothing.\n- **Cost is only recorded:** the run records token costs after each agent finishes, and shows them in `show`. Nothing in the scheduler or `runManifest` reads cost, so nothing can stop new runs on it.\n- **What you can limit instead:** how many runs happen, with `--iterations` or by narrowing the lists, and how long each agent runs, with the initial prompt's `timeoutSeconds`.\n- **Planned, not built:** the project roadmap lists `--max-cost` and a spend cap as planned items, and I found no sign of either in the code.",
+    "ttft_ms": 3167,
+    "type": "result",
+    "duration_ms": 9435,
+    "uuid": "f35051d2-fed8-4271-a717-b544b5f3823b",
+    "ttft_stream_ms": 1447,
+    "time_to_request_ms": 402,
+    "first_content_frame_ms": 1449,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

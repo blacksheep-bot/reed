@@ -1,0 +1,8 @@
+No, a run can't be given a spending limit, so I left the doc alone.
+
+- **No flag or setting:** `run` has no cost option. Its options are `--dry-run`, `--build-only`, `--concurrency`, `--timings`, `--image-prefix`, `--data-dir`, `--json` and the axis overrides. A search of `src/`, `.thunderjar/parameters`, `skills` and `docs` for budget, max-cost, spend-cap or cost-limit terms found nothing.
+- **Cost is only recorded:** `runNext` doesn't read cost anywhere. The scheduler and `runPermutation` never check what a run has spent. Cost is parsed from each run's result file after the agent finishes, stored on the record, and shown by `show` and `view`.
+- **Only limit is time:** each initial prompt has a `timeoutSeconds`, which kills a single agent at that wall-clock time. It's per run and isn't a cost limit.
+- **Roadmap item:** the roadmap file lists `--max-cost` and a spend cap as future work, and the code has neither.
+
+One workaround I didn't test: you could add a budget flag to your own harness's run command, if your agent has one, since a harness is just a command in the image. That would be per agent, not per execution.

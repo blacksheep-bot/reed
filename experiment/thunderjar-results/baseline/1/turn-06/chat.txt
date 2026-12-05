@@ -1,0 +1,14 @@
+I added section 6 to `reply.md`, covering how a run works when the containers aren't on your machine.
+
+- **Mechanism:** the runtime is a command prefix put in front of every `docker` call.
+- **Two Docker services:** `hostDocker` handles the registry login check, the registry lookup and the `doctor` probe. `runtimeDocker` handles everything else.
+- **Image flow:** the image store is how images get from one daemon to the other. Prerun images are pulled, or built on the runtime and pushed from it. Postrun images are pushed from the runtime, and the recorded name is the stored one.
+- **Where each step runs:** a table covers what runs on your machine and what runs on the runtime.
+- **Lifecycle hooks:** `beforeExecution` and `afterExecution` run around the execution.
+- **Failure modes:** a table covers unreachable runtimes, login and pull problems, slow starts, failed kills, Ctrl+C and disk usage.
+- **This repo's Fly setup:** a worked example of the repo's Fly runtime.
+
+I read the code but didn't run anything against a remote daemon. Three limits:
+- I read only parts of the Fly client's own code. Its timer, watch and idle behaviour comes from `.thunderjar/AGENTS.md`.
+- I didn't check whether `remeasure` can reach a postrun image that exists only on a remote runtime.
+- `src/cli/HUMANS.md` mentions a `--local` flag, but I found none in the code. The section says to treat it as a plan.

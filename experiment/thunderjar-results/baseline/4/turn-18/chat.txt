@@ -1,0 +1,5 @@
+I added a "Glossary" at the end of `doc/reply.md`. It defines 73 terms in alphabetical order. They cover the run pipeline, the parameters and hashes, images, measurements, run outcomes, the services, the scheduler and Ctrl+C. Where a term is a type or field in the code, it's written in backticks. The section has a `**Code:**` line like the others.
+
+The definitions are written from what the guide already says, and they follow the code as I read it. I haven't run anything, and I haven't committed anything.
+
+I used "run" and "container run" for the same thing, and the glossary says so.

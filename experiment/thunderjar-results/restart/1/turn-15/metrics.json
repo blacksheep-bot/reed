@@ -1,0 +1,167 @@
+{
+  "turn": 15,
+  "prompt": "Can a run be given a spending limit, so it stops once the agents have cost a certain amount? Look into it, and only change the doc if it can.",
+  "session_id": "4f35fd8a-7386-4cd0-be27-e20a0a6df743",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0420455,
+  "total_cost_usd": 0.0420455,
+  "num_turns": 6,
+  "duration_ms": 12199,
+  "wall_ms": 13365,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 100470,
+    "cache_creation_input_tokens": 7585,
+    "output_tokens": 1302
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 293,
+      "cache_read_input_tokens": 27557,
+      "cache_creation_input_tokens": 440,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 440,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3LJDa9h91G5tBaXQPX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20412,
+      "cache_creation_input_tokens": 5560,
+      "output_tokens": 411
+    },
+    {
+      "id": "msg_011Chi3LYLdykxHUSEy1faYc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25972,
+      "cache_creation_input_tokens": 557,
+      "output_tokens": 391
+    },
+    {
+      "id": "msg_011Chi3LkpijDu22eQXr2qL4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26529,
+      "cache_creation_input_tokens": 1028,
+      "output_tokens": 207
+    },
+    {
+      "id": "msg_011Chi3LvPwDB4M6KDvC2TBx",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27557,
+      "cache_creation_input_tokens": 440,
+      "output_tokens": 293
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 11084,
+    "stop_reason": "end_turn",
+    "session_id": "4f35fd8a-7386-4cd0-be27-e20a0a6df743",
+    "total_cost_usd": 0.0420455,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 7585,
+      "cache_read_input_tokens": 100470,
+      "output_tokens": 1302,
+      "output_tokens_details": {
+        "thinking_tokens": 41
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 7585
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 293,
+          "cache_read_input_tokens": 27557,
+          "cache_creation_input_tokens": 440,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 440,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 1302,
+        "cacheReadInputTokens": 100470,
+        "cacheCreationInputTokens": 7585,
+        "webSearchRequests": 0,
+        "costUSD": 0.0420455,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 41,
+        "cacheCreationEphemeral5mInputTokens": 7585,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "No. A run can't be given a spending limit. I didn't change the doc.\n\n- **No flag:** the `run` command's options are `--dry-run`, `--build-only`, `--concurrency`, `--json`, `--timings`, `--iterations`, the override options and `--image-prefix`. None of them limits spending.\n- **No code for it:** searching `src/` for budget, spend and cost-limit terms found nothing relevant. The scheduler doesn't check cost before starting a run. Token costs are only collected and stored per run (`collectTokenCosts` in `runPermutation.ts`).\n- **Planned only:** `project-md/roadmap.md` lists `--max-cost` (\"stop starting iterations once spent\") and a \"Spend cap: stop an execution past a token cost limit\". Both are marked 😴, which I read as not started.\n\nThe doc covers only what exists, so I left it alone.",
+    "ttft_ms": 3085,
+    "type": "result",
+    "duration_ms": 12199,
+    "uuid": "87e30ffc-f8a6-461c-9aaf-0abbf791d655",
+    "ttft_stream_ms": 2099,
+    "time_to_request_ms": 928,
+    "first_content_frame_ms": 2100,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

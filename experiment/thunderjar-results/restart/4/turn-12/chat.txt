@@ -1,0 +1,10 @@
+I rewrote the Run design section (`09-run-design.md`) from the code under `src/` only. I read the code but didn't run it. The architecture plan's Decided, Suggested and Open marks and its "How the plan differs" part are gone. I updated `notes/sources.md` to match.
+
+The section now covers:
+- What each level takes and returns.
+- The config and manifest shapes.
+- The services table.
+- The scheduler: warm-up, backpressure and stopping.
+- The upload queue.
+
+Its "Not checked" part lists what I didn't read, including the displayer's rendering, `ApplicationState`, `Tracer` and the fakes.

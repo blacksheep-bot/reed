@@ -1,0 +1,10 @@
+No, Thunderjar doesn't support multi-turn tasks today, so I left the doc alone. It doesn't mention turns anywhere, so it isn't wrong about this.
+
+- **Added, then removed:** the changelog entry `9dedf87` added an initial prompt that could be a list of `turns`, each run in the same container and session. A later entry says "Breaking: multi-turn initial prompts (`turns`) and per-run session IDs are removed, for now."
+- **One prompt, one run:** an initial prompt is now just `applyParameter` plus `timeoutSeconds`. It writes one `prompt.txt`, and the container runs `thunderjar-run.sh` once.
+- **Leftovers that nothing fills in:**
+  - The stored run record and `MeasurementContext` still have optional `turns` and `sessionId` fields.
+  - `replyMatches` still accepts a `turn` option.
+  - `runPermutation` always records a single reply, so `replies` is `[reply]`.
+
+You may be able to get a follow-up inside a single run by making your own harness's run script call the agent twice, resuming the session. I haven't tried it. Thunderjar would still see one run with one result file, so it wouldn't record or score each turn separately.

@@ -1,0 +1,199 @@
+{
+  "turn": 6,
+  "prompt": "Add a section on remote runtimes: how a run works when the containers aren't on my machine.",
+  "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2713713,
+  "total_cost_usd": 1.4571781,
+  "num_turns": 9,
+  "duration_ms": 54597,
+  "wall_ms": 55750,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 1507293,
+    "cache_creation_input_tokens": 20172,
+    "output_tokens": 7018
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 457,
+      "cache_read_input_tokens": 198115,
+      "cache_creation_input_tokens": 520,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 520,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi49zjwdzVwCmJ8FALPB",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 178463,
+      "cache_creation_input_tokens": 637,
+      "output_tokens": 137
+    },
+    {
+      "id": "msg_011Chi4A9Bh4QbdgEi5bF2Lk",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 179100,
+      "cache_creation_input_tokens": 2961,
+      "output_tokens": 447
+    },
+    {
+      "id": "msg_011Chi4ANhHdDPQyoCFegydg",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 182061,
+      "cache_creation_input_tokens": 7621,
+      "output_tokens": 943
+    },
+    {
+      "id": "msg_011Chi4AvsJUmjdWFEnQGHSZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 189682,
+      "cache_creation_input_tokens": 2320,
+      "output_tokens": 323
+    },
+    {
+      "id": "msg_011Chi4BAUMuUx8JieQ2vn3W",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 192002,
+      "cache_creation_input_tokens": 1372,
+      "output_tokens": 875
+    },
+    {
+      "id": "msg_011Chi4BhX9c1UXsfJzbnxYR",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 193374,
+      "cache_creation_input_tokens": 1122,
+      "output_tokens": 3331
+    },
+    {
+      "id": "msg_011Chi4DRdEowJzKYnkAyV6M",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 194496,
+      "cache_creation_input_tokens": 3619,
+      "output_tokens": 505
+    },
+    {
+      "id": "msg_011Chi4Dih9h8WnWqH8afshg",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 198115,
+      "cache_creation_input_tokens": 520,
+      "output_tokens": 457
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 292023,
+    "stop_reason": "end_turn",
+    "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+    "total_cost_usd": 1.4571781,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 20172,
+      "cache_read_input_tokens": 1507293,
+      "output_tokens": 7018,
+      "output_tokens_details": {
+        "thinking_tokens": 1629
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 20172
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 457,
+          "cache_read_input_tokens": 198115,
+          "cache_creation_input_tokens": 520,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 520,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 96,
+        "outputTokens": 39607,
+        "thinkingTokens": 5446,
+        "cacheReadInputTokens": 5789211,
+        "cacheCreationInputTokens": 192798,
+        "cacheCreationEphemeral5mInputTokens": 192798,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.4571781,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Remote runtimes\" section to `doc/reply.md`. It covers:\n\n- **What a runtime is:** a command prefix put in front of every Docker call, with the local and remote paths sharing the same code.\n- **Who does what:** a table of which steps run on your machine and which on the runtime.\n- **A run end to end:** preflight, hooks, images, runs and wrap-up.\n- **What differs from a local run:** round-trip cost, start timeouts, upload throttling, connection errors and Ctrl+C.\n- **Other commands:** how `doctor`, `checkout`, `remeasure` and `purge` treat the runtime.\n\nThis is from reading the code, not from running a remote execution.\n\n- **`remeasure`:** it ignores the configured runtime. It measures on your local daemon and pulls each postrun image from the image store. I read this from the call at `src/cli/commands/remeasure/remeasure.ts:93` and didn't run it.\n- **`--local` flag:** `src/cli/HUMANS.md` mentions one, but I found no such flag in the source, so I left it out.\n- **Fly client:** I didn't read `.thunderjar/fly-client/`, so how a Fly machine is created and reached isn't covered.\n- **Repo docs:** the repo's own `docs/remote-runtimes/index.md` is still a \"TODO\".\n\nI haven't committed anything.",
+    "ttft_ms": 2265,
+    "type": "result",
+    "duration_ms": 54597,
+    "uuid": "fce5e2d2-fbae-4330-94b2-ed6c746ff907",
+    "ttft_stream_ms": 1198,
+    "time_to_request_ms": 438,
+    "first_content_frame_ms": 1200,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,6 @@
+No, a run can't be given a spending limit, so I haven't changed the doc.
+
+- **No option or setting:** `run` has no cost flag and no config field. Its options are `--dry-run`, `--build-only`, `--concurrency`, `--timings`, `--image-prefix`, `--data-dir`, `--json` and the override lists. Searching `src/` for a cost limit, budget or cap finds nothing.
+- **Cost is only recorded:** the run records token costs after each agent finishes, and shows them in `show`. Nothing in the scheduler or `runManifest` reads cost, so nothing can stop new runs on it.
+- **What you can limit instead:** how many runs happen, with `--iterations` or by narrowing the lists, and how long each agent runs, with the initial prompt's `timeoutSeconds`.
+- **Planned, not built:** the project roadmap lists `--max-cost` and a spend cap as planned items, and I found no sign of either in the code.

@@ -1,0 +1,191 @@
+{
+  "turn": 5,
+  "prompt": "Add a configuration section: what goes in thunderjar.config.ts, where run data is stored, and a table of every environment variable that affects a run.",
+  "session_id": "2f9db946-5a3b-445a-861d-93bd0c4c0269",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2079993,
+  "total_cost_usd": 0.2079993,
+  "num_turns": 11,
+  "duration_ms": 38806,
+  "wall_ms": 39885,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 223988,
+    "cache_creation_input_tokens": 50381,
+    "output_tokens": 5962
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 139,
+      "cache_read_input_tokens": 49842,
+      "cache_creation_input_tokens": 539,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 539,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4sXif3t5C1u79aCNL1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 19001,
+      "output_tokens": 380
+    },
+    {
+      "id": "msg_011Chi4sjgF3kz8AYj8o2k9m",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19001,
+      "cache_creation_input_tokens": 7816,
+      "output_tokens": 372
+    },
+    {
+      "id": "msg_011Chi4sv4pjaNZbUcvBmUMf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26817,
+      "cache_creation_input_tokens": 11480,
+      "output_tokens": 576
+    },
+    {
+      "id": "msg_011Chi4tDDwiJHCxtg9Gn1vG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 38297,
+      "cache_creation_input_tokens": 5931,
+      "output_tokens": 365
+    },
+    {
+      "id": "msg_011Chi4tQVcEXYTJWdE4QDM1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 44228,
+      "cache_creation_input_tokens": 1575,
+      "output_tokens": 3858
+    },
+    {
+      "id": "msg_011Chi4v5vDUbz75XPT6M7Cx",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 45803,
+      "cache_creation_input_tokens": 4039,
+      "output_tokens": 272
+    },
+    {
+      "id": "msg_011Chi4vFgqdEWR8nCAZzuEs",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 49842,
+      "cache_creation_input_tokens": 539,
+      "output_tokens": 139
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 38263,
+    "stop_reason": "end_turn",
+    "session_id": "2f9db946-5a3b-445a-861d-93bd0c4c0269",
+    "total_cost_usd": 0.2079993,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 50381,
+      "cache_read_input_tokens": 223988,
+      "output_tokens": 5962,
+      "output_tokens_details": {
+        "thinking_tokens": 396
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 50381
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 139,
+          "cache_read_input_tokens": 49842,
+          "cache_creation_input_tokens": 539,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 539,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 5962,
+        "cacheReadInputTokens": 223988,
+        "cacheCreationInputTokens": 50381,
+        "webSearchRequests": 0,
+        "costUSD": 0.2079993,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 396,
+        "cacheCreationEphemeral5mInputTokens": 50381,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Configuration\" section (`05-configuration.md`) covering the `thunderjar.config.ts` fields, where run data is stored, and the environment variables that affect a run. I read the source but did not run anything. I did not trace `THUNDERJAR_LOG_LEVEL`'s accepted values or the default for `HONEYCOMB_API_ENDPOINT`, and the section marks both as \"not checked\".",
+    "ttft_ms": 1360,
+    "type": "result",
+    "duration_ms": 38806,
+    "uuid": "662a0f5e-315f-4b78-b80e-409fda16ec1b",
+    "ttft_stream_ms": 971,
+    "time_to_request_ms": 174,
+    "first_content_frame_ms": 972,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

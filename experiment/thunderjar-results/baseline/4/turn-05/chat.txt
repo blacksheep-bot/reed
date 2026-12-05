@@ -1,0 +1,14 @@
+I added a "Configuration" section to `doc/reply.md`. It covers:
+
+- **`thunderjar.config.ts`:** a table of its four fields, plus how `runtime` and `build` work.
+- **Where run data is stored:** the SQLite and Postgres options, the order they're chosen in, and where logs, images and temp files go.
+- **Environment variables:** grouped by who reads or sets them. One group is variables that Thunderjar reads, one is variables whose names your config or harness picks, and one is variables Thunderjar sets for your code.
+
+The variable list comes from searching the source, not from running anything. Four things you might trip over:
+
+- `THUNDERJAR_DB_URL` isn't a fixed name. It's whatever `urlEnv` names.
+- `THUNDERJAR_POSTGRES_URL` is only used by the test suite.
+- The Fly-related variables in `.env.template` belong to the repo's own remote-runtime setup, and I didn't trace them.
+- A runtime hook gets its own `THUNDERJAR_CONCURRENCY`, which overrides yours for that hook.
+
+I haven't committed anything.

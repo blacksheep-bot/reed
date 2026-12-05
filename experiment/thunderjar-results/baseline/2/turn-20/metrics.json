@@ -1,0 +1,151 @@
+{
+  "turn": 20,
+  "prompt": "Add a short 'Not supported' section after the glossary: one line for each thing I asked about that turned out not to be supported.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0728304999999998,
+  "total_cost_usd": 3.505389799999999,
+  "num_turns": 2,
+  "duration_ms": 6716,
+  "wall_ms": 7769,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 606535,
+    "cache_creation_input_tokens": 1806,
+    "output_tokens": 765
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 104,
+      "cache_read_input_tokens": 303712,
+      "cache_creation_input_tokens": 917,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 917,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4iK97qf5LVYUMTXuaT",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 302823,
+      "cache_creation_input_tokens": 889,
+      "output_tokens": 661
+    },
+    {
+      "id": "msg_011Chi4igDt97agS2jAtdnxn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 303712,
+      "cache_creation_input_tokens": 917,
+      "output_tokens": 104
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 660073,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 3.505389799999999,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 1806,
+      "cache_read_input_tokens": 606535,
+      "output_tokens": 765,
+      "output_tokens_details": {
+        "thinking_tokens": 179
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 1806
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 104,
+          "cache_read_input_tokens": 303712,
+          "cache_creation_input_tokens": 917,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 917,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 198,
+        "outputTokens": 89800,
+        "thinkingTokens": 22177,
+        "cacheReadInputTokens": 18600138,
+        "cacheCreationInputTokens": 298792,
+        "cacheCreationEphemeral5mInputTokens": 298792,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.505389799999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Not supported\" section after the glossary in `doc/reply.md`, with one line each for Codex as a built-in harness, a spending limit on a run, and multi-turn tasks. It also has a **Code:** line like the other sections. The Codex and multi-turn lines say which release removed them, from the changelog.",
+    "ttft_ms": 2609,
+    "type": "result",
+    "duration_ms": 6716,
+    "uuid": "83a4adfc-f0c5-4428-8508-878ca71a8756",
+    "ttft_stream_ms": 1166,
+    "time_to_request_ms": 319,
+    "first_content_frame_ms": 1167,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

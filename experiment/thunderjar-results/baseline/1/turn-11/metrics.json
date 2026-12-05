@@ -1,0 +1,151 @@
+{
+  "turn": 11,
+  "prompt": "Drop the Roadmap section completely. This doc is only about what exists.",
+  "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.06494180000000016,
+  "total_cost_usd": 2.3328111,
+  "num_turns": 2,
+  "duration_ms": 9388,
+  "wall_ms": 10642,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 514863,
+    "cache_creation_input_tokens": 3007,
+    "output_tokens": 593
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 158,
+      "cache_read_input_tokens": 257798,
+      "cache_creation_input_tokens": 2274,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2274,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3arkZGNbN9HAZmmtfL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 257065,
+      "cache_creation_input_tokens": 733,
+      "output_tokens": 435
+    },
+    {
+      "id": "msg_011Chi3bNTjHbPDMJuMoQybE",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 257798,
+      "cache_creation_input_tokens": 2274,
+      "output_tokens": 158
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 542811,
+    "stop_reason": "end_turn",
+    "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+    "total_cost_usd": 2.3328111,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 3007,
+      "cache_read_input_tokens": 514863,
+      "output_tokens": 593,
+      "output_tokens_details": {
+        "thinking_tokens": 135
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 3007
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 158,
+          "cache_read_input_tokens": 257798,
+          "cache_creation_input_tokens": 2274,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2274,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 134,
+        "outputTokens": 72480,
+        "thinkingTokens": 13487,
+        "cacheReadInputTokens": 9721556,
+        "cacheCreationInputTokens": 254235,
+        "cacheCreationEphemeral5mInputTokens": 254235,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.3328111,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I removed the Roadmap section from `reply.md`. I renumbered \"Run design\" to section 8 and updated the contents list at the top. Nothing else in the doc referred to the Roadmap section.\n\nThe new section 8 summarises the architecture plan and compares it with the code. That means part of it describes planned design, which sits awkwardly with \"only about what exists\". I left it because you asked only about the Roadmap. Say if you want it cut, or trimmed to the code-versus-plan table.",
+    "ttft_ms": 5495,
+    "type": "result",
+    "duration_ms": 9388,
+    "uuid": "142f267b-6647-402e-ad9c-97f1bcf8eb6d",
+    "ttft_stream_ms": 4386,
+    "time_to_request_ms": 360,
+    "first_content_frame_ms": 4386,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

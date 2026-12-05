@@ -1,0 +1,167 @@
+{
+  "turn": 13,
+  "prompt": "Take the environment variables table back out of the configuration section, it's too much detail for this guide. One sentence saying where they're read is enough.",
+  "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1341020000000004,
+  "total_cost_usd": 2.7469015999999997,
+  "num_turns": 4,
+  "duration_ms": 13505,
+  "wall_ms": 14652,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 1109710,
+    "cache_creation_input_tokens": 3318,
+    "output_tokens": 1482
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 188,
+      "cache_read_input_tokens": 279002,
+      "cache_creation_input_tokens": 705,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 705,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3fxR1TLPKsAs4Rcnkj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 276389,
+      "cache_creation_input_tokens": 426,
+      "output_tokens": 130
+    },
+    {
+      "id": "msg_011Chi3g6rkxJnRuDXJGVGSA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 276815,
+      "cache_creation_input_tokens": 689,
+      "output_tokens": 700
+    },
+    {
+      "id": "msg_011Chi3gU2ytkJLMRjw1qLru",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 277504,
+      "cache_creation_input_tokens": 1498,
+      "output_tokens": 464
+    },
+    {
+      "id": "msg_011Chi3gkr1xxWmqPfZA6m2a",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 279002,
+      "cache_creation_input_tokens": 705,
+      "output_tokens": 188
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 612048,
+    "stop_reason": "end_turn",
+    "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+    "total_cost_usd": 2.7469015999999997,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 3318,
+      "cache_read_input_tokens": 1109710,
+      "output_tokens": 1482,
+      "output_tokens_details": {
+        "thinking_tokens": 236
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 3318
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 188,
+          "cache_read_input_tokens": 279002,
+          "cache_creation_input_tokens": 705,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 705,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 154,
+        "outputTokens": 81787,
+        "thinkingTokens": 14504,
+        "cacheReadInputTokens": 12440486,
+        "cacheCreationInputTokens": 273870,
+        "cacheCreationEphemeral5mInputTokens": 273870,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.7469015999999997,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The environment variables table is gone from the configuration section, along with the old 5.4 caveats subsection. Section 5.3 is now a short paragraph on where the environment is read, which is a little more than the one sentence you asked for. It points to `src/cli/index.ts`, `src/cli/program.ts` for the log options, and the modules that read `Bun.env` directly.\n\nI also fixed the places that pointed at the removed table: the contents line at the top and the \"See 5.3\" note in 5.1. The section 8 services table still cites section 5.3, which now exists as the paragraph.",
+    "ttft_ms": 2171,
+    "type": "result",
+    "duration_ms": 13505,
+    "uuid": "90c512f5-e869-4bee-b1b9-307b685774ba",
+    "ttft_stream_ms": 1313,
+    "time_to_request_ms": 380,
+    "first_content_frame_ms": 1315,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,5 @@
+Every section of `reply.md` (1 to 8) now opens with a `> **Source:**` line listing the main files it describes. Each lists 9 to 17 files, from `src/` and, for sections 5 and 6, the repo's own `.thunderjar/` config and Fly client. I checked that every listed path exists.
+
+I also fixed bare paths in the body text, such as `execution/runScript.ts`, so they now read `src/execution/runScript.ts`, matching the paths in the Source lines.
+
+The Source lines are file-level, not line numbers, so a line edit in the source won't make them stale.

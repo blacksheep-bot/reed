@@ -1,0 +1,12 @@
+I added section 7, "Pressing Ctrl+C mid-run", to `doc/reply.md`. It has a table of what happens by where the run was, and what the recorded data looks like afterwards. I read the code and its tests but didn't press Ctrl+C on a real run.
+
+Ctrl+C stops everything at once. Running agents' containers are removed with no commit and no postrun image, and unfinished runs are recorded as abandoned. Runs that had already finished are kept in full. The execution is marked `failed` and the CLI exits 130, or 143 for SIGTERM.
+
+The section flags two things I couldn't confirm:
+
+- **Exit race:** the CLI exits without waiting for the final records to be written. The tests only cover the case where that unwinding is awaited. So an execution could be left as `running` in the store after a Ctrl+C. I haven't measured this.
+- **Cancelled pushes:** a run whose image push was cancelled has a record naming a stored image that was never pushed. `remeasure` and `checkout` can't reach it. This follows from the code order and is untested.
+
+A second Ctrl+C does nothing, so if removing containers hangs on an unreachable remote, you'd have to kill the process.
+
+The "still to write" list at the end still has one item: capture and `remeasure` as commands, and the run data store schema.

@@ -1,0 +1,1 @@
+I rewrote the Run design section from the `src/runNext` code. I dropped the plan's Decided, Suggested and Open labels, and removed the plan-versus-code Ctrl+C difference and the open questions. I didn't run the code. I only skimmed `runPermutation`, and the section doesn't depend on its internals.

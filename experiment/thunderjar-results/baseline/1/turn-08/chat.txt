@@ -1,0 +1,8 @@
+I added section 8 (Roadmap) to `reply.md`. It summarises `project-md/roadmap.md` for the `run` command, the other CLI commands and measurements, and notes what the code shows for each item.
+
+The roadmap is partly out of date. It lists several things as wanted that already exist: `remeasure`, `checkout`, the `skillInvoked`, `toolCalled` and `commits` instruments, the `copilot` and `opencode` helpers, and the manifest scheduler.
+
+- **Not in the code:** `--max-cost`, rerunning only failed iterations, batch runs, a network policy for run containers, a "conversation contains" instrument and MCP call recording.
+- **Opposite of what's built:** the roadmap wants Ctrl+C to save images the run already had. Today an agent still running at Ctrl+C is removed without a commit or an image (section 7).
+- **Emoji markers:** the roadmap marks items with ‼️, 🍳, 😴, 👐 and 🪖. I found no legend for them, so the section doesn't interpret them.
+- **How I checked:** I searched the code for each item and didn't run anything, so a feature under a different name could be missed. I didn't read `view`, the linked issues or the external `compose-md` project.

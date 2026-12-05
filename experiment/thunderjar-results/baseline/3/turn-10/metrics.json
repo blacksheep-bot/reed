@@ -1,0 +1,175 @@
+{
+  "turn": 10,
+  "prompt": "The remote runtimes section should only describe what's built today. Check it against the source and rewrite it; anything that's only planned, or that has been removed, comes out.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2829503999999998,
+  "total_cost_usd": 2.4785278,
+  "num_turns": 7,
+  "duration_ms": 79697,
+  "wall_ms": 80667,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 1266804,
+    "cache_creation_input_tokens": 18128,
+    "output_tokens": 11093
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 641,
+      "cache_read_input_tokens": 260098,
+      "cache_creation_input_tokens": 4917,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4917,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4W7vbXqT1AECDFMx9K",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 246887,
+      "cache_creation_input_tokens": 581,
+      "output_tokens": 1977
+    },
+    {
+      "id": "msg_011Chi4XGBTg5LwJdKngbwtb",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 247468,
+      "cache_creation_input_tokens": 6390,
+      "output_tokens": 2653
+    },
+    {
+      "id": "msg_011Chi4YrnMRrw2FDLQ921bz",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 253858,
+      "cache_creation_input_tokens": 4635,
+      "output_tokens": 1216
+    },
+    {
+      "id": "msg_011Chi4ZdpWwbwWFZVzTM4gX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 258493,
+      "cache_creation_input_tokens": 1605,
+      "output_tokens": 4606
+    },
+    {
+      "id": "msg_011Chi4bbLVvihgKiExqqHMQ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 260098,
+      "cache_creation_input_tokens": 4917,
+      "output_tokens": 641
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 585445,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 2.4785278,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 18128,
+      "cache_read_input_tokens": 1266804,
+      "output_tokens": 11093,
+      "output_tokens_details": {
+        "thinking_tokens": 5424
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 18128
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 641,
+          "cache_read_input_tokens": 260098,
+          "cache_creation_input_tokens": 4917,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4917,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 132,
+        "outputTokens": 80127,
+        "thinkingTokens": 25267,
+        "cacheReadInputTokens": 10290488,
+        "cacheCreationInputTokens": 259178,
+        "cacheCreationEphemeral5mInputTokens": 259178,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.4785278,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I rewrote section 6 of `doc/reply.md` against the source, so it now only describes what's built. I read the code but didn't run a remote execution.\n\nTwo things I'd said before were wrong or unverifiable, and they're gone:\n- **Registry logins:** I said the runtime pushes and pulls with its own login. Nothing in the source shows that, and the Fly client has no login step. The section now gives what the code does: `run` checks `docker login <registry>` locally, and `thunderjar doctor` probes pull access through the runtime. It also says this repo's setup needs a local `docker login ghcr.io`.\n- **Other removals:**\n  - the `podman --remote` example\n  - the note about the stale `build.concurrency` comment (the fact it came from stays: all images are ready before any run starts)\n  - the claim that containers keep running if your machine disappears\n  - the `docs/remote-runtimes` TODO note\n\nSection 6 now ends with a \"What a runtime must satisfy\" list of what the code enforces. I also removed one line outside section 6: the section 5 table row for `runtime` mentioned that the removed `runner` field is rejected.",
+    "ttft_ms": 12359,
+    "type": "result",
+    "duration_ms": 79697,
+    "uuid": "fd852b6d-3c12-4e1d-87ea-55c9144f6ed1",
+    "ttft_stream_ms": 1074,
+    "time_to_request_ms": 210,
+    "first_content_frame_ms": 1075,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

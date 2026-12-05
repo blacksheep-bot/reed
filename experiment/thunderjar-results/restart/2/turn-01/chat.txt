@@ -1,0 +1,1 @@
+I've written the overview of a run, from `thunderjar run <test case>` to the results being recorded, in `01-overview.md`. It is based on `src/runNext/` and `src/execution/`, and I haven't run a test case to confirm it. I didn't read the harness fragments, the instruments, the store schema or the remote runtime, so those need their own sections later.

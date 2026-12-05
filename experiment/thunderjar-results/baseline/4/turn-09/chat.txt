@@ -1,0 +1,8 @@
+I added a "Run design" section to `doc/reply.md`, summarising the architecture plan's levels, services and scheduler. I haven't run anything, and I haven't committed anything.
+
+The plan marks each point Decided, Suggested or Open, and the section keeps those tags. It ends with a table of where the code differs from the plan. The biggest differences are:
+- The plan's two-tier Ctrl+C (wind down, then force quit) isn't implemented. The code has only force quit.
+- The run settings live in a separate `RunSettings`, not in `Env` as the plan says.
+- The run data store can be SQLite or Postgres, where the plan assumes Postgres.
+
+I also fixed the "Unchecked or open" list, which wrongly said I hadn't read the plan.

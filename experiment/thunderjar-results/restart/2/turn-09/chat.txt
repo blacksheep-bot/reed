@@ -1,0 +1,3 @@
+I added a "Run design" section covering the levels, the services and the scheduler. It sits before the roadmap and is based on `architecture-plan.md` in `project-md/human-safe-space/refactor-work/`.
+
+I didn't compare it with the code in `src/runNext`. The one difference I know of is the interrupt signals. The plan has two, `windDown` and `forceQuit`, while the code only has `forceQuit`.

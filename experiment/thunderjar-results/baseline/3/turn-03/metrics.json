@@ -1,0 +1,175 @@
+{
+  "turn": 3,
+  "prompt": "Add a section on a single container run: what the container executes, what gets collected from it, and how the postrun image is made.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.18383950000000004,
+  "total_cost_usd": 0.6475268000000001,
+  "num_turns": 6,
+  "duration_ms": 45626,
+  "wall_ms": 46782,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 554945,
+    "cache_creation_input_tokens": 25918,
+    "output_tokens": 6353
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 274,
+      "cache_read_input_tokens": 121259,
+      "cache_creation_input_tokens": 5133,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 5133,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3yHZRKcriHLVXhf91L",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 100474,
+      "cache_creation_input_tokens": 296,
+      "output_tokens": 350
+    },
+    {
+      "id": "msg_011Chi3yVbDhTX7NDNkqRPaS",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 100770,
+      "cache_creation_input_tokens": 12449,
+      "output_tokens": 254
+    },
+    {
+      "id": "msg_011Chi3yfvKgJh5PyLSJJMJu",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 113219,
+      "cache_creation_input_tokens": 6004,
+      "output_tokens": 399
+    },
+    {
+      "id": "msg_011Chi3yvBaENB3c85Z1qfct",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 119223,
+      "cache_creation_input_tokens": 2036,
+      "output_tokens": 5076
+    },
+    {
+      "id": "msg_011Chi42SPZr91WpeYumBp8o",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 121259,
+      "cache_creation_input_tokens": 5133,
+      "output_tokens": 274
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 145047,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 0.6475268000000001,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 25918,
+      "cache_read_input_tokens": 554945,
+      "output_tokens": 6353,
+      "output_tokens_details": {
+        "thinking_tokens": 1618
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 25918
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 274,
+          "cache_read_input_tokens": 121259,
+          "cache_creation_input_tokens": 5133,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 5133,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 42,
+        "outputTokens": 19819,
+        "thinkingTokens": 4152,
+        "cacheReadInputTokens": 1478653,
+        "cacheCreationInputTokens": 120555,
+        "cacheCreationEphemeral5mInputTokens": 120555,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.6475268000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added section 3, \"A single container run\", to `doc/reply.md`. It covers what the container executes, the three files collected from it, and how the postrun image is made and checked for secrets. It also has a table of outcomes for each way a run can end.\n\nI read the code but didn't run a container, so this comes from the source alone.\n\nThe agent's exit code comes from `run.json`, not from `docker run`, because the wrapper script always exits 0.",
+    "ttft_ms": 1664,
+    "type": "result",
+    "duration_ms": 45626,
+    "uuid": "b890c3c1-f468-4aa1-b6f0-bf6a6aae7c0f",
+    "ttft_stream_ms": 957,
+    "time_to_request_ms": 180,
+    "first_content_frame_ms": 958,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

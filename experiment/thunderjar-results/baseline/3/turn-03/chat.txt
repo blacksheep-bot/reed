@@ -1,0 +1,5 @@
+I added section 3, "A single container run", to `doc/reply.md`. It covers what the container executes, the three files collected from it, and how the postrun image is made and checked for secrets. It also has a table of outcomes for each way a run can end.
+
+I read the code but didn't run a container, so this comes from the source alone.
+
+The agent's exit code comes from `run.json`, not from `docker run`, because the wrapper script always exits 0.

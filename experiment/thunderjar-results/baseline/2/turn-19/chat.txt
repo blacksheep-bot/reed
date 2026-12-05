@@ -1,0 +1,10 @@
+You've asked me to take out four things:
+
+1. **The Roadmap section.** You asked me to drop it completely, because "this doc is only about what exists."
+2. **Planned and removed material in "Remote runtimes".** You asked for it to describe only what's built today, so anything only planned, or already removed, came out. The reason was the same: it should reflect today's code.
+3. **The plan-based content in "Run design".** You said it "describes the plan, not what was built" and told me to rewrite it from the code under `src` only. That was a rewrite rather than a plain deletion. The plan's labels and the plan-versus-code table went with it.
+4. **The environment variables table in the Configuration section.** You said it was "too much detail for this guide" and asked for one sentence saying where the variables are read instead.
+
+The three questions about Codex, spending limits and multi-turn tasks weren't removal requests. You said to change the doc only if the feature exists, and none of them did.
+
+Separately, I made one cut you didn't ask for. When I wrote the full "Pressing Ctrl+C" section, I replaced the shorter "Interruption" section with it to avoid having two, and I removed a sentence in "Things worth knowing" that pointed at the architecture plan.

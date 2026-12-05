@@ -1,0 +1,3 @@
+Added a new section, "One container run in detail", as `03-container-run.md` at the end of the reply. It covers what the container executes, what is collected from it, and how the postrun image is made.
+
+I read the code but didn't run anything. I didn't read how stderr is shortened before it's stored, and I didn't read the secret search or the reply and token-cost extraction. The "stored in shortened form" claim for stderr comes from a function name, not from its code.

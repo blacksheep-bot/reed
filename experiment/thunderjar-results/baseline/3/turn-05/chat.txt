@@ -1,0 +1,15 @@
+I added section 5, "Configuration", to `doc/reply.md`. It covers the fields in `thunderjar.config.ts`, where run data goes, and the environment variables, in four tables:
+
+- **Settings Thunderjar reads:** concurrency, upload limits, timeouts, Docker binary, logging, tracing and `TMPDIR`.
+- **Variables named by config:** harness `requiredEnv`, `secretEnv`, build secrets, and the Postgres URLs.
+- **Variables Thunderjar sets:** for the runtime hooks and for `bunTestFile`.
+- **Variables for this repo's own config and Fly client:** these only matter if your config reads them.
+
+I read the code but didn't run anything. I couldn't tell from the code which Postgres operations use the store's retry setting, so the section says that instead of guessing.
+
+The section also notes two things you might trip over:
+
+- The numeric settings silently fall back to their defaults when the value is invalid.
+- A `runtime` requires an `imageStore`.
+
+I left the capture and test-only variables out of the main tables and listed them in a short note at the end.

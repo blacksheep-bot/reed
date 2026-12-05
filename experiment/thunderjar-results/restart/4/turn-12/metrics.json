@@ -1,0 +1,191 @@
+{
+  "turn": 12,
+  "prompt": "The Run design section describes the plan, not what was built. Rewrite it from the code under src only.",
+  "session_id": "b8029657-1e80-45af-b344-cf52f6ce7d6d",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1962817,
+  "total_cost_usd": 0.1962817,
+  "num_turns": 9,
+  "duration_ms": 36276,
+  "wall_ms": 37473,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 306512,
+    "cache_creation_input_tokens": 46957,
+    "output_tokens": 4821
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 210,
+      "cache_read_input_tokens": 63784,
+      "cache_creation_input_tokens": 149,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 149,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4oqrxBFoqbmwgyxc4v",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16976,
+      "cache_creation_input_tokens": 12624,
+      "output_tokens": 186
+    },
+    {
+      "id": "msg_011Chi4p219bCTHNR7vGeWm3",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 29600,
+      "cache_creation_input_tokens": 1273,
+      "output_tokens": 308
+    },
+    {
+      "id": "msg_011Chi4pCThQSEkJvaWwWQMA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30873,
+      "cache_creation_input_tokens": 16872,
+      "output_tokens": 217
+    },
+    {
+      "id": "msg_011Chi4pP5upH2gNcUAera7J",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 47745,
+      "cache_creation_input_tokens": 9631,
+      "output_tokens": 416
+    },
+    {
+      "id": "msg_011Chi4pd1Knb4MJMACiivmb",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 57376,
+      "cache_creation_input_tokens": 2782,
+      "output_tokens": 3341
+    },
+    {
+      "id": "msg_011Chi4rAaPp1n7MLFpRuV6B",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 60158,
+      "cache_creation_input_tokens": 3626,
+      "output_tokens": 143
+    },
+    {
+      "id": "msg_011Chi4rKwiDQYkmKumBJPhi",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 63784,
+      "cache_creation_input_tokens": 149,
+      "output_tokens": 210
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 35737,
+    "stop_reason": "end_turn",
+    "session_id": "b8029657-1e80-45af-b344-cf52f6ce7d6d",
+    "total_cost_usd": 0.1962817,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 46957,
+      "cache_read_input_tokens": 306512,
+      "output_tokens": 4821,
+      "output_tokens_details": {
+        "thinking_tokens": 194
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 46957
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 210,
+          "cache_read_input_tokens": 63784,
+          "cache_creation_input_tokens": 149,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 149,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 4821,
+        "cacheReadInputTokens": 306512,
+        "cacheCreationInputTokens": 46957,
+        "webSearchRequests": 0,
+        "costUSD": 0.1962817,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 194,
+        "cacheCreationEphemeral5mInputTokens": 46957,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I rewrote the Run design section (`09-run-design.md`) from the code under `src/` only. I read the code but didn't run it. The architecture plan's Decided, Suggested and Open marks and its \"How the plan differs\" part are gone. I updated `notes/sources.md` to match.\n\nThe section now covers:\n- What each level takes and returns.\n- The config and manifest shapes.\n- The services table.\n- The scheduler: warm-up, backpressure and stopping.\n- The upload queue.\n\nIts \"Not checked\" part lists what I didn't read, including the displayer's rendering, `ApplicationState`, `Tracer` and the fakes.",
+    "ttft_ms": 2359,
+    "type": "result",
+    "duration_ms": 36276,
+    "uuid": "30ea4ea3-834e-4e0b-81fa-f0fa1446e303",
+    "ttft_stream_ms": 1439,
+    "time_to_request_ms": 192,
+    "first_content_frame_ms": 1440,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

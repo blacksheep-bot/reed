@@ -1,0 +1,12 @@
+I added a "Roadmap" section to `doc/reply.md`, grouped into the `run` command, the CLI and measurements. Each item is checked against what's in `src/`, but I haven't run anything.
+
+The roadmap is partly stale:
+- **Already built:** `checkout`, `remeasure` and `purge` (with `purge capture`) exist. So do the skill-invoked, tool-call and `commits` measurement instruments, and the `copilot` and `opencode` harness helpers. The roadmap's "restore" item looks like it landed as `checkout`'s branch mode.
+- **Not built:** `--max-cost` and the spend cap, rerunning only failed iterations, `dependsOn`, MCP and network policy, the "conversation contains" instrument, batch runs, and graceful abort. Graceful abort matches what the Ctrl+C section says.
+- **Partly built:**
+  - **`--harness-model`:** it exists, but only takes names already declared in `.thunderjar/`, so it isn't the "arbitrary" run the roadmap wants.
+  - **Image build status:** the run state tracks per-image status, but I didn't check whether the live table shows it.
+
+The roadmap marks items with emoji (‼️, 🍳, 😴, 👐, 🪖) but doesn't explain them. I kept the markers as written and didn't guess their meaning. I didn't read the `commits` instrument, so I can't say whether it does the per-commit checks the roadmap describes.
+
+I haven't committed anything.

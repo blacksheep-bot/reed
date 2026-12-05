@@ -1,0 +1,1 @@
+No. I left the doc unchanged, because nothing in `src/` or the markdown files supports a spending limit. A search for budget, spend and cost-limit terms found only a code comment in a capture test. The only per-run limit is the agent timeout (`timeoutSeconds`), and token costs are recorded after a run, not checked while it runs. I only searched and did not run anything.

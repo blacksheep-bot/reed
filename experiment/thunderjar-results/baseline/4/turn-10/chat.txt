@@ -1,0 +1,20 @@
+I rewrote the "Remote runtimes" section in `doc/reply.md` after checking each claim against the source.
+
+**Taken out:**
+- The `--local` flag. I found no such flag in the source.
+- My guess that this repo's `beforeExecution` and `afterExecution` hooks drive the Fly client. This repo's own config sets no hooks, and its `runtime.command` points straight at the Fly client script. I replaced the guess with a short worked example of that config.
+- The "Unchecked" subsection, including the registry-behaviour remark, which wasn't backed by anything in the code.
+
+**Corrected:**
+- **`purge`:** it never touches a remote runtime's daemon. It removes images from your local daemon and the image store only. My earlier text implied otherwise, and I fixed the same claim in the Ctrl+C section.
+- **`doctor`:** it also checks that a Postgres run data store is reachable and has its tables.
+- **Concurrency order:** `--concurrency`, then `THUNDERJAR_CONCURRENCY`, then `runtime.concurrency`, then 1.
+- **Prerun builds:** the runtime skips the build if it already holds the local tag.
+- **Secrets:** the runtime's daemon necessarily receives them to start the container. They are scrubbed from the committed image.
+- **Never-started containers:** such a container is removed and its `docker run` client stopped.
+
+I read only the header of the Fly client script, not its code, so the example describes it only as that header does.
+
+The "Configuration" section still mentions the removed `runner` option and the deprecated `beforeRun` and `afterRun` names. I left those alone because you asked about the remote section only.
+
+I haven't committed anything.

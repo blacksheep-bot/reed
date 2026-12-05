@@ -1,0 +1,3 @@
+I added a section to `doc/reply.md` on how a test case expands into permutations and prerun images. It covers the load, resolve, render and hash passes, what each parameter's hash covers, and how the parameter, permutation and image hashes are used.
+
+I checked the claims against `hashPermutations.ts`, `images.ts`, `aggregate.ts` and `measurements.ts`. One claim I couldn't confirm, so the doc says so. I found no code that groups runs by permutation hash across executions. Only the within-execution iteration summary exists.

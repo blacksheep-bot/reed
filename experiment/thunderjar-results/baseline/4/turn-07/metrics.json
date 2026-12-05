@@ -1,0 +1,191 @@
+{
+  "turn": 7,
+  "prompt": "Add a section on what happens when you press Ctrl+C in the middle of a run.",
+  "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.24736580000000008,
+  "total_cost_usd": 1.7045439,
+  "num_turns": 7,
+  "duration_ms": 57508,
+  "wall_ms": 58590,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 1421453,
+    "cache_creation_input_tokens": 13765,
+    "output_tokens": 7078
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 611,
+      "cache_read_input_tokens": 208020,
+      "cache_creation_input_tokens": 4380,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4380,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4E6xcBno3dpxFW8FW2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 198635,
+      "cache_creation_input_tokens": 716,
+      "output_tokens": 297
+    },
+    {
+      "id": "msg_011Chi4EL2fdUZuSpYk3Zpfb",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 199351,
+      "cache_creation_input_tokens": 1900,
+      "output_tokens": 1207
+    },
+    {
+      "id": "msg_011Chi4F5gF8Tn6iSC11M69m",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 201251,
+      "cache_creation_input_tokens": 2146,
+      "output_tokens": 278
+    },
+    {
+      "id": "msg_011Chi4FGLwayCUh4YMmev1e",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 203397,
+      "cache_creation_input_tokens": 1344,
+      "output_tokens": 228
+    },
+    {
+      "id": "msg_011Chi4FRsfxUTLEYuEfpy2w",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 204741,
+      "cache_creation_input_tokens": 1317,
+      "output_tokens": 353
+    },
+    {
+      "id": "msg_011Chi4FegMvkzvy5DaZXFw9",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 206058,
+      "cache_creation_input_tokens": 1962,
+      "output_tokens": 4104
+    },
+    {
+      "id": "msg_011Chi4Hw5u3UQDmrpMbBBqV",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 208020,
+      "cache_creation_input_tokens": 4380,
+      "output_tokens": 611
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 348788,
+    "stop_reason": "end_turn",
+    "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+    "total_cost_usd": 1.7045439,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 13765,
+      "cache_read_input_tokens": 1421453,
+      "output_tokens": 7078,
+      "output_tokens_details": {
+        "thinking_tokens": 2904
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 13765
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 611,
+          "cache_read_input_tokens": 208020,
+          "cache_creation_input_tokens": 4380,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4380,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 110,
+        "outputTokens": 46685,
+        "thinkingTokens": 8350,
+        "cacheReadInputTokens": 7210664,
+        "cacheCreationInputTokens": 206563,
+        "cacheCreationEphemeral5mInputTokens": 206563,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.7045439,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I replaced the old short \"Interrupts\" section in `doc/reply.md` with a fuller \"Pressing Ctrl+C mid-run\" section. It has a flow diagram, a table of what happens to a run depending on where it was, and a list of what's left behind afterwards.\n\n- **One press force quits.** `interrupts.md` designs a two-stage Ctrl+C: the first press finishes what has started, the second force quits. The code only force quits, on the first press. A second press does nothing, and if the clean-up hangs, the code has no way out.\n- **A cancelled upload leaves a dangling reference.** The run's record keeps the stored image name even though the image was never pushed. A later `remeasure` would fail to find it.\n- **The execution record may be left as `running`.** The code that marks it `failed` runs after the command has already returned and `process.exit` is called. I couldn't confirm it always finishes first, and I haven't run a force quit.\n\nI also corrected an earlier note in \"Unchecked or open\". I had said `architecture-plan.md` wasn't in this checkout, but it is. I haven't read it, so I still haven't compared the code against it.\n\nI haven't committed anything.",
+    "ttft_ms": 1860,
+    "type": "result",
+    "duration_ms": 57508,
+    "uuid": "f9af840a-57a0-4258-ad0b-f84f9e56f260",
+    "ttft_stream_ms": 1112,
+    "time_to_request_ms": 387,
+    "first_content_frame_ms": 1112,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

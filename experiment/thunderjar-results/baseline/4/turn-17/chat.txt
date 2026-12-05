@@ -1,0 +1,3 @@
+I added a `**Code:**` line under every section and subsection heading in `doc/reply.md` — all 48 headings. Each lists the source files that implement that part, with the key function or type names in parentheses where they help. This includes the "Unchecked or open" and "Suggested next sections" headings. The list under "Unchecked or open" points at the files I haven't traced, such as `src/execution/remeasure.ts` and `src/execution/purge.ts`.
+
+A script checked that every listed path exists in the repo. I only spot-checked the function names, and those I looked up all exist. The headings that already named a file keep their title, and the new line adds the supporting files. I haven't committed anything.

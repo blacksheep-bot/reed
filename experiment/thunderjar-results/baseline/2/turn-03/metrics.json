@@ -1,0 +1,183 @@
+{
+  "turn": 3,
+  "prompt": "Add a section on a single container run: what the container executes, what gets collected from it, and how the postrun image is made.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.18221349999999997,
+  "total_cost_usd": 0.6193021,
+  "num_turns": 7,
+  "duration_ms": 35846,
+  "wall_ms": 36965,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 689420,
+    "cache_creation_input_tokens": 26351,
+    "output_tokens": 4737
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 281,
+      "cache_read_input_tokens": 126221,
+      "cache_creation_input_tokens": 347,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 347,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3xdLGmY9wZaGkQdHSy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 100217,
+      "cache_creation_input_tokens": 677,
+      "output_tokens": 387
+    },
+    {
+      "id": "msg_011Chi3xr5VPJR7z9uPCQUP5",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 100894,
+      "cache_creation_input_tokens": 13350,
+      "output_tokens": 223
+    },
+    {
+      "id": "msg_011Chi3y1eCmsfJGH6jkugZj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 114244,
+      "cache_creation_input_tokens": 7978,
+      "output_tokens": 3342
+    },
+    {
+      "id": "msg_011Chi3zgc2aiKREXFgKnRaC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 122222,
+      "cache_creation_input_tokens": 3400,
+      "output_tokens": 215
+    },
+    {
+      "id": "msg_011Chi3zs1MQ1WF13pd2Ar5d",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 125622,
+      "cache_creation_input_tokens": 599,
+      "output_tokens": 289
+    },
+    {
+      "id": "msg_011Chi414yRzF7nSEfZoR7BZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 126221,
+      "cache_creation_input_tokens": 347,
+      "output_tokens": 281
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 126660,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 0.6193021,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 26351,
+      "cache_read_input_tokens": 689420,
+      "output_tokens": 4737,
+      "output_tokens_details": {
+        "thinking_tokens": 402
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 26351
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 281,
+          "cache_read_input_tokens": 126221,
+          "cache_creation_input_tokens": 347,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 347,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 38,
+        "outputTokens": 17199,
+        "thinkingTokens": 1558,
+        "cacheReadInputTokens": 1454086,
+        "cacheCreationInputTokens": 120731,
+        "cacheCreationEphemeral5mInputTokens": 120731,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.6193021,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a section, \"Inside a single container run\", to `doc/reply.md`, just before \"Where results end up\". I read the code but didn't run anything.\n\nIt covers three things:\n- **What the container executes:** the `docker run` shape, the timed wrapper script around `thunderjar-run.sh`, and how start detection, the timeout and `notStarted` work.\n- **What gets collected:** the three files read out of the container, and how each becomes the execution timing, the raw result, stderr, `reply` and `tokenCosts`.\n- **How the post-run image is made:** the `docker commit` with its `ENTRYPOINT`, `CMD` and `ENV` changes, and the secret search over the committed files.\n\nI didn't confirm what `thunderjar-run.sh` itself does with `prompt.txt` for each harness. The section only says where the prompt and model files are written.",
+    "ttft_ms": 1932,
+    "type": "result",
+    "duration_ms": 35846,
+    "uuid": "a5fd5fa5-ea4d-4c7c-85fa-55bf5f3d14c0",
+    "ttft_stream_ms": 854,
+    "time_to_request_ms": 159,
+    "first_content_frame_ms": 856,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

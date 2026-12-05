@@ -1,0 +1,199 @@
+{
+  "turn": 5,
+  "prompt": "Add a configuration section: what goes in thunderjar.config.ts, where run data is stored, and a table of every environment variable that affects a run.",
+  "session_id": "4306cc84-7bb8-4d07-9342-b61b92cc7089",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2220891,
+  "total_cost_usd": 0.2220891,
+  "num_turns": 21,
+  "duration_ms": 47155,
+  "wall_ms": 48374,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 272596,
+    "cache_creation_input_tokens": 51007,
+    "output_tokens": 6728
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 174,
+      "cache_read_input_tokens": 53126,
+      "cache_creation_input_tokens": 3712,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3712,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi33Q6p2dWybwnqof8eQ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5831,
+      "cache_creation_input_tokens": 13632,
+      "output_tokens": 330
+    },
+    {
+      "id": "msg_011Chi33bJ1qNXNpz3Drhexd",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19463,
+      "cache_creation_input_tokens": 1228,
+      "output_tokens": 378
+    },
+    {
+      "id": "msg_011Chi33n3vBn6rkWQNH4RQj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20691,
+      "cache_creation_input_tokens": 11566,
+      "output_tokens": 565
+    },
+    {
+      "id": "msg_011Chi344swbfbtj61QfpcqU",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 32257,
+      "cache_creation_input_tokens": 8779,
+      "output_tokens": 707
+    },
+    {
+      "id": "msg_011Chi34TN3bUJgKRYniPV4z",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 41036,
+      "cache_creation_input_tokens": 7291,
+      "output_tokens": 466
+    },
+    {
+      "id": "msg_011Chi34kadwmLgt1bAvmAke",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 48327,
+      "cache_creation_input_tokens": 3538,
+      "output_tokens": 670
+    },
+    {
+      "id": "msg_011Chi358gv586pxbsKg1VSK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 51865,
+      "cache_creation_input_tokens": 1261,
+      "output_tokens": 3438
+    },
+    {
+      "id": "msg_011Chi36h2dLk93JiHhq1dLy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 53126,
+      "cache_creation_input_tokens": 3712,
+      "output_tokens": 174
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 46654,
+    "stop_reason": "end_turn",
+    "session_id": "4306cc84-7bb8-4d07-9342-b61b92cc7089",
+    "total_cost_usd": 0.2220891,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 51007,
+      "cache_read_input_tokens": 272596,
+      "output_tokens": 6728,
+      "output_tokens_details": {
+        "thinking_tokens": 692
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 51007
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 174,
+          "cache_read_input_tokens": 53126,
+          "cache_creation_input_tokens": 3712,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3712,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 6728,
+        "cacheReadInputTokens": 272596,
+        "cacheCreationInputTokens": 51007,
+        "webSearchRequests": 0,
+        "costUSD": 0.2220891,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 692,
+        "cacheCreationEphemeral5mInputTokens": 51007,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 21,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Configuration\" section (`05-configuration.md`) to the answer. It covers the `thunderjar.config.ts` fields, where run data is stored, and a table of the environment variables that affect a run.\n\nOne claim is unchecked: that Docker's own variables, such as `DOCKER_HOST`, reach the `docker` process. The section says so.\n\nI left out `THUNDERJAR_CAPTURE*`, `SUPABASE_*` and the test-only switches, since they don't affect `run`. The section mentions that.",
+    "ttft_ms": 1422,
+    "type": "result",
+    "duration_ms": 47155,
+    "uuid": "3ad8b066-1456-446f-922c-ab0a0ac6e737",
+    "ttft_stream_ms": 1255,
+    "time_to_request_ms": 214,
+    "first_content_frame_ms": 1256,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

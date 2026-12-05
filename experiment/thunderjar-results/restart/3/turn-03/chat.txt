@@ -1,0 +1,1 @@
+Added section 03, "One container run: execute, collect, commit", to the reply. It covers what the container runs, the three files collected and how the postrun image is made. I checked the postrun image name and the 16 KiB stderr cap against the code. I did not read `searchForSecrets` or the Ctrl+C paths.

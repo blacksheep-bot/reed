@@ -1,0 +1,3 @@
+I removed the Roadmap section from `reply.md`. I renumbered "Run design" to section 8 and updated the contents list at the top. Nothing else in the doc referred to the Roadmap section.
+
+The new section 8 summarises the architecture plan and compares it with the code. That means part of it describes planned design, which sits awkwardly with "only about what exists". I left it because you asked only about the Roadmap. Say if you want it cut, or trimmed to the code-versus-plan table.

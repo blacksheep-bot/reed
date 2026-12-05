@@ -1,0 +1,5 @@
+I added a **Code:** line under every section heading in `doc/reply.md`: 52 headings, 52 lines. Each lists the source files the section describes, with paths relative to the repo root.
+
+I checked that every path exists. I didn't check that each line lists every file a section touches. Some of the longer sections link more files in prose than appear in their line.
+
+The first section also gets one, but the title doesn't. Sections that cover several files, like "Pressing Ctrl+C" and "The Fly runtime in this repo", list them all, including the `runCommand` and `runManifest` tests behind the Ctrl+C section.

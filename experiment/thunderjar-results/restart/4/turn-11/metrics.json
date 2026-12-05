@@ -1,0 +1,167 @@
+{
+  "turn": 11,
+  "prompt": "Drop the Roadmap section completely. This doc is only about what exists.",
+  "session_id": "5726f122-bd6e-413e-895e-7304d9429417",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.058445800000000006,
+  "total_cost_usd": 0.058445800000000006,
+  "num_turns": 4,
+  "duration_ms": 11539,
+  "wall_ms": 12627,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 111023,
+    "cache_creation_input_tokens": 15083,
+    "output_tokens": 962
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 306,
+      "cache_read_input_tokens": 31768,
+      "cache_creation_input_tokens": 291,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 291,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4nuQk64LRXUda42ecq",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16976,
+      "cache_creation_input_tokens": 13905,
+      "output_tokens": 329
+    },
+    {
+      "id": "msg_011Chi4oBE16in6NcgrPSAao",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30881,
+      "cache_creation_input_tokens": 517,
+      "output_tokens": 221
+    },
+    {
+      "id": "msg_011Chi4oMEWpEKfLv8uCGGa4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31398,
+      "cache_creation_input_tokens": 370,
+      "output_tokens": 106
+    },
+    {
+      "id": "msg_011Chi4oTQ6HF87tqYV9DBhD",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31768,
+      "cache_creation_input_tokens": 291,
+      "output_tokens": 306
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 11131,
+    "stop_reason": "end_turn",
+    "session_id": "5726f122-bd6e-413e-895e-7304d9429417",
+    "total_cost_usd": 0.058445800000000006,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 15083,
+      "cache_read_input_tokens": 111023,
+      "output_tokens": 962,
+      "output_tokens_details": {
+        "thinking_tokens": 359
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 15083
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 306,
+          "cache_read_input_tokens": 31768,
+          "cache_creation_input_tokens": 291,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 291,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 962,
+        "cacheReadInputTokens": 111023,
+        "cacheCreationInputTokens": 15083,
+        "webSearchRequests": 0,
+        "costUSD": 0.058445800000000006,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 359,
+        "cacheCreationEphemeral5mInputTokens": 15083,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I removed the Roadmap section: I deleted its fragment and its entry in `order.txt`, and no other section refers to it. I also added a note in `notes/sources.md` not to re-add it.\n\nThe \"Run design\" section is still in the doc. It summarises a plan, not code that exists, so it may also be out of scope. Say if you want it dropped too.",
+    "ttft_ms": 3391,
+    "type": "result",
+    "duration_ms": 11539,
+    "uuid": "9415a6b3-9d93-4a67-9937-ededff2bdf8e",
+    "ttft_stream_ms": 1459,
+    "time_to_request_ms": 184,
+    "first_content_frame_ms": 1460,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

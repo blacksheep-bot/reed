@@ -1,0 +1,12 @@
+I added section 7 to `reply.md`, covering what happens when you press Ctrl+C in the middle of a run. It has the signal handling, the cleanup sequence as a diagram, a table of what each stage of a run does, and the state you're left in.
+
+The main points:
+- **Single force quit:** there is no graceful wind-down. A second Ctrl+C does nothing, and a cleanup that hangs can only be escaped with `SIGKILL`.
+- **Exit codes:** 130 for Ctrl+C and 143 for SIGTERM.
+- **Interrupted runs:** runs that never started, or were stopped while the agent was running, are recorded as `abandoned`.
+- **Measuring:** if you interrupt during measuring, the run keeps its `completed` outcome with no measures, so you can `remeasure` it later.
+
+I read the code and its tests but didn't run an interrupt. The tests cover Ctrl+C while waiting for a slot, during the agent, during measuring and during uploads. Three points in the section are inferences from the code, and the section lists each one:
+- **Collect or commit:** a signal landing then is probably recorded as `crashed` rather than `abandoned`.
+- **Cancelled push:** a cancelled push leaves a recorded image name that was never pushed.
+- **Final records:** the `abandoned` records, the `failed` execution record and the summary race with `process.exit`, so with a slow store they may not all be written.

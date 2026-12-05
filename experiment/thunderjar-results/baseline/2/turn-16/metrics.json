@@ -1,0 +1,167 @@
+{
+  "turn": 16,
+  "prompt": "Does it support multi-turn tasks, where the agent gets a follow-up prompt in the same session? Look into it, and only change the doc if it does.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.16150960000000003,
+  "total_cost_usd": 3.036131499999999,
+  "num_turns": 4,
+  "duration_ms": 15403,
+  "wall_ms": 16630,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 1114396,
+    "cache_creation_input_tokens": 13780,
+    "output_tokens": 1560
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 393,
+      "cache_read_input_tokens": 287501,
+      "cache_creation_input_tokens": 760,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 760,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4aqTn5zGvGEa71e6aC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 274481,
+      "cache_creation_input_tokens": 381,
+      "output_tokens": 249
+    },
+    {
+      "id": "msg_011Chi4b7WgDNXQPvAEFhkJj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 274862,
+      "cache_creation_input_tokens": 2690,
+      "output_tokens": 572
+    },
+    {
+      "id": "msg_011Chi4bUXE88ZbXkv8fz9pu",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 277552,
+      "cache_creation_input_tokens": 9949,
+      "output_tokens": 346
+    },
+    {
+      "id": "msg_011Chi4bicZAiDJN8cTKshzE",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 287501,
+      "cache_creation_input_tokens": 760,
+      "output_tokens": 393
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 573742,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 3.036131499999999,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 13780,
+      "cache_read_input_tokens": 1114396,
+      "output_tokens": 1560,
+      "output_tokens_details": {
+        "thinking_tokens": 410
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 13780
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 393,
+          "cache_read_input_tokens": 287501,
+          "cache_creation_input_tokens": 760,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 760,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 172,
+        "outputTokens": 76623,
+        "thinkingTokens": 17385,
+        "cacheReadInputTokens": 15634975,
+        "cacheCreationInputTokens": 282424,
+        "cacheCreationEphemeral5mInputTokens": 282424,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.036131499999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "No change to `doc/reply.md`. Thunderjar doesn't support multi-turn tasks today.\n\n- **Removed in 0.3.0:** the changelog says \"Breaking: multi-turn initial prompts (`turns`) and per-run session IDs are removed, for now.\"\n- **One prompt, one script:** an initial prompt declaration (`declareInitialPrompt`) now has only `applyParameter` and `timeoutSeconds`. It writes a single `/thunderjar/prompt.txt`. Each container run executes `sh /thunderjar/thunderjar-run.sh` once, with no follow-up step.\n- **Never recorded:** `runPermutation` doesn't set `turns` or `sessionId` on the record. It passes the measurements a single reply, `replies: [reply]`.\n- **Leftovers:** some `turns` and `sessionId` fields remain in the run data store types, and in `show` and `replyMatches`'s `turn` option. They look like leftovers for runs recorded before 0.3.0.\n\nIf you need a follow-up prompt, you'd have to build it into a harness's run script yourself. I haven't checked whether that would work with measurement and reply collection.",
+    "ttft_ms": 2721,
+    "type": "result",
+    "duration_ms": 15403,
+    "uuid": "21024272-3956-4690-bce9-c290b8f36c7e",
+    "ttft_stream_ms": 2245,
+    "time_to_request_ms": 354,
+    "first_content_frame_ms": 2246,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "turn": 7,
+  "prompt": "Add a section on what happens when you press Ctrl+C in the middle of a run.",
+  "session_id": "35403b16-6235-4249-bcee-9fa7dd53b450",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1673105,
+  "total_cost_usd": 0.1673105,
+  "num_turns": 9,
+  "duration_ms": 26731,
+  "wall_ms": 27788,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 181540,
+    "cache_creation_input_tokens": 46293,
+    "output_tokens": 3340
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 278,
+      "cache_read_input_tokens": 44288,
+      "cache_creation_input_tokens": 2005,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2005,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4fKSdscTbMvC546Sb1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 25211,
+      "output_tokens": 252
+    },
+    {
+      "id": "msg_011Chi4fW3cdC5kAKdNjJYUB",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25211,
+      "cache_creation_input_tokens": 5591,
+      "output_tokens": 551
+    },
+    {
+      "id": "msg_011Chi4fmaWNChXPW3YAaini",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30802,
+      "cache_creation_input_tokens": 7747,
+      "output_tokens": 231
+    },
+    {
+      "id": "msg_011Chi4fwLtCb4nfkZTMTgV6",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 38549,
+      "cache_creation_input_tokens": 4141,
+      "output_tokens": 227
+    },
+    {
+      "id": "msg_011Chi4g6x5pwSEB7RSJr7iH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 42690,
+      "cache_creation_input_tokens": 1598,
+      "output_tokens": 1801
+    },
+    {
+      "id": "msg_011Chi4h4SoEQf3KT5knkkUg",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 44288,
+      "cache_creation_input_tokens": 2005,
+      "output_tokens": 278
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 26243,
+    "stop_reason": "end_turn",
+    "session_id": "35403b16-6235-4249-bcee-9fa7dd53b450",
+    "total_cost_usd": 0.1673105,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 46293,
+      "cache_read_input_tokens": 181540,
+      "output_tokens": 3340,
+      "output_tokens_details": {
+        "thinking_tokens": 310
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 46293
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 278,
+          "cache_read_input_tokens": 44288,
+          "cache_creation_input_tokens": 2005,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2005,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 3340,
+        "cacheReadInputTokens": 181540,
+        "cacheCreationInputTokens": 46293,
+        "webSearchRequests": 0,
+        "costUSD": 0.1673105,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 310,
+        "cacheCreationEphemeral5mInputTokens": 46293,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a section, \"Ctrl+C in the middle of a run\", as the last section of the answer. It covers how the signal travels, what `runCommand` does at once, what happens at each stage of a run, and how the execution ends. I read the code but did not run it or press Ctrl+C.\n\nThe section's \"Not checked\" list covers three gaps:\n- how `afterExecution` is kept from running twice;\n- how a second Ctrl+C behaves beyond the abort being a no-op;\n- what happens if the signal comes before the plan exists.",
+    "ttft_ms": 1475,
+    "type": "result",
+    "duration_ms": 26731,
+    "uuid": "919030c0-6ec4-411e-b3d4-a22ac3cfe5cb",
+    "ttft_stream_ms": 1221,
+    "time_to_request_ms": 151,
+    "first_content_frame_ms": 1221,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

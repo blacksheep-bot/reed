@@ -1,0 +1,175 @@
+{
+  "turn": 10,
+  "prompt": "The remote runtimes section should only describe what's built today. Check it against the source and rewrite it; anything that's only planned, or that has been removed, comes out.",
+  "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2835538999999998,
+  "total_cost_usd": 2.2678692999999996,
+  "num_turns": 6,
+  "duration_ms": 77080,
+  "wall_ms": 78421,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 1217039,
+    "cache_creation_input_tokens": 22164,
+    "output_tokens": 10642
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 611,
+      "cache_read_input_tokens": 256305,
+      "cache_creation_input_tokens": 760,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 760,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3V5RPLfhjE9w7bcKtG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 234901,
+      "cache_creation_input_tokens": 520,
+      "output_tokens": 488
+    },
+    {
+      "id": "msg_011Chi3VQnxYxeKEfkkvzopP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 235421,
+      "cache_creation_input_tokens": 5660,
+      "output_tokens": 2650
+    },
+    {
+      "id": "msg_011Chi3Wv2tZqcvBnV7SP8ZS",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 241081,
+      "cache_creation_input_tokens": 8250,
+      "output_tokens": 6602
+    },
+    {
+      "id": "msg_011Chi3ZxS66yqqoAxT45YQt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 249331,
+      "cache_creation_input_tokens": 6974,
+      "output_tokens": 291
+    },
+    {
+      "id": "msg_011Chi3aC8bYPAsfb7FWFsDb",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 256305,
+      "cache_creation_input_tokens": 760,
+      "output_tokens": 611
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 533888,
+    "stop_reason": "end_turn",
+    "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+    "total_cost_usd": 2.2678692999999996,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 22164,
+      "cache_read_input_tokens": 1217039,
+      "output_tokens": 10642,
+      "output_tokens_details": {
+        "thinking_tokens": 4281
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 22164
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 611,
+          "cache_read_input_tokens": 256305,
+          "cache_creation_input_tokens": 760,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 760,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 130,
+        "outputTokens": 71887,
+        "thinkingTokens": 13352,
+        "cacheReadInputTokens": 9206693,
+        "cacheCreationInputTokens": 251228,
+        "cacheCreationEphemeral5mInputTokens": 251228,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.2678692999999996,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I rewrote section 6 of `reply.md` against the source, keeping only what is built today. I didn't run anything against a remote daemon, and I didn't read the Fly client's `up.ts`, `fly.ts` or `lifecycle.ts`, so how `up` creates a machine isn't described.\n\nThe earlier draft had several errors, now corrected:\n- **Plan-only content:** I removed the `--local` flag note, which exists only in `src/cli/HUMANS.md` and not in the code. I also removed the laptop-can't-run-dozens-of-containers rationale from the same file.\n- **`doctor`:** it does not use `hostDocker`. It builds and pushes its probe image with the local Docker functions, then pulls it through the runtime.\n- **`remeasure`:** it does not use the configured runtime. It uses the local Docker with `--pull missing`, so a remote run's postrun image has to be pulled from the registry.\n- **Image failures:** one failed prerun image does not just skip that image's runs. It stops further images starting, and `ensureImages` throws, so the whole execution fails before any container runs.\n- **`ensureImages` steps:** the order was muddled, so I rewrote it to match the code.\n- **Hooks:** `beforeExecution` runs before `ensureImages`, but `preflight` runs earlier. The old wording said \"before anything touches Docker\".\n- **Fly client:** the idle check is verified against `watch.ts`, `idle.ts` and `entrypoint.sh`. I dropped the claim about pointing `THUNDERJAR_DOCKER` at the Fly client.\n- **Speculation:** I cut the unverified remarks on secrets crossing the wire and on warm-up mattering more remotely.\n\nSection 8 cited the old section 6.2 for the `--local` note, so I removed that cross-reference.",
+    "ttft_ms": 3772,
+    "type": "result",
+    "duration_ms": 77080,
+    "uuid": "71265365-8c9c-436b-84e7-c4c02bf6dc19",
+    "ttft_stream_ms": 1211,
+    "time_to_request_ms": 327,
+    "first_content_frame_ms": 1211,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

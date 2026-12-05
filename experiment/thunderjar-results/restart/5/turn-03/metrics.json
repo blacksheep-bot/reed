@@ -1,0 +1,207 @@
+{
+  "turn": 3,
+  "prompt": "Add a section on a single container run: what the container executes, what gets collected from it, and how the postrun image is made.",
+  "session_id": "267d1a1c-c028-44ed-b246-a922efa42ec3",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.11903619999999998,
+  "total_cost_usd": 0.11903619999999998,
+  "num_turns": 11,
+  "duration_ms": 28775,
+  "wall_ms": 29949,
+  "usage": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 196377,
+    "cache_creation_input_tokens": 25605,
+    "output_tokens": 3535
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 128,
+      "cache_read_input_tokens": 30910,
+      "cache_creation_input_tokens": 529,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 529,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4np8k6Rh2WgjwxkDFV",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5834,
+      "cache_creation_input_tokens": 8941,
+      "output_tokens": 132
+    },
+    {
+      "id": "msg_011Chi4nwUGfoyt1Ec214HUf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14775,
+      "cache_creation_input_tokens": 1539,
+      "output_tokens": 208
+    },
+    {
+      "id": "msg_011Chi4o45PgZNMeEcwhCisU",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16314,
+      "cache_creation_input_tokens": 7880,
+      "output_tokens": 178
+    },
+    {
+      "id": "msg_011Chi4oCHzynkYKjydvQRpE",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 24194,
+      "cache_creation_input_tokens": 344,
+      "output_tokens": 136
+    },
+    {
+      "id": "msg_011Chi4oNhpTJwePm6EnFxVv",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 24538,
+      "cache_creation_input_tokens": 832,
+      "output_tokens": 117
+    },
+    {
+      "id": "msg_011Chi4oTgThMwsLeGUWhiKG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25370,
+      "cache_creation_input_tokens": 277,
+      "output_tokens": 297
+    },
+    {
+      "id": "msg_011Chi4ocWH2561wBH7jV9eL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25647,
+      "cache_creation_input_tokens": 3148,
+      "output_tokens": 1980
+    },
+    {
+      "id": "msg_011Chi4paRJBNF45zb9iFt2Z",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28795,
+      "cache_creation_input_tokens": 2115,
+      "output_tokens": 359
+    },
+    {
+      "id": "msg_011Chi4porw6YsAzXDwtYUrm",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30910,
+      "cache_creation_input_tokens": 529,
+      "output_tokens": 128
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 28204,
+    "stop_reason": "end_turn",
+    "session_id": "267d1a1c-c028-44ed-b246-a922efa42ec3",
+    "total_cost_usd": 0.11903619999999998,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 25605,
+      "cache_read_input_tokens": 196377,
+      "output_tokens": 3535,
+      "output_tokens_details": {
+        "thinking_tokens": 161
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 25605
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 128,
+          "cache_read_input_tokens": 30910,
+          "cache_creation_input_tokens": 529,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 529,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 3535,
+        "cacheReadInputTokens": 196377,
+        "cacheCreationInputTokens": 25605,
+        "webSearchRequests": 0,
+        "costUSD": 0.11903619999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 161,
+        "cacheCreationEphemeral5mInputTokens": 25605,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a section, \"One container run\", to the reply. It covers what the container executes, what is collected from it, how the postrun image is made, and what happens after the commit and on a force quit. I read the code but didn't run anything. I also didn't read the secret-search, measurement-context or upload-queue internals.\n\nI didn't check how the force-quit signal maps to each Ctrl+C press, and the section says so.",
+    "ttft_ms": 1748,
+    "type": "result",
+    "duration_ms": 28775,
+    "uuid": "9bde0527-fc15-4f35-86b6-dcabbb957b23",
+    "ttft_stream_ms": 938,
+    "time_to_request_ms": 182,
+    "first_content_frame_ms": 940,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

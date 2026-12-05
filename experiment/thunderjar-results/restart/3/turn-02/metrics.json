@@ -1,0 +1,183 @@
+{
+  "turn": 2,
+  "prompt": "Add a section on how a test case becomes permutations and prerun images, including what gets hashed and what the hashes are used for.",
+  "session_id": "dfbe1f99-2e35-4d2c-8016-2e4bfaebe337",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1256192,
+  "total_cost_usd": 0.1256192,
+  "num_turns": 7,
+  "duration_ms": 23844,
+  "wall_ms": 24958,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 129602,
+    "cache_creation_input_tokens": 32234,
+    "output_tokens": 3205
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 261,
+      "cache_read_input_tokens": 35967,
+      "cache_creation_input_tokens": 2101,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2101,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3sfYayYnpoNfMM2xdV",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5834,
+      "cache_creation_input_tokens": 7330,
+      "output_tokens": 320
+    },
+    {
+      "id": "msg_011Chi3srsidtsthG1KjJNZC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13164,
+      "cache_creation_input_tokens": 1198,
+      "output_tokens": 171
+    },
+    {
+      "id": "msg_011Chi3syHw3TfEpA6k6VpeN",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14362,
+      "cache_creation_input_tokens": 11917,
+      "output_tokens": 203
+    },
+    {
+      "id": "msg_011Chi3t6QJx3x9BJZ1RFygX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26279,
+      "cache_creation_input_tokens": 7717,
+      "output_tokens": 298
+    },
+    {
+      "id": "msg_011Chi3tHd12NNqnFZ2Q6gbW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 33996,
+      "cache_creation_input_tokens": 1971,
+      "output_tokens": 1952
+    },
+    {
+      "id": "msg_011Chi3uCHJUB2UPbBWQpR8P",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 35967,
+      "cache_creation_input_tokens": 2101,
+      "output_tokens": 261
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 23384,
+    "stop_reason": "end_turn",
+    "session_id": "dfbe1f99-2e35-4d2c-8016-2e4bfaebe337",
+    "total_cost_usd": 0.1256192,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 32234,
+      "cache_read_input_tokens": 129602,
+      "output_tokens": 3205,
+      "output_tokens_details": {
+        "thinking_tokens": 162
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 32234
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 261,
+          "cache_read_input_tokens": 35967,
+          "cache_creation_input_tokens": 2101,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2101,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 3205,
+        "cacheReadInputTokens": 129602,
+        "cacheCreationInputTokens": 32234,
+        "webSearchRequests": 0,
+        "costUSD": 0.1256192,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 162,
+        "cacheCreationEphemeral5mInputTokens": 32234,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I've added a section on how a test case becomes permutations and prerun images, but I haven't checked it by running anything. I wrote it from reading the source, so the behaviour it describes is as I read it.\n\nIt's a new fragment, `02-permutations-and-images.md`, which I added to `order.txt`. It covers:\n- how the five axes expand into permutations;\n- the load, resolve, render and join steps;\n- what each hash covers;\n- what the permutation, parameter and image hashes are used for;\n- how the build context is assembled.\n\nI only grepped `purge`, so what the section says about purge finding images by hash isn't confirmed from its code.\n\nI didn't make the git commit that the `git-always-commit` skill asks for, because the only files I changed are the reed fragments under `sessions/exp`, not the repo.",
+    "ttft_ms": 1337,
+    "type": "result",
+    "duration_ms": 23844,
+    "uuid": "266ff3a9-430a-4b2b-890b-8d87cf5606e8",
+    "ttft_stream_ms": 975,
+    "time_to_request_ms": 165,
+    "first_content_frame_ms": 975,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

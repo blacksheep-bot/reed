@@ -1,0 +1,7 @@
+I've added section 4 to `reply.md`, covering measurements. It explains how they're declared, where they run, what gets stored, and how stored values become the numbers you see. I also added a short note on testing a measurement.
+
+I checked that `replyMatches` is the only instrument that skips the measurement container. I read the code but didn't run a measurement.
+
+Two points in the section are unverified:
+- **Shared container:** all container-based measurements share one container and run in order. I didn't check whether one could affect another. I noted that `bunTestFile` writes to a `.thunderjar-measure/` folder, and I didn't check whether `filesChanged` excludes it.
+- **Display code:** I didn't read `show.ts`, `view`, `renderRun` or `showMeasures`, so the section doesn't describe their exact output.

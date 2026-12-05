@@ -1,0 +1,7 @@
+No. A run can't be given a spending limit. I didn't change the doc.
+
+- **No flag:** the `run` command's options are `--dry-run`, `--build-only`, `--concurrency`, `--json`, `--timings`, `--iterations`, the override options and `--image-prefix`. None of them limits spending.
+- **No code for it:** searching `src/` for budget, spend and cost-limit terms found nothing relevant. The scheduler doesn't check cost before starting a run. Token costs are only collected and stored per run (`collectTokenCosts` in `runPermutation.ts`).
+- **Planned only:** `project-md/roadmap.md` lists `--max-cost` ("stop starting iterations once spent") and a "Spend cap: stop an execution past a token cost limit". Both are marked 😴, which I read as not started.
+
+The doc covers only what exists, so I left it alone.

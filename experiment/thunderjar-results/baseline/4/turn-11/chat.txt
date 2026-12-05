@@ -1,0 +1,5 @@
+I removed the Roadmap section from `doc/reply.md`, and nothing else in the doc refers to the roadmap now.
+
+The "Run design" section summarises a design document. It's still there, since you asked for it earlier. It tags each point as planned or built, and ends with a table of where the code differs. If "only what exists" should cover it too, I can cut it down to the table of differences, or drop it.
+
+I haven't committed anything.

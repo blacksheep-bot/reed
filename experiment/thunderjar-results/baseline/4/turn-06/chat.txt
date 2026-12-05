@@ -1,0 +1,16 @@
+I added a "Remote runtimes" section to `doc/reply.md`. It covers:
+
+- **What a runtime is:** a command prefix put in front of every Docker call, with the local and remote paths sharing the same code.
+- **Who does what:** a table of which steps run on your machine and which on the runtime.
+- **A run end to end:** preflight, hooks, images, runs and wrap-up.
+- **What differs from a local run:** round-trip cost, start timeouts, upload throttling, connection errors and Ctrl+C.
+- **Other commands:** how `doctor`, `checkout`, `remeasure` and `purge` treat the runtime.
+
+This is from reading the code, not from running a remote execution.
+
+- **`remeasure`:** it ignores the configured runtime. It measures on your local daemon and pulls each postrun image from the image store. I read this from the call at `src/cli/commands/remeasure/remeasure.ts:93` and didn't run it.
+- **`--local` flag:** `src/cli/HUMANS.md` mentions one, but I found no such flag in the source, so I left it out.
+- **Fly client:** I didn't read `.thunderjar/fly-client/`, so how a Fly machine is created and reached isn't covered.
+- **Repo docs:** the repo's own `docs/remote-runtimes/index.md` is still a "TODO".
+
+I haven't committed anything.

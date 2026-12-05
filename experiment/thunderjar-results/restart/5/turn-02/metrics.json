@@ -1,0 +1,199 @@
+{
+  "turn": 2,
+  "prompt": "Add a section on how a test case becomes permutations and prerun images, including what gets hashed and what the hashes are used for.",
+  "session_id": "e3d55daf-268e-407c-a5d8-28bd1df84622",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1210365,
+  "total_cost_usd": 0.1210365,
+  "num_turns": 10,
+  "duration_ms": 23993,
+  "wall_ms": 25031,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 164295,
+    "cache_creation_input_tokens": 29470,
+    "output_tokens": 3090
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 79,
+      "cache_read_input_tokens": 33558,
+      "cache_creation_input_tokens": 1746,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1746,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4kyWFWVjx5517wcgUg",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5834,
+      "cache_creation_input_tokens": 7463,
+      "output_tokens": 316
+    },
+    {
+      "id": "msg_011Chi4m9znJGc2H7rMHzeDF",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13297,
+      "cache_creation_input_tokens": 647,
+      "output_tokens": 283
+    },
+    {
+      "id": "msg_011Chi4mJ1jigvcSyZqSzj59",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13944,
+      "cache_creation_input_tokens": 3760,
+      "output_tokens": 137
+    },
+    {
+      "id": "msg_011Chi4mPf4HjEipjnggF2zE",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 17704,
+      "cache_creation_input_tokens": 2524,
+      "output_tokens": 125
+    },
+    {
+      "id": "msg_011Chi4mWJud5wAfoMRiFAjZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20228,
+      "cache_creation_input_tokens": 7195,
+      "output_tokens": 277
+    },
+    {
+      "id": "msg_011Chi4mevpkRii3jvgZJSt7",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27423,
+      "cache_creation_input_tokens": 4884,
+      "output_tokens": 246
+    },
+    {
+      "id": "msg_011Chi4mpigw5hUxFBeHct7F",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 32307,
+      "cache_creation_input_tokens": 1251,
+      "output_tokens": 1627
+    },
+    {
+      "id": "msg_011Chi4ndei3XYV8TU1J1FCA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 33558,
+      "cache_creation_input_tokens": 1746,
+      "output_tokens": 79
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 23431,
+    "stop_reason": "end_turn",
+    "session_id": "e3d55daf-268e-407c-a5d8-28bd1df84622",
+    "total_cost_usd": 0.1210365,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 29470,
+      "cache_read_input_tokens": 164295,
+      "output_tokens": 3090,
+      "output_tokens_details": {
+        "thinking_tokens": 163
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 29470
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 79,
+          "cache_read_input_tokens": 33558,
+          "cache_creation_input_tokens": 1746,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1746,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 3090,
+        "cacheReadInputTokens": 164295,
+        "cacheCreationInputTokens": 29470,
+        "webSearchRequests": 0,
+        "costUSD": 0.1210365,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 163,
+        "cacheCreationEphemeral5mInputTokens": 29470,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a section, \"From test case to permutations and prerun images\", after the overview. It covers expanding the five axes, the load, resolve, render and hash steps, what each hash covers, and what the hashes are used for. I read the code but didn't run it.",
+    "ttft_ms": 1520,
+    "type": "result",
+    "duration_ms": 23993,
+    "uuid": "9bbbbae4-3e53-4f42-9e86-3ee936290545",
+    "ttft_stream_ms": 1091,
+    "time_to_request_ms": 209,
+    "first_content_frame_ms": 1091,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

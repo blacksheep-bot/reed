@@ -1,0 +1,175 @@
+{
+  "turn": 2,
+  "prompt": "Add a section on how a test case becomes permutations and prerun images, including what gets hashed and what the hashes are used for.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1273029,
+  "total_cost_usd": 0.4370886,
+  "num_turns": 5,
+  "duration_ms": 33087,
+  "wall_ms": 34132,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 456079,
+    "cache_creation_input_tokens": 15502,
+    "output_tokens": 4292
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 542,
+      "cache_read_input_tokens": 97229,
+      "cache_creation_input_tokens": 2988,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2988,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3v7fGw1CcbadjCzFnK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 84715,
+      "cache_creation_input_tokens": 547,
+      "output_tokens": 151
+    },
+    {
+      "id": "msg_011Chi3vGnT88LMBDcYWoiZC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 85262,
+      "cache_creation_input_tokens": 7927,
+      "output_tokens": 289
+    },
+    {
+      "id": "msg_011Chi3vVXR2SeitTSwD9bXS",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 93189,
+      "cache_creation_input_tokens": 2495,
+      "output_tokens": 397
+    },
+    {
+      "id": "msg_011Chi3vmMRDUedZW5YUM49n",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 95684,
+      "cache_creation_input_tokens": 1545,
+      "output_tokens": 2913
+    },
+    {
+      "id": "msg_011Chi3xEGwj43fWEp11T4YP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 97229,
+      "cache_creation_input_tokens": 2988,
+      "output_tokens": 542
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 91233,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 0.4370886,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 15502,
+      "cache_read_input_tokens": 456079,
+      "output_tokens": 4292,
+      "output_tokens_details": {
+        "thinking_tokens": 530
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 15502
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 542,
+          "cache_read_input_tokens": 97229,
+          "cache_creation_input_tokens": 2988,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2988,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 26,
+        "outputTokens": 12462,
+        "thinkingTokens": 1156,
+        "cacheReadInputTokens": 764666,
+        "cacheCreationInputTokens": 94380,
+        "cacheCreationEphemeral5mInputTokens": 94380,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.4370886,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a section to `doc/reply.md`, \"From test case to permutations and pre-run images\", placed just before \"Where results end up\". I read the hashing and image-naming code but didn't run it.\n\nIt covers:\n- how the five axes expand into permutations;\n- the resolve, render, hash and join stages inside `hashPermutations`;\n- a table of what each hash covers and a table of what each is used for;\n- why `applyParameter` has to be deterministic.\n\nTwo points worth knowing:\n- **Model changes:** a model change only moves the permutation hash and the image hash. The harness hash is computed with a placeholder model ID.\n- **Unhashed settings:** `runOptions`, `timeoutSeconds`, `env` and `secretEnv` aren't in the image hash. Changing only those reuses the same pre-run image. `runOptions` and `timeoutSeconds` still change the permutation hash, but `env` and `secretEnv` don't change any hash.",
+    "ttft_ms": 2157,
+    "type": "result",
+    "duration_ms": 33087,
+    "uuid": "e0fe09a6-8358-4d15-a89b-e8ca32973fd3",
+    "ttft_stream_ms": 1173,
+    "time_to_request_ms": 191,
+    "first_content_frame_ms": 1174,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

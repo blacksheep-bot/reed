@@ -1,0 +1,199 @@
+{
+  "turn": 3,
+  "prompt": "Add a section on a single container run: what the container executes, what gets collected from it, and how the postrun image is made.",
+  "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.20553430000000006,
+  "total_cost_usd": 0.5832687000000001,
+  "num_turns": 8,
+  "duration_ms": 48188,
+  "wall_ms": 49305,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 740748,
+    "cache_creation_input_tokens": 26735,
+    "output_tokens": 6459
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 481,
+      "cache_read_input_tokens": 104468,
+      "cache_creation_input_tokens": 4688,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4688,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi2zQGQDjbpULRbJMtzc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 82421,
+      "cache_creation_input_tokens": 381,
+      "output_tokens": 252
+    },
+    {
+      "id": "msg_011Chi2zaLPMDivfw5Rtw6CN",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 82802,
+      "cache_creation_input_tokens": 2533,
+      "output_tokens": 222
+    },
+    {
+      "id": "msg_011Chi2ziQ4cdyCz4xzsfBVu",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 85335,
+      "cache_creation_input_tokens": 2337,
+      "output_tokens": 123
+    },
+    {
+      "id": "msg_011Chi2zpWuyTHDD54RrtVef",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 87672,
+      "cache_creation_input_tokens": 7147,
+      "output_tokens": 345
+    },
+    {
+      "id": "msg_011Chi312Zhw6Tekfb17PAhJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 94819,
+      "cache_creation_input_tokens": 5926,
+      "output_tokens": 423
+    },
+    {
+      "id": "msg_011Chi31HkGZ6JE86RXMcVg3",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 100745,
+      "cache_creation_input_tokens": 1741,
+      "output_tokens": 184
+    },
+    {
+      "id": "msg_011Chi31Rph4edCu3nwGCHbL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 102486,
+      "cache_creation_input_tokens": 1982,
+      "output_tokens": 4429
+    },
+    {
+      "id": "msg_011Chi33bi4dfyULuzHsktWa",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 104468,
+      "cache_creation_input_tokens": 4688,
+      "output_tokens": 481
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 129103,
+    "stop_reason": "end_turn",
+    "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+    "total_cost_usd": 0.5832687000000001,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 26735,
+      "cache_read_input_tokens": 740748,
+      "output_tokens": 6459,
+      "output_tokens_details": {
+        "thinking_tokens": 741
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 26735
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 481,
+          "cache_read_input_tokens": 104468,
+          "cache_creation_input_tokens": 4688,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4688,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 48,
+        "outputTokens": 17507,
+        "thinkingTokens": 1666,
+        "cacheReadInputTokens": 1498052,
+        "cacheCreationInputTokens": 103319,
+        "cacheCreationEphemeral5mInputTokens": 103319,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.5832687000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added section 3 to `reply.md`, covering a single container run. It has six parts:\n- what the container executes\n- what is collected from it\n- how the postrun image is made\n- what happens after the commit\n- failure and Ctrl+C outcomes\n- caveats\n\nI read the code but didn't run a container. The `docker run` argument order, the timeout behaviour and the commit steps come from reading `docker.ts`, not from observing them.\n\nI didn't verify two statements in the section:\n- **Tool calls and skills:** I wrote that Claude Code's collectors read session transcripts from `~/.claude/projects/` in the container. I didn't confirm where the transcripts are read from.\n- **Non-zero `docker run` exit:** the wording about this case in 3.1 is muddled. The code throws a `DockerContainerError` when the marker was seen and `docker run` still exits non-zero.",
+    "ttft_ms": 1594,
+    "type": "result",
+    "duration_ms": 48188,
+    "uuid": "08f58c34-d589-40ee-93c8-6ad8226a4915",
+    "ttft_stream_ms": 952,
+    "time_to_request_ms": 261,
+    "first_content_frame_ms": 953,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

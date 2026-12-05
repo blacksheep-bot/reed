@@ -1,0 +1,10 @@
+Only one removal is recorded in my notes as something you asked for:
+
+- **Roadmap section:** removed because the doc should cover only what exists.
+
+Two other changes look like they came from your direction, but my notes don't record a request or a reason for either. I can't see the earlier conversation, so I'm not sure.
+
+- **Section 06 (remote runtimes):** it was rewritten to be runtime-only. That rewrite removed the mention of a "runner" and an unverified claim that `show` only reads the data store.
+- **Section 07b (run design):** it was rewritten from the code alone, and the architecture plan is no longer a source.
+
+I haven't changed the doc.

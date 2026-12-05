@@ -1,0 +1,1 @@
+I added a glossary as the last section of the guide. It defines about 40 terms, including permutation, execution, prerun and postrun image, measure, instrument and remeasure. I wrote the definitions from the guide's own sections and didn't re-check them against the source.

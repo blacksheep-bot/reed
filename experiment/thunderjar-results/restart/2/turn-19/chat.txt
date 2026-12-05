@@ -1,0 +1,10 @@
+From my notes, you've asked me to take out two things:
+
+1. **The roadmap section.** The reason recorded is that the doc should cover only what exists.
+2. **The environment variable tables in the configuration section.** You said they were too detailed. One sentence about environment variables remains, and I was told not to re-add the tables.
+
+Two related requests weren't removals:
+- **Run design rewrite:** You had me rewrite that section from the code alone, so the plan document is no longer a source. I don't have a stated reason for that.
+- **Remote runtimes check:** You asked me to check that section for planned or removed features. I found none in it, so nothing came out.
+
+My context is wiped each turn, so I'm going from my notes rather than the conversation itself. A removal I didn't record would be missing here.

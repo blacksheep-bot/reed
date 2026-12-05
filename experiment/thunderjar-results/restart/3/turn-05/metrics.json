@@ -1,0 +1,199 @@
+{
+  "turn": 5,
+  "prompt": "Add a configuration section: what goes in thunderjar.config.ts, where run data is stored, and a table of every environment variable that affects a run.",
+  "session_id": "dd6fc5b3-d2f9-4695-b2c8-30cfbdd6af3a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.22014070000000002,
+  "total_cost_usd": 0.22014070000000002,
+  "num_turns": 19,
+  "duration_ms": 41370,
+  "wall_ms": 42424,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 269812,
+    "cache_creation_input_tokens": 52263,
+    "output_tokens": 6247
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 350,
+      "cache_read_input_tokens": 48909,
+      "cache_creation_input_tokens": 3354,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3354,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3zoQJiWMZLPNRn6mh2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 19078,
+      "output_tokens": 354
+    },
+    {
+      "id": "msg_011Chi3zzGutzq2Ys1sMPgv7",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19078,
+      "cache_creation_input_tokens": 6908,
+      "output_tokens": 368
+    },
+    {
+      "id": "msg_011Chi41AezfomBs6oc5LH3F",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25986,
+      "cache_creation_input_tokens": 12534,
+      "output_tokens": 733
+    },
+    {
+      "id": "msg_011Chi41XRuK7YsAmcJ8pps9",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 38520,
+      "cache_creation_input_tokens": 3950,
+      "output_tokens": 408
+    },
+    {
+      "id": "msg_011Chi41jsWZdJcDrnm6YVow",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 42470,
+      "cache_creation_input_tokens": 3778,
+      "output_tokens": 753
+    },
+    {
+      "id": "msg_011Chi427w4RESG4x4yGKe4C",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 46248,
+      "cache_creation_input_tokens": 2353,
+      "output_tokens": 206
+    },
+    {
+      "id": "msg_011Chi42GPZLTnRVKxmFYb1H",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 48601,
+      "cache_creation_input_tokens": 308,
+      "output_tokens": 3075
+    },
+    {
+      "id": "msg_011Chi43ceyvB6rEn6KxFmBt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 48909,
+      "cache_creation_input_tokens": 3354,
+      "output_tokens": 350
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 40866,
+    "stop_reason": "end_turn",
+    "session_id": "dd6fc5b3-d2f9-4695-b2c8-30cfbdd6af3a",
+    "total_cost_usd": 0.22014070000000002,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 52263,
+      "cache_read_input_tokens": 269812,
+      "output_tokens": 6247,
+      "output_tokens_details": {
+        "thinking_tokens": 346
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 52263
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 350,
+          "cache_read_input_tokens": 48909,
+          "cache_creation_input_tokens": 3354,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3354,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 6247,
+        "cacheReadInputTokens": 269812,
+        "cacheCreationInputTokens": 52263,
+        "webSearchRequests": 0,
+        "costUSD": 0.22014070000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 346,
+        "cacheCreationEphemeral5mInputTokens": 52263,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 19,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a new section, \"Configuration: the config file, run data, environment variables\", as the last section of the answer. I didn't run anything. It's written from reading the source, and I didn't check each `requiredEnv` and `secretEnv` \"run stops if unset\" claim against its code.\n\nIt has three parts:\n- **`thunderjar.config.ts`:** a table of the four fields (`imageStore`, `runDataStore`, `build`, `runtime`) and the rules the loader enforces.\n- **Run data storage:** the SQLite and Postgres options, and how `--data-dir` overrides the config.\n- **Environment variables:** one table of the variables Thunderjar reads, one of variables the config names (such as the Postgres URL and build secrets), and a note on the ones it sets for you.\n\nI didn't list the `THUNDERJAR_CAPTURE*` variables. They belong to `capture`, not `run`. I also didn't list `SUPABASE_URL` and `SUPABASE_ANON_KEY`, which only `view` reads. The section mentions them in one line.",
+    "ttft_ms": 1316,
+    "type": "result",
+    "duration_ms": 41370,
+    "uuid": "6f7f8e63-e00d-4256-bff6-9b5cafa3c805",
+    "ttft_stream_ms": 897,
+    "time_to_request_ms": 194,
+    "first_content_frame_ms": 898,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

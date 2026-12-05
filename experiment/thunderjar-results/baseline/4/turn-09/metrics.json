@@ -1,0 +1,167 @@
+{
+  "turn": 9,
+  "prompt": "There's an architecture plan for the run refactor under project-md. Add a section called 'Run design' summarising the design it lays out: the levels, the services and the scheduler.",
+  "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1995661999999998,
+  "total_cost_usd": 2.1333945999999995,
+  "num_turns": 4,
+  "duration_ms": 38654,
+  "wall_ms": 39948,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 906127,
+    "cache_creation_input_tokens": 21663,
+    "output_tokens": 5478
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 360,
+      "cache_read_input_tokens": 233592,
+      "cache_creation_input_tokens": 9555,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 9555,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4MmRaZc2tWPuknh3YT",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 221484,
+      "cache_creation_input_tokens": 651,
+      "output_tokens": 127
+    },
+    {
+      "id": "msg_011Chi4MuAR5M4pJCcy2RQjD",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 222135,
+      "cache_creation_input_tokens": 6781,
+      "output_tokens": 4521
+    },
+    {
+      "id": "msg_011Chi4Q1s3oXsY1se8S515u",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 228916,
+      "cache_creation_input_tokens": 4676,
+      "output_tokens": 470
+    },
+    {
+      "id": "msg_011Chi4QJD4HShvzVmUq9DM2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 233592,
+      "cache_creation_input_tokens": 9555,
+      "output_tokens": 360
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 430000,
+    "stop_reason": "end_turn",
+    "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+    "total_cost_usd": 2.1333945999999995,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 21663,
+      "cache_read_input_tokens": 906127,
+      "output_tokens": 5478,
+      "output_tokens_details": {
+        "thinking_tokens": 688
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 21663
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 360,
+          "cache_read_input_tokens": 233592,
+          "cache_creation_input_tokens": 9555,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 9555,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 132,
+        "outputTokens": 57663,
+        "thinkingTokens": 10217,
+        "cacheReadInputTokens": 9632256,
+        "cacheCreationInputTokens": 237310,
+        "cacheCreationEphemeral5mInputTokens": 237310,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.1333945999999995,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Run design\" section to `doc/reply.md`, summarising the architecture plan's levels, services and scheduler. I haven't run anything, and I haven't committed anything.\n\nThe plan marks each point Decided, Suggested or Open, and the section keeps those tags. It ends with a table of where the code differs from the plan. The biggest differences are:\n- The plan's two-tier Ctrl+C (wind down, then force quit) isn't implemented. The code has only force quit.\n- The run settings live in a separate `RunSettings`, not in `Env` as the plan says.\n- The run data store can be SQLite or Postgres, where the plan assumes Postgres.\n\nI also fixed the \"Unchecked or open\" list, which wrongly said I hadn't read the plan.",
+    "ttft_ms": 2065,
+    "type": "result",
+    "duration_ms": 38654,
+    "uuid": "446858ed-9e08-4bde-9c29-b35cf5853cfa",
+    "ttft_stream_ms": 1223,
+    "time_to_request_ms": 418,
+    "first_content_frame_ms": 1224,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

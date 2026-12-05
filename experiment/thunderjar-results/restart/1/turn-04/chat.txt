@@ -1,0 +1,3 @@
+I added a new section, `04-measurements.md`, to the reply, covering how measurements are declared, where they run and how stored values become the numbers in `show`. I checked it against the source but didn't run any of it.
+
+I didn't read the `evaluate` code of most instruments, so the section describes only `bunTestFile`, `shell` and `replyMatches` in any depth.

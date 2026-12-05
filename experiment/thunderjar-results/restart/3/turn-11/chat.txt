@@ -1,0 +1,1 @@
+I removed the Roadmap section and its entry in `order.txt`. I didn't check the other sections for roadmap references. I also added a line to `notes/sources.md` recording the removal.

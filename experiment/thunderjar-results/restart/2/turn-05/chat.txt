@@ -1,0 +1,5 @@
+I added section 5, "Configuration", to the reply. It covers the `thunderjar.config.ts` fields, where run data is stored, and the environment-variable tables. I read the code but didn't run anything, and I didn't check these claims:
+
+- **Required fields:** `imageStore` and `runDataStore` are required according to the type, but I didn't test a config that omits them.
+- **Preflight store check:** the claim that the store is checked in preflight comes from the overview section, not a fresh read of the code.
+- **Provider key:** I didn't confirm how the `apiKeyEnv` variable is chosen for a provider.

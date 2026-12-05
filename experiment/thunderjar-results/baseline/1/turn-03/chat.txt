@@ -1,0 +1,13 @@
+I added section 3 to `reply.md`, covering a single container run. It has six parts:
+- what the container executes
+- what is collected from it
+- how the postrun image is made
+- what happens after the commit
+- failure and Ctrl+C outcomes
+- caveats
+
+I read the code but didn't run a container. The `docker run` argument order, the timeout behaviour and the commit steps come from reading `docker.ts`, not from observing them.
+
+I didn't verify two statements in the section:
+- **Tool calls and skills:** I wrote that Claude Code's collectors read session transcripts from `~/.claude/projects/` in the container. I didn't confirm where the transcripts are read from.
+- **Non-zero `docker run` exit:** the wording about this case in 3.1 is muddled. The code throws a `DockerContainerError` when the marker was seen and `docker run` still exits non-zero.

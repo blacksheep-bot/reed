@@ -1,0 +1,11 @@
+I added section 6, "Remote runtimes", to `doc/reply.md`. I read the code but didn't run a remote execution, so none of it is checked against a live runtime.
+
+- **What stays local:** Thunderjar, the scheduler, the measurement code and the run data store all stay on your machine. The runtime only receives Docker commands.
+- **Image store:** a runtime requires an image store, because images reach it through a registry. Postrun images are pushed from the runtime and never exist locally.
+- **Fly client:** the section also covers the client in `.thunderjar/fly-client/`, how it starts and stops the machine, and its three idle-stop layers.
+- **Stale docs comment:** the `build.concurrency` comment in `src/api/declarations.ts` says runs start as soon as their own image is ready. The code builds all images first, so that comment looks out of date. The section says so.
+- **Docs gap:** `docs/remote-runtimes/index.md` is still just a `TODO`.
+
+One thing worth knowing from the section: API key values travel from your machine to the remote daemon, because the local Docker CLI resolves `-e NAME` and sends the value with the container-create request.
+
+The "still to write" list at the end now has one item left: capture and `remeasure` as commands, and the run data store schema.

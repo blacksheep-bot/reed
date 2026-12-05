@@ -1,0 +1,3 @@
+I added a section, "Remote runtimes: containers on another machine", as `06-remote-runtimes.md`. It's based on reading the code, and I didn't run anything against a remote daemon.
+
+It covers the two Docker handles (host and runtime), where each step runs, and what differs from a local run. I didn't read the code that checks the host `docker login` before a run, or how `purge` and `remeasure` reach the runtime. The section lists these gaps.

@@ -1,0 +1,8 @@
+No. Thunderjar doesn't support multi-turn tasks now, so I left the doc unchanged.
+
+- **Removed:** the changelog says "multi-turn initial prompts (`turns`) and per-run session IDs are removed, for now."
+- **Rejected:** `src/config/testCase.ts` says `prompt` and `turns` "are no longer read".
+- **Leftovers:** `replyMatches` still has a `turn` option, and `declarations.ts` comments still mention an initial prompt with several turns. Both are leftovers, because nothing can produce more than one turn.
+- **Design only:** `project-md/delivery/tasks/archive/2000_multi-turn.md` is the old design for the feature. It isn't implemented.
+
+I only grepped the source and the changelog. I didn't run anything.

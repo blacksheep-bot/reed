@@ -1,0 +1,207 @@
+{
+  "turn": 10,
+  "prompt": "The remote runtimes section should only describe what's built today. Check it against the source and rewrite it; anything that's only planned, or that has been removed, comes out.",
+  "session_id": "a7f34925-001a-4618-a67c-1ea085be5055",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.17744519999999997,
+  "total_cost_usd": 0.17744519999999997,
+  "num_turns": 10,
+  "duration_ms": 31501,
+  "wall_ms": 32558,
+  "usage": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 295242,
+    "cache_creation_input_tokens": 44530,
+    "output_tokens": 3656
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 292,
+      "cache_read_input_tokens": 43380,
+      "cache_creation_input_tokens": 1150,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1150,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3E9vanGtr1nT8Lsstr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 28328,
+      "output_tokens": 393
+    },
+    {
+      "id": "msg_011Chi3EQ87DdRARQywKjSm7",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28328,
+      "cache_creation_input_tokens": 3156,
+      "output_tokens": 353
+    },
+    {
+      "id": "msg_011Chi3EdVXXPTjs7NmqcXZJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31484,
+      "cache_creation_input_tokens": 1864,
+      "output_tokens": 303
+    },
+    {
+      "id": "msg_011Chi3EpPcfWqZdCsjhPCJQ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 33348,
+      "cache_creation_input_tokens": 3116,
+      "output_tokens": 325
+    },
+    {
+      "id": "msg_011Chi3F26KfzyVkCWNhJ2LU",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 36464,
+      "cache_creation_input_tokens": 3030,
+      "output_tokens": 284
+    },
+    {
+      "id": "msg_011Chi3FDG2ztUYfZr4cNPqU",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 39494,
+      "cache_creation_input_tokens": 985,
+      "output_tokens": 465
+    },
+    {
+      "id": "msg_011Chi3FVrv7QXDFu84Rob3E",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 40479,
+      "cache_creation_input_tokens": 1786,
+      "output_tokens": 206
+    },
+    {
+      "id": "msg_011Chi3FgMhWAEgwdWZFfGke",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 42265,
+      "cache_creation_input_tokens": 1115,
+      "output_tokens": 1035
+    },
+    {
+      "id": "msg_011Chi3GFFcwCTuUvePLjivy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 43380,
+      "cache_creation_input_tokens": 1150,
+      "output_tokens": 292
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 30873,
+    "stop_reason": "end_turn",
+    "session_id": "a7f34925-001a-4618-a67c-1ea085be5055",
+    "total_cost_usd": 0.17744519999999997,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 44530,
+      "cache_read_input_tokens": 295242,
+      "output_tokens": 3656,
+      "output_tokens_details": {
+        "thinking_tokens": 582
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 44530
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 292,
+          "cache_read_input_tokens": 43380,
+          "cache_creation_input_tokens": 1150,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1150,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 3656,
+        "cacheReadInputTokens": 295242,
+        "cacheCreationInputTokens": 44530,
+        "webSearchRequests": 0,
+        "costUSD": 0.17744519999999997,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 582,
+        "cacheCreationEphemeral5mInputTokens": 44530,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I rewrote the remote runtimes section against the source. I fixed one wrong claim, removed the mention of the `runner` option, and added a disk-usage log line. I haven't run any of it.\n\n- **Fixed:** the section said `checkout` runs on your own Docker. It uses the configured runtime, with `--pull missing`. `remeasure` is the one that always uses local Docker.\n- **Removed:** the mention of the old `runner` option, which the config now rejects. I also dropped the claim that `show` only reads the data store, because I didn't check it in the code.\n- **Added:** before and after an execution, a remote runtime's Docker disk usage goes to the diagnostic log.\n\nI re-checked everything else in the section against the code (the two Docker services, image store requirement, hooks, `doctor` probe, start timeout, uploads, Ctrl+C cleanup) and it holds as written.",
+    "ttft_ms": 1483,
+    "type": "result",
+    "duration_ms": 31501,
+    "uuid": "d9f3b266-3d73-48b8-8443-eac805a11636",
+    "ttft_stream_ms": 1299,
+    "time_to_request_ms": 206,
+    "first_content_frame_ms": 1300,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

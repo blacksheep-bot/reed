@@ -1,0 +1,3 @@
+I wrote the overview section of the guide in `doc/reply.md`. It follows a run from `thunderjar run` through resolving, planning, image builds, scheduling and committing, to measuring and recording. It also covers Ctrl+C handling and notes some older code that overlaps with `runNext`.
+
+I read the code but didn't run a test case, so none of this is checked against a live run. The file ends with a list of sections I'd write next.

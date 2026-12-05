@@ -1,0 +1,175 @@
+{
+  "turn": 2,
+  "prompt": "Add a section on how a test case becomes permutations and prerun images, including what gets hashed and what the hashes are used for.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1601865,
+  "total_cost_usd": 0.4636873,
+  "num_turns": 7,
+  "duration_ms": 47878,
+  "wall_ms": 48867,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 440365,
+    "cache_creation_input_tokens": 19808,
+    "output_tokens": 6661
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 163,
+      "cache_read_input_tokens": 94727,
+      "cache_creation_input_tokens": 5747,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 5747,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3ugAr22MnctaDN5YEr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 80666,
+      "cache_creation_input_tokens": 464,
+      "output_tokens": 327
+    },
+    {
+      "id": "msg_011Chi3ut5hwWkfojxFyk9Zv",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 81130,
+      "cache_creation_input_tokens": 10217,
+      "output_tokens": 398
+    },
+    {
+      "id": "msg_011Chi3v7YL8ydwfmuP3N1NB",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 91347,
+      "cache_creation_input_tokens": 1148,
+      "output_tokens": 220
+    },
+    {
+      "id": "msg_011Chi3vHYbFAQam7pYjwktL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 92495,
+      "cache_creation_input_tokens": 2232,
+      "output_tokens": 5553
+    },
+    {
+      "id": "msg_011Chi3y4GxLvtaC7jbEzqYN",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 94727,
+      "cache_creation_input_tokens": 5747,
+      "output_tokens": 163
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 99806,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 0.4636873,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 19808,
+      "cache_read_input_tokens": 440365,
+      "output_tokens": 6661,
+      "output_tokens_details": {
+        "thinking_tokens": 1864
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 19808
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 163,
+          "cache_read_input_tokens": 94727,
+          "cache_creation_input_tokens": 5747,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 5747,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 32,
+        "outputTokens": 13466,
+        "thinkingTokens": 2534,
+        "cacheReadInputTokens": 923708,
+        "cacheCreationInputTokens": 94637,
+        "cacheCreationEphemeral5mInputTokens": 94637,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.4636873,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added section 2 to `doc/reply.md`, \"From test case to permutations and prerun images\". It covers how the five axes become permutations. It also covers what each hash is built from and what each is used for.\n\nI also fixed a claim in section 1. It said permutations differing only in model share a prerun image, which is wrong. The harness writes the model ID into the image, so a different model usually gives a different image.\n\nI read the code but didn't run anything, so the hash behaviour comes from the code and its comments, not from a live run.",
+    "ttft_ms": 1827,
+    "type": "result",
+    "duration_ms": 47878,
+    "uuid": "2f218af6-7e83-464c-b5b8-f152c699baa4",
+    "ttft_stream_ms": 939,
+    "time_to_request_ms": 155,
+    "first_content_frame_ms": 941,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

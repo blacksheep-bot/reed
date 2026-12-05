@@ -1,0 +1,183 @@
+{
+  "turn": 3,
+  "prompt": "Add a section on a single container run: what the container executes, what gets collected from it, and how the postrun image is made.",
+  "session_id": "f58d7170-fb22-4d8e-974f-e94af3a6052a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.18249130000000002,
+  "total_cost_usd": 0.6155434,
+  "num_turns": 7,
+  "duration_ms": 38703,
+  "wall_ms": 39731,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 672673,
+    "cache_creation_input_tokens": 25064,
+    "output_tokens": 5254
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 356,
+      "cache_read_input_tokens": 123863,
+      "cache_creation_input_tokens": 1197,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1197,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4ZhVXR64d43pntdBBs",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 99996,
+      "cache_creation_input_tokens": 315,
+      "output_tokens": 280
+    },
+    {
+      "id": "msg_011Chi4ZsU3sXXcKFZJRD9Q8",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 100311,
+      "cache_creation_input_tokens": 11010,
+      "output_tokens": 297
+    },
+    {
+      "id": "msg_011Chi4a3BCiy3uW5sVrjrnt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 111321,
+      "cache_creation_input_tokens": 5861,
+      "output_tokens": 283
+    },
+    {
+      "id": "msg_011Chi4aG3cFoiLwzSmNa4Ce",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 117182,
+      "cache_creation_input_tokens": 2818,
+      "output_tokens": 3804
+    },
+    {
+      "id": "msg_011Chi4c9ci8uQ4feiUMaTDF",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 120000,
+      "cache_creation_input_tokens": 3863,
+      "output_tokens": 234
+    },
+    {
+      "id": "msg_011Chi4cK8TR2Pbq21HgNRCH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 123863,
+      "cache_creation_input_tokens": 1197,
+      "output_tokens": 356
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 117134,
+    "stop_reason": "end_turn",
+    "session_id": "f58d7170-fb22-4d8e-974f-e94af3a6052a",
+    "total_cost_usd": 0.6155434,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 25064,
+      "cache_read_input_tokens": 672673,
+      "output_tokens": 5254,
+      "output_tokens_details": {
+        "thinking_tokens": 899
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 25064
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 356,
+          "cache_read_input_tokens": 123863,
+          "cache_creation_input_tokens": 1197,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1197,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 42,
+        "outputTokens": 15752,
+        "thinkingTokens": 1364,
+        "cacheReadInputTokens": 1598819,
+        "cacheCreationInputTokens": 119223,
+        "cacheCreationEphemeral5mInputTokens": 119223,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.6155434,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The `secretSearch` and `remeasure`/`checkout` claims check out, so there's nothing to fix. I'm finishing up now.\n\nI added \"A single container run\" to `doc/reply.md`, between the permutations section and \"Where the code lives\". It has three parts:\n\n- **What the container executes:** the image's contents, the `docker run` command, the timed wrapper script, and how the timeout and a failed start work.\n- **What gets collected:** `run.json`, `result.json` and `stderr.log`, plus the reply and token costs derived from the result.\n- **How the postrun image is made:** the commit, the `ENTRYPOINT`/`CMD` reset, the environment scrub, the secret search, and the record. A table of failure cases follows.\n\nI checked the section against `docker.ts`, `runScript.ts`, `secretSearch.ts`, the Claude Code harness, `checkout.ts` and `remeasure.ts`. I didn't run a real container, so the `docker commit` behaviour (only filesystem changes are saved) is standard Docker, not something I saw in this repo.",
+    "ttft_ms": 1648,
+    "type": "result",
+    "duration_ms": 38703,
+    "uuid": "5f76a56a-c4f0-4083-9677-0007ff713d14",
+    "ttft_stream_ms": 1004,
+    "time_to_request_ms": 194,
+    "first_content_frame_ms": 1006,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

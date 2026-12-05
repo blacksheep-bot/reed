@@ -1,0 +1,3 @@
+I added a "Measurements" section to `doc/reply.md`. It covers how a measurement is declared, where it runs, and how stored values become the numbers `show` prints. I also added a diagram. I changed the next-sections suggestion to a one-by-one look at the eleven instruments.
+
+It comes from reading the code only. I haven't run a measurement, and I haven't read each instrument's code in detail beyond `shell`, `fileCreated` and `bunTestFile`. I haven't committed anything.

@@ -1,0 +1,159 @@
+{
+  "turn": 13,
+  "prompt": "Take the environment variables table back out of the configuration section, it's too much detail for this guide. One sentence saying where they're read is enough.",
+  "session_id": "39a90b95-d7ae-41de-8f71-d8708cd61562",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.041034600000000004,
+  "total_cost_usd": 0.041034600000000004,
+  "num_turns": 3,
+  "duration_ms": 7112,
+  "wall_ms": 8187,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 71951,
+    "cache_creation_input_tokens": 11379,
+    "output_tokens": 538
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 120,
+      "cache_read_input_tokens": 27842,
+      "cache_creation_input_tokens": 384,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 384,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3JpqWhzU2H3YW91PbC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16847,
+      "cache_creation_input_tokens": 10415,
+      "output_tokens": 133
+    },
+    {
+      "id": "msg_011Chi3Jyvi5aUPpMVUgnYdK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27262,
+      "cache_creation_input_tokens": 580,
+      "output_tokens": 285
+    },
+    {
+      "id": "msg_011Chi3KCF8Jvttes69LYU3Y",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27842,
+      "cache_creation_input_tokens": 384,
+      "output_tokens": 120
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 6754,
+    "stop_reason": "end_turn",
+    "session_id": "39a90b95-d7ae-41de-8f71-d8708cd61562",
+    "total_cost_usd": 0.041034600000000004,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 11379,
+      "cache_read_input_tokens": 71951,
+      "output_tokens": 538,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 11379
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 120,
+          "cache_read_input_tokens": 27842,
+          "cache_creation_input_tokens": 384,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 384,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 538,
+        "cacheReadInputTokens": 71951,
+        "cacheCreationInputTokens": 11379,
+        "webSearchRequests": 0,
+        "costUSD": 0.041034600000000004,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 11379,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I replaced the environment variables table in the configuration section with a short paragraph. It says settings are read from the shell at start-up and credentials are checked in preflight, and it names the source files. I also removed the notes under the table, including the postrun secret-search note, which the container-run section already covers. I didn't re-read the source files, so the paragraph relies on the file references already in my notes.",
+    "ttft_ms": 2166,
+    "type": "result",
+    "duration_ms": 7112,
+    "uuid": "7cd07748-7094-48f3-81c1-e722cd413104",
+    "ttft_stream_ms": 1410,
+    "time_to_request_ms": 181,
+    "first_content_frame_ms": 1411,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

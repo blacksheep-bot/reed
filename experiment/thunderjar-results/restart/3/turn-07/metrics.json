@@ -1,0 +1,191 @@
+{
+  "turn": 7,
+  "prompt": "Add a section on what happens when you press Ctrl+C in the middle of a run.",
+  "session_id": "2e62a7a8-176f-416e-9d1f-596a1825ddc4",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1698454,
+  "total_cost_usd": 0.1698454,
+  "num_turns": 14,
+  "duration_ms": 27554,
+  "wall_ms": 28689,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 202599,
+    "cache_creation_input_tokens": 44819,
+    "output_tokens": 3751
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 105,
+      "cache_read_input_tokens": 44068,
+      "cache_creation_input_tokens": 751,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 751,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi45q3vBi7S7bBdYqjD6",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 23435,
+      "output_tokens": 223
+    },
+    {
+      "id": "msg_011Chi45zd8bLDNLur22dEAA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23435,
+      "cache_creation_input_tokens": 657,
+      "output_tokens": 298
+    },
+    {
+      "id": "msg_011Chi469hqPryLRLMDZczMA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 24092,
+      "cache_creation_input_tokens": 6191,
+      "output_tokens": 432
+    },
+    {
+      "id": "msg_011Chi46LgP4i1FxkM8uX7KN",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30283,
+      "cache_creation_input_tokens": 8281,
+      "output_tokens": 538
+    },
+    {
+      "id": "msg_011Chi46bYqc4ay2RXvdKbji",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 38564,
+      "cache_creation_input_tokens": 3593,
+      "output_tokens": 1611
+    },
+    {
+      "id": "msg_011Chi47U5AB9GyySaKP9EbK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 42157,
+      "cache_creation_input_tokens": 1911,
+      "output_tokens": 544
+    },
+    {
+      "id": "msg_011Chi47jikGR2wZ2oc3M86a",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 44068,
+      "cache_creation_input_tokens": 751,
+      "output_tokens": 105
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 27044,
+    "stop_reason": "end_turn",
+    "session_id": "2e62a7a8-176f-416e-9d1f-596a1825ddc4",
+    "total_cost_usd": 0.1698454,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 44819,
+      "cache_read_input_tokens": 202599,
+      "output_tokens": 3751,
+      "output_tokens_details": {
+        "thinking_tokens": 244
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 44819
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 105,
+          "cache_read_input_tokens": 44068,
+          "cache_creation_input_tokens": 751,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 751,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 3751,
+        "cacheReadInputTokens": 202599,
+        "cacheCreationInputTokens": 44819,
+        "webSearchRequests": 0,
+        "costUSD": 0.1698454,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 244,
+        "cacheCreationEphemeral5mInputTokens": 44819,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 14,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a section, \"Ctrl+C: stopping a run midway\", as `07-ctrl-c.md`, and updated the \"not yet covered\" line in the overview. I didn't check what a second Ctrl+C does, or whether the process waits for cleanup before it exits. The section says so, and both gaps are in the notes.",
+    "ttft_ms": 1322,
+    "type": "result",
+    "duration_ms": 27554,
+    "uuid": "5f372a7a-e6ad-404c-984d-6c3c5aa061be",
+    "ttft_stream_ms": 959,
+    "time_to_request_ms": 169,
+    "first_content_frame_ms": 960,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

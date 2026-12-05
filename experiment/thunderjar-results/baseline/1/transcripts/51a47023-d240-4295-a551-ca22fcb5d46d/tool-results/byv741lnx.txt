@@ -1,0 +1,626 @@
+ *
+ *
+
+// The planner: every permutation and run of a test case. Pure.
+import { givenOverrides } from "../../config/overrides.ts";
+import { abbreviateHash, AXES } from "../../config/permutations.ts";
+import { containerName, postrunImage, storedPostrunImage, storedPrerunImage } from "../../execution/images.ts";
+import type { Manifest, PlannedPermutation, PlannedRun, TestCaseConfig } from "../types.ts";
+
+/** `<execution id>-<abbreviated permutation hash>-i<iteration>`: the iteration counts from 1. */
+export const runIdOf = (executionId: string, permutationHash: string, iteration: number) => `${executionId}-${abbreviateHash(permutationHash)}-i${iteration}`;
+
+export function plan(config: TestCaseConfig, settings: { concurrency: number; executionId: string }): Manifest {
+  const { executionId, concurrency } = settings;
+  const repository = config.imageStore?.repository;
+  const permutations: PlannedPermutation[] = config.permutations.map((resolved) => {
+    const { permutation: hashed } = resolved;
+    return {
+      number: resolved.number,
+      hash: hashed.hash,
+      imageHash: hashed.imageHash,
+      parameters: AXES.map((layer) => ({ layer, value: hashed[layer], hash: hashed.parameterHashes[layer] })),
+      modelId: resolved.modelId,
+      harnessVersion: resolved.version,
+      prerunImage: resolved.prerunImage,
+      ...(repository !== undefined && { storedPrerunImage: storedPrerunImage(repository, hashed.imageHash) }),
+      env: resolved.env,
+      testCaseEnv: resolved.testCaseEnv,
+      secretEnv: resolved.secretEnv,
+      runOptions: resolved.runOptions,
+      timeoutSeconds: resolved.timeoutSeconds,
+    };
+  });
+  const runs: PlannedRun[] = permutations.flatMap((permutation) =>
+    Array.from({ length: config.iterations }, (_, i) => ({
+      runId: runIdOf(executionId, permutation.hash, i + 1),
+      permutationHash: permutation.hash,
+      permutation: permutation.number,
+      iteration: i + 1,
+      container: containerName(executionId, permutation.number, i + 1, config.imagePrefix),
+      postrunImage: postrunImage(executionId, permutation.number, i + 1, config.imagePrefix),
+      ...(repository !== undefined && { storedPostrunImage: storedPostrunImage(repository, executionId, permutation.hash, i + 1) }),
+    })),
+  );
+  return {
+    executionId,
+    testCaseName: config.name,
+    task: config.task,
+    concurrency,
+    buildConcurrency: config.build.concurrency,
+    imagePrefix: config.imagePrefix,
+    imageStore: repository ?? null,
+    overrides: givenOverrides(config.overrides),
+    permutations,
+    runs,
+  };
+}
+
+/** The image a permutation's containers start from: where it's stored, with an image store. */
+export const runsFrom = (permutation: PlannedPermutation): string => permutation.storedPrerunImage ?? permutation.prerunImage;
+ *
+ *
+
+// Makes sure the runtime has every pre-run image the manifest needs: pulled, or built, and stored.
+import { prerunRepository } from "../../execution/images.ts";
+import { inParallel } from "../../execution/inParallel.ts";
+import { buildPrerunImage } from "../../execution/prerunBuilds.ts";
+import { moduleLogger } from "../../log/logger.ts";
+import { type ImageBuildStatus, setImageStatus, updateRun } from "../../services/ApplicationState/ApplicationState.ts";
+import { runsFrom } from "../plan/plan.ts";
+import { timed } from "../timed/timed.ts";
+import type { Dependencies, Manifest, PlannedPermutation, TestCaseConfig } from "../types.ts";
+
+const log = moduleLogger("runNext");
+
+ *
+ *
+export async function ensureImages(
+  manifest: Manifest,
+  config: TestCaseConfig,
+  deps: Pick<Dependencies, "hostDocker" | "runtimeDocker" | "state" | "clock" | "tracer" | "interrupts">,
+): Promise<void> {
+  const { hostDocker, runtimeDocker, state } = deps;
+  const { forceQuit } = deps.interrupts;
+  // One per image: permutations that build the same image share it.
+  const images = [...new Map(manifest.permutations.map((permutation) => [permutation.imageHash, permutation])).values()];
+  if (images.length === 0) return;
+  const set = (permutation: PlannedPermutation, status: ImageBuildStatus) => state.update(updateRun((run) => setImageStatus(run, runsFrom(permutation), status)));
+  for (const image of images) set(image, "checking");
+
+  // What the runtime already has, asked once for each repository.
+  const [built, pulled] = await deps.tracer.span("inspect images", { attributes: { "thunderjar.images": images.length } }, () =>
+    Promise.all([
+      runtimeDocker.imagesIn(prerunRepository(manifest.imagePrefix)),
+      manifest.imageStore === null ? new Set<string>() : runtimeDocker.imagesIn(manifest.imageStore),
+    ]),
+  );
+  const dockerfileOf = new Map(config.permutations.map(({ permutation }) => [permutation.imageHash, permutation]));
+
+  const ensure = async (image: PlannedPermutation) => {
+    if (forceQuit.aborted) return set(image, "skipped");
+    const { prerunImage, storedPrerunImage: reference } = image;
+    const build = async () => {
+      if (built.has(prerunImage)) return;
+      set(image, "building");
+      const permutation = dockerfileOf.get(image.imageHash);
+      if (permutation === undefined) throw new Error(`No Dockerfile for ${prerunImage}: the manifest isn't this config's.`);
+      await timed(deps, "build", () => buildPrerunImage(config.root, { permutation, image: prerunImage }, {}, config.build, runtimeDocker), prerunImage);
+    };
+    try {
+      if (reference === undefined) {
+        await build();
+      } else if (pulled.has(reference)) {
+        log.info({ reference }, "prerun image already in the runtime");
+      } else if (await hostDocker.inRegistry(reference)) {
+        set(image, "pulling");
+        await timed(deps, "pullPrerun", () => runtimeDocker.pull(reference), prerunImage);
+      } else {
+        await build();
+        set(image, "pushing");
+        // Pushing it tags it as `reference` in the runtime, which is what its containers start from.
+        await timed(deps, "pushPrerun", () => runtimeDocker.push(prerunImage, reference), prerunImage);
+      }
+      set(image, "ready");
+    } catch (error) {
+      set(image, "failed");
+      throw error;
+    }
+  };
+  await inParallel(
+    images.map((image) => () => deps.tracer.span("prerun image", { key: image.prerunImage, attributes: { "thunderjar.prerun_image": image.prerunImage } }, () => ensure(image))),
+    manifest.buildConcurrency,
+  );
+}
+ *
+ *
+
+// Level 3: run every planned run, up to the concurrency, then wait for the uploads.
+import { hasOverrides } from "../../config/overrides.ts";
+import { matrixShape } from "../../config/permutations.ts";
+import { executionContainerPrefix } from "../../execution/images.ts";
+import { saveSummary } from "../../execution/saveSummary.ts";
+import { moduleLogger } from "../../log/logger.ts";
+import { patchRun, updateRun } from "../../services/ApplicationState/ApplicationState.ts";
+import type { ExecutionRecord, ExecutionStatus, RunDataStore } from "../../services/RunDataStore/RunDataStore.ts";
+import { abandonRun, runPermutation } from "../runPermutation/runPermutation.ts";
+import { createScheduler } from "../scheduler/scheduler.ts";
+import type { Dependencies, Manifest, RunRecord, TestCaseConfig } from "../types.ts";
+import { createUploadQueue } from "../uploadQueue/uploadQueue.ts";
+
+const log = moduleLogger("runNext");
+
+ *
+ *
+export async function runManifest(manifest: Manifest, config: TestCaseConfig, deps: Dependencies): Promise<RunRecord[]> {
+  const { clock, state, runStore, runtimeDocker } = deps;
+  const { forceQuit } = deps.interrupts;
+  const uploads = createUploadQueue(runtimeDocker, deps, deps.settings.uploadConcurrency, { forceQuit });
+  const scheduler = createScheduler({
+    clock,
+    stop: forceQuit, // no new runs after Ctrl+C
+    isBackedUp: () => uploads.backlog() > deps.settings.uploadBacklogCap,
+    settings: { cacheWarmupMs: deps.settings.cacheWarmupMs, backpressurePollMs: 1_000 },
+  });
+
+  /** Logs how much disk the runtime's Docker uses: only for a runtime that isn't this machine, whose disk nobody watches. */
+  const logDiskUsage = async (when: "before" | "after") => {
+    if (deps.hostDocker === runtimeDocker) return;
+    await runtimeDocker
+      .diskUsage()
+      .then((usage) => log.info({ executionId: manifest.executionId, when, usage }, "runtime disk usage"))
+      .catch((error: unknown) => log.debug({ err: error }, "couldn't read the runtime's disk usage"));
+  };
+  await logDiskUsage("before");
+
+  const startedAt = new Date(clock.now()).toISOString();
+  const executionRecord = (status: ExecutionStatus, finishedAt?: string): ExecutionRecord => ({
+    executionId: manifest.executionId,
+    testCase: manifest.testCaseName,
+    task: manifest.task,
+    startedAt,
+    ...(finishedAt !== undefined && { finishedAt }),
+    status,
+    matrix: { shape: matrixShape(config), permutations: manifest.permutations.length, iterations: config.iterations },
+    ...(hasOverrides(manifest.overrides) && { overrides: manifest.overrides }),
+  });
+  const record = async (execution: ExecutionRecord) => {
+    await deps.tracer.span("record execution", { attributes: { "thunderjar.status": execution.status } }, () => runStore.recordExecution(execution));
+    state.update(updateRun((run) => ({ ...run, execution })));
+  };
+
+  // The summary is saved after each container run is recorded, so a page reading it, e.g. from
+  // Supabase, shows the execution as it goes, and once more when it ends. One save at a time, in
+  // order, so a slow early save never overwrites a later one with fewer runs.
+  let saving = Promise.resolve();
+  const save = (execution: ExecutionRecord) =>
+    (saving = saving.then(() => deps.tracer.span("save summary", {}, () => saveSummary(runStore, execution, config.measurements))));
+  const runDeps = {
+    ...deps,
+    runStore: {
+      recordExecution: (record) => runStore.recordExecution(record),
+      recordContainerRun: async (record) => {
+        await runStore.recordContainerRun(record);
+        void save(executionRecord("running"));
+      },
+      recordSummary: (executionId, saved) => runStore.recordSummary(executionId, saved),
+      listExecutions: () => runStore.listExecutions(),
+      containerRunsOf: (executionId) => runStore.containerRunsOf(executionId),
+      markPostrunsPurged: (executionId, purge, runs) => runStore.markPostrunsPurged(executionId, purge, runs),
+      check: () => runStore.check(),
+    } satisfies RunDataStore,
+  };
+
+  state.update(updateRun((run) => manifest.runs.reduce((queued, { runId }) => patchRun(queued, runId, { status: "queued" }), run)));
+  log.info({ executionId: manifest.executionId, testCase: manifest.testCaseName, runs: manifest.runs.length, concurrency: manifest.concurrency }, "execution starting");
+  await record(executionRecord("running"));
+
+  let records: RunRecord[] = [];
+  let failure: unknown;
+  try {
+    const context = { manifest, config };
+    records = await scheduler.run(
+      manifest,
+      (run) => runPermutation(run, context, runDeps, uploads),
+      (run) => abandonRun(run, context, runDeps, "beforeStart"),
+    );
+    await uploads.drain(); // resolves early on Ctrl+C
+  } catch (error) {
+    failure = error;
+    throw error;
+  } finally {
+    // A container given up on before it started may have been made since, too late to be removed with its run.
+    if (records.some(({ containerRun }) => containerRun?.execution.failedToStart !== undefined)) {
+      await runtimeDocker
+        .removeContainersNamed(executionContainerPrefix(manifest.executionId, manifest.imagePrefix))
+        .then((removed) => removed.length > 0 && log.warn({ removed }, "removed containers that started too late"))
+        .catch((error: unknown) => log.warn({ err: error }, "couldn't look for containers that started too late"));
+    }
+    await logDiskUsage("after");
+    const clean =
+      failure === undefined &&
+      !forceQuit.aborted &&
+      records.length === manifest.runs.length &&
+      records.every(({ outcome, error }) => outcome === "completed" && error === undefined) &&
+      uploads.failures().length === 0;
+    const status: ExecutionStatus = clean ? "complete" : "failed";
+    const finished = executionRecord(status, new Date(clock.now()).toISOString());
+    await record(finished);
+    await save(finished);
+    log.info({ executionId: manifest.executionId, status }, "execution finished");
+  }
+  return records;
+}
+ *
+ *
+
+// Runs each planned run itself, one worker per concurrency slot.
+import type { Clock } from "../../services/Clock/Clock.ts";
+import type { Manifest, PlannedRun, RunRecord } from "../types.ts";
+
+export type SchedulerSettings = {
+  /** How long the first iteration of a permutation gets to write the prompt cache before the rest start. */
+  cacheWarmupMs: number;
+  /** How often a waiting worker checks whether the upload backlog has cleared. */
+  backpressurePollMs: number;
+};
+
+export interface Scheduler {
+  /**
+   * Each run's record, in the manifest's order. A run that never started, as `stop` aborted
+   * first, is `abandon`'s record of it: by default, an `abandoned` record with no container run.
+   */
+  run(manifest: Manifest, task: (run: PlannedRun) => Promise<RunRecord>, abandon?: (run: PlannedRun) => Promise<RunRecord>): Promise<RunRecord[]>;
+}
+
+export function createScheduler(deps: { clock: Clock; isBackedUp: () => boolean; settings: SchedulerSettings; stop?: AbortSignal }): Scheduler {
+  const { clock, isBackedUp, settings, stop = new AbortController().signal } = deps;
+  const shouldStop = () => stop.aborted;
+  /** Resolves after `ms`, or once `stop` aborts if that's sooner. */
+  const sleep = (ms: number): Promise<void> => {
+    if (stop.aborted) return Promise.resolve();
+    const woken = Promise.withResolvers<void>();
+    const wake = () => {
+      clock.clearTimeout(timer);
+      stop.removeEventListener("abort", wake);
+      woken.resolve();
+    };
+    const timer = clock.setTimeout(wake, ms);
+    stop.addEventListener("abort", wake);
+    return woken.promise;
+  };
+  const abandoned = async (run: PlannedRun): Promise<RunRecord> => ({ runId: run.runId, outcome: "abandoned", startedAt: clock.now(), finishedAt: clock.now() });
+  return {
+    async run(manifest, task, abandon = abandoned) {
+      const records: (RunRecord | undefined)[] = manifest.runs.map(() => undefined);
+      // Resolves once each permutation's first run has had its warm-up.
+      const warmedUp = new Map<string, Promise<void>>();
+      let next = 0;
+      /** Resolves after the warm-up, or once `ended` does if that's sooner: then its timer is cleared, so nothing waits on it. */
+      const warmUp = (ended: Promise<unknown>): Promise<void> => {
+        if (settings.cacheWarmupMs <= 0) return Promise.resolve();
+        const warm = Promise.withResolvers<void>();
+        const timer = clock.setTimeout(() => warm.resolve(), settings.cacheWarmupMs);
+        void ended.then(() => {
+          clock.clearTimeout(timer);
+          warm.resolve();
+        });
+        return warm.promise;
+      };
+      const worker = async () => {
+        while (next < manifest.runs.length && !shouldStop()) {
+          const index = next++;
+          const run = manifest.runs[index] as PlannedRun;
+          const lead = warmedUp.get(run.permutationHash);
+          // In an object: a promise resolved with a promise would wait for it.
+          const started = Promise.withResolvers<{ ended: Promise<unknown> }>();
+          if (lead === undefined) {
+            // The lead: the rest wait for it to start, then for its warm-up or its end.
+            warmedUp.set(
+              run.permutationHash,
+              started.promise.then(({ ended }) => warmUp(ended)),
+            );
+          } else {
+            await lead;
+          }
+          while (isBackedUp() && !shouldStop()) await sleep(settings.backpressurePollMs);
+          if (shouldStop()) {
+            // It's abandoned with the rest, once every worker has stopped.
+            started.resolve({ ended: Promise.resolve() });
+            break;
+          }
+          const startedAt = clock.now();
+          const running = task(run).catch(
+            (error: unknown): RunRecord => ({
+              runId: run.runId,
+              outcome: "crashed",
+              startedAt,
+              finishedAt: clock.now(),
+              error: error instanceof Error ? error.message : String(error),
+            }),
+          );
+          started.resolve({ ended: running });
+          records[index] = await running;
+        }
+      };
+      await Promise.all(Array.from({ length: Math.max(1, Math.min(manifest.concurrency, manifest.runs.length)) }, worker));
+      // Those never started, in order.
+      for (const [index, record] of records.entries()) if (record === undefined) records[index] = await abandon(manifest.runs[index] as PlannedRun);
+      return records as RunRecord[];
+    },
+  };
+}
+ *
+ *
+
+// One run: start → secrets → agent → wait → commit, then measure and upload in parallel.
+import type { Reply } from "../../api/declarations.ts";
+import { AXES, parsePair } from "../../config/permutations.ts";
+import { agentOutput, head, storedStderr } from "../../execution/agentOutput.ts";
+import { parseExecution } from "../../execution/containerRun.ts";
+import { measureContainerRun } from "../../execution/measure.ts";
+import { openMeasurementContext, recordedContext } from "../../execution/measurementContext.ts";
+import { collectReply } from "../../execution/reply.ts";
+import { RESULT_PATH, RUN_PATH, START_MARKER, STDERR_PATH, timedRun } from "../../execution/runScript.ts";
+import { searchableSecrets, searchForSecrets, type SecretSearch } from "../../execution/secretSearch.ts";
+import { collectTokenCosts } from "../../execution/tokenCosts.ts";
+import { moduleLogger } from "../../log/logger.ts";
+import { patchRun, type RunProgress, updateRun } from "../../services/ApplicationState/ApplicationState.ts";
+import type { ContainerRunRecord, Execution } from "../../services/RunDataStore/RunDataStore.ts";
+import { runsFrom } from "../plan/plan.ts";
+import { timed } from "../timed/timed.ts";
+import type { Dependencies, Manifest, PlannedPermutation, PlannedRun, ResolvedPermutation, RunOutcome, RunRecord, TestCaseConfig } from "../types.ts";
+import type { UploadQueue } from "../uploadQueue/uploadQueue.ts";
+
+const log = moduleLogger("runNext");
+
+/** What a run is part of: the manifest it's planned in, and the config with what the manifest leaves out, e.g. its harness's functions. */
+export type RunContext = { manifest: Manifest; config: TestCaseConfig };
+
+const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+/** How the agent ended: a timeout, or a non-zero exit, isn't `completed`. */
+const outcomeOf = (execution: Execution): RunOutcome => (execution.timedOut ? "timedOut" : execution.exitCode !== 0 ? "crashed" : "completed");
+
+/** The run's record for the run data store, before it's measured. */
+function containerRunRecord(
+  run: PlannedRun,
+  { manifest }: RunContext,
+  planned: PlannedPermutation,
+  resolved: ResolvedPermutation,
+  execution: Execution,
+  left: { harnessResult: string | null; stderr: string | null },
+  secrets?: SecretSearch,
+): ContainerRunRecord {
+  const { permutation: hashed } = resolved;
+  return {
+    executionId: manifest.executionId,
+    testCase: manifest.testCaseName,
+    task: manifest.task,
+    permutation: planned.number,
+    permutationHash: planned.hash,
+    iteration: run.iteration,
+    // Where it's pushed, with an image store: its local name may exist only on a runtime that's gone.
+    postrunImage: run.storedPostrunImage ?? run.postrunImage,
+    ranAt: new Date(execution.startedAt).toISOString(),
+    parameters: Object.fromEntries(
+      AXES.map((axis) => [
+        axis,
+        { name: hashed[axis], parameterHash: hashed.parameterHashes[axis], ...(hashed.resolved[axis] !== undefined && { resolved: hashed.resolved[axis] }) },
+      ]),
+    ) as ContainerRunRecord["parameters"],
+    harnessModel: { harness: parsePair(hashed.harnessModel).harness, version: resolved.version, modelId: resolved.modelId },
+    // Only when the test case gives them. A secret's name, never its value.
+    ...(Object.keys(planned.testCaseEnv).length > 0 && { env: planned.testCaseEnv }),
+    ...(planned.secretEnv.length > 0 && { secretEnv: planned.secretEnv }),
+    ...(planned.env.length > 0 && { harnessEnv: planned.env }),
+    execution,
+    harnessResult: left.harnessResult,
+    harnessStderr: storedStderr(left.stderr),
+    reply: collectReply(resolved.harness.collectReply, left.harnessResult),
+    tokenCosts: collectTokenCosts(resolved.collectTokenCosts, [left.harnessResult], { version: resolved.version, modelId: resolved.modelId }),
+    result: {},
+    ...(secrets !== undefined && "found" in secrets && secrets.found.length > 0 && { secretsFound: secrets.found }),
+    ...(secrets !== undefined && "failed" in secrets && { secretSearchFailed: secrets.failed }),
+  };
+}
+
+/** Why a run's measures weren't saved, when the force quit stopped its measuring. */
+export const MEASURING_CANCELLED = "Measuring it was cancelled: Thunderjar was force quit";
+
+/** The permutation `run` is of, as planned and as resolved. Throws if the manifest or config has none. */
+function permutationOf(run: PlannedRun, { manifest, config }: RunContext): { planned: PlannedPermutation; resolved: ResolvedPermutation } {
+  const planned = manifest.permutations.find((permutation) => permutation.number === run.permutation);
+  const resolved = config.permutations.find((permutation) => permutation.number === run.permutation);
+  if (planned === undefined || resolved === undefined) throw new Error(`Run ${run.runId} has no permutation ${run.permutation}.`);
+  return { planned, resolved };
+}
+
+export async function abandonRun(
+  run: PlannedRun,
+  context: RunContext,
+  deps: Pick<Dependencies, "runStore" | "clock" | "state">,
+  when: NonNullable<Execution["abandoned"]>,
+  startedAt = deps.clock.now(),
+): Promise<RunRecord> {
+  const finishedAt = deps.clock.now();
+  const at = { executionId: context.manifest.executionId, runId: run.runId, when };
+  let record: ContainerRunRecord | undefined;
+  let error: string | undefined;
+  try {
+    const { planned, resolved } = permutationOf(run, context);
+    const execution: Execution = { startedAt, finishedAt, exitCode: null, timedOut: false, timeoutSeconds: planned.timeoutSeconds, abandoned: when };
+    record = containerRunRecord(run, context, planned, resolved, execution, { harnessResult: null, stderr: null });
+    await deps.runStore.recordContainerRun(record);
+    log.warn(at, "container run abandoned");
+  } catch (caught) {
+    log.error({ ...at, err: caught }, "couldn't record an abandoned container run");
+    error = message(caught);
+  }
+  deps.state.update(updateRun((s) => patchRun(s, run.runId, { status: "abandoned", finishedAt, ...(record !== undefined && { record }), ...(error !== undefined && { error }) })));
+  return { runId: run.runId, outcome: "abandoned", startedAt, finishedAt, ...(record !== undefined && { containerRun: record }), ...(error !== undefined && { error }) };
+}
+
+ *
+ *
+ *
+export async function runPermutation(
+  run: PlannedRun,
+  context: RunContext,
+  deps: Pick<Dependencies, "runtimeDocker" | "runStore" | "env" | "clock" | "state" | "tracer" | "interrupts">,
+  uploads: UploadQueue,
+): Promise<RunRecord> {
+  const attributes = { "thunderjar.run_id": run.runId, "thunderjar.permutation": run.permutation, "thunderjar.iteration": run.iteration };
+  return deps.tracer.span("container run", { key: run.runId, attributes }, async () => {
+    const record = await runContainer(run, context, deps, uploads);
+    deps.tracer.annotate(run.runId, { "thunderjar.outcome": record.outcome, "thunderjar.error": record.error });
+    return record;
+  });
+}
+
+async function runContainer(
+  run: PlannedRun,
+  context: RunContext,
+  deps: Pick<Dependencies, "runtimeDocker" | "runStore" | "env" | "clock" | "state" | "tracer" | "interrupts">,
+  uploads: UploadQueue,
+): Promise<RunRecord> {
+  const { runtimeDocker: docker, clock, state, env, tracer } = deps;
+  const runStore = { recordContainerRun: (record: ContainerRunRecord) => tracer.span("record container run", { parent: run.runId }, () => deps.runStore.recordContainerRun(record)) };
+  const { forceQuit } = deps.interrupts;
+  const { manifest, config } = context;
+  const set = (progress: Partial<RunProgress>) => state.update(updateRun((s) => patchRun(s, run.runId, progress)));
+  const at = { executionId: manifest.executionId, runId: run.runId, permutation: run.permutation, iteration: run.iteration };
+  const spawnedAt = clock.now();
+  let record: ContainerRunRecord | undefined;
+  let outcome: RunOutcome = "crashed";
+  const result = (error?: string): RunRecord => ({
+    runId: run.runId,
+    outcome,
+    startedAt: record?.execution.startedAt ?? spawnedAt,
+    finishedAt: record?.execution.finishedAt ?? clock.now(),
+    ...(record !== undefined && !record.execution.failedToStart && { postrunImage: record.postrunImage }),
+    ...(record !== undefined && { containerRun: record }),
+    ...(error !== undefined && { error }),
+  });
+  // Until its agent has stopped, `forceQuit` removes its container, which ends `docker.run`. While it's measuring, its measurement containers.
+  let pastAgent = false;
+  let measuring = false;
+  const onForceQuit = () => {
+    if (!pastAgent) void docker.removeContainer(run.container).catch(() => {});
+    if (measuring) void docker.removeContainersNamed(`${run.container}-measure-`).catch(() => {});
+  };
+  if (forceQuit.aborted) return abandonRun(run, context, deps, "beforeStart");
+  forceQuit.addEventListener("abort", onForceQuit);
+  try {
+    const { planned, resolved } = permutationOf(run, context);
+    const prerunImage = runsFrom(planned);
+    set({ status: "running", startedAt: spawnedAt });
+    log.info({ ...at, permutationHash: planned.hash, prerunImage }, "container run starting");
+    const stop = await timed(deps, "agent", () =>
+      docker.run(prerunImage, run.container, timedRun(), {
+        env: planned.env,
+        runOptions: planned.runOptions,
+        setEnv: planned.testCaseEnv,
+        secretEnv: planned.secretEnv,
+        timeoutSeconds: planned.timeoutSeconds,
+        startMarker: START_MARKER,
+      }),
+      run.runId,
+    );
+    if (forceQuit.aborted) return await abandonRun(run, context, deps, "running", spawnedAt);
+    pastAgent = true;
+    if (stop.outcome === "notStarted") {
+      const execution: Execution = {
+        startedAt: stop.spawnedAt,
+        finishedAt: stop.gaveUpAt,
+        exitCode: null,
+        timedOut: false,
+        timeoutSeconds: planned.timeoutSeconds,
+        failedToStart: stop.reason,
+      };
+      record = containerRunRecord(run, context, planned, resolved, execution, { harnessResult: null, stderr: null });
+      await runStore.recordContainerRun(record);
+      log.warn({ ...at, reason: stop.reason }, "container didn't start");
+      set({ status: "crashed", finishedAt: stop.gaveUpAt, record, error: `Its container didn't start: ${stop.reason}` });
+      return result();
+    }
+    const killedAt = stop.outcome === "timedOut" ? stop.killedAt : undefined;
+    const [execution, harnessResult, stderr] = await timed(deps, "collect", async () =>
+      [
+        parseExecution(await docker.readFile(run.container, RUN_PATH), planned.timeoutSeconds, killedAt),
+        (await docker.readFile(run.container, RESULT_PATH)) ?? null,
+        (await docker.readFile(run.container, STDERR_PATH)) ?? null,
+      ] as const,
+      run.runId,
+    );
+    set({ status: "committing", startedAt: execution.startedAt, finishedAt: execution.finishedAt });
+    await timed(deps, "commit", () => docker.commit(run.container, run.postrunImage, prerunImage, planned.testCaseEnv), run.runId);
+    // Before the postrun image is pushed: in the files it would push, for the values of the variables the agent was given by name.
+    const secretNames = searchableSecrets([...planned.env, ...planned.secretEnv], env.variables);
+    const secrets =
+      secretNames.length === 0
+        ? undefined
+        : await timed(deps, "secretSearch", () => searchForSecrets(run.postrunImage, `${run.container}-secrets`, secretNames, docker, env.variables), run.runId);
+    record = containerRunRecord(run, context, planned, resolved, execution, { harnessResult, stderr }, secrets);
+    await runStore.recordContainerRun(record);
+    outcome = outcomeOf(execution);
+    log.info({ ...at, outcome, exitCode: execution.exitCode, timedOut: execution.timedOut, tokenCosts: record.tokenCosts }, "container run finished");
+    // What the agent said, so the log says why it failed: its stderr is otherwise lost.
+    if (outcome !== "completed") log.warn({ ...at, outcome, output: agentOutput([harnessResult], [stderr]) }, "agent didn't end cleanly");
+    // Names and paths only, never a value.
+    if (record.secretsFound !== undefined) log.warn({ ...at, secretsFound: record.secretsFound }, "secrets found in the postrun image's files");
+    if (record.secretSearchFailed !== undefined) log.warn({ ...at, reason: record.secretSearchFailed }, "couldn't search the postrun image for secrets");
+    const { tokenCosts } = record;
+    if (tokenCosts?.outcome === "unavailable" && tokenCosts.reason === "unparseable") {
+      log.warn({ ...at, result: harnessResult && head(harnessResult, 500) }, "token costs unparseable from the result file");
+    }
+    set({ status: outcome === "completed" ? "committed" : outcome, record });
+    // From the commit, the upload and the measurements go at once: both only read the postrun image.
+    if (run.storedPostrunImage !== undefined) uploads.enqueue({ runId: run.runId, image: run.postrunImage, reference: run.storedPostrunImage });
+    if (outcome !== "completed" || config.measurements.length === 0) return result();
+
+    if (forceQuit.aborted) {
+      set({ error: MEASURING_CANCELLED });
+      return result(MEASURING_CANCELLED);
+    }
+    set({ measuring: "measuring" });
+    measuring = true;
+    try {
+      let opened = 0;
+      const reply = record.reply as Reply;
+      const recorded = { harnessResult: harnessResult ?? "", reply, replies: [reply], collectSkillsInvoked: resolved.harness.collectSkillsInvoked, collectToolCalls: resolved.harness.collectToolCalls };
+      // The variables the agent was given by name: its postrun image has them blank.
+      const secretEnv = [...new Set([...planned.env, ...planned.secretEnv])];
+      // In a throwaway container from the postrun image, so the image is exactly what the agent left.
+      const open = async (usesContainer: boolean) =>
+        usesContainer ? openMeasurementContext(run.postrunImage, `${run.container}-measure-${++opened}`, recorded, docker, secretEnv) : recordedContext(recorded);
+      const measures = await timed(deps, "measure", () => measureContainerRun(config.measurements, open, () => new Date(clock.now())), run.runId);
+      measuring = false;
+      // Its measurement containers were killed under it: what it measured since isn't to be trusted.
+      if (forceQuit.aborted) {
+        log.warn(at, "measuring cancelled by the force quit");
+        set({ measuring: undefined, error: MEASURING_CANCELLED });
+        return result(MEASURING_CANCELLED);
+      }
+      record = { ...record, result: measures };
+      await runStore.recordContainerRun(record);
+      log.info({ ...at, containers: opened, result: measures }, "measured");
+      set({ measuring: "measured", record });
+      return result();
+    } catch (error) {
+      measuring = false;
+      log.error({ ...at, err: error }, "measuring failed");
+      const why = forceQuit.aborted ? MEASURING_CANCELLED : `Measuring it failed: ${message(error)}`;
+      set({ measuring: undefined, error: why });
+      return result(why);
+    }
+  } catch (error) {
+    log.error({ ...at, err: error }, "container run failed");
+    outcome = "crashed";
+    set({ status: "crashed", finishedAt: clock.now(), error: message(error) });
+    return result(message(error));
+  } finally {
+    forceQuit.removeEventListener("abort", onForceQuit);
+    await docker.removeContainer(run.container).catch(() => {});
+  }
+}

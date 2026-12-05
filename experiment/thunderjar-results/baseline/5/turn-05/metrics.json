@@ -1,0 +1,207 @@
+{
+  "turn": 5,
+  "prompt": "Add a configuration section: what goes in thunderjar.config.ts, where run data is stored, and a table of every environment variable that affects a run.",
+  "session_id": "f58d7170-fb22-4d8e-974f-e94af3a6052a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.3426982999999998,
+  "total_cost_usd": 1.1432840999999996,
+  "num_turns": 10,
+  "duration_ms": 70824,
+  "wall_ms": 71986,
+  "usage": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 1526148,
+    "cache_creation_input_tokens": 36523,
+    "output_tokens": 9874
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 447,
+      "cache_read_input_tokens": 185280,
+      "cache_creation_input_tokens": 287,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 287,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4frjKfne3jgoj4EkPR",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 149044,
+      "cache_creation_input_tokens": 754,
+      "output_tokens": 510
+    },
+    {
+      "id": "msg_011Chi4gAXPqq5GLsva7gktu",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 149798,
+      "cache_creation_input_tokens": 12303,
+      "output_tokens": 560
+    },
+    {
+      "id": "msg_011Chi4gVeq7HHeLFeDx2j1c",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 162101,
+      "cache_creation_input_tokens": 4695,
+      "output_tokens": 580
+    },
+    {
+      "id": "msg_011Chi4gqUgripxMo3hVifLZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 166796,
+      "cache_creation_input_tokens": 6496,
+      "output_tokens": 510
+    },
+    {
+      "id": "msg_011Chi4h91ddk6Z45J1tDenS",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 173292,
+      "cache_creation_input_tokens": 2830,
+      "output_tokens": 1112
+    },
+    {
+      "id": "msg_011Chi4hku8v5DyDSCdrn7fC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 176122,
+      "cache_creation_input_tokens": 3006,
+      "output_tokens": 5400
+    },
+    {
+      "id": "msg_011Chi4kJS1T23Ng8QBohmbb",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 179128,
+      "cache_creation_input_tokens": 5459,
+      "output_tokens": 527
+    },
+    {
+      "id": "msg_011Chi4keSHBZaMMKUVWYWCn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 184587,
+      "cache_creation_input_tokens": 693,
+      "output_tokens": 228
+    },
+    {
+      "id": "msg_011Chi4kndA3ATLqHZW9BqCf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 185280,
+      "cache_creation_input_tokens": 287,
+      "output_tokens": 447
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 229409,
+    "stop_reason": "end_turn",
+    "session_id": "f58d7170-fb22-4d8e-974f-e94af3a6052a",
+    "total_cost_usd": 1.1432840999999996,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 36523,
+      "cache_read_input_tokens": 1526148,
+      "output_tokens": 9874,
+      "output_tokens_details": {
+        "thinking_tokens": 2091
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 36523
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 447,
+          "cache_read_input_tokens": 185280,
+          "cache_creation_input_tokens": 287,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 287,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 70,
+        "outputTokens": 31366,
+        "thinkingTokens": 3982,
+        "cacheReadInputTokens": 3801591,
+        "cacheCreationInputTokens": 179730,
+        "cacheCreationEphemeral5mInputTokens": 179730,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.1432840999999996,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Configuration\" section to `doc/reply.md`, before \"Where the code lives\". It covers the `thunderjar.config.ts` fields, how the run data store is chosen and where its data goes, and the environment variables, grouped by who reads them. I read the config code but didn't run anything.\n\n**Correction to the earlier overview:** it said the run data store has a default. It doesn't: `runDataStore` is a required field in the config, and `init` scaffolds SQLite for new projects. I fixed that line.\n\n**Environment variables:**\n- The variables tied to this repo's own setup are listed separately from Thunderjar's own. That covers `THUNDERJAR_REMOTE` and the Fly.io client's `FLY_*` and `FLYIO_*`. Thunderjar itself doesn't read them.\n- I didn't verify the default Honeycomb endpoint, so the table only says \"Honeycomb's\".\n- A few settings behave in ways you might not expect:\n  - A malformed numeric setting such as `THUNDERJAR_CONCURRENCY` is silently ignored and falls back to its default.\n  - Runtime hooks receive the resolved concurrency in `THUNDERJAR_CONCURRENCY`.\n  - A test case's `env` is not part of any hash. A source comment flags that as probably a mistake, and I left it as it is.",
+    "ttft_ms": 1999,
+    "type": "result",
+    "duration_ms": 70824,
+    "uuid": "911c350d-6ec4-4fb3-a8ae-7e97358fdf5c",
+    "ttft_stream_ms": 1141,
+    "time_to_request_ms": 254,
+    "first_content_frame_ms": 1143,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

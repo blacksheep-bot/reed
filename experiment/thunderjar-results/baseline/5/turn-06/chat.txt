@@ -1,0 +1,12 @@
+I added a "Remote runtimes" section to `doc/reply.md`, before "Where the code lives". It's written from the code only: I haven't run anything against a real remote daemon.
+
+The main points it covers:
+- **Two Docker clients.** Registry login checks and "is this image in the registry" run through your local Docker, and everything else runs through the runtime's command.
+- **What stays local.** Thunderjar itself, the build context, build secrets and your SSH agent, the secret environment values for containers, and the `beforeExecution`/`afterExecution` hooks all stay on your machine.
+- **Images.** A `runtime` requires an `imageStore`. The runtime pulls a prerun image if the registry has it, and otherwise builds and pushes it. Postrun images are pushed from the runtime's daemon, and the run record stores the registry reference.
+- **Containers.** The agent's timeout starts at the start marker, not at `docker run`. The section also covers cleanup on Ctrl+C, and how measurements use one shell session per container to avoid slow `docker exec` calls.
+- **`thunderjar doctor`.** It pushes a probe image and has the runtime pull it, since the runtime uses its own registry credentials, not yours.
+
+A short failure-modes table follows, then this repo's Fly.io client as a worked example. The Thunderjar core knows nothing about Fly.
+
+The closing remark that a plain `docker --context <name>` needs no client script comes from the config docs, not from a test I ran.

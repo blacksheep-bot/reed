@@ -1,0 +1,29 @@
+{
+  "turn": 5,
+  "files": {
+    "reply/01-overview.md": {
+      "hash": "7e02c55d4473212bc635019b5e5a933ff7d24fc6",
+      "turn": 1
+    },
+    "reply/02-permutations-and-images.md": {
+      "hash": "cf3d4e54d6ccb08177a932d83065668f08f0f2b2",
+      "turn": 2
+    },
+    "reply/03-container-run.md": {
+      "hash": "70d09c2fbcb508f9b5a11ae1e1ba73fae06fe970",
+      "turn": 3
+    },
+    "reply/04-measurements.md": {
+      "hash": "635f4b8b361cd0e356b90ef207d72da2bf9ec8ac",
+      "turn": 4
+    },
+    "reply/05-configuration.md": {
+      "hash": "fbe0b4385d1de3f8441585fd043efd40e61dc59a",
+      "turn": 5
+    },
+    "notes/sources.md": {
+      "hash": "36c5e3e3cce31bf117186e639883059d6e089f26",
+      "turn": 5
+    }
+  }
+}

@@ -1,0 +1,9 @@
+I rewrote "Run design" in `doc/reply.md` from the code under `src/` only: `src/cli`, `src/runNext` and `src/services`. I read the code but didn't run anything.
+
+- **Levels:** what `runCommand`, `runTestCase`, `plan`, `ensureImages`, `runManifest` and `runPermutation` actually do, including how the options are split and how the exit code is chosen.
+- **Services:** the real `Dependencies` fields.
+  - `fs` is passed in but nothing in `runNext` uses it.
+  - `run` uses `hostDocker` only for the registry login check and the registry lookup.
+- **State and displayer:** the real statuses and fields, how interactive and JSON output behave, and the per-phase timings.
+- **Scheduler:** the worker count, warm-up, backpressure and stop rules as coded, the crash handling, and the upload queue.
+- **Plan removed:** the plan's labels and anything it described that isn't built are gone, including the two-stage Ctrl+C and the plan-versus-code table. I also removed the sentence in "Things worth knowing" that pointed at the plan.

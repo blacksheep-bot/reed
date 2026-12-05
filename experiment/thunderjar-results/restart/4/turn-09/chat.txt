@@ -1,0 +1,1 @@
+I added a "Run design" section to the reply, summarising `architecture-plan.md` (levels, services, scheduler). It also lists where the plan differs from the code. I read only that plan file, not `interrupts.md`, and I didn't compare the plan against the code beyond a few points.

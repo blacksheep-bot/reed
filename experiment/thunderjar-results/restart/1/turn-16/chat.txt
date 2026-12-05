@@ -1,0 +1,6 @@
+No, it doesn't, so I left the doc unchanged.
+
+- **Removed:** the changelog says "multi-turn initial prompts (`turns`) and per-run session IDs are removed, for now."
+- **Rejected:** `src/config/testCase.ts` (`checkPrompt`) fails config loading if an initial prompt declares `turns` or `prompt`. The error says it is no longer read.
+- **Single prompt, single reply:** an initial prompt now just writes `/thunderjar/prompt.txt`, and the run is one `sh /thunderjar/thunderjar-run.sh`. My earlier notes also say `runNext` records a single reply.
+- **Leftovers:** `src/api/declarations.ts` still has comments about several turns and a `turn` option on `replyMatches`. Those are stale. I didn't check whether the `turn` option still does anything.

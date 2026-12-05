@@ -1,0 +1,8 @@
+No change to `doc/reply.md`. A run can't be given a spending limit today.
+
+- **No flag or setting:** `run` has no `--max-cost` or similar option. `thunderjar.config.ts` has no cost field either, and neither does the test case declaration (`src/api/declarations.ts`).
+- **Nothing in the scheduler:** neither the scheduler nor `runManifest` checks cost. They stop starting runs only on Ctrl+C or upload backpressure.
+- **Cost is only recorded:** each run's token costs (`costUsd` when the harness reports one) are collected after the run. `show` and `view` summarise them, but nothing compares them to a limit.
+- **Only on the roadmap:** `--max-cost` and a spend cap that stops an execution past a cost limit both appear in `project-md/roadmap.md`, as unbuilt.
+
+A workaround that exists today is to set `iterations` and the test case's axes so the total number of runs is bounded, and to read the cost afterwards.

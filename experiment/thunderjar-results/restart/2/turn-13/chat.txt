@@ -1,0 +1,1 @@
+I replaced the environment variables tables in the configuration section with a short "Environment variables" subsection of two sentences. It says they're read from the shell, mostly in `src/cli/index.ts`, and what they cover. I also shortened the section title to "Configuration: `thunderjar.config.ts` and run data". I haven't re-read the rebuilt `reply.md`.

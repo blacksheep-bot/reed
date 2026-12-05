@@ -1,0 +1,9 @@
+I added section 4, "Measurements", to `doc/reply.md`. It covers how a measurement is declared, where its parts run, and how stored results become the numbers in `show` and `view`. I read the code but didn't run any measurements.
+
+- **Declared:** each measurement is one file per task, with an instrument, its config and named metrics. Its content hash covers the instrument, its config and any bundled files, but not the metrics.
+- **Where they run:** instrument and score code runs on the host. Only file and command access goes into a fresh container from the postrun image. All of a run's container measurements share that one container and run in order.
+- **Stored data:** runs store raw measured data, not scores. Scores and statistics are applied when you read the results.
+- **Denominators:** a rate counts only the runs that were actually measured. Crashed, skipped and stale runs are left out and listed with a reason, not counted as failures.
+- **Changing a metric:** editing a score or stat changes the numbers without a rerun. Changing the instrument or its config makes old measures stale until `thunderjar remeasure`.
+
+The "still to write" list at the end now has two items left: remote runtimes, and the capture and remeasure commands plus the run data store schema.

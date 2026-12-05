@@ -1,0 +1,12 @@
+I added a "Configuration" section to `doc/reply.md`, just before "Where results end up". I read the code but didn't run anything.
+
+It has three parts:
+- **`thunderjar.config.ts`:** a table of the four fields (`imageStore`, `runDataStore`, `runtime`, `build`) with their defaults. It also covers the runtime hooks, how concurrency is resolved, and the flags that sit beside the config.
+- **Where run data is stored:** SQLite or Postgres, and how `--data-dir` overrides them. It also covers the separate `db migrate` step for Postgres.
+- **Environment variables:** four tables.
+  - Variables Thunderjar reads, with defaults and the file that reads them.
+  - Variables whose names come from the project (harness `requiredEnv`, `secretEnv`, build secrets, the Postgres URL names).
+  - Variables Thunderjar sets for hooks and measurements.
+  - Variables that only this repo's own `.thunderjar/` files read, such as `THUNDERJAR_REMOTE` and the `FLY_*` set.
+
+I found the variables by searching the source, so one read through an indirect lookup could be missing. I also didn't confirm whether `THUNDERJAR_LOG_LEVEL` has a default beyond whatever the program picks.

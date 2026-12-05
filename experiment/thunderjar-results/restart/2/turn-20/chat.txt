@@ -1,0 +1,3 @@
+I added a "Not supported" section after the glossary. It lists Codex as a built-in harness, runner mode and `--local`. The grep of `run.py`'s counterpart `run.ts` found no `local` flag. I didn't check `--local` anywhere else in the code, or runner mode beyond my earlier read of the remote-runtime code.
+
+I kept to what my notes show you asked about. If you asked about something else that turned out unsupported, tell me and I'll add it.

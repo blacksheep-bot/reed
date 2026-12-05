@@ -1,0 +1,207 @@
+{
+  "turn": 4,
+  "prompt": "Add a section on measurements: how they're declared, where they actually execute, and how results turn into the numbers you see.",
+  "session_id": "643ddc68-a51b-4880-84b3-1cac232210b6",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.17698580000000003,
+  "total_cost_usd": 0.17698580000000003,
+  "num_turns": 10,
+  "duration_ms": 32949,
+  "wall_ms": 34028,
+  "usage": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 273248,
+    "cache_creation_input_tokens": 43094,
+    "output_tokens": 4189
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 116,
+      "cache_read_input_tokens": 46181,
+      "cache_creation_input_tokens": 2747,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2747,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4q2N1KppnqvFPx2SNW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5834,
+      "cache_creation_input_tokens": 10787,
+      "output_tokens": 147
+    },
+    {
+      "id": "msg_011Chi4qBJGrZNvqvTCuiNi2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16621,
+      "cache_creation_input_tokens": 3559,
+      "output_tokens": 199
+    },
+    {
+      "id": "msg_011Chi4qJ2qNZ4WpXdonZtSY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20180,
+      "cache_creation_input_tokens": 2724,
+      "output_tokens": 300
+    },
+    {
+      "id": "msg_011Chi4qSzbPt5GCv5Qegqjw",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22904,
+      "cache_creation_input_tokens": 11085,
+      "output_tokens": 261
+    },
+    {
+      "id": "msg_011Chi4qdcZiDs9FoEirHE2K",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 33989,
+      "cache_creation_input_tokens": 5027,
+      "output_tokens": 150
+    },
+    {
+      "id": "msg_011Chi4qk41eGrnU75vHFVRj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 39016,
+      "cache_creation_input_tokens": 4551,
+      "output_tokens": 273
+    },
+    {
+      "id": "msg_011Chi4qvHQwpXHuQKJnPRdJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 43567,
+      "cache_creation_input_tokens": 1389,
+      "output_tokens": 139
+    },
+    {
+      "id": "msg_011Chi4r2icbJD7cJhrDGFD1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 44956,
+      "cache_creation_input_tokens": 1225,
+      "output_tokens": 2604
+    },
+    {
+      "id": "msg_011Chi4sLUV2GiW3iBbEoAcT",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 46181,
+      "cache_creation_input_tokens": 2747,
+      "output_tokens": 116
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 32378,
+    "stop_reason": "end_turn",
+    "session_id": "643ddc68-a51b-4880-84b3-1cac232210b6",
+    "total_cost_usd": 0.17698580000000003,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 43094,
+      "cache_read_input_tokens": 273248,
+      "output_tokens": 4189,
+      "output_tokens_details": {
+        "thinking_tokens": 144
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 43094
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 116,
+          "cache_read_input_tokens": 46181,
+          "cache_creation_input_tokens": 2747,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2747,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 4189,
+        "cacheReadInputTokens": 273248,
+        "cacheCreationInputTokens": 43094,
+        "webSearchRequests": 0,
+        "costUSD": 0.17698580000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 144,
+        "cacheCreationEphemeral5mInputTokens": 43094,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Measurements\" section as `04-measurements.md` and appended it to `order.txt`. It covers how measurements are declared, where they execute, and how stored measures become the numbers in `show`. I read the code but didn't run anything, and I didn't read the individual instruments except `shell`, nor the `measure()` test helper. The section says so at the end.",
+    "ttft_ms": 1589,
+    "type": "result",
+    "duration_ms": 32949,
+    "uuid": "e013d447-706b-4b57-b730-e33ede1b1119",
+    "ttft_stream_ms": 1226,
+    "time_to_request_ms": 172,
+    "first_content_frame_ms": 1227,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

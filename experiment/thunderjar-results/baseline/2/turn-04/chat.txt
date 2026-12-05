@@ -1,0 +1,9 @@
+I added a "Measurements" section to `doc/reply.md`, just before "Where results end up". I read the code but didn't run anything.
+
+It covers:
+- **Declaring a measurement:** the file layout, the eleven built-in instruments, how a metric's `score` and `stat` work, and what gets checked at load time.
+- **Where they execute:** instrument logic runs on the host, while commands run in a throwaway measurement container started from the post-run image. It also covers the shell-session shortcut, the instruments that need no container, and the three outcomes an instrument can return.
+- **What's stored:** raw values are stored, not scores, so changing a metric doesn't need a re-measure. `remeasure` takes the measurements again against the stored image.
+- **From stored values to numbers:** how each permutation's metrics are worked out from its runs. A run is left out, with a recorded reason, if its measure is missing, skipped, errored or stale. Scores are then combined by the stat, and nothing is counted as zero.
+
+I added a note that a figure like "pass rate 0.5" can cover fewer runs than you'd expect. The `applicable` count and `leftOut` list show how many runs it really covers.

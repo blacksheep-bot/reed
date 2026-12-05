@@ -1,0 +1,151 @@
+{
+  "turn": 11,
+  "prompt": "Drop the Roadmap section completely. This doc is only about what exists.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.06197710000000001,
+  "total_cost_usd": 2.5405049,
+  "num_turns": 2,
+  "duration_ms": 5625,
+  "wall_ms": 6876,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 530791,
+    "cache_creation_input_tokens": 1416,
+    "output_tokens": 535
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 146,
+      "cache_read_input_tokens": 265776,
+      "cache_creation_input_tokens": 655,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 655,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4c4z9m1Y12eEjbMziE",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 265015,
+      "cache_creation_input_tokens": 761,
+      "output_tokens": 389
+    },
+    {
+      "id": "msg_011Chi4cLATmjXbLcpE2HtHe",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 265776,
+      "cache_creation_input_tokens": 655,
+      "output_tokens": 146
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 590631,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 2.5405049,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 1416,
+      "cache_read_input_tokens": 530791,
+      "output_tokens": 535,
+      "output_tokens_details": {
+        "thinking_tokens": 117
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 1416
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 146,
+          "cache_read_input_tokens": 265776,
+          "cache_creation_input_tokens": 655,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 655,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 136,
+        "outputTokens": 80662,
+        "thinkingTokens": 25384,
+        "cacheReadInputTokens": 10821279,
+        "cacheCreationInputTokens": 260594,
+        "cacheCreationEphemeral5mInputTokens": 260594,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.5405049,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I removed the Roadmap section from `doc/reply.md` and renumbered Run design from 9 to 8. Nothing else in the doc mentioned the roadmap or pointed at section 9.\n\nThe Run design section summarises a planning document, so most of it covers intent rather than what's built. Its \"where the code differs\" table is the only part that checks the plan against the code. If you want the doc to cover only what exists, I can cut it down to that table or drop it.",
+    "ttft_ms": 2081,
+    "type": "result",
+    "duration_ms": 5625,
+    "uuid": "96d03a56-5f3d-46f8-85ba-b40ddb370b1b",
+    "ttft_stream_ms": 1087,
+    "time_to_request_ms": 229,
+    "first_content_frame_ms": 1088,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,12 @@
+I added section 9, "Run design", to `doc/reply.md`. It summarises `project-md/human-safe-space/refactor-work/architecture-plan.md`: the three levels plus `runPermutation`, the scheduler, and the services. It keeps the plan's Decided, Suggested and Open labels. I only read the plan, since that folder is reserved for human edits.
+
+The last part of the section is a table of where the code differs from the plan. The biggest gaps:
+
+- **Ctrl+C:** the plan has two steps, with the first letting committed runs finish measuring and uploading. The code has one force-quit signal, as section 7 describes.
+- **Hashes:** the plan says a permutation hash maps one-to-one to a prerun image. In the code the image has its own hash.
+- **Measurement code:** the plan copies measurement functions into the container. In the code they run on your machine and only reach the container through `exec` and file calls.
+- **Postgres:** the plan has the runtime machine connect to the database. In the code your machine writes the run data.
+
+Some of these differences are recorded in `src/runNext/AGENTS.md`. I found the rest while reading the code for sections 1 to 7.
+
+The "still to write" list at the end still has one item: capture and `remeasure` as commands, and the run data store schema.

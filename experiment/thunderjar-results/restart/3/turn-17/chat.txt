@@ -1,0 +1,1 @@
+Every section now ends with a "Source files" line that lists the files it describes. I checked that the directories exist, but not each individual path against the code.

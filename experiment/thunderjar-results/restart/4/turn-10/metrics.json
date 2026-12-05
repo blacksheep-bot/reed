@@ -1,0 +1,191 @@
+{
+  "turn": 10,
+  "prompt": "The remote runtimes section should only describe what's built today. Check it against the source and rewrite it; anything that's only planned, or that has been removed, comes out.",
+  "session_id": "c43e3631-bb44-4f79-84e1-f3fe9ac1b6c9",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.14411770000000002,
+  "total_cost_usd": 0.14411770000000002,
+  "num_turns": 8,
+  "duration_ms": 29534,
+  "wall_ms": 30790,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 268922,
+    "cache_creation_input_tokens": 33395,
+    "output_tokens": 3371
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 184,
+      "cache_read_input_tokens": 49980,
+      "cache_creation_input_tokens": 391,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 391,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4kez2PpZFAonDcK8Av",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16976,
+      "cache_creation_input_tokens": 13792,
+      "output_tokens": 453
+    },
+    {
+      "id": "msg_011Chi4kyAf9nSx7B4auBJ4z",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30768,
+      "cache_creation_input_tokens": 3762,
+      "output_tokens": 251
+    },
+    {
+      "id": "msg_011Chi4m95DoqDovsU9bHFmC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 34530,
+      "cache_creation_input_tokens": 6890,
+      "output_tokens": 527
+    },
+    {
+      "id": "msg_011Chi4mTKaL92oufXV98hKR",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 41420,
+      "cache_creation_input_tokens": 5214,
+      "output_tokens": 575
+    },
+    {
+      "id": "msg_011Chi4mpN74hf2T2CnJ4aS1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 46634,
+      "cache_creation_input_tokens": 1980,
+      "output_tokens": 1121
+    },
+    {
+      "id": "msg_011Chi4nS1UXubxn593KWTyL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 48614,
+      "cache_creation_input_tokens": 1366,
+      "output_tokens": 260
+    },
+    {
+      "id": "msg_011Chi4neHAP3vZsejAHJAVq",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 49980,
+      "cache_creation_input_tokens": 391,
+      "output_tokens": 184
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 28913,
+    "stop_reason": "end_turn",
+    "session_id": "c43e3631-bb44-4f79-84e1-f3fe9ac1b6c9",
+    "total_cost_usd": 0.14411770000000002,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 33395,
+      "cache_read_input_tokens": 268922,
+      "output_tokens": 3371,
+      "output_tokens_details": {
+        "thinking_tokens": 1335
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 33395
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 184,
+          "cache_read_input_tokens": 49980,
+          "cache_creation_input_tokens": 391,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 391,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 3371,
+        "cacheReadInputTokens": 268922,
+        "cacheCreationInputTokens": 33395,
+        "webSearchRequests": 0,
+        "costUSD": 0.14411770000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1335,
+        "cacheCreationEphemeral5mInputTokens": 33395,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I checked the remote runtimes section against the source and found nothing planned or removed in it. I made two changes. I did not run any of the code.\n\n- **Host Docker bullet:** it now says the host daemon also does the `preflight` `docker login` check, not only the `ensureImages` registry lookup.\n- **\"Not checked\" note:** I rewrote it.\n  - I dropped the `podman` and `ssh://` examples, which the section never used.\n  - `src/cli/HUMANS.md` still describes a `--local` option, but the source has no such option, so I left it out.",
+    "ttft_ms": 2855,
+    "type": "result",
+    "duration_ms": 29534,
+    "uuid": "b3844993-e85c-46a3-8a51-7c52b0d6cd6f",
+    "ttft_stream_ms": 1765,
+    "time_to_request_ms": 265,
+    "first_content_frame_ms": 1765,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

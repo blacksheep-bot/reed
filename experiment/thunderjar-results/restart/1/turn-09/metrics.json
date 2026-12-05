@@ -1,0 +1,183 @@
+{
+  "turn": 9,
+  "prompt": "There's an architecture plan for the run refactor under project-md. Add a section called 'Run design' summarising the design it lays out: the levels, the services and the scheduler.",
+  "session_id": "8085b0a2-f93d-4fac-b2b3-6a6c8afbc2df",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.10414949999999999,
+  "total_cost_usd": 0.10414949999999999,
+  "num_turns": 6,
+  "duration_ms": 23211,
+  "wall_ms": 24435,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 164130,
+    "cache_creation_input_tokens": 23733,
+    "output_tokens": 2838
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 58,
+      "cache_read_input_tokens": 36616,
+      "cache_creation_input_tokens": 158,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 158,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3CN9VDkLPUPDc5XNev",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13041,
+      "cache_creation_input_tokens": 13324,
+      "output_tokens": 97
+    },
+    {
+      "id": "msg_011Chi3CV1EwuNdo84JZDRoY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26365,
+      "cache_creation_input_tokens": 353,
+      "output_tokens": 131
+    },
+    {
+      "id": "msg_011Chi3CcVCQn1iqf2dsqpm2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26718,
+      "cache_creation_input_tokens": 578,
+      "output_tokens": 128
+    },
+    {
+      "id": "msg_011Chi3Cj9YWBz71dsz4jQ6Y",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27296,
+      "cache_creation_input_tokens": 6798,
+      "output_tokens": 2312
+    },
+    {
+      "id": "msg_011Chi3DrtQWCBoX6jxuQdx6",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 34094,
+      "cache_creation_input_tokens": 2522,
+      "output_tokens": 112
+    },
+    {
+      "id": "msg_011Chi3Dy6xfqyk6PJ9a1oBP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 36616,
+      "cache_creation_input_tokens": 158,
+      "output_tokens": 58
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 22762,
+    "stop_reason": "end_turn",
+    "session_id": "8085b0a2-f93d-4fac-b2b3-6a6c8afbc2df",
+    "total_cost_usd": 0.10414949999999999,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 23733,
+      "cache_read_input_tokens": 164130,
+      "output_tokens": 2838,
+      "output_tokens_details": {
+        "thinking_tokens": 169
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 23733
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 58,
+          "cache_read_input_tokens": 36616,
+          "cache_creation_input_tokens": 158,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 158,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 2838,
+        "cacheReadInputTokens": 164130,
+        "cacheCreationInputTokens": 23733,
+        "webSearchRequests": 0,
+        "costUSD": 0.10414949999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 169,
+        "cacheCreationEphemeral5mInputTokens": 23733,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added a \"Run design\" section, placed before the roadmap, summarising the architecture plan's levels, services and scheduler. I'm finishing the notes bookkeeping now.",
+    "ttft_ms": 1671,
+    "type": "result",
+    "duration_ms": 23211,
+    "uuid": "f762dd02-7d83-40fe-99a9-2a8550b993d2",
+    "ttft_stream_ms": 1206,
+    "time_to_request_ms": 187,
+    "first_content_frame_ms": 1208,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

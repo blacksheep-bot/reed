@@ -1,0 +1,3 @@
+I've written the overview of a `thunderjar run`, from the CLI through to the recorded results, as the first section of the guide. I read the code but didn't run anything.
+
+I left out the upload queue internals, the Docker service, the data store schema, the instruments and the displayer, so the guide doesn't describe them yet. The notes fragment lists them as candidates for later sections.

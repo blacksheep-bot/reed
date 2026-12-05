@@ -1,0 +1,180 @@
+{
+  "turn": 8,
+  "prompt": "Add a Roadmap section summarising what project-md/roadmap.md says is coming for the run command, the CLI and measurements.",
+  "session_id": "f58d7170-fb22-4d8e-974f-e94af3a6052a",
+  "is_error": true,
+  "subtype": "success",
+  "turn_cost_usd": 0.1679638000000001,
+  "total_cost_usd": 1.7915265999999996,
+  "num_turns": 6,
+  "duration_ms": 32163,
+  "wall_ms": 33265,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 1126538,
+    "cache_creation_input_tokens": 6384,
+    "output_tokens": 3933
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 347,
+      "cache_read_input_tokens": 226952,
+      "cache_creation_input_tokens": 2862,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2862,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4uTnphVYkPy83RKA57",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 223430,
+      "cache_creation_input_tokens": 628,
+      "output_tokens": 106
+    },
+    {
+      "id": "msg_011Chi4uaxgLGdbgwUPn9Q8A",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 224058,
+      "cache_creation_input_tokens": 1711,
+      "output_tokens": 452
+    },
+    {
+      "id": "msg_011Chi4uuZNL7L96xNjchEyP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 225769,
+      "cache_creation_input_tokens": 560,
+      "output_tokens": 225
+    },
+    {
+      "id": "msg_011Chi4v5vTgMZziGniL5whh",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 226329,
+      "cache_creation_input_tokens": 623,
+      "output_tokens": 2803
+    },
+    {
+      "id": "msg_011Chi4wXsCgWT7cy8Pqu5vz",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 226952,
+      "cache_creation_input_tokens": 2862,
+      "output_tokens": 347
+    },
+    {
+      "id": "016a3156-bb1c-42fc-bf26-65c09ad125fd",
+      "model": "<synthetic>",
+      "input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 0
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 370327,
+    "stop_reason": "stop_sequence",
+    "session_id": "f58d7170-fb22-4d8e-974f-e94af3a6052a",
+    "total_cost_usd": 1.7915265999999996,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 6384,
+      "cache_read_input_tokens": 1126538,
+      "output_tokens": 3933,
+      "output_tokens_details": {
+        "thinking_tokens": 758
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 6384
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 347,
+          "cache_read_input_tokens": 226952,
+          "cache_creation_input_tokens": 2862,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2862,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 104,
+        "outputTokens": 48897,
+        "thinkingTokens": 9301,
+        "cacheReadInputTokens": 7424061,
+        "cacheCreationInputTokens": 223977,
+        "cacheCreationEphemeral5mInputTokens": 223977,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.7915265999999996,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "api_error",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": true,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": 400,
+    "api_error_type": "invalid_request_error",
+    "result": "Credit balance is too low",
+    "type": "result",
+    "duration_ms": 32163,
+    "uuid": "a1b19981-173a-46ef-b2ad-aab60d8ba439",
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

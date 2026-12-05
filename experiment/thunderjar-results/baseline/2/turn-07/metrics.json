@@ -1,0 +1,191 @@
+{
+  "turn": 7,
+  "prompt": "Add a section on what happens when you press Ctrl+C in the middle of a run.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2485561999999999,
+  "total_cost_usd": 1.5554206999999998,
+  "num_turns": 8,
+  "duration_ms": 58792,
+  "wall_ms": 59874,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 1438332,
+    "cache_creation_input_tokens": 13274,
+    "output_tokens": 7151
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 416,
+      "cache_read_input_tokens": 211364,
+      "cache_creation_input_tokens": 1834,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1834,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4CPSVV8F1e4zu3sCAc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 199924,
+      "cache_creation_input_tokens": 580,
+      "output_tokens": 526
+    },
+    {
+      "id": "msg_011Chi4CgF2vqpB35bxcDies",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 200504,
+      "cache_creation_input_tokens": 2365,
+      "output_tokens": 1125
+    },
+    {
+      "id": "msg_011Chi4DRfy6599sujE8R74u",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 202869,
+      "cache_creation_input_tokens": 3993,
+      "output_tokens": 652
+    },
+    {
+      "id": "msg_011Chi4DtC9hiJB7TmbGQ6He",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 206862,
+      "cache_creation_input_tokens": 1289,
+      "output_tokens": 100
+    },
+    {
+      "id": "msg_011Chi4DyV9GpEFu4x983B8p",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 208151,
+      "cache_creation_input_tokens": 507,
+      "output_tokens": 2648
+    },
+    {
+      "id": "msg_011Chi4FMQJ9Z2mwPZv1wLze",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 208658,
+      "cache_creation_input_tokens": 2706,
+      "output_tokens": 1684
+    },
+    {
+      "id": "msg_011Chi4GSGmBZcgS6CGfRoR7",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 211364,
+      "cache_creation_input_tokens": 1834,
+      "output_tokens": 416
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 329459,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 1.5554206999999998,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 13274,
+      "cache_read_input_tokens": 1438332,
+      "output_tokens": 7151,
+      "output_tokens_details": {
+        "thinking_tokens": 2562
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 13274
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 416,
+          "cache_read_input_tokens": 211364,
+          "cache_creation_input_tokens": 1834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1834,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 90,
+        "outputTokens": 44419,
+        "thinkingTokens": 8314,
+        "cacheReadInputTokens": 5926482,
+        "cacheCreationInputTokens": 207361,
+        "cacheCreationEphemeral5mInputTokens": 207361,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.5554206999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I replaced the short \"Interruption\" section in `doc/reply.md` with a full \"Pressing Ctrl+C\" section, so there's one place for it instead of two. I read the code and the `runCommand` and `runManifest` tests but didn't press Ctrl+C in a real run.\n\nIt covers:\n- how one abort signal reaches every level;\n- a table of what happens at each point in the execution and what's left behind;\n- `runCommand`'s first-press cleanup in order: mark stopping, remove the execution's containers, run `afterExecution`, return 130 (143 for SIGTERM);\n- the exit, where `run.ts` calls `process.exit` and drops whatever is still pending.\n\nThings I'd check before relying on this:\n- **Possible race on final records:** the abandoned-run records and the execution's final `failed` status may not be written in a real run. The tests pass because they wait. I haven't tested the race, so the section says so.\n- **Setup isn't cancelled:** if you press Ctrl+C during setup, the exit comes when setup finishes.\n- **Collect and commit:** a run in that stage may be recorded as `crashed` if the container sweep removes its container first.\n- **Second press:** it appears to do nothing new, but that is from reading the code, not trying it.",
+    "ttft_ms": 2255,
+    "type": "result",
+    "duration_ms": 58792,
+    "uuid": "3c8d9da7-e83d-492a-b848-0fc3c9591d2d",
+    "ttft_stream_ms": 896,
+    "time_to_request_ms": 197,
+    "first_content_frame_ms": 898,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

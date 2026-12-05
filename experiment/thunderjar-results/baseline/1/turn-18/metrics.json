@@ -1,0 +1,151 @@
+{
+  "turn": 18,
+  "prompt": "Add a glossary at the end defining the terms the guide uses.",
+  "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.11619000000000002,
+  "total_cost_usd": 3.3720244999999998,
+  "num_turns": 2,
+  "duration_ms": 32213,
+  "wall_ms": 33349,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 591020,
+    "cache_creation_input_tokens": 4748,
+    "output_tokens": 4521
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 244,
+      "cache_read_input_tokens": 295666,
+      "cache_creation_input_tokens": 4436,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4436,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3mTi2MCn9htmVdqsYY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 295354,
+      "cache_creation_input_tokens": 312,
+      "output_tokens": 4277
+    },
+    {
+      "id": "msg_011Chi3ocD4Lq348Y2ZD32Q4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 295666,
+      "cache_creation_input_tokens": 4436,
+      "output_tokens": 244
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 696790,
+    "stop_reason": "end_turn",
+    "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+    "total_cost_usd": 3.3720244999999998,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 4748,
+      "cache_read_input_tokens": 591020,
+      "output_tokens": 4521,
+      "output_tokens_details": {
+        "thinking_tokens": 553
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 4748
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 244,
+          "cache_read_input_tokens": 295666,
+          "cache_creation_input_tokens": 4436,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4436,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 192,
+        "outputTokens": 93177,
+        "thinkingTokens": 17094,
+        "cacheReadInputTokens": 17042080,
+        "cacheCreationInputTokens": 294265,
+        "cacheCreationEphemeral5mInputTokens": 294265,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.3720244999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a glossary as section 9 at the end of `reply.md`, with about 75 terms in alphabetical order. Each entry gives the guide's meaning in a sentence and points to the section that explains it, and I added it to the contents list at the top.\n\nI wrote the definitions from the guide's own text, so they match how the guide uses each term. I didn't re-check them against the source, so any error in an earlier section would carry through.",
+    "ttft_ms": 4497,
+    "type": "result",
+    "duration_ms": 32213,
+    "uuid": "73059e9c-d974-4f22-bcce-210b56d77d3d",
+    "ttft_stream_ms": 1153,
+    "time_to_request_ms": 342,
+    "first_content_frame_ms": 1154,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

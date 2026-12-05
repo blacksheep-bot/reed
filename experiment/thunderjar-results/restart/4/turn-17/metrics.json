@@ -1,0 +1,188 @@
+{
+  "turn": 17,
+  "prompt": "Add source file path references to every section, so a reader can find the code each one describes.",
+  "session_id": "f778d6a8-0eea-4e7f-826a-1bc7fb7486cf",
+  "is_error": true,
+  "subtype": "success",
+  "turn_cost_usd": 0.09789219999999998,
+  "total_cost_usd": 0.09789219999999998,
+  "num_turns": 14,
+  "duration_ms": 29403,
+  "wall_ms": 30605,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 174332,
+    "cache_creation_input_tokens": 13562,
+    "output_tokens": 4653
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 157,
+      "cache_read_input_tokens": 31690,
+      "cache_creation_input_tokens": 4444,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4444,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4uZAXkajPkvXdY47go",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22572,
+      "cache_creation_input_tokens": 5541,
+      "output_tokens": 224
+    },
+    {
+      "id": "msg_011Chi4uiuQx6EdmDsKSVd3b",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28113,
+      "cache_creation_input_tokens": 1740,
+      "output_tokens": 242
+    },
+    {
+      "id": "msg_011Chi4uu9Zh9mkjx9HSAWQW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 29853,
+      "cache_creation_input_tokens": 991,
+      "output_tokens": 166
+    },
+    {
+      "id": "msg_011Chi4v3GU7oWECiqjNzwBW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30844,
+      "cache_creation_input_tokens": 416,
+      "output_tokens": 195
+    },
+    {
+      "id": "msg_011Chi4vC2ZsJyVSWysn3JXe",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31260,
+      "cache_creation_input_tokens": 430,
+      "output_tokens": 3669
+    },
+    {
+      "id": "msg_011Chi4wYUAiypJ1XipjaoSv",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31690,
+      "cache_creation_input_tokens": 4444,
+      "output_tokens": 157
+    },
+    {
+      "id": "cc3665e0-5fc3-487a-95a9-d6ef39c67c03",
+      "model": "<synthetic>",
+      "input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 0
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 28817,
+    "stop_reason": "stop_sequence",
+    "session_id": "f778d6a8-0eea-4e7f-826a-1bc7fb7486cf",
+    "total_cost_usd": 0.09789219999999998,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 13562,
+      "cache_read_input_tokens": 174332,
+      "output_tokens": 4653,
+      "output_tokens_details": {
+        "thinking_tokens": 226
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 13562
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 157,
+          "cache_read_input_tokens": 31690,
+          "cache_creation_input_tokens": 4444,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4444,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 4653,
+        "cacheReadInputTokens": 174332,
+        "cacheCreationInputTokens": 13562,
+        "webSearchRequests": 0,
+        "costUSD": 0.09789219999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 226,
+        "cacheCreationEphemeral5mInputTokens": 13562,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "api_error",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": true,
+    "num_turns": 14,
+    "subtype": "success",
+    "api_error_status": 400,
+    "api_error_type": "invalid_request_error",
+    "result": "Credit balance is too low",
+    "type": "result",
+    "duration_ms": 29403,
+    "uuid": "b8c85971-4ae6-4531-b4cb-4999971e213d",
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

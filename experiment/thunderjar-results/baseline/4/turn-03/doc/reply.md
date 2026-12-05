@@ -1,0 +1,312 @@
+<!--
+🤖
+This file was created with AI
+
+Harness: Claude Code
+Model: claude-sonnet-5-5
+Supervising engineer: (git config user.name is unset)
+
+Humans: add your notes here
+-->
+
+# How a Thunderjar run works
+
+Written from the code in this repo at `daf9c8a`. Paths are relative to the repo root. This is the overview. Later sections can go deeper on each stage.
+
+## One-paragraph version
+
+`thunderjar run <test case>` loads a test case from `.thunderjar/test-cases/`. It expands the test case into permutations (the cross product of its parameter lists), and hashes each one. It builds one Docker **prerun image** per distinct image hash, with the agent, code, prompts and run script baked in. Then, for each iteration of each permutation, it starts a container from that image and lets the agent run. It `docker commit`s the container into a **postrun image**. It takes the task's measurements in throwaway containers started from that postrun image, and writes everything to the run data store (SQLite by default, or Postgres).
+
+## The pipeline
+
+```mermaid
+flowchart TD
+  cli["CLI: createRunCommand<br/>src/cli/commands/run/run.ts"] --> L1
+  L1["Level 1: runCommand<br/>resolve the test case, preflight, Ctrl+C"] --> L2
+  L2["Level 2: runTestCase<br/>plan, hooks, ensureImages"] --> L3
+  L3["Level 3: runManifest<br/>record execution, schedule runs, drain uploads"] --> RP
+  RP["runPermutation (once per run)<br/>agent, commit, record, measure"]
+  RP -.->|"on commit"| UQ["uploadQueue<br/>push postrun image"]
+  RP --> DS[("run data store")]
+```
+
+The code that does this lives in `src/runNext/`, in three levels. `src/runNext/AGENTS.md` describes them. Lower levels never print. They write to the application state (`src/services/ApplicationState/`), and the displayer draws that state, either live or as `--json`.
+
+Two things about the code layout are not obvious:
+
+- Despite the name, `runNext` is what `thunderjar run` runs today. `run.ts` says so in its header comment.
+- Much of the mechanism is still in `src/execution/`: hashing, Dockerfile rendering, image builds, measuring, token costs and the container script. `runNext` imports it.
+
+## Stage by stage
+
+### 0. Wiring: `src/cli/index.ts`
+
+`main` builds every service once: Docker (host and runtime), the run data store (opened lazily), clock, random, state, displayer, tracer, interrupts and `runSettings`. It passes them to `createProgram`. `createRunCommand` (`src/cli/commands/run/run.ts`) renames a few of them into `Dependencies` (`src/runNext/types.ts`) and calls `runCommand`. Nothing below builds a service itself.
+
+`runSettings` comes from environment variables:
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| `THUNDERJAR_CONCURRENCY` | containers at once | the runtime's concurrency, or 1 |
+| `THUNDERJAR_UPLOAD_BACKLOG_CAP` | new runs wait while more images than this await upload | 4 |
+| `THUNDERJAR_UPLOAD_CONCURRENCY` | postrun images pushed at once | 2 |
+| `THUNDERJAR_CACHE_WARMUP_MS` | head start for each permutation's first run | 5000 |
+
+### 1. Level 1: `runCommand` (`src/runNext/runCommand/runCommand.ts`)
+
+1. `splitOptions` separates three things: the overrides (lists and iterations given on the command line), the mode (`full`, `--dry-run` or `--build-only`) and the output format (interactive or `--json`).
+2. It starts the displayer and a root tracing span. It listens for Ctrl+C and SIGTERM through `interrupts`.
+3. `resolveTestCase` does all the reading from the project, so nothing below this level reads project files except to build an image:
+   - finds `.thunderjar/` and loads `thunderjar.config.ts`;
+   - `loadTestCase` loads and validates the test case and the declarations it names, with overrides applied;
+   - `checkRequiredEnv` checks that the variables the harnesses and test case need are set;
+   - `planExecution` calls `hashPermutations`, which runs each parameter's `resolve`, renders each `applyParameter` fragment into a Dockerfile, and computes the hashes;
+   - `loadMeasurements` loads the task's measurements;
+   - all of that goes into one `TestCaseConfig`.
+4. `preflight` runs unless it's a dry run, so a bad setup fails in seconds rather than after the agents have run. It checks that build secrets are set, that `docker login` exists for the image store's registry, and that the run data store can be used.
+
+### 2. Level 2: `runTestCase` (`src/runNext/runTestCase/runTestCase.ts`)
+
+1. `plan` is pure. It turns the config into a `Manifest`: every permutation and every run, with their image names and IDs. The execution ID is a ULID passed in from `deps.random`. A run ID is `<execution id>-<short permutation hash>-i<n>`. A `--dry-run` stops here, and the displayer shows the manifest.
+2. The runtime's `beforeExecution` hook runs. An `afterExecution` hook is guaranteed in `finally`.
+3. `ensureImages` runs. `--build-only` stops after it.
+4. `runManifest` runs.
+
+### 3. Images: `ensureImages` (`src/runNext/ensureImages/ensureImages.ts`)
+
+Permutations that share an image hash share one prerun image. For each distinct image:
+
+- With no image store, it builds the image unless the runtime already has it.
+- With an image store, it first checks whether the runtime already has the stored tag. If not, it pulls the tag from the registry if it exists there. Otherwise it builds the image and pushes it.
+- Builds run `buildConcurrency` at a time.
+
+A build (`src/execution/prerunBuilds.ts`) assembles a temporary context folder: the Dockerfile plus each folder parameter's `files/` directory. It builds the image, then deletes the folder. The Dockerfile and the image hash are made earlier, in level 1: see [From test case to prerun images](#from-test-case-to-permutations-and-prerun-images).
+
+### 4. Level 3: `runManifest` (`src/runNext/runManifest/runManifest.ts`)
+
+- It creates the upload queue and the scheduler.
+- It writes the execution record with status `running` to the store.
+- It runs the scheduler over `manifest.runs`, calling `runPermutation` for each.
+- It waits for uploads to drain.
+- In `finally` it writes the final execution record: `complete` only if every run completed, nothing was interrupted and no upload failed. Otherwise it's `failed`.
+- It saves a summary (`saveSummary`) after every recorded container run and once at the end. A page that can't score measures itself, such as one reading Supabase, can show it.
+
+The scheduler (`src/runNext/scheduler/scheduler.ts`) runs one worker per concurrency slot. Workers take the next run in plan order, and:
+
+- **Warm-up:** the first run of a permutation goes ahead of that permutation's other runs. The others wait until it has started plus the warm-up delay, or until it ends. This lets it write the prompt cache.
+- **Backpressure:** a worker waits while the upload backlog is above the cap, so unpushed images don't pile up on disk.
+- **Interrupts:** after Ctrl+C no new run starts. The runs left over are recorded as `abandoned`.
+
+### 5. One run: `runPermutation` (`src/runNext/runPermutation/runPermutation.ts`)
+
+It never throws. Failures become an outcome: `completed`, `crashed`, `timedOut` or `abandoned`.
+
+1. **Agent.** `docker run --entrypoint sh <prerun image> -c <timedRun script>` (`src/docker/docker.ts`, `src/execution/runScript.ts`).
+   - The wrapper script records the start time in `/thunderjar/run.json`, runs `sh /thunderjar/thunderjar-run.sh` with stderr going to `/thunderjar/stderr.log`, then records the end time and exit code.
+   - The container gets the harness's required env vars by name, the test case's `env` with values, `secretEnv` by name, and the base image's `runOptions`.
+   - Thunderjar waits for a start marker on stdout, then starts the timeout clock. The marker timeout is separate: 600s, or `THUNDERJAR_START_TIMEOUT_SECONDS`. If the container never starts, the run is `crashed` with a `failedToStart` reason. If the agent outlives `timeoutSeconds`, the container is killed and the run is `timedOut`.
+2. **Collect.** It reads `run.json`, the harness's result file and the stderr log out of the stopped container with `docker.readFile`.
+3. **Commit.** `docker commit` turns the container into the postrun image. It keeps the entrypoint and cmd, and scrubs environment variables that were passed in by name, so secrets don't end up in the image.
+4. **Secret search.** If the agent was given any secrets, the postrun image's files are searched for their values. Only the names and paths are recorded.
+5. **Record.** It builds a `ContainerRunRecord` and writes it with `runStore.recordContainerRun`. The record holds:
+   - the parameters with their hashes;
+   - the harness, version and model;
+   - timing, the raw harness result and the stderr tail;
+   - the reply (from the harness's `collectReply`) and the token costs (from `collectTokenCosts`);
+   - `result: {}`, which is empty until the run is measured.
+6. **Upload and measure, in parallel.** Both only read the postrun image.
+   - If there's an image store, the image goes to the upload queue, which pushes it with its own concurrency. The run's slot is free from the commit on.
+   - If the run completed and the task has measurements, `measureContainerRun` (`src/execution/measure.ts`) runs them. Container-using instruments share one throwaway container started from the postrun image. Instruments that only read the record (`usesContainer === false`) read the recorded reply or result. Each instrument's logic runs on the host, and what it asks of the container runs inside it. Measurement containers are removed afterwards and never committed, so measuring can't change the artifact.
+   - The record is rewritten with `result` filled in, one `RecordedMeasure` per measurement. Each carries the measurement's `contentHash`, so a later `remeasure` can tell when a measure is stale.
+7. **Cleanup.** In `finally` the agent container is removed.
+
+A run that doesn't complete is still recorded, but it isn't measured. `abandonRun` records a run that was interrupted or never started.
+
+Each step is detailed in [Inside one container run](#inside-one-container-run).
+
+### 6. Recording: the run data store
+
+`src/services/RunDataStore/RunDataStore.ts` has two tables, `executions` and `container_runs`. Each row is a JSON record keyed by execution ID, and for container runs also by permutation and iteration. The backend is SQLite at `.thunderjar/.data/runs.sqlite` by default, or `--data-dir`. It can be a shared Postgres database if `thunderjar.config.ts` says so, and `db migrate` creates its tables.
+
+An execution therefore leaves:
+- one execution record, with its status, the matrix shape and any overrides;
+- one container run record per iteration, with measures;
+- one postrun image per run, kept in the local daemon and, with an image store, in the registry.
+
+## From test case to permutations and prerun images
+
+This all happens in level 1, inside `resolveTestCase`, before anything is built. The work is in `src/execution/hashPermutations.ts` (called through `planExecution`), with the matrix in `src/config/permutations.ts`.
+
+### Step 1: expand the matrix
+
+A test case has five list-valued axes, in this order (`AXES`): `baseImage`, `codeState`, `promptSet`, `harnessModel`, `initialPrompt`. `task` and `iterations` are single values, not axes. `expandPermutations` takes the cross product, with the last axis varying fastest. Permutations are numbered from 1 in that order. A `harnessModel` entry is a pair like `claude-code-2.1.311/claude-opus-5-5`: `parsePair` splits it at the first `/` into the harness folder and the model ID.
+
+The number of runs is permutations × `iterations`. Iterations of a permutation share everything below, including its image.
+
+### Step 2: load, resolve, render, hash
+
+`hashPermutations` works in four passes. Each parameter is loaded, resolved and rendered once, however many permutations name it.
+
+1. **Load.** Each named declaration is imported from `.thunderjar/parameters/`. Failures are collected as problems.
+2. **Resolve.** Each parameter's optional `resolve(config, { exec })` runs on the host, once per execution, before anything is rendered. It's how a code state pins a git tag to a commit. The result must be JSON-like. A throw or a bad value is a `ConfigError` naming the parameter, and nothing is rendered. What it returned is recorded on each run, in `parameters[axis].resolved`.
+3. **Render.** Each parameter's `applyParameter(config, ctx)` returns a Dockerfile fragment (a string), given `ctx.resolved` and, for folder parameters, `ctx.dir`. `renderFragment` (`src/execution/prerunDockerfile.ts`) rejects a fragment that isn't a string, a base image that doesn't start with `FROM`, and a fragment that names another parameter's folder in the build context.
+4. **Hash.** Described below.
+
+`joinFragments` then joins the permutation's fragments into its Dockerfile, skipping empty ones:
+
+```text
+base image       (starts with FROM)
+WORKDIR /workspace
+code state       (gets the code into /workspace)
+prompt set
+start tag        (tags the starting commit as refs/thunderjar/start, if /workspace is a git repo)
+harness          (installs the agent, writes /thunderjar/thunderjar-run.sh and model.txt)
+initial prompt   (writes /thunderjar/prompt.txt, may set WORKDIR)
+```
+
+A permutation whose Dockerfile never mentions `/thunderjar/thunderjar-run.sh` is rejected: the harness must write the run script, e.g. with `writeRunScript`.
+
+### What is hashed
+
+Hashes are SHA-256 over the parameter's output, never its source. Editing a comment, or reformatting a parameter's `index.ts`, changes nothing as long as the fragment and files come out the same.
+
+| Hash | Computed from | Notes |
+| --- | --- | --- |
+| Base image, code state, prompt set (parameter hash) | rendered fragment, its `files/` folder, and for a base image also `runOptions` | `files/` is every file's path and content hash, sorted by path. The folder's own name is left out, so renaming it keeps the hash. Symlinks are followed, so editing a linked file changes it. |
+| Harness (parameter hash) | fragment, `requiredEnv`, `files/` | The fragment is rendered with a placeholder model ID (`<modelId>`) and placeholder settings. So the harness hash says what the harness does with a model, not which model. The version is part of the fragment. |
+| Initial prompt (parameter hash) | fragment, `timeoutSeconds` | |
+| **Permutation hash** | the five parameter hashes, the real model ID, and the model's settings if it has any | Identifies the permutation. It leaves out the Dockerfile text, the iteration and the task. |
+| **Image hash** | the full Dockerfile (with the harness fragment rendered for the actual model), plus each folder parameter's `files/` | Identifies what the prerun image is built from, and nothing else. |
+
+Three consequences follow from that split:
+
+- **Two permutations can share an image.** The image hash depends only on the Dockerfile text and files. Permutations that render the same Dockerfile and files share one. In practice the harness writes the model ID into the image and the initial prompt writes the prompt, so permutations that differ in either usually get their own image.
+- **A model with settings changes the permutation hash.** A model without settings keeps the hash it had before settings existed.
+- **Resolved values affect hashes only through text.** A `resolve` result matters only if `applyParameter` puts it in the fragment. For example, a moved tag changes the hash because the pinned commit is now in the `git checkout` line.
+
+### What the hashes are used for
+
+**Image hash: naming, sharing and finding prerun images.**
+- The local name is `<prefix>-prerun:<first 8 hex of image hash>` (`prerunImage` in `src/execution/images.ts`). With an image store it's pushed as `<repository>:prerun-h<8 hex>`.
+- `ensureImages` de-duplicates permutations by image hash and builds each image once. It decides to skip, pull or build by looking for that tag in the runtime or registry. This is why a second run of an unchanged test case builds nothing.
+- `thunderjar purge` uses the image hashes of a test case's permutations to find the prerun images to delete (`src/cli/commands/purge/purge.ts`).
+- Because the tag has only 8 hex characters, the check is on a short prefix.
+
+**Permutation hash: identifying a permutation's runs.**
+- It's the run ID's middle part: `<execution id>-<first 8 hex>-i<n>`.
+- It's stored in full on every `ContainerRunRecord` as `permutationHash`, and appears abbreviated in the stored postrun image tag (`postrun-e<execution>-h<8 hex>-i<NN>`) and in `show`'s output.
+- The scheduler groups by it so that a permutation's first run gets its prompt-cache warm-up before the others start.
+- It's the key for asking whether a permutation is the same one across executions. I found nothing in `src/` that currently compares permutation hashes across executions, so that comparison is by whoever queries the store.
+
+**Parameter hashes: recording what each run was made of.**
+- They're stored per axis on each run record, as `parameters[axis].parameterHash`, alongside the parameter's name and what it resolved to. So you can see which axis changed between two runs of the "same" parameter name. They're shown by `show`.
+
+**Measurement content hash (a separate thing).**
+- Each measurement has its own `contentHash`, covering its instrument's version, its config and the files the instrument brings. It's stored on each measure.
+- Reading results compares it with the measurement's current hash. A measure with a different hash is reported as stale (`src/execution/aggregate.ts`), and `remeasure` is how to retake it.
+
+## Inside one container run
+
+The code is `runContainer` in `src/runNext/runPermutation/runPermutation.ts`, with Docker work in `src/docker/docker.ts` and the helpers in `src/execution/`.
+
+```mermaid
+flowchart LR
+  pre[("prerun image")] -->|"docker run"| C["container:<br/>timed wrapper, then run script"]
+  C -->|"docker cp"| F["run.json, result.json, stderr.log"]
+  C -->|"docker commit, env scrubbed"| post[("postrun image")]
+  post --> S["secret search"]
+  post --> M["measurement containers"]
+  post --> U["upload queue"]
+  F --> R["ContainerRunRecord"]
+  S --> R
+```
+
+### What the container executes
+
+`docker run --name <container> --pull <never|missing> <-e options> --entrypoint sh <prerun image> -c <script>`. The script is Thunderjar's wrapper, `timedRun()` in `src/execution/runScript.ts`:
+
+```sh
+start=$(now_ms)
+echo '{"startedAt":'$start'}' > /thunderjar/run.json
+rm -f /thunderjar/result.json
+echo 'thunderjar: run script started'
+sh /thunderjar/thunderjar-run.sh 2> /thunderjar/stderr.log
+code=$?
+end=$(now_ms)
+echo '{"startedAt":...,"finishedAt":...,"exitCode":'$code'}' > /thunderjar/run.json
+```
+
+(`now_ms` is a small shell function: `date +%s%3N`, falling back to whole seconds.) The wrapper adds only the timing. Everything the agent needs is already in the prerun image.
+
+- **The run script** `/thunderjar/thunderjar-run.sh` was written into the image by the harness's fragment (`writeRunScript`). It runs in the image's working directory, as the image's user. The last `WORKDIR` among the fragments is where the agent works. For Claude Code the script is essentially `claude -p "$(cat /thunderjar/prompt.txt)" --model "$(cat /thunderjar/model.txt)" --output-format json --dangerously-skip-permissions > /thunderjar/result.json`. The prompt and model come from files so quoting survives.
+- **Contract with the harness:** the script must leave the agent's result at `/thunderjar/result.json`. The reply, token costs, tool calls and skills are all read from it later.
+- **Environment** (`docker run` flags, built in `src/docker/docker.ts`):
+  - the harness's `requiredEnv` variables, passed by name (`-e NAME`), so values never appear in the command line;
+  - the base image's `runOptions`, first;
+  - the test case's `env`, as `-e NAME=value`;
+  - the test case's `secretEnv`, by name.
+- **`--pull`:** `never` for the local daemon, which only has images built here. `missing` for a remote runtime, which pulls from the image store.
+- **Start marker.** The wrapper prints `thunderjar: run script started`. Thunderjar watches stdout for it. Until then it only allows `THUNDERJAR_START_TIMEOUT_SECONDS` (default 600) for the container to start, because a remote runtime may be pulling an image. After the marker, the agent's own timeout (`timeoutSeconds`, from the initial prompt) starts.
+- **Ways it can end** (`docker.run` returns or throws):
+  - *`notStarted`:* no marker in time, or `docker run` failed before the marker. Recorded with `failedToStart`, with nothing to commit. The run is `crashed`.
+  - *`timedOut`:* the timer fired and `docker kill` was tried up to 3 times (2s apart). If kills keep failing, the `docker run` child process is killed instead. The run is `timedOut`.
+  - *Normal exit:* the wrapper's last command is an `echo`, so the container exits 0 even when the agent fails. The agent's exit code is in `run.json`, not the container's.
+  - *`docker run` itself exits non-zero after starting:* `docker.run` throws, `runContainer`'s `catch` marks the run `crashed`, and no commit is made.
+
+### What gets collected
+
+After the container has stopped, three files are read from it with `docker cp` (`readContainerFile`), through a temp folder on the host. A missing file is `undefined`, not an error.
+
+| File | Written by | Becomes |
+| --- | --- | --- |
+| `/thunderjar/run.json` | the wrapper | `execution`: `startedAt`, `finishedAt`, `exitCode`, `timedOut`, `timeoutSeconds` |
+| `/thunderjar/result.json` | the agent, via the run script | `harnessResult` (raw text, or `null`), and from it `reply` and `tokenCosts` |
+| `/thunderjar/stderr.log` | the run script's stderr redirect | `harnessStderr`: its last 16 KiB |
+
+How each is processed:
+
+- **`parseExecution`** (`src/execution/containerRun.ts`) validates `run.json`: times must be plausible epoch milliseconds. If the run timed out, `exitCode` is `null` and `finishedAt` is the kill time, which is never before the start. A missing or invalid `run.json` throws, and the run is `crashed` with that reason.
+- **Reply:** `collectReply(harness.collectReply, harnessResult)` (`src/execution/reply.ts`). It returns `{ outcome: "collected", text }`, or `unavailable` with a reason: no result file, no collector, or the collector threw or returned a non-string.
+- **Token costs:** the harness's `collectTokenCosts` is run on the result text. Its output is checked for shape. A harness with none, a missing file, or a malformed return is `unavailable` with a reason (`notReported`, `absent` or `unparseable`). An unparseable result is logged at warn.
+- **Not read at this point:** skills invoked and tool calls. These are read later, during measuring, by the harness's collectors from inside a measurement container.
+
+### How the postrun image is made
+
+1. **`docker commit`** (`commitContainer`, `src/docker/docker.ts`). It runs even if the agent exited non-zero or timed out. Only a container that never started has nothing to commit. The commit carries `--change` flags so that:
+   - **Entrypoint and cmd are copied from the prerun image.** Starting the postrun image doesn't re-run the agent's script, and measurement containers can start it as an ordinary image.
+   - **Environment is scrubbed** (`scrubbedEnvChanges`). `docker commit` would otherwise save every variable the container was given, such as an API key, into the image config, which is then pushed. Thunderjar reads only the *names* of the container's variables. Any that the prerun image doesn't itself define is set to the empty string, because a commit can set a variable but not remove it. Variables the prerun image does define get its value back. The test case's non-secret `env` is then set to its values, so the image keeps those.
+2. **The image keeps the container's filesystem as the agent left it.** That includes `/workspace`, the three files above, and anything the agent wrote.
+3. **Name:** `<prefix>-postrun:<execution id>-<permutation>-<iteration>` locally. With an image store it's pushed as `<repository>:postrun-e<execution>-h<8 hex>-i<NN>`, and that stored name is what the record keeps as `postrunImage`.
+4. **Secret search**, if the agent was given any secrets whose values in Thunderjar's own environment are at least 12 characters, one line, and with a valid name (`searchableSecrets`). Before the push, a short-lived container starts from the postrun image, gets each secret by name, and greps the image's files for its value (`find ... | xargs grep -lF`). It writes only variable names and paths to a file, which Thunderjar reads. Values never leave Docker. Results go on the record as `secretsFound` (names and up to 20 paths each), or `secretSearchFailed` with a reason. The search has a timeout (`THUNDERJAR_SECRET_SEARCH_TIMEOUT_SECONDS`, default 120). A finding is logged at warn. The run still completes.
+5. **Record**, then **upload and measure**, as in stage 5 above. They run in parallel, and both only read the postrun image.
+6. **The agent container is removed** in `finally`, whatever happened.
+
+The postrun image is thus the run's durable artifact. It is the exact filesystem the agent produced, with an environment that carries none of the run's secrets. Measurements read it, and `checkout` can reach it from the record.
+
+## Interrupts
+
+`deps.interrupts` gives a single `forceQuit` abort signal. Ctrl+C or SIGTERM quits at once, with no graceful wind-down. Each level reacts on its own:
+
+| Where the run is | What happens |
+| --- | --- |
+| image not built yet | image `skipped` |
+| waiting for a slot | never starts, `abandoned` |
+| agent running | container removed, `abandoned`, no commit |
+| measuring | measurement containers killed, measures lost |
+| queued for upload | push cancelled |
+
+Level 1 also removes every container of the execution, runs `afterExecution`, and exits 130, or 143 for SIGTERM.
+
+## Unchecked or open
+
+- I read the code and did not execute a run, so the description comes from reading only.
+- `src/execution/` also holds helpers that `remeasure` and `purge` use (`remeasure.ts`, `purge.ts`). I haven't traced those. They're the likely next section.
+- `src/runNext/AGENTS.md` points at `project-md/human-safe-space/refactor-work/architecture-plan.md`, which isn't in this checkout. I couldn't compare the code against that plan.
+- The `ApplicationState` and displayer rendering aren't covered in depth.
+
+## Suggested next sections
+
+1. Writing a harness: what `applyParameter`, `collectReply`, `collectTokenCosts`, `collectToolCalls` and `collectSkillsInvoked` must do.
+2. Measurements and instruments.
+3. Remote runtimes, image stores and the upload path.
+4. State, displayer and tracing.

@@ -1,0 +1,3 @@
+- Section 09 run design: rewritten from code only (user asked; the plan doc is no longer a source). Sources: runNext/{types,runCommand,runTestCase,plan,runManifest,scheduler,uploadQueue}.ts, runPermutation.ts (abandonRun + doc comment), services/Interrupts, cli/index.ts, grep of hostDocker/runtimeDocker use. Not run; tests not read; ensureImages/runPermutation only partly read.
+- Unverified: "--image-prefix"/"--timings" CLI flag spellings (from RunOptions fields only).
+- Codex check (turn 3): no built-in helper (src/helpers/harness has claudeCode, copilot, opencode). CHANGELOG 28142a6 dropped Codex support; skills/tj-harness-model/SKILL.md L83 shows a user-declared Codex via declareHarness. Reply doc deliberately unchanged.

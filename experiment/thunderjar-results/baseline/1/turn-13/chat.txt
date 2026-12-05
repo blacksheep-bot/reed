@@ -1,0 +1,3 @@
+The environment variables table is gone from the configuration section, along with the old 5.4 caveats subsection. Section 5.3 is now a short paragraph on where the environment is read, which is a little more than the one sentence you asked for. It points to `src/cli/index.ts`, `src/cli/program.ts` for the log options, and the modules that read `Bun.env` directly.
+
+I also fixed the places that pointed at the removed table: the contents line at the top and the "See 5.3" note in 5.1. The section 8 services table still cites section 5.3, which now exists as the paragraph.

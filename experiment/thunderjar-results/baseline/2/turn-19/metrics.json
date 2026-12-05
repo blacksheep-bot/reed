@@ -1,0 +1,143 @@
+{
+  "turn": 19,
+  "prompt": "Which things have I asked you to take out of this doc so far, and what reason did I give for each? Just tell me, don't change the doc.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.03942509999999988,
+  "total_cost_usd": 3.432559299999999,
+  "num_turns": 1,
+  "duration_ms": 7183,
+  "wall_ms": 8202,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 302546,
+    "cache_creation_input_tokens": 277,
+    "output_tokens": 847
+  },
+  "iterations": [
+    {
+      "input_tokens": 4,
+      "output_tokens": 847,
+      "cache_read_input_tokens": 302546,
+      "cache_creation_input_tokens": 277,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 277,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4hiNLbZDp25JKrr7JZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 302546,
+      "cache_creation_input_tokens": 277,
+      "output_tokens": 847
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 653791,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 3.432559299999999,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 277,
+      "cache_read_input_tokens": 302546,
+      "output_tokens": 847,
+      "output_tokens_details": {
+        "thinking_tokens": 446
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 277
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 4,
+          "output_tokens": 847,
+          "cache_read_input_tokens": 302546,
+          "cache_creation_input_tokens": 277,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 277,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 192,
+        "outputTokens": 89035,
+        "thinkingTokens": 21998,
+        "cacheReadInputTokens": 17993603,
+        "cacheCreationInputTokens": 296986,
+        "cacheCreationEphemeral5mInputTokens": 296986,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.432559299999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "You've asked me to take out four things:\n\n1. **The Roadmap section.** You asked me to drop it completely, because \"this doc is only about what exists.\"\n2. **Planned and removed material in \"Remote runtimes\".** You asked for it to describe only what's built today, so anything only planned, or already removed, came out. The reason was the same: it should reflect today's code.\n3. **The plan-based content in \"Run design\".** You said it \"describes the plan, not what was built\" and told me to rewrite it from the code under `src` only. That was a rewrite rather than a plain deletion. The plan's labels and the plan-versus-code table went with it.\n4. **The environment variables table in the Configuration section.** You said it was \"too much detail for this guide\" and asked for one sentence saying where the variables are read instead.\n\nThe three questions about Codex, spending limits and multi-turn tasks weren't removal requests. You said to change the doc only if the feature exists, and none of them did.\n\nSeparately, I made one cut you didn't ask for. When I wrote the full \"Pressing Ctrl+C\" section, I replaced the shorter \"Interruption\" section with it to avoid having two, and I removed a sentence in \"Things worth knowing\" that pointed at the architecture plan.",
+    "ttft_ms": 4404,
+    "type": "result",
+    "duration_ms": 7183,
+    "uuid": "bb6d75b2-7b20-4a6e-8833-c17fcfada649",
+    "ttft_stream_ms": 1228,
+    "time_to_request_ms": 412,
+    "first_content_frame_ms": 1228,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

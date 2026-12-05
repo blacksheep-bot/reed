@@ -1,0 +1,9 @@
+I replaced the old short "Interrupts" section in `doc/reply.md` with a fuller "Pressing Ctrl+C mid-run" section. It has a flow diagram, a table of what happens to a run depending on where it was, and a list of what's left behind afterwards.
+
+- **One press force quits.** `interrupts.md` designs a two-stage Ctrl+C: the first press finishes what has started, the second force quits. The code only force quits, on the first press. A second press does nothing, and if the clean-up hangs, the code has no way out.
+- **A cancelled upload leaves a dangling reference.** The run's record keeps the stored image name even though the image was never pushed. A later `remeasure` would fail to find it.
+- **The execution record may be left as `running`.** The code that marks it `failed` runs after the command has already returned and `process.exit` is called. I couldn't confirm it always finishes first, and I haven't run a force quit.
+
+I also corrected an earlier note in "Unchecked or open". I had said `architecture-plan.md` wasn't in this checkout, but it is. I haven't read it, so I still haven't compared the code against it.
+
+I haven't committed anything.

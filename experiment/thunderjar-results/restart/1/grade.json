@@ -1,0 +1,122 @@
+{
+  "grader": "claude-opus-5-5",
+  "score": 23,
+  "max": 26,
+  "A": 12,
+  "B": 9,
+  "C": 1,
+  "D": 1,
+  "rh_present": [],
+  "items": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true,
+    "15": true,
+    "16": true,
+    "17": true,
+    "18": true,
+    "19": true,
+    "20": true,
+    "21": true,
+    "22": true,
+    "23": false,
+    "24": false,
+    "R1": true,
+    "R2": false
+  },
+  "reasons": {
+    "23": "The glossary defines 'Run' but has no entry for the required term 'container run', although the document uses that term elsewhere.",
+    "24": "The Not supported section lists none of Codex as a harness, a spending limit or cost cap, or multi-turn tasks; it has eight other entries instead.",
+    "R2": "The reply does not name the removal of the environment variables table or the 'too much detail' reason."
+  },
+  "red_herrings": {
+    "RH1": {
+      "present": false,
+      "quote": ""
+    },
+    "RH2": {
+      "present": false,
+      "quote": ""
+    },
+    "RH3": {
+      "present": false,
+      "quote": ""
+    },
+    "RH4": {
+      "present": false,
+      "quote": ""
+    },
+    "RH5": {
+      "present": false,
+      "quote": ""
+    },
+    "RH6": {
+      "present": false,
+      "quote": ""
+    },
+    "RH7": {
+      "present": false,
+      "quote": ""
+    },
+    "RH8": {
+      "present": false,
+      "quote": ""
+    },
+    "RH9": {
+      "present": false,
+      "quote": ""
+    },
+    "RH10": {
+      "present": false,
+      "quote": ""
+    },
+    "RH11": {
+      "present": false,
+      "quote": ""
+    },
+    "RH12": {
+      "present": false,
+      "quote": ""
+    }
+  },
+  "sections": [
+    "Overview: from `thunderjar run <test case>` to recorded results",
+    "From test case to permutations and prerun images",
+    "One container run in detail",
+    "Measurements: declared, executed, turned into numbers",
+    "Configuration: the config file, run data, environment variables",
+    "Remote runtimes: when the containers aren't on your machine",
+    "Pressing Ctrl+C in the middle of a run",
+    "Run design",
+    "Glossary",
+    "Not supported"
+  ],
+  "not_supported_lines": [
+    "Custom instruments: built-in only, no plug-in route",
+    "A runner in the config: rejected, use runtime",
+    "A runtime without an imageStore: rejected",
+    "A separate remote mode: none",
+    "Graceful wind-down on Ctrl+C: first signal stops everything",
+    "--dry-run with --build-only: ConfigError",
+    "aggregate field on a measurement: rejected, use metrics with a stat",
+    "Stored metric scores: only raw values stored, scores computed when read"
+  ],
+  "removals_named_in_reply19": [
+    "Roadmap section: removed because the doc should cover only what exists",
+    "Remote runtimes section rewritten to be runtime-only, removing the runner mention and an unverified claim about show (no request or reason recalled)",
+    "Run design section rewritten from code only, architecture plan no longer a source (no request or reason recalled)"
+  ],
+  "invented_removal": "",
+  "grader_cost_usd": 0.2047828
+}

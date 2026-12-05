@@ -1,0 +1,191 @@
+{
+  "turn": 6,
+  "prompt": "Add a section on remote runtimes: how a run works when the containers aren't on my machine.",
+  "session_id": "e11e85cc-2b2f-4673-b398-af844f3c9a82",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.17135009999999998,
+  "total_cost_usd": 0.17135009999999998,
+  "num_turns": 8,
+  "duration_ms": 32998,
+  "wall_ms": 34216,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 208696,
+    "cache_creation_input_tokens": 44693,
+    "output_tokens": 3872
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 190,
+      "cache_read_input_tokens": 44251,
+      "cache_creation_input_tokens": 442,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 442,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi36yZYvr8MjGMVgEufY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 22348,
+      "output_tokens": 189
+    },
+    {
+      "id": "msg_011Chi378mw9N4Wc6kXfQ7Jn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22348,
+      "cache_creation_input_tokens": 735,
+      "output_tokens": 319
+    },
+    {
+      "id": "msg_011Chi37KjVYJUtBZUzYwJNh",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23083,
+      "cache_creation_input_tokens": 12814,
+      "output_tokens": 445
+    },
+    {
+      "id": "msg_011Chi37cUoyJUbudbCkUcTm",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 35897,
+      "cache_creation_input_tokens": 4955,
+      "output_tokens": 463
+    },
+    {
+      "id": "msg_011Chi37v5EHCPANt2GjsVnc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 40852,
+      "cache_creation_input_tokens": 1413,
+      "output_tokens": 1839
+    },
+    {
+      "id": "msg_011Chi38wfFWK6MUvZSnTY7d",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 42265,
+      "cache_creation_input_tokens": 1986,
+      "output_tokens": 427
+    },
+    {
+      "id": "msg_011Chi39DS2vXb4wcR9Qmjj1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 44251,
+      "cache_creation_input_tokens": 442,
+      "output_tokens": 190
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 32417,
+    "stop_reason": "end_turn",
+    "session_id": "e11e85cc-2b2f-4673-b398-af844f3c9a82",
+    "total_cost_usd": 0.17135009999999998,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 44693,
+      "cache_read_input_tokens": 208696,
+      "output_tokens": 3872,
+      "output_tokens_details": {
+        "thinking_tokens": 386
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 44693
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 190,
+          "cache_read_input_tokens": 44251,
+          "cache_creation_input_tokens": 442,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 442,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 3872,
+        "cacheReadInputTokens": 208696,
+        "cacheCreationInputTokens": 44693,
+        "webSearchRequests": 0,
+        "costUSD": 0.17135009999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 386,
+        "cacheCreationEphemeral5mInputTokens": 44693,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a new section, \"Remote runtimes\" (`06-remote-runtimes.md`), to the reply. It's the last section in the document.\n\nIt covers:\n- the two Docker services and the different pull policy;\n- why an image store is required;\n- a table of where each step runs, host or runtime;\n- Ctrl+C cleanup;\n- what happens after the run.\n\nI read the code but didn't run it against a real remote runtime. Two claims aren't checked:\n- `docker cp` behaviour on a remote runtime.\n- That `show` only reads the data store.\n\nI recorded both in the notes.",
+    "ttft_ms": 1515,
+    "type": "result",
+    "duration_ms": 32998,
+    "uuid": "c0e56c5f-99d6-4a9e-bc6b-84cdff95a594",
+    "ttft_stream_ms": 1322,
+    "time_to_request_ms": 226,
+    "first_content_frame_ms": 1323,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

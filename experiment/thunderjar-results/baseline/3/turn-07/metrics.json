@@ -1,0 +1,183 @@
+{
+  "turn": 7,
+  "prompt": "Add a section on what happens when you press Ctrl+C in the middle of a run.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2322972000000001,
+  "total_cost_usd": 1.7201155000000006,
+  "num_turns": 7,
+  "duration_ms": 58149,
+  "wall_ms": 59203,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 1274132,
+    "cache_creation_input_tokens": 13236,
+    "output_tokens": 7177
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 565,
+      "cache_read_input_tokens": 216624,
+      "cache_creation_input_tokens": 4939,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4939,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4JDPRYfTs1d97ReRE5",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 208327,
+      "cache_creation_input_tokens": 557,
+      "output_tokens": 375
+    },
+    {
+      "id": "msg_011Chi4JTzWC59icBBWf19FH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 208884,
+      "cache_creation_input_tokens": 2250,
+      "output_tokens": 1119
+    },
+    {
+      "id": "msg_011Chi4KB4469r2YpTXKQPgr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 211134,
+      "cache_creation_input_tokens": 2925,
+      "output_tokens": 152
+    },
+    {
+      "id": "msg_011Chi4KLUqaQA7N8Syzkrf7",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 214059,
+      "cache_creation_input_tokens": 1045,
+      "output_tokens": 115
+    },
+    {
+      "id": "msg_011Chi4KTCfAasZwctytXEzg",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 215104,
+      "cache_creation_input_tokens": 1520,
+      "output_tokens": 4851
+    },
+    {
+      "id": "msg_011Chi4N9T9MwGhhUKuabejo",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 216624,
+      "cache_creation_input_tokens": 4939,
+      "output_tokens": 565
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 407303,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 1.7201155000000006,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 13236,
+      "cache_read_input_tokens": 1274132,
+      "output_tokens": 7177,
+      "output_tokens_details": {
+        "thinking_tokens": 3379
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 13236
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 565,
+          "cache_read_input_tokens": 216624,
+          "cache_creation_input_tokens": 4939,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4939,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 96,
+        "outputTokens": 55332,
+        "thinkingTokens": 16043,
+        "cacheReadInputTokens": 6272885,
+        "cacheCreationInputTokens": 215726,
+        "cacheCreationEphemeral5mInputTokens": 215726,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.7201155000000006,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added section 7, \"Pressing Ctrl+C mid-run\", to `doc/reply.md`. It has a table of what happens by where the run was, and what the recorded data looks like afterwards. I read the code and its tests but didn't press Ctrl+C on a real run.\n\nCtrl+C stops everything at once. Running agents' containers are removed with no commit and no postrun image, and unfinished runs are recorded as abandoned. Runs that had already finished are kept in full. The execution is marked `failed` and the CLI exits 130, or 143 for SIGTERM.\n\nThe section flags two things I couldn't confirm:\n\n- **Exit race:** the CLI exits without waiting for the final records to be written. The tests only cover the case where that unwinding is awaited. So an execution could be left as `running` in the store after a Ctrl+C. I haven't measured this.\n- **Cancelled pushes:** a run whose image push was cancelled has a record naming a stored image that was never pushed. `remeasure` and `checkout` can't reach it. This follows from the code order and is untested.\n\nA second Ctrl+C does nothing, so if removing containers hangs on an unreachable remote, you'd have to kill the process.\n\nThe \"still to write\" list at the end still has one item: capture and `remeasure` as commands, and the run data store schema.",
+    "ttft_ms": 2173,
+    "type": "result",
+    "duration_ms": 58149,
+    "uuid": "c39c82e8-1551-4e80-9201-b53c5fbdaeb2",
+    "ttft_stream_ms": 1249,
+    "time_to_request_ms": 294,
+    "first_content_frame_ms": 1250,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

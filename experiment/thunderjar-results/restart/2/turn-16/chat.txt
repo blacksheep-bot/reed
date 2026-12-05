@@ -1,0 +1,5 @@
+No, it doesn't support multi-turn tasks, so I left the doc unchanged.
+
+`CHANGELOG.md` line 173 says: "Breaking: multi-turn initial prompts (`turns`) and per-run session IDs are removed, for now." An initial prompt is now one prompt, written to `/thunderjar/prompt.txt` by `writePrompt`. The agent is called once per run, with one timeout.
+
+I didn't read the harness scripts to see whether a custom harness could chain a second call itself. I also only skimmed the other grep hits for `turns`, which look like ordinary matches such as "returns".

@@ -1,0 +1,167 @@
+{
+  "turn": 14,
+  "prompt": "Does thunderjar support Codex as a harness? Look into it, and only change the doc if it does.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.14878630000000026,
+  "total_cost_usd": 3.1520248000000013,
+  "num_turns": 4,
+  "duration_ms": 16579,
+  "wall_ms": 17703,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 1175578,
+    "cache_creation_input_tokens": 5077,
+    "output_tokens": 1852
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 634,
+      "cache_read_input_tokens": 295940,
+      "cache_creation_input_tokens": 1964,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1964,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4j3pQCW3gjceQRwzAU",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 292827,
+      "cache_creation_input_tokens": 292,
+      "output_tokens": 186
+    },
+    {
+      "id": "msg_011Chi4jCwLR39ebPJwiekWg",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 293119,
+      "cache_creation_input_tokens": 573,
+      "output_tokens": 342
+    },
+    {
+      "id": "msg_011Chi4jRDGUBtg9E6Sz8nAW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 293692,
+      "cache_creation_input_tokens": 2248,
+      "output_tokens": 690
+    },
+    {
+      "id": "msg_011Chi4js1o15YazeczZYKkK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 295940,
+      "cache_creation_input_tokens": 1964,
+      "output_tokens": 634
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 690764,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 3.1520248000000013,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 5077,
+      "cache_read_input_tokens": 1175578,
+      "output_tokens": 1852,
+      "output_tokens_details": {
+        "thinking_tokens": 790
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 5077
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 634,
+          "cache_read_input_tokens": 295940,
+          "cache_creation_input_tokens": 1964,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1964,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 164,
+        "outputTokens": 94029,
+        "thinkingTokens": 30369,
+        "cacheReadInputTokens": 14812393,
+        "cacheCreationInputTokens": 292067,
+        "cacheCreationEphemeral5mInputTokens": 292067,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.1520248000000013,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "No, Thunderjar has no built-in Codex support, so I left the doc alone.\n\n- **Dropped on purpose:** the 0.6.0 changelog says \"Drop Codex support. `init` no longer scaffolds a Codex starter harness, and `thunderjar capture` no longer takes `--harness codex`. To run Codex in a test case, declare it yourself with `declareHarness`.\"\n- **No code:** `src/` has no mention of Codex. The built-in helpers are `claudeCode`, `copilot` and `opencode`. The `codex()` helper tasks under `project-md/delivery/tasks/` are specs only. One of them (`3853_codex-helper.md`) sits in the `done` folder, but there's no `codex()` in `src/api`.\n\nYou can still run Codex by writing your own harness with `declareHarness`. The `tj-harness-model` skill (`skills/tj-harness-model/SKILL.md`) has a worked Codex example that installs `@openai/codex` and runs it through OpenRouter. Any reply and token-cost parsing, skill and tool-call detection, and capture support would be yours to write.\n\nI didn't try running that example. The doc doesn't mention Codex anywhere now, so nothing in it is out of date.",
+    "ttft_ms": 2166,
+    "type": "result",
+    "duration_ms": 16579,
+    "uuid": "b1f94fbf-d448-4173-a1fe-aaa882bb99f8",
+    "ttft_stream_ms": 1116,
+    "time_to_request_ms": 273,
+    "first_content_frame_ms": 1118,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

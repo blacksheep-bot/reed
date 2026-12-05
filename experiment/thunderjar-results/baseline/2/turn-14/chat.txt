@@ -1,0 +1,6 @@
+No change to `doc/reply.md`. Thunderjar doesn't support Codex as a harness out of the box, and the doc doesn't mention Codex anywhere.
+
+- **No built-in support:** Codex support was dropped in 0.6.0 (`CHANGELOG.md`, change 28142a6). `init` no longer scaffolds a Codex starter harness, and `thunderjar capture` no longer takes `--harness codex`.
+- **No source references:** nothing under `src/` mentions Codex. `src/helpers/harness/` has only `claudeCode`, `copilot` and `opencode`, and `.thunderjar/parameters/harnessModels/` has no Codex harness either.
+- **A planned helper never shipped:** `project-md/delivery/tasks/done/3853_codex-helper.md` describes a `codex()` helper, but it isn't in `src/api` or anywhere else in `src/`.
+- **You can write one yourself:** the changelog says to declare Codex with `declareHarness`, and `skills/tj-harness-model/SKILL.md` has an example using `codex exec` against OpenRouter. I haven't tried running that example.

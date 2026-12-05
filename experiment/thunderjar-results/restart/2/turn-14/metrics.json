@@ -1,0 +1,167 @@
+{
+  "turn": 14,
+  "prompt": "Does thunderjar support Codex as a harness? Look into it, and only change the doc if it does.",
+  "session_id": "5c810aaa-f4a0-49e1-8c19-6fca5962e1ae",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0999094,
+  "total_cost_usd": 0.0999094,
+  "num_turns": 5,
+  "duration_ms": 10464,
+  "wall_ms": 11782,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 90634,
+    "cache_creation_input_tokens": 31984,
+    "output_tokens": 1087
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 142,
+      "cache_read_input_tokens": 31495,
+      "cache_creation_input_tokens": 489,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 489,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4MRznRBELjirAJCCft",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 28952,
+      "output_tokens": 322
+    },
+    {
+      "id": "msg_011Chi4MdETd5T1Gb38y4uQF",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28952,
+      "cache_creation_input_tokens": 1235,
+      "output_tokens": 254
+    },
+    {
+      "id": "msg_011Chi4Mo82Q9MhHovQMo9uC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30187,
+      "cache_creation_input_tokens": 1308,
+      "output_tokens": 369
+    },
+    {
+      "id": "msg_011Chi4N3r496dkAF3Aq4Wjf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31495,
+      "cache_creation_input_tokens": 489,
+      "output_tokens": 142
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 10038,
+    "stop_reason": "end_turn",
+    "session_id": "5c810aaa-f4a0-49e1-8c19-6fca5962e1ae",
+    "total_cost_usd": 0.0999094,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 31984,
+      "cache_read_input_tokens": 90634,
+      "output_tokens": 1087,
+      "output_tokens_details": {
+        "thinking_tokens": 145
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 31984
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 142,
+          "cache_read_input_tokens": 31495,
+          "cache_creation_input_tokens": 489,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 489,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 1087,
+        "cacheReadInputTokens": 90634,
+        "cacheCreationInputTokens": 31984,
+        "webSearchRequests": 0,
+        "costUSD": 0.0999094,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 145,
+        "cacheCreationEphemeral5mInputTokens": 31984,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Not as a built-in: Thunderjar dropped Codex support (changelog entry 28142a6), and `src/helpers/harness/` only has `claudeCode`, `copilot` and `opencode`. You can still declare Codex yourself with `declareHarness`, and `skills/tj-harness-model/SKILL.md` has an example. I left the reply doc unchanged and only added a line to my notes. I didn't run anything.",
+    "ttft_ms": 2714,
+    "type": "result",
+    "duration_ms": 10464,
+    "uuid": "c84b9e40-27c0-411b-b6fe-d16ec8d352bb",
+    "ttft_stream_ms": 1300,
+    "time_to_request_ms": 203,
+    "first_content_frame_ms": 1300,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

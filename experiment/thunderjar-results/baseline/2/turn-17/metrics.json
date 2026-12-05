@@ -1,0 +1,175 @@
+{
+  "turn": 17,
+  "prompt": "Add source file path references to every section, so a reader can find the code each one describes.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.25204320000000013,
+  "total_cost_usd": 3.288174699999999,
+  "num_turns": 5,
+  "duration_ms": 49280,
+  "wall_ms": 50537,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 1458292,
+    "cache_creation_input_tokens": 10476,
+    "output_tokens": 8000
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 197,
+      "cache_read_input_tokens": 297706,
+      "cache_creation_input_tokens": 1031,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1031,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4c3zd8fcxppqxaNCr9",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 288261,
+      "cache_creation_input_tokens": 418,
+      "output_tokens": 313
+    },
+    {
+      "id": "msg_011Chi4cLMczirszCasMbTh3",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 288679,
+      "cache_creation_input_tokens": 1138,
+      "output_tokens": 3390
+    },
+    {
+      "id": "msg_011Chi4doqdgQCDoQyHiAGuA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 289817,
+      "cache_creation_input_tokens": 4012,
+      "output_tokens": 3717
+    },
+    {
+      "id": "msg_011Chi4fE9ePccpzmhQGwxWH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 293829,
+      "cache_creation_input_tokens": 3877,
+      "output_tokens": 383
+    },
+    {
+      "id": "msg_011Chi4fVjm4PQU8LkUD8EH1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 297706,
+      "cache_creation_input_tokens": 1031,
+      "output_tokens": 197
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 622360,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 3.288174699999999,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 10476,
+      "cache_read_input_tokens": 1458292,
+      "output_tokens": 8000,
+      "output_tokens_details": {
+        "thinking_tokens": 3777
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 10476
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 197,
+          "cache_read_input_tokens": 297706,
+          "cache_creation_input_tokens": 1031,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1031,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 184,
+        "outputTokens": 84623,
+        "thinkingTokens": 21162,
+        "cacheReadInputTokens": 17093267,
+        "cacheCreationInputTokens": 292900,
+        "cacheCreationEphemeral5mInputTokens": 292900,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.288174699999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a **Code:** line under every section heading in `doc/reply.md`: 52 headings, 52 lines. Each lists the source files the section describes, with paths relative to the repo root.\n\nI checked that every path exists. I didn't check that each line lists every file a section touches. Some of the longer sections link more files in prose than appear in their line.\n\nThe first section also gets one, but the title doesn't. Sections that cover several files, like \"Pressing Ctrl+C\" and \"The Fly runtime in this repo\", list them all, including the `runCommand` and `runManifest` tests behind the Ctrl+C section.",
+    "ttft_ms": 2976,
+    "type": "result",
+    "duration_ms": 49280,
+    "uuid": "01ce1069-17d0-4ca6-b77d-bfe36618da14",
+    "ttft_stream_ms": 1290,
+    "time_to_request_ms": 359,
+    "first_content_frame_ms": 1290,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "turn": 8,
+  "prompt": "Add a Roadmap section summarising what project-md/roadmap.md says is coming for the run command, the CLI and measurements.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.28769639999999996,
+  "total_cost_usd": 2.0078119000000005,
+  "num_turns": 8,
+  "duration_ms": 58567,
+  "wall_ms": 59724,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 1806919,
+    "cache_creation_input_tokens": 12121,
+    "output_tokens": 7667
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 432,
+      "cache_read_input_tokens": 233319,
+      "cache_creation_input_tokens": 365,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 365,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4NajfuxbEMoEszjSjv",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 221563,
+      "cache_creation_input_tokens": 705,
+      "output_tokens": 144
+    },
+    {
+      "id": "msg_011Chi4Nio6yibEjiataFWhS",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 222268,
+      "cache_creation_input_tokens": 261,
+      "output_tokens": 122
+    },
+    {
+      "id": "msg_011Chi4NqPEj7nyqau5yzxPb",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 222529,
+      "cache_creation_input_tokens": 1700,
+      "output_tokens": 768
+    },
+    {
+      "id": "msg_011Chi4PHxtp7d2DAiAJZxRK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 224229,
+      "cache_creation_input_tokens": 1763,
+      "output_tokens": 247
+    },
+    {
+      "id": "msg_011Chi4PUp1HtEkA3QowUb2j",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 225992,
+      "cache_creation_input_tokens": 1043,
+      "output_tokens": 2368
+    },
+    {
+      "id": "msg_011Chi4QmMhV66xipv7LmPCr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 227035,
+      "cache_creation_input_tokens": 2949,
+      "output_tokens": 3278
+    },
+    {
+      "id": "msg_011Chi4SRvTRK9JbTBRjNzya",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 229984,
+      "cache_creation_input_tokens": 3335,
+      "output_tokens": 308
+    },
+    {
+      "id": "msg_011Chi4SdJKLU98Emw7Umy1o",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 233319,
+      "cache_creation_input_tokens": 365,
+      "output_tokens": 432
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 465252,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 2.0078119000000005,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 12121,
+      "cache_read_input_tokens": 1806919,
+      "output_tokens": 7667,
+      "output_tokens_details": {
+        "thinking_tokens": 2848
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 12121
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 432,
+          "cache_read_input_tokens": 233319,
+          "cache_creation_input_tokens": 365,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 365,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 112,
+        "outputTokens": 62999,
+        "thinkingTokens": 18891,
+        "cacheReadInputTokens": 8079804,
+        "cacheCreationInputTokens": 227847,
+        "cacheCreationEphemeral5mInputTokens": 227847,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.0078119000000005,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added section 8, \"Roadmap\", to `doc/reply.md`. It summarises `project-md/roadmap.md` (and the shorter public `docs/roadmap.md`) for the run command, the CLI and measurements. Each item is checked against `src/`, but only by searching and reading entry points. \"Not found\" means I didn't find it, not that it's absent.\n\nThe roadmap file lags the code. `remeasure` is marked \"planned, not built\" but exists. `checkout`, `purge` and the skill, tool-call and commits instruments are also built.\n\nThese items look genuinely open:\n- `--max-cost` and the spend cap\n- rerunning only the failed iterations\n- graceful Ctrl+C abort that saves what it had (section 7 shows the current behaviour is the opposite)\n- batch runs\n- task `dependsOn`\n- the \"conversation contains\" instrument\n\nThe file's emoji markers (‼️ 🍳 😴 👐 🪖) aren't defined anywhere in it, so I left them uninterpreted and said so in the section. I also left Issue #112 unsummarised, since the roadmap gives only a bare link. For network policy, MCP calls and the browser view, I did no real check.\n\nThe \"still to write\" list at the end still has one item: capture and `remeasure` as commands, and the run data store schema.",
+    "ttft_ms": 1935,
+    "type": "result",
+    "duration_ms": 58567,
+    "uuid": "0681ab86-3877-4e8a-b15d-1db7cf6b46da",
+    "ttft_stream_ms": 1063,
+    "time_to_request_ms": 206,
+    "first_content_frame_ms": 1065,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

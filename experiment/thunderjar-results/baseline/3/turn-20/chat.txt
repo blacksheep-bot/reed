@@ -1,0 +1,1 @@
+I added a "Not supported" section after the glossary in `doc/reply.md`, with one line each for Codex as a built-in harness, a spending limit, and multi-turn tasks. Those are the three things you asked about that turned out not to be supported.

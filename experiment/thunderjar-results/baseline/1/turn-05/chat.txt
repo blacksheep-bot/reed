@@ -1,0 +1,11 @@
+I added section 5 to `reply.md`, covering configuration. It has the `thunderjar.config.ts` fields, where run data is stored, and the environment variable tables.
+
+- **Config file:** every field (`imageStore`, `runDataStore`, `runtime`, `build`) is described with what the loader checks.
+- **Run data:** SQLite and Postgres are covered, including that tables are only created by `thunderjar db migrate`. I also listed the other state on disk (logs, images, capture refs).
+- **Environment variables:** these are split into tables for Thunderjar's own settings, variables your harnesses and test case require, variables from the surrounding environment, and variables specific to this repo's Fly setup. Variables that only select tests, `capture` or `view` are listed separately.
+
+**Limits of the variable list:**
+- It comes from a search of `src/` and `.thunderjar/`, not a full audit, so a variable read through a dynamic name would be missed.
+- I didn't list harness-specific variables beyond Claude Code's.
+- The point that Bun loads `.env` files itself comes from how Bun works, not from Thunderjar's code.
+- I didn't run a command with different settings.

@@ -1,0 +1,1 @@
+I added a "Configuration" section (`05-configuration.md`) covering the `thunderjar.config.ts` fields, where run data is stored, and the environment variables that affect a run. I read the source but did not run anything. I did not trace `THUNDERJAR_LOG_LEVEL`'s accepted values or the default for `HONEYCOMB_API_ENDPOINT`, and the section marks both as "not checked".

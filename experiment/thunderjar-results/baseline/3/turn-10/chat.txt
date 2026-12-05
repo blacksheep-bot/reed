@@ -1,0 +1,11 @@
+I rewrote section 6 of `doc/reply.md` against the source, so it now only describes what's built. I read the code but didn't run a remote execution.
+
+Two things I'd said before were wrong or unverifiable, and they're gone:
+- **Registry logins:** I said the runtime pushes and pulls with its own login. Nothing in the source shows that, and the Fly client has no login step. The section now gives what the code does: `run` checks `docker login <registry>` locally, and `thunderjar doctor` probes pull access through the runtime. It also says this repo's setup needs a local `docker login ghcr.io`.
+- **Other removals:**
+  - the `podman --remote` example
+  - the note about the stale `build.concurrency` comment (the fact it came from stays: all images are ready before any run starts)
+  - the claim that containers keep running if your machine disappears
+  - the `docs/remote-runtimes` TODO note
+
+Section 6 now ends with a "What a runtime must satisfy" list of what the code enforces. I also removed one line outside section 6: the section 5 table row for `runtime` mentioned that the removed `runner` field is rejected.

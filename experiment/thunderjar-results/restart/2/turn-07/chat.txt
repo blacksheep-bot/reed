@@ -1,0 +1,1 @@
+Added section 7, "Ctrl+C: what happens mid-run". It's based on reading the code. I didn't run a real Ctrl+C, so the section says so and flags one unchecked point: whether the execution is saved as `failed` before the process exits.

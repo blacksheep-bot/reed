@@ -1,0 +1,5 @@
+I added section 2 to `doc/reply.md`, "From test case to permutations and prerun images". It covers how the five axes become permutations. It also covers what each hash is built from and what each is used for.
+
+I also fixed a claim in section 1. It said permutations differing only in model share a prerun image, which is wrong. The harness writes the model ID into the image, so a different model usually gives a different image.
+
+I read the code but didn't run anything, so the hash behaviour comes from the code and its comments, not from a live run.

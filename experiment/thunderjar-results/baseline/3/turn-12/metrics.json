@@ -1,0 +1,183 @@
+{
+  "turn": 12,
+  "prompt": "The Run design section describes the plan, not what was built. Rewrite it from the code under src only.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.3277317000000006,
+  "total_cost_usd": 2.868236600000001,
+  "num_turns": 7,
+  "duration_ms": 75506,
+  "wall_ms": 76741,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 1653927,
+    "cache_creation_input_tokens": 22582,
+    "output_tokens": 10586
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 380,
+      "cache_read_input_tokens": 288216,
+      "cache_creation_input_tokens": 797,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 797,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4cahLDVjMLfV9Wm61L",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 266431,
+      "cache_creation_input_tokens": 272,
+      "output_tokens": 416
+    },
+    {
+      "id": "msg_011Chi4crFxX1UNaGtKWjYUK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 266703,
+      "cache_creation_input_tokens": 7279,
+      "output_tokens": 386
+    },
+    {
+      "id": "msg_011Chi4dAQNAeHgD3G3fop1o",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 273982,
+      "cache_creation_input_tokens": 2906,
+      "output_tokens": 2593
+    },
+    {
+      "id": "msg_011Chi4eZg7mJ8HMmr2HRUPw",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 276888,
+      "cache_creation_input_tokens": 4819,
+      "output_tokens": 6354
+    },
+    {
+      "id": "msg_011Chi4hZQ66J5pZQF6pUnse",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 281707,
+      "cache_creation_input_tokens": 6509,
+      "output_tokens": 457
+    },
+    {
+      "id": "msg_011Chi4hrKZoUVMupiWATTHY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 288216,
+      "cache_creation_input_tokens": 797,
+      "output_tokens": 380
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 665506,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 2.868236600000001,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 22582,
+      "cache_read_input_tokens": 1653927,
+      "output_tokens": 10586,
+      "output_tokens_details": {
+        "thinking_tokens": 4102
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 22582
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 380,
+          "cache_read_input_tokens": 288216,
+          "cache_creation_input_tokens": 797,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 797,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 148,
+        "outputTokens": 91248,
+        "thinkingTokens": 29486,
+        "cacheReadInputTokens": 12475206,
+        "cacheCreationInputTokens": 283176,
+        "cacheCreationEphemeral5mInputTokens": 283176,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.868236600000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The Run design section in `doc/reply.md` is rewritten from the code under `src/` only, and nothing from the plan document remains. I read the code but didn't run a `thunderjar run`, and I only spot-checked the wiring details (for example, that `fs` is passed in but unused by the run path).\n\nIt covers:\n- the three levels and `runPermutation`, with what each takes and returns\n- the three data shapes: `TestCaseConfig`, `Manifest` and `RunRecord`\n- the services, as a table of each one's interface and use in a run, plus the DI conventions\n- the run state and displayer\n- the scheduler, upload queue and how `runManifest` wires them\n\nI haven't re-read the finished section against the whole doc, so check it for repeats of the earlier sections 1 to 7.",
+    "ttft_ms": 2108,
+    "type": "result",
+    "duration_ms": 75506,
+    "uuid": "693b4540-7139-4bbc-b0c6-73c13a2faaa7",
+    "ttft_stream_ms": 1373,
+    "time_to_request_ms": 219,
+    "first_content_frame_ms": 1373,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

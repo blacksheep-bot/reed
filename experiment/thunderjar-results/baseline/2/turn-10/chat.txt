@@ -1,0 +1,14 @@
+I rewrote the "Remote runtimes" section of `doc/reply.md` after checking each claim against `src/` and `.thunderjar/fly-client/`. I read the code but didn't run a remote run.
+
+**Fixed:**
+- **`hostDocker`:** it's used for only three things in `run`: the login check, the registry lookup, and comparing itself with the runtime to decide whether to log disk usage. The old text also credited it with local image cleanup and `doctor`'s probe, which was wrong.
+- **Run data store:** the text no longer says the run data store stays where you started. The `thunderjar` process writes the run records itself, wherever the store is.
+- **Upload slot:** the post-run image is pushed by the upload queue. The old text said that happens "as the run's slot frees", which isn't what the code does.
+- **Late containers:** the sweep that removes late-starting containers only happens when some run was given up on before its container started.
+- **`purge`:** it never removes images from the runtime's daemon. This is now stated.
+- **Hooks and `doctor`:** the hook ordering and the `doctor` check order are spelled out more exactly.
+- **Image store, no runtime:** the pre-run image row now covers the image-store-without-a-runtime case.
+
+**Removed or marked as gone:** a `runner` field is rejected because runner mode was removed. No planned-only features were left in the section. The `--local` flag mentioned in `src/cli/HUMANS.md` isn't in the code, and the section doesn't mention it.
+
+The 1.8 s per-command figure for Fly comes from a code comment in `src/docker/shellSession.ts`, not from anything I measured. The section says so.

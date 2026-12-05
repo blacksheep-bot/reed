@@ -1,0 +1,8 @@
+I've added a "Run design" section to `doc/reply.md`, placed just before "Step by step". It summarises `project-md/human-safe-space/refactor-work/architecture-plan.md` and the `interrupts.md` next to it. I only read those files; that folder says humans maintain it.
+
+- **Content:** the design principles, the three levels with `plan` and `ensureImages` between them, the services (including the host and runtime Docker split), the per-run lifecycle, and the scheduler. The plan's Decided, Suggested and Open labels are kept.
+- **Plan versus code:** a closing table shows where the code differs from the plan.
+  - The plan has two Ctrl+C stages, `windDown` then `forceQuit`. The code has only `forceQuit`; `windDown` appears nowhere in `src/`.
+  - The code's run IDs use an 8-character hash, and its run data store can be SQLite as well as Postgres.
+- **Not checked:** I didn't check the plan's test examples (such as `FakeDockerService`) against the test code.
+- **Correction:** the "Things worth knowing" section said I couldn't find this plan. It's there, so I corrected that line.

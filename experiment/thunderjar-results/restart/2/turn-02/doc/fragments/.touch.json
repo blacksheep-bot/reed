@@ -1,0 +1,17 @@
+{
+  "turn": 2,
+  "files": {
+    "reply/01-overview.md": {
+      "hash": "edbc8ffce95aaa28fe8e3199c0086408c1c70ab8",
+      "turn": 1
+    },
+    "reply/02-permutations-and-images.md": {
+      "hash": "d543269b0d5ac77c08cf4beda8d907de9821bba9",
+      "turn": 2
+    },
+    "notes/01-sources.md": {
+      "hash": "420744c94abe80ccc276a9baf983f26a8b1fa06b",
+      "turn": 2
+    }
+  }
+}

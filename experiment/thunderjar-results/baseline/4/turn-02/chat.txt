@@ -1,0 +1,7 @@
+I added a section to `doc/reply.md`, "From test case to permutations and prerun images". It covers matrix expansion, the load/resolve/render/hash passes, and the Dockerfile fragment order. It also has a table of what each hash is computed from, and what each hash is used for. I trimmed the duplicate Dockerfile description from Stage 3 and renumbered the suggested next sections.
+
+The section comes from reading the code only. I did not run any of it.
+
+I found nothing in `src/` that compares permutation hashes across executions. The section says so rather than implying a feature exists.
+
+I haven't committed anything.

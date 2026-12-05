@@ -1,0 +1,215 @@
+{
+  "turn": 1,
+  "prompt": "I want an architecture guide to how a thunderjar run actually works, written from the code in this repo. Start with an overview of what happens from typing `thunderjar run <test case>` to the results being recorded.",
+  "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2303183,
+  "total_cost_usd": 0.2303183,
+  "num_turns": 11,
+  "duration_ms": 44128,
+  "wall_ms": 45351,
+  "usage": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 325733,
+    "cache_creation_input_tokens": 54998,
+    "output_tokens": 6021
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 43,
+      "cache_read_input_tokens": 56344,
+      "cache_creation_input_tokens": 4491,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4491,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi2t9ftw9MG8zCUuuY6x",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5837,
+      "cache_creation_input_tokens": 7325,
+      "output_tokens": 120
+    },
+    {
+      "id": "msg_011Chi2tHVwPUDDwiJFQMuVi",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13162,
+      "cache_creation_input_tokens": 4442,
+      "output_tokens": 146
+    },
+    {
+      "id": "msg_011Chi2tPQ9WwDL9tg2KGLKx",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 17604,
+      "cache_creation_input_tokens": 4910,
+      "output_tokens": 176
+    },
+    {
+      "id": "msg_011Chi2tVZyLoEAPFRgxhd8c",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22514,
+      "cache_creation_input_tokens": 9127,
+      "output_tokens": 150
+    },
+    {
+      "id": "msg_011Chi2tcMm3DoDof2WjTTSr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31641,
+      "cache_creation_input_tokens": 5204,
+      "output_tokens": 182
+    },
+    {
+      "id": "msg_011Chi2tizs9DRcX83fXVbou",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 36845,
+      "cache_creation_input_tokens": 1162,
+      "output_tokens": 293
+    },
+    {
+      "id": "msg_011Chi2ttQA6FCPDrXW5UN9z",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 38007,
+      "cache_creation_input_tokens": 11902,
+      "output_tokens": 274
+    },
+    {
+      "id": "msg_011Chi2u4tC9MuHQRwFbV2Dn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 49909,
+      "cache_creation_input_tokens": 3961,
+      "output_tokens": 248
+    },
+    {
+      "id": "msg_011Chi2uE1d4Sc5QtTULaScx",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 53870,
+      "cache_creation_input_tokens": 2474,
+      "output_tokens": 4389
+    },
+    {
+      "id": "msg_011Chi2wK8zwhxaxbCEB7zKj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 56344,
+      "cache_creation_input_tokens": 4491,
+      "output_tokens": 43
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 43578,
+    "stop_reason": "end_turn",
+    "session_id": "51a47023-d240-4295-a551-ca22fcb5d46d",
+    "total_cost_usd": 0.2303183,
+    "usage": {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 54998,
+      "cache_read_input_tokens": 325733,
+      "output_tokens": 6021,
+      "output_tokens_details": {
+        "thinking_tokens": 215
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 54998
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 43,
+          "cache_read_input_tokens": 56344,
+          "cache_creation_input_tokens": 4491,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4491,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 6021,
+        "cacheReadInputTokens": 325733,
+        "cacheCreationInputTokens": 54998,
+        "webSearchRequests": 0,
+        "costUSD": 0.2303183,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 215,
+        "cacheCreationEphemeral5mInputTokens": 54998,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I've written the overview section of the architecture guide to `reply.md`. I'm now stopping there, since you asked for the overview first.",
+    "ttft_ms": 1911,
+    "type": "result",
+    "duration_ms": 44128,
+    "uuid": "0878e44f-4ecd-4b91-aebf-687c0541d215",
+    "ttft_stream_ms": 1054,
+    "time_to_request_ms": 203,
+    "first_content_frame_ms": 1055,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

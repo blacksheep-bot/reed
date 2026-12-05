@@ -1,0 +1,1 @@
+I removed the environment variables table from the configuration section. It now has one sentence saying the variables are read once in `src/cli/index.ts` and listed in `src/runNext/AGENTS.md`. I also trimmed the "Not checked" paragraph, which referred to the removed table.

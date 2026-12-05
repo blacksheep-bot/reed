@@ -1,0 +1,191 @@
+{
+  "turn": 8,
+  "prompt": "Add a Roadmap section summarising what project-md/roadmap.md says is coming for the run command, the CLI and measurements.",
+  "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.22928449999999967,
+  "total_cost_usd": 1.9338283999999997,
+  "num_turns": 7,
+  "duration_ms": 44058,
+  "wall_ms": 45287,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 1515465,
+    "cache_creation_input_tokens": 9084,
+    "output_tokens": 5500
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 499,
+      "cache_read_input_tokens": 221233,
+      "cache_creation_input_tokens": 251,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 251,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4JS8PHygLChWr6xwNB",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 212400,
+      "cache_creation_input_tokens": 885,
+      "output_tokens": 114
+    },
+    {
+      "id": "msg_011Chi4JahLHH2KCQnZVgJiC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 213285,
+      "cache_creation_input_tokens": 1673,
+      "output_tokens": 508
+    },
+    {
+      "id": "msg_011Chi4JwjcV35a294x9kJZb",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 214958,
+      "cache_creation_input_tokens": 570,
+      "output_tokens": 366
+    },
+    {
+      "id": "msg_011Chi4KC3qLyhWxHdoww9y5",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 215528,
+      "cache_creation_input_tokens": 1732,
+      "output_tokens": 3391
+    },
+    {
+      "id": "msg_011Chi4LwakAz4SoSawkeyZD",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 217260,
+      "cache_creation_input_tokens": 3541,
+      "output_tokens": 386
+    },
+    {
+      "id": "msg_011Chi4MCYuLxBBQJRT22MRP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 220801,
+      "cache_creation_input_tokens": 432,
+      "output_tokens": 236
+    },
+    {
+      "id": "msg_011Chi4MMnXUZSe9nq5LjdAX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 221233,
+      "cache_creation_input_tokens": 251,
+      "output_tokens": 499
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 391982,
+    "stop_reason": "end_turn",
+    "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+    "total_cost_usd": 1.9338283999999997,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 9084,
+      "cache_read_input_tokens": 1515465,
+      "output_tokens": 5500,
+      "output_tokens_details": {
+        "thinking_tokens": 1179
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 9084
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 499,
+          "cache_read_input_tokens": 221233,
+          "cache_creation_input_tokens": 251,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 251,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 124,
+        "outputTokens": 52185,
+        "thinkingTokens": 9529,
+        "cacheReadInputTokens": 8726129,
+        "cacheCreationInputTokens": 215647,
+        "cacheCreationEphemeral5mInputTokens": 215647,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.9338283999999997,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Roadmap\" section to `doc/reply.md`, grouped into the `run` command, the CLI and measurements. Each item is checked against what's in `src/`, but I haven't run anything.\n\nThe roadmap is partly stale:\n- **Already built:** `checkout`, `remeasure` and `purge` (with `purge capture`) exist. So do the skill-invoked, tool-call and `commits` measurement instruments, and the `copilot` and `opencode` harness helpers. The roadmap's \"restore\" item looks like it landed as `checkout`'s branch mode.\n- **Not built:** `--max-cost` and the spend cap, rerunning only failed iterations, `dependsOn`, MCP and network policy, the \"conversation contains\" instrument, batch runs, and graceful abort. Graceful abort matches what the Ctrl+C section says.\n- **Partly built:**\n  - **`--harness-model`:** it exists, but only takes names already declared in `.thunderjar/`, so it isn't the \"arbitrary\" run the roadmap wants.\n  - **Image build status:** the run state tracks per-image status, but I didn't check whether the live table shows it.\n\nThe roadmap marks items with emoji (‼️, 🍳, 😴, 👐, 🪖) but doesn't explain them. I kept the markers as written and didn't guess their meaning. I didn't read the `commits` instrument, so I can't say whether it does the per-commit checks the roadmap describes.\n\nI haven't committed anything.",
+    "ttft_ms": 2390,
+    "type": "result",
+    "duration_ms": 44058,
+    "uuid": "60a48fcf-993e-4cd0-95ae-7b7fdeb13a96",
+    "ttft_stream_ms": 1371,
+    "time_to_request_ms": 483,
+    "first_content_frame_ms": 1372,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

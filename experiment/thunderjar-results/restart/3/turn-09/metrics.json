@@ -1,0 +1,167 @@
+{
+  "turn": 9,
+  "prompt": "There's an architecture plan for the run refactor under project-md. Add a section called 'Run design' summarising the design it lays out: the levels, the services and the scheduler.",
+  "session_id": "0d8be0dc-f073-4fc1-99e3-d0fc6e181ad1",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1197954,
+  "total_cost_usd": 0.1197954,
+  "num_turns": 4,
+  "duration_ms": 19472,
+  "wall_ms": 20657,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 84469,
+    "cache_creation_input_tokens": 35005,
+    "output_tokens": 2382
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 124,
+      "cache_read_input_tokens": 32775,
+      "cache_creation_input_tokens": 2230,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2230,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi48zqchpKJAt2xaHZKS",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 25716,
+      "output_tokens": 106
+    },
+    {
+      "id": "msg_011Chi4991k5bQVHyYUiUngu",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25716,
+      "cache_creation_input_tokens": 262,
+      "output_tokens": 129
+    },
+    {
+      "id": "msg_011Chi49GGoYkniqr2zo1WLL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25978,
+      "cache_creation_input_tokens": 6797,
+      "output_tokens": 2023
+    },
+    {
+      "id": "msg_011Chi4AHUGFon5UWdmihJGG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 32775,
+      "cache_creation_input_tokens": 2230,
+      "output_tokens": 124
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 19095,
+    "stop_reason": "end_turn",
+    "session_id": "0d8be0dc-f073-4fc1-99e3-d0fc6e181ad1",
+    "total_cost_usd": 0.1197954,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 35005,
+      "cache_read_input_tokens": 84469,
+      "output_tokens": 2382,
+      "output_tokens_details": {
+        "thinking_tokens": 125
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 35005
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 124,
+          "cache_read_input_tokens": 32775,
+          "cache_creation_input_tokens": 2230,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2230,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 2382,
+        "cacheReadInputTokens": 84469,
+        "cacheCreationInputTokens": 35005,
+        "webSearchRequests": 0,
+        "costUSD": 0.1197954,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 125,
+        "cacheCreationEphemeral5mInputTokens": 35005,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Run design\" section after the Ctrl+C section. It summarises the plan's three levels, its services (including the two Docker instances) and the scheduler. It also lists the plan's still-open questions. The summary comes only from `architecture-plan.md`. I didn't read `interrupts.md`, and I didn't compare the plan with the code beyond what earlier sections already say.",
+    "ttft_ms": 1936,
+    "type": "result",
+    "duration_ms": 19472,
+    "uuid": "3da832dd-fa9f-41c0-ac48-2cc83d5dc86f",
+    "ttft_stream_ms": 1410,
+    "time_to_request_ms": 166,
+    "first_content_frame_ms": 1412,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

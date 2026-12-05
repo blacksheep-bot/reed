@@ -1,0 +1,11 @@
+I added a section to `doc/reply.md`, "From test case to permutations and pre-run images", placed just before "Where results end up". I read the hashing and image-naming code but didn't run it.
+
+It covers:
+- how the five axes expand into permutations;
+- the resolve, render, hash and join stages inside `hashPermutations`;
+- a table of what each hash covers and a table of what each is used for;
+- why `applyParameter` has to be deterministic.
+
+Two points worth knowing:
+- **Model changes:** a model change only moves the permutation hash and the image hash. The harness hash is computed with a placeholder model ID.
+- **Unhashed settings:** `runOptions`, `timeoutSeconds`, `env` and `secretEnv` aren't in the image hash. Changing only those reuses the same pre-run image. `runOptions` and `timeoutSeconds` still change the permutation hash, but `env` and `secretEnv` don't change any hash.

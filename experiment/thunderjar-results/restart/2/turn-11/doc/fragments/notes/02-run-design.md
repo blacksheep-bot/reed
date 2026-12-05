@@ -1,0 +1,1 @@
+- Section 09 run design: from project-md/human-safe-space/refactor-work/architecture-plan.md (read in full; that folder is human-only, read-only for me). Not compared to code except interrupts (plan has windDown+forceQuit; code only forceQuit per section 07).

@@ -1,0 +1,3 @@
+I added "Inside one container run" to `doc/reply.md`. It has three parts: what the container executes, what gets collected from it, and how the postrun image is made. I also added a diagram, and a pointer to the new section from Stage 5.
+
+This is from reading the code, and I haven't run it. I also replaced the next-section suggestion about the container contract with one on writing a harness. I haven't committed anything.

@@ -1,0 +1,875 @@
+/**
+ * 🤖
+ * This file was created with AI
+ *
+ * Harness: Claude Code
+ * Model: claude-opus-5-5
+ * Supervising engineer: David Johnston
+ *
+ * Humans: add your notes here
+ */
+
+// The shapes `runNext` passes between its levels. See project-md/human-safe-space/refactor-work/architecture-plan.md.
+import type { BuildOptions, ImageStore, TestCaseDeclaration } from "../api/declarations.ts";
+import type { Measurement } from "../config/measurements.ts";
+import type { Overrides } from "../config/overrides.ts";
+import type { Axis } from "../config/permutations.ts";
+import type { PlannedPermutation as LoadedPermutation } from "../execution/planExecution.ts";
+import type { ApplicationStateService } from "../services/ApplicationState/ApplicationState.ts";
+import type { Clock } from "../services/Clock/Clock.ts";
+import type { Displayer, OutputFormat } from "../services/Displayer/Displayer.ts";
+import type { DockerService } from "../services/Docker/Docker.ts";
+import type { Env } from "../services/Env/Env.ts";
+import type { Fs } from "../services/Fs/Fs.ts";
+import type { Interrupts } from "../services/Interrupts/Interrupts.ts";
+import type { Output } from "../services/Io/Io.ts";
+import type { Random } from "../services/Random/Random.ts";
+import type { ContainerRunRecord, RunDataStore } from "../services/RunDataStore/RunDataStore.ts";
+import type { Tracer } from "../services/Tracer/Tracer.ts";
+
+export type { OutputFormat };
+
+/** What `thunderjar run` is given on the command line. */
+export type RunOptions = Overrides & {
+  dryRun?: boolean;
+  buildOnly?: boolean;
+  json?: boolean;
+  /** The most containers running at once, in place of the environment's and the runtime's. */
+  concurrency?: number;
+  /** What image and container names start with. */
+  imagePrefix?: string;
+  /** Show how long each phase took. */
+  timings?: boolean;
+};
+
+export type RunMode = "full" | "dry-run" | "build-only";
+
+/** A permutation with its parameters loaded and hashed: what `plan` lays out, and what a run needs of its harness. */
+export type ResolvedPermutation = Omit<LoadedPermutation, "iterations">;
+
+/**
+ * A test case with its overrides applied, and everything read from the project that an execution
+ * of it needs, so nothing below level 1 reads the project's files, except to build an image.
+ */
+export type TestCaseConfig = TestCaseDeclaration & {
+  name: string;
+  /** The `.thunderjar/` folder. */
+  root: string;
+  /** What was given on the command line in place of the test case's own. */
+  overrides: Overrides;
+  imagePrefix: string;
+  /** The most containers running at once: the option, or the environment's, or the runtime's, or 1. */
+  concurrency: number;
+  /** Where images are pushed, or null to keep them in the daemon they're built in. */
+  imageStore: ImageStore | null;
+  build: Required<BuildOptions>;
+  /** The runtime's commands to run around the execution. */
+  hooks: { beforeExecution?: string[]; afterExecution?: string[] };
+  /** In plan's order. */
+  permutations: ResolvedPermutation[];
+  /** The task's measurements. */
+  measurements: Measurement[];
+};
+
+/** Settings from the environment that `runNext` needs. Open: whether these move onto `Env`. */
+export type RunSettings = {
+  /** The most containers running at once: THUNDERJAR_CONCURRENCY. Unset, the runtime's, or 1. */
+  concurrency?: number;
+  /** New runs wait while more committed images than this are still waiting to upload. */
+  uploadBacklogCap: number;
+  /** How many committed images upload at once. */
+  uploadConcurrency: number;
+  /** How long the first iteration of a permutation gets to write the prompt cache before the rest start. */
+  cacheWarmupMs: number;
+};
+
+/** Every service `runNext` uses, built once at the entry point. */
+export type Dependencies = {
+  env: Env;
+  settings: RunSettings;
+  clock: Clock;
+  random: Random;
+  fs: Fs;
+  hostDocker: DockerService;
+  runtimeDocker: DockerService;
+  runStore: RunDataStore;
+  /** Where `runStore` is, to tell the user. */
+  runStoreLocation: () => Promise<string>;
+  state: ApplicationStateService<Manifest>;
+  displayer: Displayer;
+  /** Spans of what the execution does: see src/services/Tracer/Tracer.ts. */
+  tracer: Tracer;
+  stdout: Output;
+  stderr: Output;
+  /** Ctrl+C, or SIGTERM, force quits. Level 1 listens while it runs. */
+  interrupts: Interrupts;
+};
+
+/** One parameter of a permutation, in layer order. */
+export type PlannedParameter = {
+  layer: Axis;
+  value: string;
+  hash: string;
+};
+
+export type PlannedPermutation = {
+  /** Counts from 1, in plan's order. */
+  number: number;
+  /** The permutation hash: identifies its runs. */
+  hash: string;
+  /** The hash of its pre-run image's content: permutations that build the same image share it. */
+  imageHash: string;
+  parameters: PlannedParameter[];
+  modelId: string;
+  harnessVersion: string;
+  /** Its pre-run image's name in the daemon it's built in. */
+  prerunImage: string;
+  /** Where its pre-run image is pushed. Absent without an image store. */
+  storedPrerunImage?: string;
+  /** The names of the variables its harness needs, passed into each of its containers. */
+  env: string[];
+  /** The test case's `env`: set, with these values, in each of its containers. */
+  testCaseEnv: Record<string, string>;
+  /** The test case's `secretEnv`: more names passed in. */
+  secretEnv: string[];
+  /** More `docker run` options, from its base image. */
+  runOptions: string[];
+  /** How long its agent may run before it's killed. */
+  timeoutSeconds: number;
+};
+
+export type PlannedRun = {
+  /** `<execution id>-<abbreviated permutation hash>-i<iteration>` */
+  runId: string;
+  permutationHash: string;
+  /** Its permutation's number. */
+  permutation: number;
+  /** Counts from 1. */
+  iteration: number;
+  /** Its container's name. */
+  container: string;
+  /** Its post-run image's name in the daemon it's committed in. */
+  postrunImage: string;
+  /** Where its post-run image is pushed. Absent without an image store. */
+  storedPostrunImage?: string;
+};
+
+/** Everything an execution will do. Pure output of `plan`. */
+export type Manifest = {
+  executionId: string;
+  testCaseName: string;
+  task: string;
+  concurrency: number;
+  /** How many pre-run images build at once. */
+  buildConcurrency: number;
+  imagePrefix: string;
+  /** The image store's repository, or null. */
+  imageStore: string | null;
+  /** What was given on the command line in place of the test case's own. */
+  overrides: Overrides;
+  permutations: PlannedPermutation[];
+  runs: PlannedRun[];
+};
+
+/**
+ * `crashed`: its container never started, its agent exited non-zero, or Docker failed under it.
+ * `abandoned`: the 1st Ctrl+C came before it was committed, or before it started.
+ */
+export type RunOutcome = "completed" | "crashed" | "timedOut" | "abandoned";
+
+/** What `runPermutation` returns. It never throws: a failure is an outcome. */
+export type RunRecord = {
+  runId: string;
+  outcome: RunOutcome;
+  startedAt: number;
+  finishedAt: number;
+  postrunImage?: string;
+  /** What the run data store has of it. Absent if it couldn't be recorded. */
+  containerRun?: ContainerRunRecord;
+  /** Why it crashed, if Docker or the run data store failed under it. */
+  error?: string;
+};
+
+export type CommittedImage = {
+  runId: string;
+  /** Its name in the daemon it was committed in. */
+  image: string;
+  /** Where it's pushed. */
+  reference: string;
+};
+
+/** What level 1 returns: the process's exit code, and each run's record, if any ran. */
+export type RunResult = {
+  exitCode: number;
+  records?: RunRecord[];
+  /** Why it failed, if something did that no run's own line says, e.g. the runtime's `afterExecution`. */
+  error?: string;
+};
+/**
+ * 🤖
+ * This file was created with AI
+ *
+ * Harness: Claude Code
+ * Model: claude-opus-5-5
+ * Supervising engineer: David Johnston
+ *
+ * Humans: add your notes here
+ */
+
+// Level 1: from the command line to a resolved test case, a mode and an output format.
+import { ConfigError, findThunderjarRoot } from "../../config/loader.ts";
+import { loadMeasurements } from "../../config/measurements.ts";
+import type { Overrides } from "../../config/overrides.ts";
+import { checkBuildSecrets, loadProjectConfig, registryHost } from "../../config/projectConfig.ts";
+import { checkRequiredEnv } from "../../config/requiredEnv.ts";
+import { loadTestCase } from "../../config/testCase.ts";
+import { DockerLoginError } from "../../docker/docker.ts";
+import { DEFAULT_IMAGE_PREFIX, executionContainerPrefix } from "../../execution/images.ts";
+import { ImageStoreLoginError } from "../../execution/imageStore.ts";
+import { planExecution } from "../../execution/planExecution.ts";
+import { moduleLogger } from "../../log/logger.ts";
+import { addNote, updateRun } from "../../services/ApplicationState/ApplicationState.ts";
+import { interruptedExitCode } from "../../services/Interrupts/Interrupts.ts";
+import { runHook } from "../hooks/hooks.ts";
+import { runTestCase } from "../runTestCase/runTestCase.ts";
+import type { Dependencies, OutputFormat, RunMode, RunOptions, RunResult, TestCaseConfig } from "../types.ts";
+
+const log = moduleLogger("runNext");
+
+/** What the test case is resolved with, besides its name: the overrides, and the options that shape the execution. */
+export type Given = { overrides: Overrides } & Pick<RunOptions, "concurrency" | "imagePrefix">;
+
+const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+/**
+ * Runs test case `testCaseName`, as far as its mode goes, and returns the exit code: 1 if any run
+ * didn't complete, or the execution failed. An error is left in the state, for `--json`, and
+ * thrown: the command says what went wrong.
+ *
+ * While it runs, it listens for Ctrl+C. Interrupted, it returns 130, or 143 for SIGTERM.
+ *
+ * Ctrl+C, or SIGTERM (`forceQuit`), quits at once: the execution's containers are removed,
+ * `afterExecution` runs, and it returns without waiting for the rest. A dry run returns at once.
+ */
+export async function runCommand(testCaseName: string, options: RunOptions, deps: Dependencies): Promise<RunResult> {
+  const { overrides, mode, output } = splitOptions(options);
+  const { displayer, state, interrupts } = deps;
+  const { forceQuit } = interrupts;
+  let config: TestCaseConfig | undefined;
+
+  /** Resolves with the exit code once a force quit is done: at once for a dry run. */
+  const interrupted = Promise.withResolvers<number>();
+  const signalOf = (signal: AbortSignal) => (signal.reason === "SIGTERM" ? "SIGTERM" : "SIGINT");
+  const onForceQuit = async () => {
+    state.update(updateRun((run) => ({ ...run, stopping: true, error: run.error ?? `Interrupted (${signalOf(forceQuit)})` })));
+    const manifest = state.get().run.manifest;
+    if (manifest === undefined || config === undefined || mode === "dry-run") return interrupted.resolve(interruptedExitCode(interrupts));
+    deps.stderr.write(`Interrupted (${signalOf(forceQuit)}): stopping execution ${manifest.executionId}'s containers.\n`);
+    try {
+      const removed = await deps.runtimeDocker.removeContainersNamed(executionContainerPrefix(manifest.executionId, manifest.imagePrefix));
+      log.warn({ executionId: manifest.executionId, removed }, "execution force quit: removed its containers");
+    } catch (error) {
+      deps.stderr.write(`Couldn't remove its containers: ${message(error)}\n`);
+    }
+    // Level 2 runs it as it ends, but nothing waits for that now. It runs once.
+    await runHook("afterExecution", manifest, config).catch((error: unknown) => deps.stderr.write(`The runtime's afterExecution failed: ${message(error)}\n`));
+    interrupted.resolve(interruptedExitCode(interrupts));
+  };
+  const forceQuitting = () => void onForceQuit();
+  forceQuit.addEventListener("abort", forceQuitting, { once: true });
+  const unlisten = interrupts.listen();
+
+  displayer.setMode(output);
+  displayer.start();
+  const { tracer } = deps;
+  // The root span: every span of the execution goes under it. Ended here, so it's flushed in `finally`.
+  let rootEnded: () => void = () => {};
+  const rootSpan = tracer.span("run", { key: tracer.root, attributes: { "thunderjar.test_case": testCaseName } }, () => new Promise<void>((resolve) => (rootEnded = resolve)));
+  try {
+    config = await tracer.span("setup", {}, async () => {
+      const resolved = await resolveTestCase(testCaseName, { overrides, concurrency: options.concurrency, imagePrefix: options.imagePrefix }, deps);
+      if (options.timings) state.update(updateRun((run) => ({ ...run, showTimings: true })));
+      if (mode !== "dry-run") {
+        await preflight(resolved, deps);
+        const recordedIn = await deps.runStoreLocation();
+        state.update(updateRun((run) => ({ ...run, recordedIn })));
+      }
+      return resolved;
+    });
+    const running = runTestCase(config, deps, mode);
+    // Awaited below, unless it's interrupted first: then nothing waits for it.
+    running.catch(() => {});
+    const outcome = await Promise.race([running.then((records) => ({ records })), interrupted.promise.then((exitCode) => ({ exitCode }))]);
+    if ("exitCode" in outcome) return { exitCode: outcome.exitCode };
+    // It ended as it was force quit: its containers may still be being removed.
+    if (forceQuit.aborted) return { exitCode: await interrupted.promise, records: outcome.records };
+    const { execution, error } = state.get().run;
+    return { exitCode: execution?.status === "failed" || error !== undefined ? 1 : 0, records: outcome.records, ...(error !== undefined && { error }) };
+  } catch (error) {
+    if (forceQuit.aborted) return { exitCode: await interrupted.promise };
+    const why = error instanceof ConfigError ? error.problems.join("\n") : message(error);
+    state.update(updateRun((run) => ({ ...run, error: run.error ?? why })));
+    throw error;
+  } finally {
+    unlisten();
+    forceQuit.removeEventListener("abort", forceQuitting);
+    displayer.stop(); // interactive: final frame; json: write the result to stdout
+    tracer.annotate(tracer.root, { "thunderjar.error": state.get().run.error, "thunderjar.status": state.get().run.execution?.status });
+    rootEnded();
+    await rootSpan;
+    await tracer.flush();
+  }
+}
+
+/** Overrides go into the config, the mode goes to level 2, the output format only to the displayer. */
+export function splitOptions(options: RunOptions): { overrides: Overrides; mode: RunMode; output: OutputFormat } {
+  const { dryRun, buildOnly, json, concurrency: _concurrency, imagePrefix: _imagePrefix, timings: _timings, ...overrides } = options;
+  if (dryRun && buildOnly) throw new ConfigError("--dry-run and --build-only can't be used together.");
+  return {
+    overrides,
+    mode: dryRun ? "dry-run" : buildOnly ? "build-only" : "full",
+    output: json ? "json" : "interactive",
+  };
+}
+
+/**
+ * Finds the test case on the filesystem, applies the overrides, and reads everything else an
+ * execution of it needs from the project: its config, each permutation's parameters, hashed, and
+ * the task's measurements. Throws a ConfigError if any of it is wrong, or a variable a harness or
+ * the test case needs is unset. A deprecated config field is a warning on stderr.
+ */
+export async function resolveTestCase(testCaseName: string, given: Given, deps: Pick<Dependencies, "env" | "settings" | "stderr" | "state">): Promise<TestCaseConfig> {
+  const { env } = deps;
+  const root = await findThunderjarRoot(env.cwd);
+  const project = await loadProjectConfig(root);
+  for (const deprecation of project.deprecations) {
+    deps.stderr.write(`Warning: ${deprecation}\n`);
+    deps.state.update(updateRun((run) => addNote(run, deprecation)));
+  }
+  const testCase = await loadTestCase(root, testCaseName, given.overrides);
+  await checkRequiredEnv(root, testCase, env.variables);
+  const imagePrefix = given.imagePrefix ?? DEFAULT_IMAGE_PREFIX;
+  // The execution ID only names post-run images, which `plan` names itself.
+  const { permutations } = await planExecution(root, testCase, "unplanned", imagePrefix);
+  const measurements = await loadMeasurements(root, testCase.task);
+  const { runtime } = project;
+  return {
+    ...testCase,
+    name: testCaseName,
+    root,
+    overrides: given.overrides,
+    imagePrefix,
+    concurrency: given.concurrency ?? deps.settings.concurrency ?? runtime?.concurrency ?? 1,
+    imageStore: project.imageStore,
+    build: project.build,
+    hooks: {
+      ...(runtime?.beforeExecution !== undefined && { beforeExecution: runtime.beforeExecution }),
+      ...(runtime?.afterExecution !== undefined && { afterExecution: runtime.afterExecution }),
+    },
+    permutations: permutations.map(({ iterations: _iterations, ...permutation }) => permutation),
+    measurements,
+  };
+}
+
+/**
+ * What must hold before anything is built or run, so it fails in seconds, not after the agents
+ * have run: each build secret's variable is set (a ConfigError), Docker has a login for the image
+ * store's registry (an ImageStoreLoginError, or a DockerUnavailableError), and the run data store
+ * can be used (a RunDataStoreError).
+ */
+export async function preflight(config: TestCaseConfig, deps: Pick<Dependencies, "env" | "hostDocker" | "runStore">): Promise<void> {
+  checkBuildSecrets(config.build, deps.env.variables);
+  if (config.imageStore !== null) {
+    const host = registryHost(config.imageStore.repository);
+    try {
+      await deps.hostDocker.checkLogin(host);
+    } catch (error) {
+      if (error instanceof DockerLoginError) throw new ImageStoreLoginError(config.imageStore.repository, host, error.message);
+      throw error;
+    }
+  }
+  await deps.runStore.check();
+}
+/**
+ * 🤖
+ * This file was created with AI
+ *
+ * Harness: Claude Code
+ * Model: claude-opus-5-5
+ * Supervising engineer: David Johnston
+ *
+ * Humans: add your notes here
+ */
+
+// Level 2: plan the execution, then build its images, then run it, stopping early for the mode.
+import { addNote, updateRun } from "../../services/ApplicationState/ApplicationState.ts";
+import { ensureImages } from "../ensureImages/ensureImages.ts";
+import { runHook } from "../hooks/hooks.ts";
+import { plan } from "../plan/plan.ts";
+import { runManifest } from "../runManifest/runManifest.ts";
+import type { Dependencies, RunMode, RunRecord, TestCaseConfig } from "../types.ts";
+
+/**
+ * Around everything but a dry run, the runtime's `beforeExecution` and `afterExecution` run, the
+ * second however it ended. A `beforeExecution` that fails is thrown, as a RuntimeHookError; an
+ * `afterExecution` that fails is the state's `error`, so what the execution did still comes back.
+ */
+export async function runTestCase(config: TestCaseConfig, deps: Dependencies, mode: RunMode = "full"): Promise<RunRecord[] | undefined> {
+  const manifest = plan(config, { concurrency: config.concurrency, executionId: deps.random.ulid() });
+  deps.tracer.annotate(deps.tracer.root, { "thunderjar.execution_id": manifest.executionId, "thunderjar.runs": manifest.runs.length, "thunderjar.mode": mode });
+  deps.state.update(updateRun((run) => ({ ...run, manifest, ...(mode !== "full" && { mode }) })));
+  if (mode === "dry-run") return; // the displayer shows it
+  await runHook("beforeExecution", manifest, config);
+  try {
+    await ensureImages(manifest, config, deps);
+    if (mode === "build-only") return;
+    return await runManifest(manifest, config, deps);
+  } finally {
+    await runHook("afterExecution", manifest, config).catch((error: unknown) => {
+      const why = `The runtime's afterExecution failed: ${error instanceof Error ? error.message : String(error)}`;
+      deps.state.update(updateRun((run) => ({ ...addNote(run, why), error: run.error ?? why })));
+    });
+  }
+}
+/**
+ * 🤖
+ * This file was created with AI
+ *
+ * Harness: Claude Code
+ * Model: claude-opus-5-5
+ * Supervising engineer: David Johnston
+ *
+ * Humans: add your notes here
+ */
+
+// The planner: every permutation and run of a test case. Pure.
+import { givenOverrides } from "../../config/overrides.ts";
+import { abbreviateHash, AXES } from "../../config/permutations.ts";
+import { containerName, postrunImage, storedPostrunImage, storedPrerunImage } from "../../execution/images.ts";
+import type { Manifest, PlannedPermutation, PlannedRun, TestCaseConfig } from "../types.ts";
+
+/** `<execution id>-<abbreviated permutation hash>-i<iteration>`: the iteration counts from 1. */
+export const runIdOf = (executionId: string, permutationHash: string, iteration: number) => `${executionId}-${abbreviateHash(permutationHash)}-i${iteration}`;
+
+/**
+ * The execution ID is passed in rather than made here, so `plan` stays pure. Runs are in plan's
+ * order: each permutation's iterations together.
+ */
+export function plan(config: TestCaseConfig, settings: { concurrency: number; executionId: string }): Manifest {
+  const { executionId, concurrency } = settings;
+  const repository = config.imageStore?.repository;
+  const permutations: PlannedPermutation[] = config.permutations.map((resolved) => {
+    const { permutation: hashed } = resolved;
+    return {
+      number: resolved.number,
+      hash: hashed.hash,
+      imageHash: hashed.imageHash,
+      parameters: AXES.map((layer) => ({ layer, value: hashed[layer], hash: hashed.parameterHashes[layer] })),
+      modelId: resolved.modelId,
+      harnessVersion: resolved.version,
+      prerunImage: resolved.prerunImage,
+      ...(repository !== undefined && { storedPrerunImage: storedPrerunImage(repository, hashed.imageHash) }),
+      env: resolved.env,
+      testCaseEnv: resolved.testCaseEnv,
+      secretEnv: resolved.secretEnv,
+      runOptions: resolved.runOptions,
+      timeoutSeconds: resolved.timeoutSeconds,
+    };
+  });
+  const runs: PlannedRun[] = permutations.flatMap((permutation) =>
+    Array.from({ length: config.iterations }, (_, i) => ({
+      runId: runIdOf(executionId, permutation.hash, i + 1),
+      permutationHash: permutation.hash,
+      permutation: permutation.number,
+      iteration: i + 1,
+      container: containerName(executionId, permutation.number, i + 1, config.imagePrefix),
+      postrunImage: postrunImage(executionId, permutation.number, i + 1, config.imagePrefix),
+      ...(repository !== undefined && { storedPostrunImage: storedPostrunImage(repository, executionId, permutation.hash, i + 1) }),
+    })),
+  );
+  return {
+    executionId,
+    testCaseName: config.name,
+    task: config.task,
+    concurrency,
+    buildConcurrency: config.build.concurrency,
+    imagePrefix: config.imagePrefix,
+    imageStore: repository ?? null,
+    overrides: givenOverrides(config.overrides),
+    permutations,
+    runs,
+  };
+}
+
+/** The image a permutation's containers start from: where it's stored, with an image store. */
+export const runsFrom = (permutation: PlannedPermutation): string => permutation.storedPrerunImage ?? permutation.prerunImage;
+/**
+ * 🤖
+ * This file was created with AI
+ *
+ * Harness: Claude Code
+ * Model: claude-opus-5-5
+ * Supervising engineer: David Johnston
+ *
+ * Humans: add your notes here
+ */
+
+// Level 3: run every planned run, up to the concurrency, then wait for the uploads.
+import { hasOverrides } from "../../config/overrides.ts";
+import { matrixShape } from "../../config/permutations.ts";
+import { executionContainerPrefix } from "../../execution/images.ts";
+import { saveSummary } from "../../execution/saveSummary.ts";
+import { moduleLogger } from "../../log/logger.ts";
+import { patchRun, updateRun } from "../../services/ApplicationState/ApplicationState.ts";
+import type { ExecutionRecord, ExecutionStatus, RunDataStore } from "../../services/RunDataStore/RunDataStore.ts";
+import { abandonRun, runPermutation } from "../runPermutation/runPermutation.ts";
+import { createScheduler } from "../scheduler/scheduler.ts";
+import type { Dependencies, Manifest, RunRecord, TestCaseConfig } from "../types.ts";
+import { createUploadQueue } from "../uploadQueue/uploadQueue.ts";
+
+const log = moduleLogger("runNext");
+
+/**
+ * Records the execution as `running`, runs each planned run, waits for the uploads, then records it
+ * as `complete`, or `failed` if any run didn't complete, anything failed under one, an image
+ * couldn't be uploaded, or it was interrupted. Throws a RunDataStoreError if the execution can't be recorded.
+ *
+ * After `forceQuit`, no run starts: those that never did are recorded as abandoned, and it stops
+ * waiting for the uploads.
+ *
+ * `config` is here for what a run needs and the manifest leaves out: its harness's functions and
+ * the task's measurements.
+ */
+export async function runManifest(manifest: Manifest, config: TestCaseConfig, deps: Dependencies): Promise<RunRecord[]> {
+  const { clock, state, runStore, runtimeDocker } = deps;
+  const { forceQuit } = deps.interrupts;
+  const uploads = createUploadQueue(runtimeDocker, deps, deps.settings.uploadConcurrency, { forceQuit });
+  const scheduler = createScheduler({
+    clock,
+    stop: forceQuit, // no new runs after Ctrl+C
+    isBackedUp: () => uploads.backlog() > deps.settings.uploadBacklogCap,
+    settings: { cacheWarmupMs: deps.settings.cacheWarmupMs, backpressurePollMs: 1_000 },
+  });
+
+  /** Logs how much disk the runtime's Docker uses: only for a runtime that isn't this machine, whose disk nobody watches. */
+  const logDiskUsage = async (when: "before" | "after") => {
+    if (deps.hostDocker === runtimeDocker) return;
+    await runtimeDocker
+      .diskUsage()
+      .then((usage) => log.info({ executionId: manifest.executionId, when, usage }, "runtime disk usage"))
+      .catch((error: unknown) => log.debug({ err: error }, "couldn't read the runtime's disk usage"));
+  };
+  await logDiskUsage("before");
+
+  const startedAt = new Date(clock.now()).toISOString();
+  const executionRecord = (status: ExecutionStatus, finishedAt?: string): ExecutionRecord => ({
+    executionId: manifest.executionId,
+    testCase: manifest.testCaseName,
+    task: manifest.task,
+    startedAt,
+    ...(finishedAt !== undefined && { finishedAt }),
+    status,
+    matrix: { shape: matrixShape(config), permutations: manifest.permutations.length, iterations: config.iterations },
+    ...(hasOverrides(manifest.overrides) && { overrides: manifest.overrides }),
+  });
+  const record = async (execution: ExecutionRecord) => {
+    await deps.tracer.span("record execution", { attributes: { "thunderjar.status": execution.status } }, () => runStore.recordExecution(execution));
+    state.update(updateRun((run) => ({ ...run, execution })));
+  };
+
+  // The summary is saved after each container run is recorded, so a page reading it, e.g. from
+  // Supabase, shows the execution as it goes, and once more when it ends. One save at a time, in
+  // order, so a slow early save never overwrites a later one with fewer runs.
+  let saving = Promise.resolve();
+  const save = (execution: ExecutionRecord) =>
+    (saving = saving.then(() => deps.tracer.span("save summary", {}, () => saveSummary(runStore, execution, config.measurements))));
+  const runDeps = {
+    ...deps,
+    runStore: {
+      recordExecution: (record) => runStore.recordExecution(record),
+      recordContainerRun: async (record) => {
+        await runStore.recordContainerRun(record);
+        void save(executionRecord("running"));
+      },
+      recordSummary: (executionId, saved) => runStore.recordSummary(executionId, saved),
+      listExecutions: () => runStore.listExecutions(),
+      containerRunsOf: (executionId) => runStore.containerRunsOf(executionId),
+      markPostrunsPurged: (executionId, purge, runs) => runStore.markPostrunsPurged(executionId, purge, runs),
+      check: () => runStore.check(),
+    } satisfies RunDataStore,
+  };
+
+  state.update(updateRun((run) => manifest.runs.reduce((queued, { runId }) => patchRun(queued, runId, { status: "queued" }), run)));
+  log.info({ executionId: manifest.executionId, testCase: manifest.testCaseName, runs: manifest.runs.length, concurrency: manifest.concurrency }, "execution starting");
+  await record(executionRecord("running"));
+
+  let records: RunRecord[] = [];
+  let failure: unknown;
+  try {
+    const context = { manifest, config };
+    records = await scheduler.run(
+      manifest,
+      (run) => runPermutation(run, context, runDeps, uploads),
+      (run) => abandonRun(run, context, runDeps, "beforeStart"),
+    );
+    await uploads.drain(); // resolves early on Ctrl+C
+  } catch (error) {
+    failure = error;
+    throw error;
+  } finally {
+    // A container given up on before it started may have been made since, too late to be removed with its run.
+    if (records.some(({ containerRun }) => containerRun?.execution.failedToStart !== undefined)) {
+      await runtimeDocker
+        .removeContainersNamed(executionContainerPrefix(manifest.executionId, manifest.imagePrefix))
+        .then((removed) => removed.length > 0 && log.warn({ removed }, "removed containers that started too late"))
+        .catch((error: unknown) => log.warn({ err: error }, "couldn't look for containers that started too late"));
+    }
+    await logDiskUsage("after");
+    const clean =
+      failure === undefined &&
+      !forceQuit.aborted &&
+      records.length === manifest.runs.length &&
+      records.every(({ outcome, error }) => outcome === "completed" && error === undefined) &&
+      uploads.failures().length === 0;
+    const status: ExecutionStatus = clean ? "complete" : "failed";
+    const finished = executionRecord(status, new Date(clock.now()).toISOString());
+    await record(finished);
+    await save(finished);
+    log.info({ executionId: manifest.executionId, status }, "execution finished");
+  }
+  return records;
+}
+/**
+ * 🤖
+ * This file was created with AI
+ *
+ * Harness: Claude Code
+ * Model: claude-opus-5-5
+ * Supervising engineer: David Johnston
+ *
+ * Humans: add your notes here
+ */
+
+// Runs each planned run itself, one worker per concurrency slot.
+import type { Clock } from "../../services/Clock/Clock.ts";
+import type { Manifest, PlannedRun, RunRecord } from "../types.ts";
+
+export type SchedulerSettings = {
+  /** How long the first iteration of a permutation gets to write the prompt cache before the rest start. */
+  cacheWarmupMs: number;
+  /** How often a waiting worker checks whether the upload backlog has cleared. */
+  backpressurePollMs: number;
+};
+
+export interface Scheduler {
+  /**
+   * Each run's record, in the manifest's order. A run that never started, as `stop` aborted
+   * first, is `abandon`'s record of it: by default, an `abandoned` record with no container run.
+   */
+  run(manifest: Manifest, task: (run: PlannedRun) => Promise<RunRecord>, abandon?: (run: PlannedRun) => Promise<RunRecord>): Promise<RunRecord[]>;
+}
+
+/**
+ * - Runs start in the manifest's order, so a permutation's iterations run close together.
+ * - A permutation's first run gets `cacheWarmupMs` on its own, or until it finishes if that's
+ *   sooner, before its others start. A worker whose next run is waiting on that waits too.
+ * - No run starts while `isBackedUp()`, or once `stop` aborts: a worker waiting on the backlog
+ *   wakes then.
+ * - `task` and `abandon` must never throw. If `task` does, its run is recorded as crashed, and the
+ *   rest still run.
+ */
+export function createScheduler(deps: { clock: Clock; isBackedUp: () => boolean; settings: SchedulerSettings; stop?: AbortSignal }): Scheduler {
+  const { clock, isBackedUp, settings, stop = new AbortController().signal } = deps;
+  const shouldStop = () => stop.aborted;
+  /** Resolves after `ms`, or once `stop` aborts if that's sooner. */
+  const sleep = (ms: number): Promise<void> => {
+    if (stop.aborted) return Promise.resolve();
+    const woken = Promise.withResolvers<void>();
+    const wake = () => {
+      clock.clearTimeout(timer);
+      stop.removeEventListener("abort", wake);
+      woken.resolve();
+    };
+    const timer = clock.setTimeout(wake, ms);
+    stop.addEventListener("abort", wake);
+    return woken.promise;
+  };
+  const abandoned = async (run: PlannedRun): Promise<RunRecord> => ({ runId: run.runId, outcome: "abandoned", startedAt: clock.now(), finishedAt: clock.now() });
+  return {
+    async run(manifest, task, abandon = abandoned) {
+      const records: (RunRecord | undefined)[] = manifest.runs.map(() => undefined);
+      // Resolves once each permutation's first run has had its warm-up.
+      const warmedUp = new Map<string, Promise<void>>();
+      let next = 0;
+      /** Resolves after the warm-up, or once `ended` does if that's sooner: then its timer is cleared, so nothing waits on it. */
+      const warmUp = (ended: Promise<unknown>): Promise<void> => {
+        if (settings.cacheWarmupMs <= 0) return Promise.resolve();
+        const warm = Promise.withResolvers<void>();
+        const timer = clock.setTimeout(() => warm.resolve(), settings.cacheWarmupMs);
+        void ended.then(() => {
+          clock.clearTimeout(timer);
+          warm.resolve();
+        });
+        return warm.promise;
+      };
+      const worker = async () => {
+        while (next < manifest.runs.length && !shouldStop()) {
+          const index = next++;
+          const run = manifest.runs[index] as PlannedRun;
+          const lead = warmedUp.get(run.permutationHash);
+          // In an object: a promise resolved with a promise would wait for it.
+          const started = Promise.withResolvers<{ ended: Promise<unknown> }>();
+          if (lead === undefined) {
+            // The lead: the rest wait for it to start, then for its warm-up or its end.
+            warmedUp.set(
+              run.permutationHash,
+              started.promise.then(({ ended }) => warmUp(ended)),
+            );
+          } else {
+            await lead;
+          }
+          while (isBackedUp() && !shouldStop()) await sleep(settings.backpressurePollMs);
+          if (shouldStop()) {
+            // It's abandoned with the rest, once every worker has stopped.
+            started.resolve({ ended: Promise.resolve() });
+            break;
+          }
+          const startedAt = clock.now();
+          const running = task(run).catch(
+            (error: unknown): RunRecord => ({
+              runId: run.runId,
+              outcome: "crashed",
+              startedAt,
+              finishedAt: clock.now(),
+              error: error instanceof Error ? error.message : String(error),
+            }),
+          );
+          started.resolve({ ended: running });
+          records[index] = await running;
+        }
+      };
+      await Promise.all(Array.from({ length: Math.max(1, Math.min(manifest.concurrency, manifest.runs.length)) }, worker));
+      // Those never started, in order.
+      for (const [index, record] of records.entries()) if (record === undefined) records[index] = await abandon(manifest.runs[index] as PlannedRun);
+      return records as RunRecord[];
+    },
+  };
+}
+/**
+ * 🤖
+ * This file was created with AI
+ *
+ * Harness: Claude Code
+ * Model: claude-opus-5-5
+ * Supervising engineer: David Johnston
+ *
+ * Humans: add your notes here
+ */
+
+// Pushes committed post-run images, with its own concurrency, so a run slot frees up at commit.
+import { moduleLogger } from "../../log/logger.ts";
+import { patchRun, setUploadBacklog, updateRun } from "../../services/ApplicationState/ApplicationState.ts";
+import type { DockerService } from "../../services/Docker/Docker.ts";
+import { timed } from "../timed/timed.ts";
+import type { CommittedImage, Dependencies } from "../types.ts";
+
+const log = moduleLogger("runNext");
+
+export type UploadFailure = { image: CommittedImage; reason: string };
+
+export interface UploadQueue {
+  enqueue(image: CommittedImage): void;
+  /** Committed images not yet pushed: those waiting, and those being pushed. */
+  backlog(): number;
+  /** Resolves once every enqueued image is pushed, or has failed to, or at once once `forceQuit` aborts. Never rejects. */
+  drain(): Promise<void>;
+  /** The images that couldn't be pushed, and why. */
+  failures(): UploadFailure[];
+}
+
+/** Why an image the force quit stopped wasn't pushed. */
+export const CANCELLED = "cancelled: Thunderjar was force quit";
+
+/**
+ * Pushes with `docker`, up to `concurrency` at once, in the order enqueued. It writes the backlog,
+ * and each run's `uploading` then `uploaded`, to the state. A run that crashed or timed out keeps
+ * that status: its image is pushed all the same. A push that fails is a failure, with why on its run.
+ *
+ * Once `forceQuit` aborts, no push starts, those in progress are cancelled, and `drain()` resolves.
+ * Each image not pushed is a failure, with a reason that says it was cancelled.
+ */
+export function createUploadQueue(
+  docker: Pick<DockerService, "push">,
+  deps: Pick<Dependencies, "state" | "clock" | "tracer">,
+  concurrency = 1,
+  { forceQuit }: { forceQuit?: AbortSignal } = {},
+): UploadQueue {
+  const { state } = deps;
+  const waiting: CommittedImage[] = [];
+  const failed: UploadFailure[] = [];
+  let active = 0;
+  let drained: PromiseWithResolvers<void> | undefined;
+  const backlog = () => waiting.length + active;
+  const changed = () => {
+    state.update(updateRun((run) => setUploadBacklog(run, backlog())));
+    if (backlog() === 0) {
+      drained?.resolve();
+      drained = undefined;
+    }
+  };
+  const statusOf = (runId: string) => state.get().run.runs[runId]?.status;
+  const fail = (image: CommittedImage, reason: string) => {
+    failed.push({ image, reason });
+    state.update(updateRun((run) => patchRun(run, image.runId, { error: `Its postrun image wasn't pushed to ${image.reference}: ${reason}` })));
+  };
+  const upload = async (image: CommittedImage) => {
+    if (statusOf(image.runId) === "committed") state.update(updateRun((run) => patchRun(run, image.runId, { status: "uploading" })));
+    try {
+      await timed(deps, "pushPostrun", () => docker.push(image.image, image.reference, forceQuit));
+      if (statusOf(image.runId) === "uploading") state.update(updateRun((run) => patchRun(run, image.runId, { status: "uploaded" })));
+    } catch (error) {
+      if (forceQuit?.aborted) {
+        log.warn({ ...image }, "push cancelled");
+        return fail(image, CANCELLED);
+      }
+      log.error({ ...image, err: error }, "couldn't push a postrun image");
+      fail(image, error instanceof Error ? error.message : String(error));
+    }
+  };
+  forceQuit?.addEventListener(
+    "abort",
+    () => {
+      for (const image of waiting.splice(0)) fail(image, CANCELLED);
+      state.update(updateRun((run) => setUploadBacklog(run, backlog())));
+      drained?.resolve();
+      drained = undefined;
+    },
+    { once: true },
+  );
+  const pump = () => {
+    while (active < concurrency && waiting.length > 0 && !forceQuit?.aborted) {
+      const image = waiting.shift() as CommittedImage;
+      active++;
+      void upload(image).finally(() => {
+        active--;
+        changed();
+        pump();
+      });
+    }
+  };
+  return {
+    enqueue(image) {
+      if (forceQuit?.aborted) return fail(image, CANCELLED);
+      waiting.push(image);
+      state.update(updateRun((run) => setUploadBacklog(run, backlog())));
+      pump();
+    },
+    backlog,
+    drain() {
+      if (backlog() === 0 || forceQuit?.aborted) return Promise.resolve();
+      drained ??= Promise.withResolvers<void>();
+      return drained.promise;
+    },
+    failures: () => [...failed],
+  };
+}

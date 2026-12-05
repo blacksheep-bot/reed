@@ -1,0 +1,1 @@
+I added a Roadmap section (`08-roadmap.md`) covering what `project-md/roadmap.md` lists for `run`, the rest of the CLI and measurements. It also flags that `remeasure`, `checkout`, `skillInvoked`, `toolCalled` and `commits` already exist, although the roadmap lists them as coming. I took that from the other sections of this doc, not from the source.

@@ -1,0 +1,159 @@
+{
+  "turn": 13,
+  "prompt": "Take the environment variables table back out of the configuration section, it's too much detail for this guide. One sentence saying where they're read is enough.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0985364999999998,
+  "total_cost_usd": 2.648409699999999,
+  "num_turns": 3,
+  "duration_ms": 11218,
+  "wall_ms": 12407,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 800145,
+    "cache_creation_input_tokens": 2648,
+    "output_tokens": 1189
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 219,
+      "cache_read_input_tokens": 267218,
+      "cache_creation_input_tokens": 1634,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1634,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4Y642tejLXFGLHLjLv",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 266204,
+      "cache_creation_input_tokens": 519,
+      "output_tokens": 161
+    },
+    {
+      "id": "msg_011Chi4YEotYpgKMJpLwxHsy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 266723,
+      "cache_creation_input_tokens": 495,
+      "output_tokens": 809
+    },
+    {
+      "id": "msg_011Chi4YiFPa7VRWe7Hn7j2S",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 267218,
+      "cache_creation_input_tokens": 1634,
+      "output_tokens": 219
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 538173,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 2.648409699999999,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 2648,
+      "cache_read_input_tokens": 800145,
+      "output_tokens": 1189,
+      "output_tokens_details": {
+        "thinking_tokens": 339
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 2648
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 219,
+          "cache_read_input_tokens": 267218,
+          "cache_creation_input_tokens": 1634,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1634,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 146,
+        "outputTokens": 72853,
+        "thinkingTokens": 16607,
+        "cacheReadInputTokens": 12620502,
+        "cacheCreationInputTokens": 263015,
+        "cacheCreationEphemeral5mInputTokens": 263015,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.648409699999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I replaced the environment variables table in the Configuration section of `doc/reply.md` with a single sentence. It says the run settings are read from `THUNDERJAR_*` variables in `src/cli/index.ts`, and that a few more are read where they're used, in `src/docker/`, `src/execution/` and `src/cli/program.ts`.\n\nTwo other lines needed fixing because of it:\n- I removed a claim in the Configuration intro that variables are read only through the `Env` service, which wasn't true.\n- A line in \"Remote runtimes\" pointed to the table for the Fly client's variables. It now points to `.thunderjar/fly-client/settings.ts`.",
+    "ttft_ms": 2301,
+    "type": "result",
+    "duration_ms": 11218,
+    "uuid": "bd82b46e-089f-4104-bbdd-e61daab6324a",
+    "ttft_stream_ms": 1388,
+    "time_to_request_ms": 380,
+    "first_content_frame_ms": 1390,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

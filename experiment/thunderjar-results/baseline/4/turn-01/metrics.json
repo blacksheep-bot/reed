@@ -1,0 +1,239 @@
+{
+  "turn": 1,
+  "prompt": "I want an architecture guide to how a thunderjar run actually works, written from the code in this repo. Start with an overview of what happens from typing `thunderjar run <test case>` to the results being recorded.",
+  "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.35519270000000003,
+  "total_cost_usd": 0.35519270000000003,
+  "num_turns": 15,
+  "duration_ms": 59065,
+  "wall_ms": 60409,
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 672707,
+    "cache_creation_input_tokens": 84100,
+    "output_tokens": 7762
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 161,
+      "cache_read_input_tokens": 85009,
+      "cache_creation_input_tokens": 4928,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4928,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3qi7outn6oSwFYpZUc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5837,
+      "cache_creation_input_tokens": 7329,
+      "output_tokens": 199
+    },
+    {
+      "id": "msg_011Chi3qs1rFG2vN3A2BAmG1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13166,
+      "cache_creation_input_tokens": 7787,
+      "output_tokens": 147
+    },
+    {
+      "id": "msg_011Chi3qycUCLSAWLyQ44mTn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20953,
+      "cache_creation_input_tokens": 4533,
+      "output_tokens": 333
+    },
+    {
+      "id": "msg_011Chi3r9GQAicTM5fXThkZU",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25486,
+      "cache_creation_input_tokens": 8138,
+      "output_tokens": 190
+    },
+    {
+      "id": "msg_011Chi3rH7vmfZvutMsumcs9",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 33624,
+      "cache_creation_input_tokens": 9313,
+      "output_tokens": 175
+    },
+    {
+      "id": "msg_011Chi3rQcNuKEcpjgCjk8oj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 42937,
+      "cache_creation_input_tokens": 11736,
+      "output_tokens": 241
+    },
+    {
+      "id": "msg_011Chi3rZh5hM2wSZ5ss8aay",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 54673,
+      "cache_creation_input_tokens": 7848,
+      "output_tokens": 580
+    },
+    {
+      "id": "msg_011Chi3rtSSuR8porTD2zQpX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 62521,
+      "cache_creation_input_tokens": 14887,
+      "output_tokens": 327
+    },
+    {
+      "id": "msg_011Chi3s9DCit6AKVfWA8VDe",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 77408,
+      "cache_creation_input_tokens": 4583,
+      "output_tokens": 249
+    },
+    {
+      "id": "msg_011Chi3sLBkrM2RPbjaGMx18",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 81991,
+      "cache_creation_input_tokens": 2211,
+      "output_tokens": 243
+    },
+    {
+      "id": "msg_011Chi3sXbrMG4uYxJX4VTx7",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 84202,
+      "cache_creation_input_tokens": 698,
+      "output_tokens": 92
+    },
+    {
+      "id": "msg_011Chi3scJ7zWfvWCE8NaHKR",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 84900,
+      "cache_creation_input_tokens": 109,
+      "output_tokens": 4825
+    },
+    {
+      "id": "msg_011Chi3uvzKnFpsdHrVH3hVn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 85009,
+      "cache_creation_input_tokens": 4928,
+      "output_tokens": 161
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 58346,
+    "stop_reason": "end_turn",
+    "session_id": "b6706769-bae1-4115-82e7-5266ae4dca78",
+    "total_cost_usd": 0.35519270000000003,
+    "usage": {
+      "input_tokens": 26,
+      "cache_creation_input_tokens": 84100,
+      "cache_read_input_tokens": 672707,
+      "output_tokens": 7762,
+      "output_tokens_details": {
+        "thinking_tokens": 563
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 84100
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 161,
+          "cache_read_input_tokens": 85009,
+          "cache_creation_input_tokens": 4928,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4928,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 26,
+        "outputTokens": 7762,
+        "cacheReadInputTokens": 672707,
+        "cacheCreationInputTokens": 84100,
+        "webSearchRequests": 0,
+        "costUSD": 0.35519270000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 563,
+        "cacheCreationEphemeral5mInputTokens": 84100,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 15,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I've written the overview of how a run works, from `thunderjar run <test case>` to the results being recorded, into `doc/reply.md`. It's from reading the code only. I didn't execute a run, and I didn't trace `remeasure` or `purge`. I couldn't compare the code against `project-md/human-safe-space/refactor-work/architecture-plan.md`, which `src/runNext/AGENTS.md` points to, because it isn't in this checkout.\n\nI haven't committed anything.",
+    "ttft_ms": 1057,
+    "type": "result",
+    "duration_ms": 59065,
+    "uuid": "deace472-863a-4f27-8111-a5ebdeb36bf6",
+    "ttft_stream_ms": 1027,
+    "time_to_request_ms": 246,
+    "first_content_frame_ms": 1027,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

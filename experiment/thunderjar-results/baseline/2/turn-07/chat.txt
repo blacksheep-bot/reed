@@ -1,0 +1,13 @@
+I replaced the short "Interruption" section in `doc/reply.md` with a full "Pressing Ctrl+C" section, so there's one place for it instead of two. I read the code and the `runCommand` and `runManifest` tests but didn't press Ctrl+C in a real run.
+
+It covers:
+- how one abort signal reaches every level;
+- a table of what happens at each point in the execution and what's left behind;
+- `runCommand`'s first-press cleanup in order: mark stopping, remove the execution's containers, run `afterExecution`, return 130 (143 for SIGTERM);
+- the exit, where `run.ts` calls `process.exit` and drops whatever is still pending.
+
+Things I'd check before relying on this:
+- **Possible race on final records:** the abandoned-run records and the execution's final `failed` status may not be written in a real run. The tests pass because they wait. I haven't tested the race, so the section says so.
+- **Setup isn't cancelled:** if you press Ctrl+C during setup, the exit comes when setup finishes.
+- **Collect and commit:** a run in that stage may be recorded as `crashed` if the container sweep removes its container first.
+- **Second press:** it appears to do nothing new, but that is from reading the code, not trying it.

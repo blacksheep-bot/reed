@@ -1,0 +1,199 @@
+{
+  "turn": 7,
+  "prompt": "Add a section on what happens when you press Ctrl+C in the middle of a run.",
+  "session_id": "f58d7170-fb22-4d8e-974f-e94af3a6052a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2849333999999999,
+  "total_cost_usd": 1.6235627999999995,
+  "num_turns": 8,
+  "duration_ms": 64338,
+  "wall_ms": 65474,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 1720514,
+    "cache_creation_input_tokens": 14304,
+    "output_tokens": 7709
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 484,
+      "cache_read_input_tokens": 222856,
+      "cache_creation_input_tokens": 574,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 574,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4pe7JPyY6zU2a2fFS2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 209126,
+      "cache_creation_input_tokens": 804,
+      "output_tokens": 209
+    },
+    {
+      "id": "msg_011Chi4pohFzEa7yyCB5oYCo",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 209930,
+      "cache_creation_input_tokens": 1408,
+      "output_tokens": 251
+    },
+    {
+      "id": "msg_011Chi4pzUuGupcKawmRdXcW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 211338,
+      "cache_creation_input_tokens": 2495,
+      "output_tokens": 1337
+    },
+    {
+      "id": "msg_011Chi4qorxXxaWPKXBWWzMU",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 213833,
+      "cache_creation_input_tokens": 2107,
+      "output_tokens": 188
+    },
+    {
+      "id": "msg_011Chi4qxXMaSsiPxE9jrJMM",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 215940,
+      "cache_creation_input_tokens": 1328,
+      "output_tokens": 2151
+    },
+    {
+      "id": "msg_011Chi4sJnXsViLiLyK7HHQ4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 217268,
+      "cache_creation_input_tokens": 2955,
+      "output_tokens": 2574
+    },
+    {
+      "id": "msg_011Chi4tkMxCqBeQ3VRRrPFq",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 220223,
+      "cache_creation_input_tokens": 2633,
+      "output_tokens": 515
+    },
+    {
+      "id": "msg_011Chi4u4zshFKczvUs5uBFz",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 222856,
+      "cache_creation_input_tokens": 574,
+      "output_tokens": 484
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 338783,
+    "stop_reason": "end_turn",
+    "session_id": "f58d7170-fb22-4d8e-974f-e94af3a6052a",
+    "total_cost_usd": 1.6235627999999995,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 14304,
+      "cache_read_input_tokens": 1720514,
+      "output_tokens": 7709,
+      "output_tokens_details": {
+        "thinking_tokens": 3236
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 14304
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 484,
+          "cache_read_input_tokens": 222856,
+          "cache_creation_input_tokens": 574,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 574,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 94,
+        "outputTokens": 44964,
+        "thinkingTokens": 8543,
+        "cacheReadInputTokens": 6297523,
+        "cacheCreationInputTokens": 217593,
+        "cacheCreationEphemeral5mInputTokens": 217593,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.6235627999999995,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Pressing Ctrl+C mid-run\" section to `doc/reply.md`, before \"Where the code lives\". It covers how Ctrl+C is handled, what each stage does, and what is left behind. It comes from reading the code and tests; I didn't run anything, so the guarantees below are inferences.\n\n- **First Ctrl+C is a force quit.** It exits 130, or 143 for SIGTERM, and a second press does nothing while the handler is active.\n- **Containers.** Level 1 removes every container of the execution on the runtime, runs `afterExecution`, and returns without waiting for the rest to unwind.\n- **Per stage.**\n  - Runs not yet started are recorded as `abandoned`, and a running agent's container is removed.\n  - Measuring is cancelled, so its measures are lost.\n  - Pending uploads are cancelled.\n\nThe section ends with a list of things the code does not guarantee. I couldn't confirm any of them:\n- The `abandoned` records and the final `failed` execution status are written after `runCommand` has already returned, and `run.ts` then calls `process.exit`. Whether they land first is a timing race, so an execution may be left as `running`.\n- A committed run whose push was cancelled records a registry reference that doesn't exist. Another machine can't `remeasure` or `checkout` it.\n- A Ctrl+C during setup may let `beforeExecution` start without `afterExecution` running. I couldn't reproduce this.",
+    "ttft_ms": 2286,
+    "type": "result",
+    "duration_ms": 64338,
+    "uuid": "517999bd-c61b-4caf-87e0-3537f182822a",
+    "ttft_stream_ms": 1061,
+    "time_to_request_ms": 209,
+    "first_content_frame_ms": 1062,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

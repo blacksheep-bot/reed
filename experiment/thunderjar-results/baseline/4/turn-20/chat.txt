@@ -1,0 +1,1 @@
+I added a "Not supported" section after the glossary in `doc/reply.md`, with one line each for Codex as a built-in harness, a spending limit on a run, and multi-turn tasks. It has a `**Code:**` line like the other sections. I haven't committed anything.

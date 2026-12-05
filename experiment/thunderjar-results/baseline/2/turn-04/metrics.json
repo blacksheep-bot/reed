@@ -1,0 +1,167 @@
+{
+  "turn": 4,
+  "prompt": "Add a section on measurements: how they're declared, where they actually execute, and how results turn into the numbers you see.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.16576420000000003,
+  "total_cost_usd": 0.7850663,
+  "num_turns": 6,
+  "duration_ms": 35536,
+  "wall_ms": 36661,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 540132,
+    "cache_creation_input_tokens": 25366,
+    "output_tokens": 4832
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 610,
+      "cache_read_input_tokens": 148430,
+      "cache_creation_input_tokens": 3504,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3504,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi41MnxxGF9ryG74rk7A",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 126568,
+      "cache_creation_input_tokens": 417,
+      "output_tokens": 432
+    },
+    {
+      "id": "msg_011Chi41c8BQg3czdSLtQqSQ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 126985,
+      "cache_creation_input_tokens": 11164,
+      "output_tokens": 344
+    },
+    {
+      "id": "msg_011Chi41pBxqN8LstDXJN8Tm",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 138149,
+      "cache_creation_input_tokens": 10281,
+      "output_tokens": 3446
+    },
+    {
+      "id": "msg_011Chi43bNqdeyxGXxsir5ar",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 148430,
+      "cache_creation_input_tokens": 3504,
+      "output_tokens": 610
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 161817,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 0.7850663,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 25366,
+      "cache_read_input_tokens": 540132,
+      "output_tokens": 4832,
+      "output_tokens_details": {
+        "thinking_tokens": 412
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 25366
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 610,
+          "cache_read_input_tokens": 148430,
+          "cache_creation_input_tokens": 3504,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3504,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 46,
+        "outputTokens": 22031,
+        "thinkingTokens": 1970,
+        "cacheReadInputTokens": 1994218,
+        "cacheCreationInputTokens": 146097,
+        "cacheCreationEphemeral5mInputTokens": 146097,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.7850663,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Measurements\" section to `doc/reply.md`, just before \"Where results end up\". I read the code but didn't run anything.\n\nIt covers:\n- **Declaring a measurement:** the file layout, the eleven built-in instruments, how a metric's `score` and `stat` work, and what gets checked at load time.\n- **Where they execute:** instrument logic runs on the host, while commands run in a throwaway measurement container started from the post-run image. It also covers the shell-session shortcut, the instruments that need no container, and the three outcomes an instrument can return.\n- **What's stored:** raw values are stored, not scores, so changing a metric doesn't need a re-measure. `remeasure` takes the measurements again against the stored image.\n- **From stored values to numbers:** how each permutation's metrics are worked out from its runs. A run is left out, with a recorded reason, if its measure is missing, skipped, errored or stale. Scores are then combined by the stat, and nothing is counted as zero.\n\nI added a note that a figure like \"pass rate 0.5\" can cover fewer runs than you'd expect. The `applicable` count and `leftOut` list show how many runs it really covers.",
+    "ttft_ms": 1900,
+    "type": "result",
+    "duration_ms": 35536,
+    "uuid": "e3673598-d02b-4e11-81d9-634e5d5bc52a",
+    "ttft_stream_ms": 1065,
+    "time_to_request_ms": 223,
+    "first_content_frame_ms": 1066,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

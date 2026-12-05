@@ -1,0 +1,3 @@
+I removed the Roadmap section: I deleted its fragment and its entry in `order.txt`, and no other section refers to it. I also added a note in `notes/sources.md` not to re-add it.
+
+The "Run design" section is still in the doc. It summarises a plan, not code that exists, so it may also be out of scope. Say if you want it dropped too.

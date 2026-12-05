@@ -1,0 +1,151 @@
+{
+  "turn": 18,
+  "prompt": "Add a glossary at the end defining the terms the guide uses.",
+  "session_id": "efae4a89-d193-421f-9eb5-26b78754f27c",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.10440400000000001,
+  "total_cost_usd": 0.10440400000000001,
+  "num_turns": 2,
+  "duration_ms": 16362,
+  "wall_ms": 17451,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 29885,
+    "cache_creation_input_tokens": 32115,
+    "output_tokens": 2112
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 72,
+      "cache_read_input_tokens": 29885,
+      "cache_creation_input_tokens": 2230,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2230,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4R6caVng8QE2h97uJ4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 29885,
+      "output_tokens": 2040
+    },
+    {
+      "id": "msg_011Chi4SAS3njpv11DxbgpJa",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 29885,
+      "cache_creation_input_tokens": 2230,
+      "output_tokens": 72
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 16045,
+    "stop_reason": "end_turn",
+    "session_id": "efae4a89-d193-421f-9eb5-26b78754f27c",
+    "total_cost_usd": 0.10440400000000001,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 32115,
+      "cache_read_input_tokens": 29885,
+      "output_tokens": 2112,
+      "output_tokens_details": {
+        "thinking_tokens": 98
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 32115
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 72,
+          "cache_read_input_tokens": 29885,
+          "cache_creation_input_tokens": 2230,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2230,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 2112,
+        "cacheReadInputTokens": 29885,
+        "cacheCreationInputTokens": 32115,
+        "webSearchRequests": 0,
+        "costUSD": 0.10440400000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 98,
+        "cacheCreationEphemeral5mInputTokens": 32115,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a glossary as a new last section, `10-glossary.md`, and put it at the end of the document order. It has 40 terms in alphabetical order, taken from the guide's own text. I didn't re-check them against the code.",
+    "ttft_ms": 2627,
+    "type": "result",
+    "duration_ms": 16362,
+    "uuid": "a4a2f5f7-62c0-4c5b-9d16-b547c1dafc8d",
+    "ttft_stream_ms": 1530,
+    "time_to_request_ms": 183,
+    "first_content_frame_ms": 1530,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

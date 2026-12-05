@@ -1,0 +1,1 @@
+I added a "Not supported" section after the glossary with five lines. I can't see what you asked earlier, so I took the items from what the document already says isn't supported. Check the list against your actual questions.

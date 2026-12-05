@@ -1,0 +1,6 @@
+No, so I haven't changed the doc. Multi-turn tasks were built and then removed.
+
+- **Removed:** `CHANGELOG.md` (line 173) says "Breaking: multi-turn initial prompts (`turns`) and per-run session IDs are removed, for now." An earlier entry (line 352) describes the old feature: an initial prompt could be a list of `turns`, each re-running the harness in the same container with a shared session ID. I haven't traced which version dropped it.
+- **Not in the code:** `declareInitialPrompt` takes only an `applyParameter` that writes the prompt and a `timeoutSeconds`. The run path launches one script per run, `/thunderjar/thunderjar-run.sh`, and records one reply per run. Nothing generates or passes a session ID.
+- **Leftover fields:** the stored record types still have optional `turns`, `sessionId` and `replies` fields, and the container-run parser still accepts a `turns` entry in `run.json`. These look like leftovers for reading old records. Nothing in the run path writes them.
+- **A script could do it by hand:** a harness author could in principle write a run script that calls the agent twice. Thunderjar wouldn't record a reply per turn or a session ID for it, so I don't count that as support.

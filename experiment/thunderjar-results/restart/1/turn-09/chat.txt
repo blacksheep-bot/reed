@@ -1,0 +1,1 @@
+Added a "Run design" section, placed before the roadmap, summarising the architecture plan's levels, services and scheduler. I'm finishing the notes bookkeeping now.

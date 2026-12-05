@@ -1,0 +1,11 @@
+You've asked me to take out four things:
+
+1. **The planned and removed content in the Remote runtimes section.** You said it "should only describe what's built today" and that anything "only planned, or that has been removed, comes out." I checked it against the source and cut the `--local` flag note, which exists only as a line in `src/cli/HUMANS.md`. I also fixed claims I'd got wrong, such as `doctor` using `hostDocker`.
+
+2. **The whole Roadmap section.** Your reason was "This doc is only about what exists."
+
+3. **The plan-based material in Run design.** You said the section "describes the plan, not what was built," and asked for a rewrite "from the code under src only." So I dropped the summary of the architecture plan and the plan-versus-code table.
+
+4. **The environment variables table in the Configuration section.** You said it was "too much detail for this guide" and that one sentence on where they're read was enough. I replaced it with a short paragraph, and that paragraph runs a bit longer than one sentence.
+
+The Codex, spending-limit and multi-turn questions left the doc unchanged, because the answer to each was no.

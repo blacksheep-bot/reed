@@ -1,0 +1,7 @@
+I added a **Source files** list to the top of each of sections 1 to 8 in `doc/reply.md`, with the files grouped by role. Section 6 includes the Fly client files under `.thunderjar/fly-client/`.
+
+I removed the older "The code is …" sentences in sections 2, 3, 4, 5, 7 and 8, so the references aren't duplicated. Their files are now in the lists.
+
+Every path in the new lists was checked to exist in the repo before I wrote them. The doc still mentions two paths in prose that only exist while the Fly client runs: `.thunderjar/.fly` and `.thunderjar/logs/fly-client.log`.
+
+I haven't re-read the finished doc from top to bottom for layout. I only skimmed the start of sections 1, 2, 5, 7 and 8.

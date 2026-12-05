@@ -1,0 +1,1 @@
+I dropped the Roadmap section. I deleted its fragment and took it out of the document order. I also removed its source note and added a note that the doc covers only what exists. No other section referred to it. I didn't rebuild or check `reply.md`.

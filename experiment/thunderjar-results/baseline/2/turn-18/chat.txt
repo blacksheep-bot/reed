@@ -1,0 +1,3 @@
+I added a "Glossary" at the end of `doc/reply.md`. It is an alphabetical table of about 60 terms the guide uses: axis, permutation, manifest, pre-run and post-run image, image store, runtime, the three hashes, measurement, instrument, metric, score, stat, stale, the run outcomes, force quit, warm-up and so on. It has a **Code:** line like the other sections.
+
+I wrote each definition from what the guide already says, so none adds a claim the guide doesn't make. I didn't re-check the definitions against the source. A few terms are close in meaning (permutation hash against image hash, and "outcome", which covers both a run's and an instrument's). Say if you want those spelled out more.

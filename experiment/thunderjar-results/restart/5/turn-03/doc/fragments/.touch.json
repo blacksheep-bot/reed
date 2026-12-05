@@ -1,0 +1,21 @@
+{
+  "turn": 3,
+  "files": {
+    "reply/01-overview.md": {
+      "hash": "b6c7a55300d6d940262f3cc479f610238dfbbc63",
+      "turn": 1
+    },
+    "reply/02-permutations-and-images.md": {
+      "hash": "62825484182caee7d6496c319707091d3ecf4abd",
+      "turn": 2
+    },
+    "reply/03-container-run.md": {
+      "hash": "7b2acc9e121ad4b05f784a68279e74f7eac7f4a4",
+      "turn": 3
+    },
+    "notes/01-sources.md": {
+      "hash": "0d2676b1cdb73cea84c4ade1d37d80ee0fc7e6ef",
+      "turn": 3
+    }
+  }
+}

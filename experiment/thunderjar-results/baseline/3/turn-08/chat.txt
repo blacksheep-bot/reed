@@ -1,0 +1,15 @@
+I added section 8, "Roadmap", to `doc/reply.md`. It summarises `project-md/roadmap.md` (and the shorter public `docs/roadmap.md`) for the run command, the CLI and measurements. Each item is checked against `src/`, but only by searching and reading entry points. "Not found" means I didn't find it, not that it's absent.
+
+The roadmap file lags the code. `remeasure` is marked "planned, not built" but exists. `checkout`, `purge` and the skill, tool-call and commits instruments are also built.
+
+These items look genuinely open:
+- `--max-cost` and the spend cap
+- rerunning only the failed iterations
+- graceful Ctrl+C abort that saves what it had (section 7 shows the current behaviour is the opposite)
+- batch runs
+- task `dependsOn`
+- the "conversation contains" instrument
+
+The file's emoji markers (‼️ 🍳 😴 👐 🪖) aren't defined anywhere in it, so I left them uninterpreted and said so in the section. I also left Issue #112 unsummarised, since the roadmap gives only a bare link. For network policy, MCP calls and the browser view, I did no real check.
+
+The "still to write" list at the end still has one item: capture and `remeasure` as commands, and the run data store schema.

@@ -1,0 +1,5 @@
+I replaced the environment variables table in the Configuration section of `doc/reply.md` with a single sentence. It says the run settings are read from `THUNDERJAR_*` variables in `src/cli/index.ts`, and that a few more are read where they're used, in `src/docker/`, `src/execution/` and `src/cli/program.ts`.
+
+Two other lines needed fixing because of it:
+- I removed a claim in the Configuration intro that variables are read only through the `Env` service, which wasn't true.
+- A line in "Remote runtimes" pointed to the table for the Fly client's variables. It now points to `.thunderjar/fly-client/settings.ts`.

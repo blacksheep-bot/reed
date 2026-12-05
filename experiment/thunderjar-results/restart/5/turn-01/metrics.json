@@ -1,0 +1,191 @@
+{
+  "turn": 1,
+  "prompt": "I want an architecture guide to how a thunderjar run actually works, written from the code in this repo. Start with an overview of what happens from typing `thunderjar run <test case>` to the results being recorded.",
+  "session_id": "d6eb38f5-3845-492d-a0c2-d52fbc48490c",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1873242,
+  "total_cost_usd": 0.1873242,
+  "num_turns": 8,
+  "duration_ms": 26906,
+  "wall_ms": 28267,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 179087,
+    "cache_creation_input_tokens": 54239,
+    "output_tokens": 3379
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 212,
+      "cache_read_input_tokens": 52008,
+      "cache_creation_input_tokens": 2231,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2231,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4iuGwujmEiziPW9h9Y",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 11263,
+      "output_tokens": 106
+    },
+    {
+      "id": "msg_011Chi4j2aEtsDiSyhC9mK5G",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11263,
+      "cache_creation_input_tokens": 6319,
+      "output_tokens": 138
+    },
+    {
+      "id": "msg_011Chi4j8pn18dpao6qtK6qd",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 17582,
+      "cache_creation_input_tokens": 5763,
+      "output_tokens": 213
+    },
+    {
+      "id": "msg_011Chi4jGW96KMTe61W9kpPM",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23345,
+      "cache_creation_input_tokens": 4421,
+      "output_tokens": 271
+    },
+    {
+      "id": "msg_011Chi4jQyt3e2A7Zeogo66B",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27766,
+      "cache_creation_input_tokens": 19357,
+      "output_tokens": 327
+    },
+    {
+      "id": "msg_011Chi4jeD7ViPLhWginvEWQ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 47123,
+      "cache_creation_input_tokens": 4885,
+      "output_tokens": 2112
+    },
+    {
+      "id": "msg_011Chi4khwdEwpi7vzDzvZQx",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 52008,
+      "cache_creation_input_tokens": 2231,
+      "output_tokens": 212
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 26344,
+    "stop_reason": "end_turn",
+    "session_id": "d6eb38f5-3845-492d-a0c2-d52fbc48490c",
+    "total_cost_usd": 0.1873242,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 54239,
+      "cache_read_input_tokens": 179087,
+      "output_tokens": 3379,
+      "output_tokens_details": {
+        "thinking_tokens": 173
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 54239
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 212,
+          "cache_read_input_tokens": 52008,
+          "cache_creation_input_tokens": 2231,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2231,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 3379,
+        "cacheReadInputTokens": 179087,
+        "cacheCreationInputTokens": 54239,
+        "webSearchRequests": 0,
+        "costUSD": 0.1873242,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 173,
+        "cacheCreationEphemeral5mInputTokens": 54239,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the overview section of the architecture guide, tracing `thunderjar run <test case>` through to the recorded results. I read the code in `src/runNext/` plus a few helpers in `src/execution/`. I haven't run anything or tested any of it.\n\nThe overview covers CLI parsing, resolve and preflight, plan, image builds, scheduling, the per-run steps and where results end up. I haven't read the upload queue, the SQLite/Postgres stores, the instruments, the harness helpers or `fly-client` in depth. The overview says the deeper sections aren't written yet.\n\nI put notes on sources and next steps in the notes fragments.",
+    "ttft_ms": 1775,
+    "type": "result",
+    "duration_ms": 26906,
+    "uuid": "b409fa9a-3a32-4c6b-a600-b6f44414a5cc",
+    "ttft_stream_ms": 954,
+    "time_to_request_ms": 214,
+    "first_content_frame_ms": 955,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

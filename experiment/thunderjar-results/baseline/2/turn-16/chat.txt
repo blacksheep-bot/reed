@@ -1,0 +1,8 @@
+No change to `doc/reply.md`. Thunderjar doesn't support multi-turn tasks today.
+
+- **Removed in 0.3.0:** the changelog says "Breaking: multi-turn initial prompts (`turns`) and per-run session IDs are removed, for now."
+- **One prompt, one script:** an initial prompt declaration (`declareInitialPrompt`) now has only `applyParameter` and `timeoutSeconds`. It writes a single `/thunderjar/prompt.txt`. Each container run executes `sh /thunderjar/thunderjar-run.sh` once, with no follow-up step.
+- **Never recorded:** `runPermutation` doesn't set `turns` or `sessionId` on the record. It passes the measurements a single reply, `replies: [reply]`.
+- **Leftovers:** some `turns` and `sessionId` fields remain in the run data store types, and in `show` and `replyMatches`'s `turn` option. They look like leftovers for runs recorded before 0.3.0.
+
+If you need a follow-up prompt, you'd have to build it into a harness's run script yourself. I haven't checked whether that would work with measurement and reply collection.

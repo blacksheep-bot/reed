@@ -1,0 +1,1 @@
+I added a glossary as the last section of the guide, with 38 terms in one table. It covers executions, permutations, images, hashes, runtimes, outcomes, measurements and Ctrl+C. The definitions come from what the guide already says, and I didn't read any new code. I didn't re-read the rebuilt `reply.md`, but `order.txt` now lists the glossary last.

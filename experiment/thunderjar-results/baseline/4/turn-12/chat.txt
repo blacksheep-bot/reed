@@ -1,0 +1,10 @@
+I rewrote "Run design" in `doc/reply.md` from the code under `src/` only, and it no longer mentions the plan. I haven't run anything, and I haven't committed anything.
+
+It now describes what is built:
+- **The three levels:** what each takes and returns, and how the command's options are split between them.
+- **Data passed between levels:** what `TestCaseConfig` and the manifest hold, and why the Dockerfiles stay in the config.
+- **Services:** a table of every service, including that `Fs` is passed in but nothing in `runNext` uses it, and that nothing there writes to `stdout` directly. It also covers the two Docker services, the run state and the displayer.
+- **Scheduler:** one worker per slot, the warm-up wait that leaves a worker idle, upload backpressure, and what happens after Ctrl+C.
+- **Upload queue.**
+
+I also removed the sentences in the Ctrl+C section that compared the code with the two-stage Ctrl+C design, and updated the "Unchecked or open" note to match. I read `runNext/` and `services/` closely, but for the services I read only the interface and how `run` uses it, not each real implementation.

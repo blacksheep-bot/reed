@@ -1,0 +1,11 @@
+I added a "Configuration" section to `doc/reply.md`, before "Where the code lives". It covers the `thunderjar.config.ts` fields, how the run data store is chosen and where its data goes, and the environment variables, grouped by who reads them. I read the config code but didn't run anything.
+
+**Correction to the earlier overview:** it said the run data store has a default. It doesn't: `runDataStore` is a required field in the config, and `init` scaffolds SQLite for new projects. I fixed that line.
+
+**Environment variables:**
+- The variables tied to this repo's own setup are listed separately from Thunderjar's own. That covers `THUNDERJAR_REMOTE` and the Fly.io client's `FLY_*` and `FLYIO_*`. Thunderjar itself doesn't read them.
+- I didn't verify the default Honeycomb endpoint, so the table only says "Honeycomb's".
+- A few settings behave in ways you might not expect:
+  - A malformed numeric setting such as `THUNDERJAR_CONCURRENCY` is silently ignored and falls back to its default.
+  - Runtime hooks receive the resolved concurrency in `THUNDERJAR_CONCURRENCY`.
+  - A test case's `env` is not part of any hash. A source comment flags that as probably a mistake, and I left it as it is.

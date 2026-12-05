@@ -1,0 +1,1 @@
+I added a section, "One container run: execute, collect, commit", as `03-container-run.md`, after the permutations section. It covers what the container executes, what gets collected and how the postrun image is made. I read the code but did not run it. The section's "Not checked" part lists what I skipped.

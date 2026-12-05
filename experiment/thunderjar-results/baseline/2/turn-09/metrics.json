@@ -1,0 +1,183 @@
+{
+  "turn": 9,
+  "prompt": "There's an architecture plan for the run refactor under project-md. Add a section called 'Run design' summarising the design it lays out: the levels, the services and the scheduler.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.22845830000000023,
+  "total_cost_usd": 1.976887,
+  "num_turns": 6,
+  "duration_ms": 42833,
+  "wall_ms": 44022,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 1358943,
+    "cache_creation_input_tokens": 13712,
+    "output_tokens": 5826
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 387,
+      "cache_read_input_tokens": 234226,
+      "cache_creation_input_tokens": 569,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 569,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4KS2xn5cqKc8vvu4AZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 221083,
+      "cache_creation_input_tokens": 668,
+      "output_tokens": 133
+    },
+    {
+      "id": "msg_011Chi4Kb6B4hgH2LbNBXTWL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 221751,
+      "cache_creation_input_tokens": 610,
+      "output_tokens": 218
+    },
+    {
+      "id": "msg_011Chi4KkqZGaFChnEHBbRzZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 222361,
+      "cache_creation_input_tokens": 7078,
+      "output_tokens": 437
+    },
+    {
+      "id": "msg_011Chi4L4f7KRpyf4UiDmKFP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 229439,
+      "cache_creation_input_tokens": 644,
+      "output_tokens": 4128
+    },
+    {
+      "id": "msg_011Chi4MyqCdk5e5wCQGjDGB",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 230083,
+      "cache_creation_input_tokens": 4143,
+      "output_tokens": 523
+    },
+    {
+      "id": "msg_011Chi4NJYLnDsemmNNtHanY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 234226,
+      "cache_creation_input_tokens": 569,
+      "output_tokens": 387
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 405520,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 1.976887,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 13712,
+      "cache_read_input_tokens": 1358943,
+      "output_tokens": 5826,
+      "output_tokens_details": {
+        "thinking_tokens": 722
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 13712
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 387,
+          "cache_read_input_tokens": 234226,
+          "cache_creation_input_tokens": 569,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 569,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 114,
+        "outputTokens": 54649,
+        "thinkingTokens": 10045,
+        "cacheReadInputTokens": 8577740,
+        "cacheCreationInputTokens": 228958,
+        "cacheCreationEphemeral5mInputTokens": 228958,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.976887,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I've added a \"Run design\" section to `doc/reply.md`, placed just before \"Step by step\". It summarises `project-md/human-safe-space/refactor-work/architecture-plan.md` and the `interrupts.md` next to it. I only read those files; that folder says humans maintain it.\n\n- **Content:** the design principles, the three levels with `plan` and `ensureImages` between them, the services (including the host and runtime Docker split), the per-run lifecycle, and the scheduler. The plan's Decided, Suggested and Open labels are kept.\n- **Plan versus code:** a closing table shows where the code differs from the plan.\n  - The plan has two Ctrl+C stages, `windDown` then `forceQuit`. The code has only `forceQuit`; `windDown` appears nowhere in `src/`.\n  - The code's run IDs use an 8-character hash, and its run data store can be SQLite as well as Postgres.\n- **Not checked:** I didn't check the plan's test examples (such as `FakeDockerService`) against the test code.\n- **Correction:** the \"Things worth knowing\" section said I couldn't find this plan. It's there, so I corrected that line.",
+    "ttft_ms": 2229,
+    "type": "result",
+    "duration_ms": 42833,
+    "uuid": "8657ed83-3853-4b30-a1ae-9a444c9f4973",
+    "ttft_stream_ms": 1416,
+    "time_to_request_ms": 343,
+    "first_content_frame_ms": 1418,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

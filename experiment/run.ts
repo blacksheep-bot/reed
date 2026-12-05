@@ -3,15 +3,24 @@
 //
 //   bun experiment/run.ts --arms baseline,origin/main,origin/concept/fragments --repeats 3 [--parallel 4]
 //                         [--prompts 10] [--out experiment/results] [--max-cost 5] [--bash full|restricted]
+//                         [--scenario bookings|thunderjar] [--repo-src DIR] [--tools LIST] [--disallowed LIST]
 //
 // An arm is "baseline" or a git ref of the reed repo (optionally "label=ref"). Results go to
 // <out>/<label>/<n>/ with n = next free run number for that arm.
+//
+// --scenario thunderjar (see thunderjar-scenario/SCENARIO.md): the 20 prompts from prompts.json; each run's
+//   cwd is a fresh copy of --repo-src (default /home/user/dwjohnston/thunderjar) with that repo's own hooks
+//   removed; the living document lives OUTSIDE the copy (baseline: <run>/doc/reply.md by absolute path;
+//   reed: .reed-rc.ts sessionsRoot = <run>/sessions). A ref that has src/systemPrompt.ts (concept/restart)
+//   is run in "restart" mode: a brand-new `claude -p --system-prompt-file <copy>/.reed/system-prompt.md`
+//   per prompt, which is the headless equivalent of bin/loop.sh.
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { PROMPTS, REPO, RESULTS, SCRATCH, childEnv, ls, parseArm } from "./common";
+import { randomBytes } from "node:crypto";
+import { PROMPTS as BOOKINGS_PROMPTS, REPO, RESULTS, SCRATCH, childEnv, ls, parseArm } from "./common";
 
 const MODEL = "claude-sonnet-5-5";
-const BASELINE_PROMPT = `Keep your answer in the file reply.md in the current working directory.
+const baselinePrompt = (where = "reply.md in the current working directory") => `Keep your answer in the file ${where}.
 - reply.md is the user's answer. It is the current state, not a transcript.
   Edit it in place: fold new requests into the existing structure
   (add a column, fix a row) rather than appending sections.
@@ -27,15 +36,22 @@ const opt = (name: string, d?: string) => { const i = argv.indexOf(`--${name}`);
 const arms = (opt("arms") ?? "").split(",").map((s) => s.trim()).filter(Boolean).map(parseArm);
 const repeats = Number(opt("repeats", "1"));
 const parallel = Number(opt("parallel", "4"));
+const scenario = opt("scenario", "bookings")!;
+if (!["bookings", "thunderjar"].includes(scenario)) { console.error("--scenario must be bookings or thunderjar"); process.exit(2); }
+const TJ = scenario === "thunderjar";
+const PROMPTS: string[] = TJ ? JSON.parse(readFileSync(join(REPO, "experiment", "thunderjar-scenario", "prompts.json"), "utf8")) : BOOKINGS_PROMPTS;
+const repoSrc = resolve(opt("repo-src", "/home/user/dwjohnston/thunderjar")!);
 const nPrompts = Number(opt("prompts", String(PROMPTS.length)));
-const outRoot = resolve(opt("out", RESULTS)!);
+const outRoot = resolve(opt("out", TJ ? join(REPO, "experiment", "thunderjar-results") : RESULTS)!);
 const maxCost = Number(opt("max-cost", "5"));
 const bashMode = opt("bash", "full")!;
 if (!BASH_ALLOW[bashMode]) { console.error("--bash must be full or restricted"); process.exit(2); }
+// Thunderjar: Skill is available too, so the repo's "Always invoke /write-for-the-human" steering can act the same in both arms.
+const TOOLS = opt("tools", TJ ? "Read,Write,Edit,Glob,Grep,Bash,Skill" : "Read,Write,Edit,Glob,Grep,Bash")!;
 const TOOL_ARGS = [
-  "--tools", "Read,Write,Edit,Glob,Grep,Bash",
-  "--allowedTools", `Read,Write,Edit,Glob,Grep,${BASH_ALLOW[bashMode]}`,
-  "--disallowedTools", "WebSearch,WebFetch,Task,Agent",
+  "--tools", TOOLS,
+  "--allowedTools", TOOLS.split(",").map((t) => (t === "Bash" ? BASH_ALLOW[bashMode] : t)).join(","),
+  "--disallowedTools", opt("disallowed", "WebSearch,WebFetch,Task,Agent")!,
 ];
 if (!arms.length) { console.error("usage: bun experiment/run.ts --arms baseline,origin/main[,label=ref...] --repeats N"); process.exit(2); }
 
@@ -63,6 +79,14 @@ function settingsFor(wt: string): any {
   for (const groups of Object.values<any>(s.hooks ?? {}))
     for (const g of groups) for (const h of g.hooks ?? [])
       if (typeof h.command === "string") h.command = h.command.replaceAll("$CLAUDE_PROJECT_DIR", wt).replaceAll("${CLAUDE_PROJECT_DIR}", wt);
+  return s;
+}
+
+/** The copied repo's own .claude/settings.json without its hooks (thunderjar capture, Langfuse). */
+function repoSettingsWithoutHooks(copy: string): any {
+  const p = join(copy, ".claude", "settings.json");
+  const s = existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : {};
+  delete s.hooks; delete s.statusLine;
   return s;
 }
 
@@ -106,38 +130,61 @@ async function claude(args: string[], cwd: string, env: Record<string, string>) 
 
 async function runOne(arm: { label: string; ref: string | null }, n: number, refInfo?: { wt: string; sha: string }) {
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const runDir = join(SCRATCH, "runs", arm.label, `${n}-${stamp}`);
+  // Thunderjar: the run dir name is neutral, since the agent sees absolute paths into it.
+  const runDir = TJ ? join(SCRATCH, "runs", randomBytes(4).toString("hex")) : join(SCRATCH, "runs", arm.label, `${n}-${stamp}`);
   const home = join(SCRATCH, "homes", arm.label, `${n}-${stamp}`);
   const res = join(outRoot, arm.label, String(n));
   mkdirSync(runDir, { recursive: true }); mkdirSync(home, { recursive: true }); mkdirSync(res, { recursive: true });
-  const env = childEnv(home, { CLAUDE_PROJECT_DIR: runDir });
-  const meta: any = { arm: arm.label, ref: arm.ref, sha: refInfo?.sha ?? null, run: n, runDir, model: MODEL, bash: bashMode, toolArgs: TOOL_ARGS, started: new Date().toISOString(), turns: [], status: "running" };
+  const projDir = TJ ? join(runDir, "repo") : runDir; // cwd and CLAUDE_PROJECT_DIR
+  const restart = !!refInfo && existsSync(join(refInfo.wt, "src", "systemPrompt.ts"));
+  const env = childEnv(home, { CLAUDE_PROJECT_DIR: projDir });
+  const meta: any = { arm: arm.label, ref: arm.ref, sha: refInfo?.sha ?? null, run: n, scenario, runDir, projDir, home, mode: refInfo ? (restart ? "restart" : "reed") : "baseline",
+    model: MODEL, bash: bashMode, toolArgs: TOOL_ARGS, started: new Date().toISOString(), turns: [], status: "running" };
   const saveMeta = () => writeFileSync(join(res, "run.json"), JSON.stringify(meta, null, 2) + "\n");
 
   // Project setup.
   let docDir = runDir; // where reply.md lives
+  if (TJ) {
+    cpSync(repoSrc, projDir, { recursive: true, verbatimSymlinks: true });
+    const s = repoSettingsWithoutHooks(projDir);
+    if (refInfo) {
+      s.hooks = settingsFor(refInfo.wt).hooks;
+      mkdirSync(join(projDir, ".claude", "commands"), { recursive: true });
+      for (const f of ls(join(refInfo.wt, ".claude", "commands"))) cpSync(join(refInfo.wt, ".claude", "commands", f), join(projDir, ".claude", "commands", f));
+      writeFileSync(join(projDir, ".reed-rc.ts"), `export default { sessionsRoot: ${JSON.stringify(join(runDir, "sessions"))} };\n`);
+    }
+    writeFileSync(join(projDir, ".claude", "settings.json"), JSON.stringify(s, null, 2) + "\n");
+    if (!refInfo) { docDir = join(runDir, "doc"); mkdirSync(docDir, { recursive: true }); }
+  }
   if (refInfo) {
-    mkdirSync(join(runDir, ".claude"), { recursive: true });
-    writeFileSync(join(runDir, ".claude", "settings.json"), JSON.stringify(settingsFor(refInfo.wt), null, 2) + "\n");
-    const rc = join(refInfo.wt, ".reed-rc.ts");
-    if (existsSync(rc)) cpSync(rc, join(runDir, ".reed-rc.ts"));
+    if (!TJ) {
+      mkdirSync(join(runDir, ".claude"), { recursive: true });
+      writeFileSync(join(runDir, ".claude", "settings.json"), JSON.stringify(settingsFor(refInfo.wt), null, 2) + "\n");
+      const rc = join(refInfo.wt, ".reed-rc.ts");
+      if (existsSync(rc)) cpSync(rc, join(runDir, ".reed-rc.ts"));
+    }
     const p = Bun.spawnSync(["bun", join(refInfo.wt, "src", "hooks", "user-prompt-submit.ts")], {
-      cwd: runDir, env, stdin: Buffer.from(JSON.stringify({ prompt: "/reed-new exp" })),
+      cwd: projDir, env, stdin: Buffer.from(JSON.stringify({ prompt: "/reed-new exp" })),
     });
     meta.reedNew = p.stdout.toString().trim();
-    const root = Bun.spawnSync(["bun", "-e", `import { sessionsRoot } from ${JSON.stringify(join(refInfo.wt, "src", "state.ts"))}; console.log(await sessionsRoot());`], { cwd: runDir, env });
+    const root = Bun.spawnSync(["bun", "-e", `import { sessionsRoot } from ${JSON.stringify(join(refInfo.wt, "src", "state.ts"))}; console.log(await sessionsRoot());`], { cwd: projDir, env });
     docDir = join(root.stdout.toString().trim(), "exp");
     if (!existsSync(docDir)) throw new Error(`${arm.label}#${n}: /reed-new did not create ${docDir}: ${meta.reedNew} ${p.stderr}`);
+    if (restart && !existsSync(join(projDir, ".reed", "system-prompt.md"))) throw new Error(`${arm.label}#${n}: /reed-new did not write .reed/system-prompt.md`);
   }
   meta.docDir = docDir;
   saveMeta();
 
   const snapshot = (dest: string, withReplies = false) => {
     mkdirSync(dest, { recursive: true });
-    if (!refInfo) { if (existsSync(join(runDir, "reply.md"))) cpSync(join(runDir, "reply.md"), join(dest, "reply.md")); return; }
+    if (!refInfo) { if (existsSync(join(docDir, "reply.md"))) cpSync(join(docDir, "reply.md"), join(dest, "reply.md")); return; }
     cpSync(docDir, dest, { recursive: true, filter: (src) =>
       !src.startsWith(join(docDir, ".git")) && (withReplies || !src.startsWith(join(docDir, "replies"))) });
+    // restart: the system prompt the NEXT turn will be started with.
+    const sp = join(projDir, ".reed", "system-prompt.md");
+    if (restart && existsSync(sp)) cpSync(sp, join(dest, "system-prompt.next.md"));
   };
+  if (restart) snapshot(join(res, "turn-00", "doc")); // the state right after /reed-new
 
   let sessionId: string | null = null;
   const seen = new Set<string>();
@@ -146,9 +193,14 @@ async function runOne(arm: { label: string; ref: string | null }, n: number, ref
   for (let i = 0; i < nPrompts; i++) {
     const prompt = PROMPTS[i];
     const args = ["-p", prompt, "--model", MODEL, "--output-format", "json", "--permission-mode", "acceptEdits", ...TOOL_ARGS];
-    if (!refInfo) { args.push("--append-system-prompt", BASELINE_PROMPT); if (sessionId) args.push("--resume", sessionId); }
+    if (!refInfo) {
+      args.push("--append-system-prompt", TJ ? baselinePrompt(join(docDir, "reply.md")) : baselinePrompt());
+      if (sessionId) args.push("--resume", sessionId);
+    }
+    if (restart) args.push("--system-prompt-file", join(projDir, ".reed", "system-prompt.md"));
+    if (TJ) args.push("--add-dir", docDir); // the document is outside the cwd
     const t0 = Date.now();
-    const r = await claude(args, runDir, env);
+    const r = await claude(args, projDir, env);
     const td = join(res, `turn-${String(i + 1).padStart(2, "0")}`);
     mkdirSync(td, { recursive: true });
     if (!r.json) {
@@ -175,11 +227,13 @@ async function runOne(arm: { label: string; ref: string | null }, n: number, ref
     meta.turns.push({ turn: i + 1, cost: m.turn_cost_usd, ...m.usage, num_turns: j.num_turns, requests: requests.length, is_error: j.is_error });
     meta.total_cost_usd = total; saveMeta();
     log(`${arm.label}#${n} turn ${i + 1}: $${m.turn_cost_usd.toFixed(3)} (run $${total.toFixed(2)}) ${String(j.result ?? "").slice(0, 90).replace(/\n/g, " ")}`);
+    // An API-level error (e.g. "Credit balance is too low") would otherwise silently fire the remaining prompts.
+    if (j.is_error) { meta.status = `failed at turn ${i + 1}: ${String(j.result ?? j.subtype).slice(0, 120)}`; saveMeta(); log(`${arm.label}#${n} ${meta.status}`); return meta; }
     if (total > maxCost) { meta.status = `aborted: cost $${total.toFixed(2)} > $${maxCost}`; saveMeta(); log(`${arm.label}#${n} ${meta.status}`); return meta; }
   }
   // Final artefacts.
   snapshot(join(res, "final"), true);
-  if (existsSync(join(runDir, ".reed"))) cpSync(join(runDir, ".reed"), join(res, "final", ".reed"), { recursive: true });
+  if (existsSync(join(projDir, ".reed"))) cpSync(join(projDir, ".reed"), join(res, "final", ".reed"), { recursive: true });
   const tdir = join(res, "transcripts"); mkdirSync(tdir, { recursive: true });
   for (const d of ls(join(home, ".claude", "projects"))) cpSync(join(home, ".claude", "projects", d), tdir, { recursive: true });
   Bun.spawnSync(["bash", "-c", 'find . -name "*.jsonl" -exec gzip -9 {} +'], { cwd: tdir }); // keep the repo small

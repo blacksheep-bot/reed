@@ -1,0 +1,1 @@
+Each of the eight sections now ends with a "Source files" line listing the code paths it describes. I checked that those paths exist in the repo. I didn't re-read the code to confirm each section's claims match its listed files.

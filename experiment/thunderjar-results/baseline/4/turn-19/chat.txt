@@ -1,0 +1,10 @@
+You've asked me to take out four things, each with a reason:
+
+1. **Planned and removed material in the "Remote runtimes" section.** You said it should describe only what's built today, and that anything only planned, or removed, comes out. I cut the `--local` flag, my guess that the Fly client was driven by the hooks, and the "Unchecked" subsection. I also corrected a few claims that didn't match the source.
+2. **The Roadmap section.** You said to drop it completely because the doc is only about what exists.
+3. **The plan-based content in "Run design".** You said it described the plan, not what was built, and asked for a rewrite from the code under `src` only. That was a rewrite rather than a plain deletion, and it dropped the Decided/Suggested/Open tags and the plan-versus-code table.
+4. **The environment variables table in the configuration section.** You said it was too much detail for this guide, and that one sentence on where they're read is enough.
+
+I also made two cuts you didn't ask for, applying the "only what exists" reason on my own. I removed the sentences in the Ctrl+C section that compared the code with the two-stage Ctrl+C design in `interrupts.md`. I also reworded the "Unchecked or open" bullet that mentioned the architecture plan.
+
+The Codex, spending-limit and multi-turn questions weren't removals. In each case the feature wasn't there, so I left the doc alone.

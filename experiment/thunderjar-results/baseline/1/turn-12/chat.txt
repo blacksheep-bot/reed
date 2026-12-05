@@ -1,0 +1,8 @@
+I rewrote section 8 ("Run design") in `reply.md` from the `.ts` files under `src/` only. It no longer mentions the architecture plan, and I removed the plan-versus-code comparison. I read the source and its types and didn't run a command.
+
+The new section covers three things:
+- **The levels:** `runCommand`, `runTestCase`, `runManifest` and `runPermutation`, with the pure `plan` and the manifest's contents.
+- **The services:** every service is built once in `src/cli/index.ts`, and the section describes the state and displayer and the two Docker services. It also covers `timed` and the tracer, interrupts, and the fakes.
+- **The scheduler and upload queue:** one worker per slot, cache warm-up, backpressure and stopping.
+
+`fs` is in `Dependencies`, but I found no use of it under `src/runNext/`.

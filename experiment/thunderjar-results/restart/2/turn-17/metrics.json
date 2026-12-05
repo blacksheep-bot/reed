@@ -1,0 +1,175 @@
+{
+  "turn": 17,
+  "prompt": "Add source file path references to every section, so a reader can find the code each one describes.",
+  "session_id": "510ff384-ce99-4235-b4ad-e22c8dca989a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.057564199999999996,
+  "total_cost_usd": 0.057564199999999996,
+  "num_turns": 5,
+  "duration_ms": 17698,
+  "wall_ms": 18908,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 144092,
+    "cache_creation_input_tokens": 8518,
+    "output_tokens": 2184
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 97,
+      "cache_read_input_tokens": 31677,
+      "cache_creation_input_tokens": 358,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 358,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4PihvgkeKVhEQ1fcY5",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23517,
+      "cache_creation_input_tokens": 5541,
+      "output_tokens": 373
+    },
+    {
+      "id": "msg_011Chi4Q1BNe7TAzjZanaPK9",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 29058,
+      "cache_creation_input_tokens": 693,
+      "output_tokens": 130
+    },
+    {
+      "id": "msg_011Chi4Q8dM8yTHx2b8ZRMqJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 29751,
+      "cache_creation_input_tokens": 338,
+      "output_tokens": 1357
+    },
+    {
+      "id": "msg_011Chi4Qhy3pfirTE1AFAy82",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30089,
+      "cache_creation_input_tokens": 1588,
+      "output_tokens": 227
+    },
+    {
+      "id": "msg_011Chi4QtRbe8gHRZFHbByBf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31677,
+      "cache_creation_input_tokens": 358,
+      "output_tokens": 97
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 17144,
+    "stop_reason": "end_turn",
+    "session_id": "510ff384-ce99-4235-b4ad-e22c8dca989a",
+    "total_cost_usd": 0.057564199999999996,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 8518,
+      "cache_read_input_tokens": 144092,
+      "output_tokens": 2184,
+      "output_tokens_details": {
+        "thinking_tokens": 268
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 8518
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 97,
+          "cache_read_input_tokens": 31677,
+          "cache_creation_input_tokens": 358,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 358,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 2184,
+        "cacheReadInputTokens": 144092,
+        "cacheCreationInputTokens": 8518,
+        "webSearchRequests": 0,
+        "costUSD": 0.057564199999999996,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 268,
+        "cacheCreationEphemeral5mInputTokens": 8518,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Every section now lists its source files. I added a by-step file table to the overview, a file list to the run design section, and exact paths to the Ctrl+C section. Sections 2–6 already had them. I confirmed the `src/runNext/` paths exist with `ls` but didn't open the other files I listed.",
+    "ttft_ms": 3358,
+    "type": "result",
+    "duration_ms": 17698,
+    "uuid": "7a0c9ff7-5a04-43ce-bc7f-abeb02de3038",
+    "ttft_stream_ms": 1255,
+    "time_to_request_ms": 240,
+    "first_content_frame_ms": 1256,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

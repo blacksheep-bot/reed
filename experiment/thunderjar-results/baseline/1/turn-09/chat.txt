@@ -1,0 +1,8 @@
+I added section 9, "Run design", to `reply.md`. It summarises `architecture-plan.md` — the three levels, the services, the scheduler and the plan's two-stage Ctrl+C — and ends with a table of where the code differs from the plan. I read the plan in full and compared it with what I'd read earlier in the repo. I didn't run anything.
+
+The plan marks each point Decided, Suggested or Open, and the section keeps those labels. The main differences between the plan and the code:
+- **Ctrl+C:** the plan has two stages, where the first lets committed runs finish measuring and uploading. The code has a single force quit and cancels measuring and pushes at once.
+- **Measurements:** the plan copies measurement functions into the postrun container. In the code, the instrument logic runs on your machine and only its commands run in the container.
+- **Run data store:** the plan has the runtime machine write to Postgres. In the code, Thunderjar's own process writes to either SQLite or Postgres.
+
+I didn't read `interrupts.md`, which the plan links. The section says so, and the Ctrl+C part of the summary comes only from the plan itself.

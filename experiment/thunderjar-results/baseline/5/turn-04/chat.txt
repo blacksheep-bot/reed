@@ -1,0 +1,7 @@
+I added a "Measurements" section to `doc/reply.md`, after the container-run section. It covers how measurements are declared, where they execute, and how stored results become the numbers `show` prints.
+
+Two points from the code worth knowing:
+- **Raw values are stored, not scores.** Scoring happens each time results are read, using the metrics as declared now. Editing a metric's `score`, `stat` or `better` therefore changes old results immediately. Changing the instrument, its config or a bundled file makes old measures `stale`, and they drop out of the aggregates until you run `remeasure`.
+- **Instrument logic runs on the host.** Anything it asks of the run goes through a throwaway container started from the postrun image. `replyMatches` is the one built-in that uses no container.
+
+I checked the section against `measurements.ts`, `measure.ts`, `measurementContext.ts`, `scoreOf.ts`, `aggregate.ts`, `executionSummary.ts`, `remeasure.ts` and the `shell`, `fileCreated`, `bunTestFile` and `replyMatches` instruments. I didn't read the other built-in instruments' code. I also didn't run a measurement.

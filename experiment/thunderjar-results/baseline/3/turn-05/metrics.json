@@ -1,0 +1,207 @@
+{
+  "turn": 5,
+  "prompt": "Add a configuration section: what goes in thunderjar.config.ts, where run data is stored, and a table of every environment variable that affects a run.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.35293240000000015,
+  "total_cost_usd": 1.2305752000000003,
+  "num_turns": 11,
+  "duration_ms": 81048,
+  "wall_ms": 82210,
+  "usage": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 1526664,
+    "cache_creation_input_tokens": 32676,
+    "output_tokens": 11854
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 366,
+      "cache_read_input_tokens": 185720,
+      "cache_creation_input_tokens": 533,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 533,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi47FiWv2zBo62sFxJxY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 153577,
+      "cache_creation_input_tokens": 672,
+      "output_tokens": 408
+    },
+    {
+      "id": "msg_011Chi47Vk7p7MccVUTTWnvH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 154249,
+      "cache_creation_input_tokens": 7495,
+      "output_tokens": 771
+    },
+    {
+      "id": "msg_011Chi47wWRBDsU594ZjotYy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 161744,
+      "cache_creation_input_tokens": 6320,
+      "output_tokens": 360
+    },
+    {
+      "id": "msg_011Chi48Aq6y2sKZo7kx8mdX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 168064,
+      "cache_creation_input_tokens": 3755,
+      "output_tokens": 996
+    },
+    {
+      "id": "msg_011Chi48iuQvUXtupKD4bMsp",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 171819,
+      "cache_creation_input_tokens": 2716,
+      "output_tokens": 504
+    },
+    {
+      "id": "msg_011Chi493aZgPEwYRdtJSgho",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 174535,
+      "cache_creation_input_tokens": 2089,
+      "output_tokens": 2642
+    },
+    {
+      "id": "msg_011Chi4AMEjNyfYVuQf2tknG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 176624,
+      "cache_creation_input_tokens": 3708,
+      "output_tokens": 5331
+    },
+    {
+      "id": "msg_011Chi4CfkX3VT7uSGHjPm9U",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 180332,
+      "cache_creation_input_tokens": 5388,
+      "output_tokens": 476
+    },
+    {
+      "id": "msg_011Chi4CxruqgTthG8kForLt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 185720,
+      "cache_creation_input_tokens": 533,
+      "output_tokens": 366
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 284786,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 1.2305752000000003,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 32676,
+      "cache_read_input_tokens": 1526664,
+      "output_tokens": 11854,
+      "output_tokens_details": {
+        "thinking_tokens": 3676
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 32676
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 366,
+          "cache_read_input_tokens": 185720,
+          "cache_creation_input_tokens": 533,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 533,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 72,
+        "outputTokens": 39680,
+        "thinkingTokens": 10140,
+        "cacheReadInputTokens": 3825912,
+        "cacheCreationInputTokens": 180416,
+        "cacheCreationEphemeral5mInputTokens": 180416,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.2305752000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added section 5, \"Configuration\", to `doc/reply.md`. It covers the fields in `thunderjar.config.ts`, where run data goes, and the environment variables, in four tables:\n\n- **Settings Thunderjar reads:** concurrency, upload limits, timeouts, Docker binary, logging, tracing and `TMPDIR`.\n- **Variables named by config:** harness `requiredEnv`, `secretEnv`, build secrets, and the Postgres URLs.\n- **Variables Thunderjar sets:** for the runtime hooks and for `bunTestFile`.\n- **Variables for this repo's own config and Fly client:** these only matter if your config reads them.\n\nI read the code but didn't run anything. I couldn't tell from the code which Postgres operations use the store's retry setting, so the section says that instead of guessing.\n\nThe section also notes two things you might trip over:\n\n- The numeric settings silently fall back to their defaults when the value is invalid.\n- A `runtime` requires an `imageStore`.\n\nI left the capture and test-only variables out of the main tables and listed them in a short note at the end.",
+    "ttft_ms": 2007,
+    "type": "result",
+    "duration_ms": 81048,
+    "uuid": "dc834494-9b0f-4fcd-9478-070718ccbaac",
+    "ttft_stream_ms": 1275,
+    "time_to_request_ms": 227,
+    "first_content_frame_ms": 1277,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

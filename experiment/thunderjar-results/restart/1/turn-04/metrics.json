@@ -1,0 +1,223 @@
+{
+  "turn": 4,
+  "prompt": "Add a section on measurements: how they're declared, where they actually execute, and how results turn into the numbers you see.",
+  "session_id": "06d8ffc1-bfd3-4651-9306-dee0db360182",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.18937089999999998,
+  "total_cost_usd": 0.18937089999999998,
+  "num_turns": 12,
+  "duration_ms": 41880,
+  "wall_ms": 42993,
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 344444,
+    "cache_creation_input_tokens": 42285,
+    "output_tokens": 4917
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 119,
+      "cache_read_input_tokens": 47833,
+      "cache_creation_input_tokens": 283,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 283,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi2zEZk7YJNi3n9JFfgd",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5831,
+      "cache_creation_input_tokens": 10914,
+      "output_tokens": 132
+    },
+    {
+      "id": "msg_011Chi2zNEcPb2Mog3yXCfJy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16745,
+      "cache_creation_input_tokens": 3531,
+      "output_tokens": 211
+    },
+    {
+      "id": "msg_011Chi2zVgLNRqV6aW4Tc9gk",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20276,
+      "cache_creation_input_tokens": 1106,
+      "output_tokens": 259
+    },
+    {
+      "id": "msg_011Chi2zexgqSmipRGuGfw2E",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 21382,
+      "cache_creation_input_tokens": 9173,
+      "output_tokens": 215
+    },
+    {
+      "id": "msg_011Chi2zpNVBwnZj1ojs9hF7",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30555,
+      "cache_creation_input_tokens": 1702,
+      "output_tokens": 186
+    },
+    {
+      "id": "msg_011Chi2zxJUen8tBtNBeWNkE",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 32257,
+      "cache_creation_input_tokens": 6479,
+      "output_tokens": 276
+    },
+    {
+      "id": "msg_011Chi319tjkKXFEcqyjvDU2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 38736,
+      "cache_creation_input_tokens": 2955,
+      "output_tokens": 208
+    },
+    {
+      "id": "msg_011Chi31KXvbdW4S8vVF8bXr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 41691,
+      "cache_creation_input_tokens": 2672,
+      "output_tokens": 233
+    },
+    {
+      "id": "msg_011Chi31VE5oXGdC4TZihgVM",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 44363,
+      "cache_creation_input_tokens": 412,
+      "output_tokens": 2941
+    },
+    {
+      "id": "msg_011Chi333HAzwPTzcBRdQtw6",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 44775,
+      "cache_creation_input_tokens": 3058,
+      "output_tokens": 137
+    },
+    {
+      "id": "msg_011Chi33Asprpe8qfTWgv8Pj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 47833,
+      "cache_creation_input_tokens": 283,
+      "output_tokens": 119
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 41201,
+    "stop_reason": "end_turn",
+    "session_id": "06d8ffc1-bfd3-4651-9306-dee0db360182",
+    "total_cost_usd": 0.18937089999999998,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 42285,
+      "cache_read_input_tokens": 344444,
+      "output_tokens": 4917,
+      "output_tokens_details": {
+        "thinking_tokens": 247
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 42285
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 119,
+          "cache_read_input_tokens": 47833,
+          "cache_creation_input_tokens": 283,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 283,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 4917,
+        "cacheReadInputTokens": 344444,
+        "cacheCreationInputTokens": 42285,
+        "webSearchRequests": 0,
+        "costUSD": 0.18937089999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 247,
+        "cacheCreationEphemeral5mInputTokens": 42285,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 12,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a new section, `04-measurements.md`, to the reply, covering how measurements are declared, where they run and how stored values become the numbers in `show`. I checked it against the source but didn't run any of it.\n\nI didn't read the `evaluate` code of most instruments, so the section describes only `bunTestFile`, `shell` and `replyMatches` in any depth.",
+    "ttft_ms": 1321,
+    "type": "result",
+    "duration_ms": 41880,
+    "uuid": "39b02be5-3b41-4a8b-8ea1-a0e42c16bee6",
+    "ttft_stream_ms": 1146,
+    "time_to_request_ms": 196,
+    "first_content_frame_ms": 1146,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

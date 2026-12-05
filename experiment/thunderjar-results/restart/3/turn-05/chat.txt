@@ -1,0 +1,8 @@
+I added a new section, "Configuration: the config file, run data, environment variables", as the last section of the answer. I didn't run anything. It's written from reading the source, and I didn't check each `requiredEnv` and `secretEnv` "run stops if unset" claim against its code.
+
+It has three parts:
+- **`thunderjar.config.ts`:** a table of the four fields (`imageStore`, `runDataStore`, `build`, `runtime`) and the rules the loader enforces.
+- **Run data storage:** the SQLite and Postgres options, and how `--data-dir` overrides the config.
+- **Environment variables:** one table of the variables Thunderjar reads, one of variables the config names (such as the Postgres URL and build secrets), and a note on the ones it sets for you.
+
+I didn't list the `THUNDERJAR_CAPTURE*` variables. They belong to `capture`, not `run`. I also didn't list `SUPABASE_URL` and `SUPABASE_ANON_KEY`, which only `view` reads. The section mentions them in one line.

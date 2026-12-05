@@ -1,0 +1,8 @@
+No, Thunderjar has no built-in Codex support, so I left the doc alone.
+
+- **Dropped on purpose:** the 0.6.0 changelog says "Drop Codex support. `init` no longer scaffolds a Codex starter harness, and `thunderjar capture` no longer takes `--harness codex`. To run Codex in a test case, declare it yourself with `declareHarness`."
+- **No code:** `src/` has no mention of Codex. The built-in helpers are `claudeCode`, `copilot` and `opencode`. The `codex()` helper tasks under `project-md/delivery/tasks/` are specs only. One of them (`3853_codex-helper.md`) sits in the `done` folder, but there's no `codex()` in `src/api`.
+
+You can still run Codex by writing your own harness with `declareHarness`. The `tj-harness-model` skill (`skills/tj-harness-model/SKILL.md`) has a worked Codex example that installs `@openai/codex` and runs it through OpenRouter. Any reply and token-cost parsing, skill and tool-call detection, and capture support would be yours to write.
+
+I didn't try running that example. The doc doesn't mention Codex anywhere now, so nothing in it is out of date.

@@ -1,0 +1,1426 @@
+{
+  "cost": {
+    "baseline": [
+      3.4799727999999996,
+      3.505389799999999,
+      3.9448177000000024,
+      3.7715979999999987
+    ],
+    "restart": [
+      2.2073164,
+      2.4318965,
+      2.3076168999999997
+    ]
+  },
+  "welch_t": 10.544757914292209,
+  "cache_calibration": {
+    "base": 5833.25,
+    "chars_per_token": 2.6722945335724755,
+    "n": 17
+  },
+  "tiers": [
+    {
+      "run": "1",
+      "info": [
+        {
+          "turn": 1,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 44,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 16.465250909740963,
+          "cold": [],
+          "event": "",
+          "firstRead": 0,
+          "firstWrite": 11258,
+          "estimated": true
+        },
+        {
+          "turn": 2,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 6716,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 2513.1960252231884,
+          "cold": [],
+          "event": "",
+          "firstRead": 5831,
+          "firstWrite": 7990,
+          "estimated": true
+        },
+        {
+          "turn": 3,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 10737,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 4017.895432224743,
+          "cold": [],
+          "event": "",
+          "firstRead": 5831,
+          "firstWrite": 9430,
+          "estimated": true
+        },
+        {
+          "turn": 4,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 15006,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 5615.398980717565,
+          "cold": [],
+          "event": "",
+          "firstRead": 5831,
+          "firstWrite": 10914,
+          "estimated": true
+        },
+        {
+          "turn": 5,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 22540,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 8434.698988762757,
+          "cold": [],
+          "event": "",
+          "firstRead": 5831,
+          "firstWrite": 13632,
+          "estimated": true
+        },
+        {
+          "turn": 6,
+          "hotChanged": true,
+          "aboveChars": 11467,
+          "belowChars": 19585,
+          "coldTokens": 4291.068913227264,
+          "hotTokens": 7328.907706074471,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md"
+          ],
+          "event": "promote",
+          "firstRead": 0,
+          "firstWrite": 22348,
+          "estimated": true
+        },
+        {
+          "turn": 7,
+          "hotChanged": true,
+          "aboveChars": 15354,
+          "belowChars": 20290,
+          "coldTokens": 5745.624147003698,
+          "hotTokens": 7592.725930878275,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 24032,
+          "estimated": true
+        },
+        {
+          "turn": 8,
+          "hotChanged": true,
+          "aboveChars": 22235,
+          "belowChars": 16640,
+          "coldTokens": 8320.564863138416,
+          "hotTokens": 6226.858525865673,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 25257,
+          "estimated": true
+        },
+        {
+          "turn": 9,
+          "hotChanged": true,
+          "aboveChars": 22235,
+          "belowChars": 19694,
+          "coldTokens": 8320.564863138416,
+          "hotTokens": 7369.696623100875,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md"
+          ],
+          "event": "",
+          "firstRead": 13041,
+          "firstWrite": 13324,
+          "estimated": true
+        },
+        {
+          "turn": 10,
+          "hotChanged": true,
+          "aboveChars": 32591,
+          "belowChars": 14837,
+          "coldTokens": 12195.88619089472,
+          "hotTokens": 5552.157448814242,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/06-remote-runtimes.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 28328,
+          "estimated": true
+        },
+        {
+          "turn": 11,
+          "hotChanged": true,
+          "aboveChars": 31590,
+          "belowChars": 16471,
+          "coldTokens": 11821.301732698113,
+          "hotTokens": 6163.61699396235,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "REBUILD (cold frag changed/removed)",
+          "firstRead": 0,
+          "firstWrite": 28554,
+          "estimated": true
+        },
+        {
+          "turn": 12,
+          "hotChanged": true,
+          "aboveChars": 31590,
+          "belowChars": 13488,
+          "coldTokens": 11821.301732698113,
+          "hotTokens": 5047.347824331502,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 16847,
+          "firstWrite": 10639,
+          "estimated": true
+        },
+        {
+          "turn": 13,
+          "hotChanged": true,
+          "aboveChars": 31590,
+          "belowChars": 12561,
+          "coldTokens": 11821.301732698113,
+          "hotTokens": 4700.454924483096,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 16847,
+          "firstWrite": 10415,
+          "estimated": true
+        },
+        {
+          "turn": 14,
+          "hotChanged": true,
+          "aboveChars": 29504,
+          "belowChars": 11794,
+          "coldTokens": 11040.699155477212,
+          "hotTokens": 4413.435664306475,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "REBUILD (cold frag changed/removed)",
+          "firstRead": 0,
+          "firstWrite": 25959,
+          "estimated": true
+        },
+        {
+          "turn": 15,
+          "hotChanged": false,
+          "aboveChars": 29504,
+          "belowChars": 11794,
+          "coldTokens": 11040.699155477212,
+          "hotTokens": 4413.435664306475,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 20412,
+          "firstWrite": 5560,
+          "estimated": true
+        },
+        {
+          "turn": 16,
+          "hotChanged": false,
+          "aboveChars": 29504,
+          "belowChars": 11794,
+          "coldTokens": 11040.699155477212,
+          "hotTokens": 4413.435664306475,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 20412,
+          "firstWrite": 5563,
+          "estimated": true
+        },
+        {
+          "turn": 17,
+          "hotChanged": false,
+          "aboveChars": 29504,
+          "belowChars": 11794,
+          "coldTokens": 11040.699155477212,
+          "hotTokens": 4413.435664306475,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 20412,
+          "firstWrite": 5539,
+          "estimated": true
+        },
+        {
+          "turn": 18,
+          "hotChanged": true,
+          "aboveChars": 5319,
+          "belowChars": 38398,
+          "coldTokens": 1990.424308838913,
+          "hotTokens": 14368.925100732578,
+          "cold": [
+            "notes/01-sources.md"
+          ],
+          "event": "REBUILD (cold frag changed/removed)",
+          "firstRead": 0,
+          "firstWrite": 27167,
+          "estimated": true
+        },
+        {
+          "turn": 19,
+          "hotChanged": true,
+          "aboveChars": 5319,
+          "belowChars": 42607,
+          "coldTokens": 1990.424308838913,
+          "hotTokens": 15943.976034348481,
+          "cold": [
+            "notes/01-sources.md"
+          ],
+          "event": "",
+          "firstRead": 7334,
+          "firstWrite": 21426,
+          "estimated": true
+        },
+        {
+          "turn": 20,
+          "hotChanged": false,
+          "aboveChars": 5319,
+          "belowChars": 42607,
+          "coldTokens": 1990.424308838913,
+          "hotTokens": 15943.976034348481,
+          "cold": [
+            "notes/01-sources.md"
+          ],
+          "event": "",
+          "firstRead": 23203,
+          "firstWrite": 5554,
+          "estimated": true
+        }
+      ],
+      "valid": 20
+    },
+    {
+      "run": "2",
+      "info": [
+        {
+          "turn": 1,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 44,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 16.465250909740963,
+          "cold": [],
+          "event": "",
+          "firstRead": 0,
+          "firstWrite": 11263,
+          "estimated": true
+        },
+        {
+          "turn": 2,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 5999,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 2244.8872774440006,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 7715,
+          "estimated": true
+        },
+        {
+          "turn": 3,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 11181,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 4184.0447823139475,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 9554,
+          "estimated": true
+        },
+        {
+          "turn": 4,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 18175,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 6801.271256466863,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 12123,
+          "estimated": true
+        },
+        {
+          "turn": 5,
+          "hotChanged": true,
+          "aboveChars": 7118,
+          "belowChars": 19600,
+          "coldTokens": 2663.628544898549,
+          "hotTokens": 7334.520859793701,
+          "cold": [
+            "reply/01-overview.md"
+          ],
+          "event": "promote",
+          "firstRead": 0,
+          "firstWrite": 20400,
+          "estimated": true
+        },
+        {
+          "turn": 6,
+          "hotChanged": true,
+          "aboveChars": 11997,
+          "belowChars": 22605,
+          "coldTokens": 4489.400344640053,
+          "hotTokens": 8459.022654879418,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 23769,
+          "estimated": true
+        },
+        {
+          "turn": 7,
+          "hotChanged": true,
+          "aboveChars": 18545,
+          "belowChars": 21264,
+          "coldTokens": 6939.729048207867,
+          "hotTokens": 7957.206712380268,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 25711,
+          "estimated": true
+        },
+        {
+          "turn": 8,
+          "hotChanged": true,
+          "aboveChars": 24727,
+          "belowChars": 18184,
+          "coldTokens": 9253.096801026471,
+          "hotTokens": 6804.639148698401,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 26935,
+          "estimated": true
+        },
+        {
+          "turn": 9,
+          "hotChanged": true,
+          "aboveChars": 24727,
+          "belowChars": 21451,
+          "coldTokens": 9253.096801026471,
+          "hotTokens": 8027.1840287466675,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md"
+          ],
+          "event": "",
+          "firstRead": 14020,
+          "firstWrite": 14136,
+          "estimated": true
+        },
+        {
+          "turn": 10,
+          "hotChanged": true,
+          "aboveChars": 36398,
+          "belowChars": 16426,
+          "coldTokens": 13620.504604835261,
+          "hotTokens": 6146.77753280466,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/06-remote-runtimes.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 30530,
+          "estimated": true
+        },
+        {
+          "turn": 11,
+          "hotChanged": true,
+          "aboveChars": 34727,
+          "belowChars": 19634,
+          "coldTokens": 12995.199280513054,
+          "hotTokens": 7347.2440082239555,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "REBUILD (cold frag changed/removed)",
+          "firstRead": 0,
+          "firstWrite": 31163,
+          "estimated": true
+        },
+        {
+          "turn": 12,
+          "hotChanged": true,
+          "aboveChars": 34727,
+          "belowChars": 16439,
+          "coldTokens": 12995.199280513054,
+          "hotTokens": 6151.642266027992,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 18185,
+          "firstWrite": 11799,
+          "estimated": true
+        },
+        {
+          "turn": 13,
+          "hotChanged": true,
+          "aboveChars": 34727,
+          "belowChars": 18179,
+          "coldTokens": 12995.199280513054,
+          "hotTokens": 6802.768097458657,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 18185,
+          "firstWrite": 12538,
+          "estimated": true
+        },
+        {
+          "turn": 14,
+          "hotChanged": true,
+          "aboveChars": 32534,
+          "belowChars": 16609,
+          "coldTokens": 12174.556206761647,
+          "hotTokens": 6215.258008179264,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "REBUILD (cold frag changed/removed)",
+          "firstRead": 0,
+          "firstWrite": 28952,
+          "estimated": true
+        },
+        {
+          "turn": 15,
+          "hotChanged": true,
+          "aboveChars": 32534,
+          "belowChars": 16869,
+          "coldTokens": 12174.556206761647,
+          "hotTokens": 6312.552672645916,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 16915,
+          "firstWrite": 12164,
+          "estimated": true
+        },
+        {
+          "turn": 16,
+          "hotChanged": false,
+          "aboveChars": 32534,
+          "belowChars": 16869,
+          "coldTokens": 12174.556206761647,
+          "hotTokens": 6312.552672645916,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 23517,
+          "firstWrite": 5565,
+          "estimated": true
+        },
+        {
+          "turn": 17,
+          "hotChanged": false,
+          "aboveChars": 32534,
+          "belowChars": 16869,
+          "coldTokens": 12174.556206761647,
+          "hotTokens": 6312.552672645916,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 23517,
+          "firstWrite": 5541,
+          "estimated": true
+        },
+        {
+          "turn": 18,
+          "hotChanged": true,
+          "aboveChars": 32435,
+          "belowChars": 18589,
+          "coldTokens": 12137.50939221473,
+          "hotTokens": 6956.194299117607,
+          "cold": [
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/06-remote-runtimes.md",
+            "notes/01-sources.md"
+          ],
+          "event": "REBUILD (cold frag changed/removed)",
+          "firstRead": 0,
+          "firstWrite": 29885,
+          "estimated": true
+        },
+        {
+          "turn": 19,
+          "hotChanged": true,
+          "aboveChars": 32435,
+          "belowChars": 23504,
+          "coldTokens": 12137.50939221473,
+          "hotTokens": 8795.437667785263,
+          "cold": [
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/06-remote-runtimes.md",
+            "notes/01-sources.md"
+          ],
+          "event": "",
+          "firstRead": 17252,
+          "firstWrite": 14440,
+          "estimated": true
+        },
+        {
+          "turn": 20,
+          "hotChanged": false,
+          "aboveChars": 32435,
+          "belowChars": 23504,
+          "coldTokens": 12137.50939221473,
+          "hotTokens": 8795.437667785263,
+          "cold": [
+            "reply/02-permutations-and-images.md",
+            "reply/03-one-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/06-remote-runtimes.md",
+            "notes/01-sources.md"
+          ],
+          "event": "",
+          "firstRead": 26133,
+          "firstWrite": 5556,
+          "estimated": true
+        }
+      ],
+      "valid": 20
+    },
+    {
+      "run": "3",
+      "info": [
+        {
+          "turn": 1,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 44,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 16.465250909740963,
+          "cold": [],
+          "event": "",
+          "firstRead": 0,
+          "firstWrite": 11263,
+          "estimated": true
+        },
+        {
+          "turn": 2,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 4840,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 1811.1776000715058,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 7330,
+          "estimated": true
+        },
+        {
+          "turn": 3,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 9115,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 3410.9264100520195,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 8862,
+          "estimated": true
+        },
+        {
+          "turn": 4,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 13614,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 5094.498315573033,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 10490,
+          "estimated": true
+        },
+        {
+          "turn": 5,
+          "hotChanged": true,
+          "aboveChars": 6079,
+          "belowChars": 17107,
+          "coldTokens": 2274.824097279893,
+          "hotTokens": 6401.614711657696,
+          "cold": [
+            "reply/01-overview.md"
+          ],
+          "event": "promote",
+          "firstRead": 0,
+          "firstWrite": 19078,
+          "estimated": true
+        },
+        {
+          "turn": 6,
+          "hotChanged": true,
+          "aboveChars": 10098,
+          "belowChars": 19826,
+          "coldTokens": 3778.7750837855506,
+          "hotTokens": 7419.092375830098,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 21898,
+          "estimated": true
+        },
+        {
+          "turn": 7,
+          "hotChanged": true,
+          "aboveChars": 14266,
+          "belowChars": 20049,
+          "coldTokens": 5338.483397235558,
+          "hotTokens": 7502.541261122648,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 23435,
+          "estimated": true
+        },
+        {
+          "turn": 8,
+          "hotChanged": true,
+          "aboveChars": 17208,
+          "belowChars": 20449,
+          "coldTokens": 6439.409946700511,
+          "hotTokens": 7652.225360302112,
+          "cold": [
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md"
+          ],
+          "event": "REBUILD (cold frag changed/removed)",
+          "firstRead": 0,
+          "firstWrite": 24699,
+          "estimated": true
+        },
+        {
+          "turn": 9,
+          "hotChanged": true,
+          "aboveChars": 23508,
+          "belowChars": 16974,
+          "coldTokens": 8796.934508777058,
+          "hotTokens": 6351.844748680524,
+          "cold": [
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 25716,
+          "estimated": true
+        },
+        {
+          "turn": 10,
+          "hotChanged": true,
+          "aboveChars": 23508,
+          "belowChars": 21811,
+          "coldTokens": 8796.934508777058,
+          "hotTokens": 8161.899718008184,
+          "cold": [
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md"
+          ],
+          "event": "",
+          "firstRead": 13949,
+          "firstWrite": 13508,
+          "estimated": true
+        },
+        {
+          "turn": 11,
+          "hotChanged": true,
+          "aboveChars": 30764,
+          "belowChars": 15580,
+          "coldTokens": 11512.20406789252,
+          "hotTokens": 5830.195663040095,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 27839,
+          "estimated": true
+        },
+        {
+          "turn": 12,
+          "hotChanged": true,
+          "aboveChars": 30764,
+          "belowChars": 13127,
+          "coldTokens": 11512.20406789252,
+          "hotTokens": 4912.257924822036,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 16551,
+          "firstWrite": 10431,
+          "estimated": true
+        },
+        {
+          "turn": 13,
+          "hotChanged": true,
+          "aboveChars": 30764,
+          "belowChars": 15766,
+          "coldTokens": 11512.20406789252,
+          "hotTokens": 5899.798769158546,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 16551,
+          "firstWrite": 11496,
+          "estimated": true
+        },
+        {
+          "turn": 14,
+          "hotChanged": true,
+          "aboveChars": 28809,
+          "belowChars": 15066,
+          "coldTokens": 10780.623033152895,
+          "hotTokens": 5637.851595594485,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "REBUILD (cold frag changed/removed)",
+          "firstRead": 0,
+          "firstWrite": 26791,
+          "estimated": true
+        },
+        {
+          "turn": 15,
+          "hotChanged": false,
+          "aboveChars": 28809,
+          "belowChars": 15066,
+          "coldTokens": 10780.623033152895,
+          "hotTokens": 5637.851595594485,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 21242,
+          "firstWrite": 5562,
+          "estimated": true
+        },
+        {
+          "turn": 16,
+          "hotChanged": false,
+          "aboveChars": 28809,
+          "belowChars": 15066,
+          "coldTokens": 10780.623033152895,
+          "hotTokens": 5637.851595594485,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 21242,
+          "firstWrite": 5565,
+          "estimated": true
+        },
+        {
+          "turn": 17,
+          "hotChanged": false,
+          "aboveChars": 28809,
+          "belowChars": 15066,
+          "coldTokens": 10780.623033152895,
+          "hotTokens": 5637.851595594485,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 21242,
+          "firstWrite": 5541,
+          "estimated": true
+        },
+        {
+          "turn": 18,
+          "hotChanged": true,
+          "aboveChars": 6119,
+          "belowChars": 40511,
+          "coldTokens": 2289.7925071978398,
+          "hotTokens": 15159.631354648092,
+          "cold": [
+            "notes/sources.md"
+          ],
+          "event": "REBUILD (cold frag changed/removed)",
+          "firstRead": 0,
+          "firstWrite": 28171,
+          "estimated": true
+        },
+        {
+          "turn": 19,
+          "hotChanged": true,
+          "aboveChars": 6119,
+          "belowChars": 45326,
+          "coldTokens": 2289.7925071978398,
+          "hotTokens": 16961.453698520883,
+          "cold": [
+            "notes/sources.md"
+          ],
+          "event": "",
+          "firstRead": 7640,
+          "firstWrite": 22302,
+          "estimated": true
+        },
+        {
+          "turn": 20,
+          "hotChanged": false,
+          "aboveChars": 6119,
+          "belowChars": 45326,
+          "coldTokens": 2289.7925071978398,
+          "hotTokens": 16961.453698520883,
+          "cold": [
+            "notes/sources.md"
+          ],
+          "event": "",
+          "firstRead": 24383,
+          "firstWrite": 5556,
+          "estimated": true
+        }
+      ],
+      "valid": 20
+    },
+    {
+      "run": "4",
+      "info": [
+        {
+          "turn": 1,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 44,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 16.465250909740963,
+          "cold": [],
+          "event": "",
+          "firstRead": 0,
+          "firstWrite": 11263,
+          "estimated": true
+        },
+        {
+          "turn": 2,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 5473,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 2048.0526870230065,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 7558,
+          "estimated": true
+        },
+        {
+          "turn": 3,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 10620,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 3974.11283321475,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 9437,
+          "estimated": true
+        },
+        {
+          "turn": 4,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 16329,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 6110.47913875364,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 11547,
+          "estimated": true
+        },
+        {
+          "turn": 5,
+          "hotChanged": true,
+          "aboveChars": 6820,
+          "belowChars": 18387,
+          "coldTokens": 2552.113891009849,
+          "hotTokens": 6880.603829031978,
+          "cold": [
+            "reply/01-overview.md"
+          ],
+          "event": "promote",
+          "firstRead": 0,
+          "firstWrite": 19886,
+          "estimated": true
+        },
+        {
+          "turn": 6,
+          "hotChanged": true,
+          "aboveChars": 11723,
+          "belowChars": 21654,
+          "coldTokens": 4386.86673670212,
+          "hotTokens": 8103.148709080245,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 23273,
+          "estimated": true
+        },
+        {
+          "turn": 7,
+          "hotChanged": true,
+          "aboveChars": 17173,
+          "belowChars": 21668,
+          "coldTokens": 6426.312588022308,
+          "hotTokens": 8108.387652551526,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 25211,
+          "estimated": true
+        },
+        {
+          "turn": 8,
+          "hotChanged": true,
+          "aboveChars": 23850,
+          "belowChars": 18934,
+          "coldTokens": 8924.914413575498,
+          "hotTokens": 7085.296834659895,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 26706,
+          "estimated": true
+        },
+        {
+          "turn": 9,
+          "hotChanged": true,
+          "aboveChars": 31639,
+          "belowChars": 14858,
+          "coldTokens": 11839.638034847598,
+          "hotTokens": 5560.015864021164,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md"
+          ],
+          "event": "REBUILD (hot > half)",
+          "firstRead": 0,
+          "firstWrite": 28035,
+          "estimated": true
+        },
+        {
+          "turn": 10,
+          "hotChanged": true,
+          "aboveChars": 31639,
+          "belowChars": 22169,
+          "coldTokens": 11839.638034847598,
+          "hotTokens": 8295.866986773804,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md"
+          ],
+          "event": "",
+          "firstRead": 16976,
+          "firstWrite": 13792,
+          "estimated": true
+        },
+        {
+          "turn": 11,
+          "hotChanged": true,
+          "aboveChars": 31639,
+          "belowChars": 22486,
+          "coldTokens": 11839.638034847598,
+          "hotTokens": 8414.491635373528,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md"
+          ],
+          "event": "",
+          "firstRead": 16976,
+          "firstWrite": 13905,
+          "estimated": true
+        },
+        {
+          "turn": 12,
+          "hotChanged": true,
+          "aboveChars": 31639,
+          "belowChars": 18864,
+          "coldTokens": 11839.638034847598,
+          "hotTokens": 7059.102117303489,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md"
+          ],
+          "event": "",
+          "firstRead": 16976,
+          "firstWrite": 12624,
+          "estimated": true
+        },
+        {
+          "turn": 13,
+          "hotChanged": true,
+          "aboveChars": 31639,
+          "belowChars": 19140,
+          "coldTokens": 11839.638034847598,
+          "hotTokens": 7162.384145737318,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/05-configuration.md"
+          ],
+          "event": "",
+          "firstRead": 16976,
+          "firstWrite": 12854,
+          "estimated": true
+        },
+        {
+          "turn": 14,
+          "hotChanged": true,
+          "aboveChars": 32692,
+          "belowChars": 14227,
+          "coldTokens": 12233.681425937535,
+          "hotTokens": 5323.889197565561,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "REBUILD (cold frag changed/removed)",
+          "firstRead": 0,
+          "firstWrite": 28121,
+          "estimated": true
+        },
+        {
+          "turn": 15,
+          "hotChanged": false,
+          "aboveChars": 32692,
+          "belowChars": 14227,
+          "coldTokens": 12233.681425937535,
+          "hotTokens": 5323.889197565561,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 22572,
+          "firstWrite": 5562,
+          "estimated": true
+        },
+        {
+          "turn": 16,
+          "hotChanged": false,
+          "aboveChars": 32692,
+          "belowChars": 14227,
+          "coldTokens": 12233.681425937535,
+          "hotTokens": 5323.889197565561,
+          "cold": [
+            "reply/01-overview.md",
+            "reply/02-permutations-and-images.md",
+            "reply/03-container-run.md",
+            "reply/04-measurements.md",
+            "reply/06-remote-runtimes.md",
+            "reply/07-ctrl-c.md"
+          ],
+          "event": "",
+          "firstRead": 22572,
+          "firstWrite": 5565,
+          "estimated": true
+        }
+      ],
+      "valid": 16
+    },
+    {
+      "run": "5",
+      "info": [
+        {
+          "turn": 1,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 44,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 16.465250909740963,
+          "cold": [],
+          "event": "",
+          "firstRead": 0,
+          "firstWrite": 11263,
+          "estimated": true
+        },
+        {
+          "turn": 2,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 5030,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 1882.2775471817508,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 7463,
+          "estimated": true
+        },
+        {
+          "turn": 3,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 9130,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 3416.5395637712495,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 8941,
+          "estimated": true
+        },
+        {
+          "turn": 4,
+          "hotChanged": true,
+          "aboveChars": 1774,
+          "belowChars": 14373,
+          "coldTokens": 663.8489798609197,
+          "hotTokens": 5378.523893766064,
+          "cold": [],
+          "event": "",
+          "firstRead": 5834,
+          "firstWrite": 10787,
+          "estimated": true
+        },
+        {
+          "turn": 5,
+          "hotChanged": true,
+          "aboveChars": 5995,
+          "belowChars": 16907,
+          "coldTokens": 2243.390436452206,
+          "hotTokens": 6326.772662067964,
+          "cold": [
+            "reply/01-overview.md"
+          ],
+          "event": "promote",
+          "firstRead": 0,
+          "firstWrite": 19001,
+          "estimated": true
+        }
+      ],
+      "valid": 5
+    }
+  ]
+}

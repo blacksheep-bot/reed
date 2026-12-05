@@ -1,0 +1,3 @@
+I wrote the overview of a `thunderjar run`, from the CLI command to the recorded results, as the first section of the guide. I read the code but didn't run anything.
+
+I read the run command, the three levels under `src/runNext/` and the container run script. I did not read the permutation hashing, measurement instruments, upload queue, scheduler internals or the run data store. The "Not checked" note at the end of the section lists these as the next sections to cover.

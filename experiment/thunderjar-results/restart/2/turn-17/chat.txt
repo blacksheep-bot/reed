@@ -1,0 +1,1 @@
+Every section now lists its source files. I added a by-step file table to the overview, a file list to the run design section, and exact paths to the Ctrl+C section. Sections 2–6 already had them. I confirmed the `src/runNext/` paths exist with `ls` but didn't open the other files I listed.

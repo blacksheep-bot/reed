@@ -1,0 +1,223 @@
+{
+  "turn": 1,
+  "prompt": "I want an architecture guide to how a thunderjar run actually works, written from the code in this repo. Start with an overview of what happens from typing `thunderjar run <test case>` to the results being recorded.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.3035008,
+  "total_cost_usd": 0.3035008,
+  "num_turns": 15,
+  "duration_ms": 52962,
+  "wall_ms": 54394,
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 483343,
+    "cache_creation_input_tokens": 74829,
+    "output_tokens": 6805
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 140,
+      "cache_read_input_tokens": 76561,
+      "cache_creation_input_tokens": 4105,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4105,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3qgeWLTynqKzD4PkdQ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5837,
+      "cache_creation_input_tokens": 7325,
+      "output_tokens": 189
+    },
+    {
+      "id": "msg_011Chi3qqBDaqhrW2p8KEScw",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13162,
+      "cache_creation_input_tokens": 6439,
+      "output_tokens": 138
+    },
+    {
+      "id": "msg_011Chi3qxDt7hNYirqqjxYz6",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19601,
+      "cache_creation_input_tokens": 5763,
+      "output_tokens": 321
+    },
+    {
+      "id": "msg_011Chi3r88gnHvDuNHVjx5ZX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25364,
+      "cache_creation_input_tokens": 4891,
+      "output_tokens": 287
+    },
+    {
+      "id": "msg_011Chi3rGXTcfrd9wNAZKTqY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30255,
+      "cache_creation_input_tokens": 13362,
+      "output_tokens": 261
+    },
+    {
+      "id": "msg_011Chi3rRxjuWVq4DxndbxLZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 43617,
+      "cache_creation_input_tokens": 12852,
+      "output_tokens": 429
+    },
+    {
+      "id": "msg_011Chi3rhcpwXWpsgwBi8kQB",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 56469,
+      "cache_creation_input_tokens": 10298,
+      "output_tokens": 420
+    },
+    {
+      "id": "msg_011Chi3rxTYqr7ickoziG7YD",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 66767,
+      "cache_creation_input_tokens": 4197,
+      "output_tokens": 259
+    },
+    {
+      "id": "msg_011Chi3s8Mc4zuGvvCL9svEA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 70964,
+      "cache_creation_input_tokens": 3782,
+      "output_tokens": 327
+    },
+    {
+      "id": "msg_011Chi3sM4qm2MyygeMnkvUz",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 74746,
+      "cache_creation_input_tokens": 1815,
+      "output_tokens": 4034
+    },
+    {
+      "id": "msg_011Chi3uS3nEnSWT1kKTufvJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 76561,
+      "cache_creation_input_tokens": 4105,
+      "output_tokens": 140
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 52279,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 0.3035008,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 74829,
+      "cache_read_input_tokens": 483343,
+      "output_tokens": 6805,
+      "output_tokens_details": {
+        "thinking_tokens": 670
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 74829
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 140,
+          "cache_read_input_tokens": 76561,
+          "cache_creation_input_tokens": 4105,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4105,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 6805,
+        "cacheReadInputTokens": 483343,
+        "cacheCreationInputTokens": 74829,
+        "webSearchRequests": 0,
+        "costUSD": 0.3035008,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 670,
+        "cacheCreationEphemeral5mInputTokens": 74829,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 15,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the overview section of the guide in `doc/reply.md`. It follows a run from `thunderjar run` through resolving, planning, image builds, scheduling and committing, to measuring and recording. It also covers Ctrl+C handling and notes some older code that overlaps with `runNext`.\n\nI read the code but didn't run a test case, so none of this is checked against a live run. The file ends with a list of sections I'd write next.",
+    "ttft_ms": 1284,
+    "type": "result",
+    "duration_ms": 52962,
+    "uuid": "37eec81c-f455-4383-a80a-c27a65b9637e",
+    "ttft_stream_ms": 939,
+    "time_to_request_ms": 255,
+    "first_content_frame_ms": 940,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

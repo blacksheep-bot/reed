@@ -1,0 +1,13 @@
+I added a "Pressing Ctrl+C mid-run" section to `doc/reply.md`, before "Where the code lives". It covers how Ctrl+C is handled, what each stage does, and what is left behind. It comes from reading the code and tests; I didn't run anything, so the guarantees below are inferences.
+
+- **First Ctrl+C is a force quit.** It exits 130, or 143 for SIGTERM, and a second press does nothing while the handler is active.
+- **Containers.** Level 1 removes every container of the execution on the runtime, runs `afterExecution`, and returns without waiting for the rest to unwind.
+- **Per stage.**
+  - Runs not yet started are recorded as `abandoned`, and a running agent's container is removed.
+  - Measuring is cancelled, so its measures are lost.
+  - Pending uploads are cancelled.
+
+The section ends with a list of things the code does not guarantee. I couldn't confirm any of them:
+- The `abandoned` records and the final `failed` execution status are written after `runCommand` has already returned, and `run.ts` then calls `process.exit`. Whether they land first is a timing race, so an execution may be left as `running`.
+- A committed run whose push was cancelled records a registry reference that doesn't exist. Another machine can't `remeasure` or `checkout` it.
+- A Ctrl+C during setup may let `beforeExecution` start without `afterExecution` running. I couldn't reproduce this.

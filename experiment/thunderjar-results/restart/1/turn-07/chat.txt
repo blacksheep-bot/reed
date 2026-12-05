@@ -1,0 +1,1 @@
+I added a new section, "Pressing Ctrl+C in the middle of a run" (`07-ctrl-c.md`), and put it last in `order.txt`. I got it from reading the code, not from running it. It also doesn't confirm whether a second Ctrl+C ends the process faster, because I didn't read `Io.onStop`. The section says both.

@@ -1,0 +1,1 @@
+I added a section, "From test case to permutations and prerun images", after the overview. It covers expanding the five axes, the load, resolve, render and hash steps, what each hash covers, and what the hashes are used for. I read the code but didn't run it.

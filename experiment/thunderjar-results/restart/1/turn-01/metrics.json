@@ -1,0 +1,199 @@
+{
+  "turn": 1,
+  "prompt": "I want an architecture guide to how a thunderjar run actually works, written from the code in this repo. Start with an overview of what happens from typing `thunderjar run <test case>` to the results being recorded.",
+  "session_id": "71cf2397-0848-411d-bd1f-547652c9f208",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.20612390000000003,
+  "total_cost_usd": 0.20612390000000003,
+  "num_turns": 10,
+  "duration_ms": 32807,
+  "wall_ms": 33951,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 212269,
+    "cache_creation_input_tokens": 57346,
+    "output_tokens": 4150
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 119,
+      "cache_read_input_tokens": 54540,
+      "cache_creation_input_tokens": 2806,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2806,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi2t9RWcSy6pDbpMzZDG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 11258,
+      "output_tokens": 126
+    },
+    {
+      "id": "msg_011Chi2tHyi9jV3WwcfWXUrp",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11258,
+      "cache_creation_input_tokens": 4204,
+      "output_tokens": 142
+    },
+    {
+      "id": "msg_011Chi2tR7ahj8Wb7iEhXUoE",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15462,
+      "cache_creation_input_tokens": 3970,
+      "output_tokens": 287
+    },
+    {
+      "id": "msg_011Chi2tZHi2G4jWrLRjvJwe",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19432,
+      "cache_creation_input_tokens": 8756,
+      "output_tokens": 169
+    },
+    {
+      "id": "msg_011Chi2tgkRk2wbiDCq8zRGr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28188,
+      "cache_creation_input_tokens": 6295,
+      "output_tokens": 277
+    },
+    {
+      "id": "msg_011Chi2tq5jJxVaS5RJDe72F",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 34483,
+      "cache_creation_input_tokens": 14423,
+      "output_tokens": 341
+    },
+    {
+      "id": "msg_011Chi2u3nxkgCKH5SdXTj8J",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 48906,
+      "cache_creation_input_tokens": 5634,
+      "output_tokens": 2689
+    },
+    {
+      "id": "msg_011Chi2vSTFVtoFXU9t8txe7",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 54540,
+      "cache_creation_input_tokens": 2806,
+      "output_tokens": 119
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 32293,
+    "stop_reason": "end_turn",
+    "session_id": "71cf2397-0848-411d-bd1f-547652c9f208",
+    "total_cost_usd": 0.20612390000000003,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 57346,
+      "cache_read_input_tokens": 212269,
+      "output_tokens": 4150,
+      "output_tokens_details": {
+        "thinking_tokens": 232
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 57346
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 119,
+          "cache_read_input_tokens": 54540,
+          "cache_creation_input_tokens": 2806,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2806,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 4150,
+        "cacheReadInputTokens": 212269,
+        "cacheCreationInputTokens": 57346,
+        "webSearchRequests": 0,
+        "costUSD": 0.20612390000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 232,
+        "cacheCreationEphemeral5mInputTokens": 57346,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I've written the overview of a `thunderjar run`, from the CLI through to the recorded results, as the first section of the guide. I read the code but didn't run anything.\n\nI left out the upload queue internals, the Docker service, the data store schema, the instruments and the displayer, so the guide doesn't describe them yet. The notes fragment lists them as candidates for later sections.",
+    "ttft_ms": 1474,
+    "type": "result",
+    "duration_ms": 32807,
+    "uuid": "3433ff09-6837-47ea-a32e-7a7c46df396e",
+    "ttft_stream_ms": 1124,
+    "time_to_request_ms": 180,
+    "first_content_frame_ms": 1125,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

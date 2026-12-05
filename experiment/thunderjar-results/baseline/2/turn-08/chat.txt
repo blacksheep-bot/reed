@@ -1,0 +1,19 @@
+I added a "Roadmap" section at the end of `doc/reply.md`, summarising `project-md/roadmap.md`. I compared the roadmap with the code but ran nothing.
+
+- **Layout:** the section groups the roadmap's items by the run command, the rest of the CLI, and measurements. It then lists the remaining items (docs, skills, helpers, browser view). A right-hand column shows what I found in the code.
+- **Stale items:**
+  - The roadmap calls `remeasure` "planned, not built", but the command exists.
+  - `restore` is what `checkout` already does.
+  - Image build status in the table looks done.
+  - `--local` is gone from `src/`.
+  - `skillInvoked`, `toolCalled` and `commits` all exist.
+- **Not found in the code:**
+  - `--max-cost`
+  - rerunning only failed iterations
+  - batch runs
+  - the "Conversation contains" instrument
+  - MCP call recording
+  - a network policy for run containers
+  - the `codeStateAt…` and `promptSetAt…` helpers
+  - a Codex harness helper
+- **Unexplained markers:** I left the roadmap's emoji markers (‼️ 🍳 😴 👐 🪖) beside their entries without interpreting them, since nothing in the repo defines them.

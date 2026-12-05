@@ -1,0 +1,167 @@
+{
+  "turn": 8,
+  "prompt": "Add a Roadmap section summarising what project-md/roadmap.md says is coming for the run command, the CLI and measurements.",
+  "session_id": "6c1c2a82-7e21-4cd8-bfb0-d816d16843e4",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0965001,
+  "total_cost_usd": 0.0965001,
+  "num_turns": 4,
+  "duration_ms": 15127,
+  "wall_ms": 16186,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 78141,
+    "cache_creation_input_tokens": 28904,
+    "output_tokens": 1641
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 120,
+      "cache_read_input_tokens": 27446,
+      "cache_creation_input_tokens": 1458,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1458,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi3BAXUBZ3SgBuYP7ZT3",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 25257,
+      "output_tokens": 105
+    },
+    {
+      "id": "msg_011Chi3BJZeyBKdZU9iM7k9Z",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25257,
+      "cache_creation_input_tokens": 181,
+      "output_tokens": 94
+    },
+    {
+      "id": "msg_011Chi3BQd3FX5bdHpeBs64m",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25438,
+      "cache_creation_input_tokens": 2008,
+      "output_tokens": 1322
+    },
+    {
+      "id": "msg_011Chi3C8ZvbRhJNadQRzPVH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27446,
+      "cache_creation_input_tokens": 1458,
+      "output_tokens": 120
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 14724,
+    "stop_reason": "end_turn",
+    "session_id": "6c1c2a82-7e21-4cd8-bfb0-d816d16843e4",
+    "total_cost_usd": 0.0965001,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 28904,
+      "cache_read_input_tokens": 78141,
+      "output_tokens": 1641,
+      "output_tokens_details": {
+        "thinking_tokens": 89
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 28904
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 120,
+          "cache_read_input_tokens": 27446,
+          "cache_creation_input_tokens": 1458,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1458,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 1641,
+        "cacheReadInputTokens": 78141,
+        "cacheCreationInputTokens": 28904,
+        "webSearchRequests": 0,
+        "costUSD": 0.0965001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 89,
+        "cacheCreationEphemeral5mInputTokens": 28904,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a Roadmap section (`08-roadmap.md`) that summarises `project-md/roadmap.md` for `run`, the rest of the CLI and measurements. It flags `remeasure`, `checkout`, `skillInvoked`, `toolCalled` and `commits` as items the roadmap lists as planned but that already exist in the code I read earlier.",
+    "ttft_ms": 1957,
+    "type": "result",
+    "duration_ms": 15127,
+    "uuid": "7d18b82e-31de-4b2b-a14a-3521597a6d00",
+    "ttft_stream_ms": 1464,
+    "time_to_request_ms": 194,
+    "first_content_frame_ms": 1466,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

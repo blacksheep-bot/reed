@@ -1,0 +1,183 @@
+{
+  "turn": 4,
+  "prompt": "Add a section on measurements: how they're declared, where they actually execute, and how results turn into the numbers you see.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2301160000000001,
+  "total_cost_usd": 0.8776428000000002,
+  "num_turns": 9,
+  "duration_ms": 59856,
+  "wall_ms": 61116,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 820595,
+    "cache_creation_input_tokens": 27185,
+    "output_tokens": 8007
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 528,
+      "cache_read_input_tokens": 147678,
+      "cache_creation_input_tokens": 5899,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 5899,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi42kMJnn4HGdXVMusaJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 126392,
+      "cache_creation_input_tokens": 408,
+      "output_tokens": 294
+    },
+    {
+      "id": "msg_011Chi42wdigbzqEvg1bCVU6",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 126800,
+      "cache_creation_input_tokens": 7869,
+      "output_tokens": 495
+    },
+    {
+      "id": "msg_011Chi43FnNGUVDo6mn24BcT",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 134669,
+      "cache_creation_input_tokens": 4114,
+      "output_tokens": 457
+    },
+    {
+      "id": "msg_011Chi43YXScCmakTXUDsNkn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 138783,
+      "cache_creation_input_tokens": 7490,
+      "output_tokens": 422
+    },
+    {
+      "id": "msg_011Chi43pnEvNTzdEnM5j6en",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 146273,
+      "cache_creation_input_tokens": 1405,
+      "output_tokens": 5811
+    },
+    {
+      "id": "msg_011Chi46oiaV5GSiRPtEhFc8",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 147678,
+      "cache_creation_input_tokens": 5899,
+      "output_tokens": 528
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 204429,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 0.8776428000000002,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 27185,
+      "cache_read_input_tokens": 820595,
+      "output_tokens": 8007,
+      "output_tokens_details": {
+        "thinking_tokens": 2312
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 27185
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 528,
+          "cache_read_input_tokens": 147678,
+          "cache_creation_input_tokens": 5899,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 5899,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 54,
+        "outputTokens": 27826,
+        "thinkingTokens": 6464,
+        "cacheReadInputTokens": 2299248,
+        "cacheCreationInputTokens": 147740,
+        "cacheCreationEphemeral5mInputTokens": 147740,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.8776428000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added section 4, \"Measurements\", to `doc/reply.md`. It covers how a measurement is declared, where its parts run, and how stored results become the numbers in `show` and `view`. I read the code but didn't run any measurements.\n\n- **Declared:** each measurement is one file per task, with an instrument, its config and named metrics. Its content hash covers the instrument, its config and any bundled files, but not the metrics.\n- **Where they run:** instrument and score code runs on the host. Only file and command access goes into a fresh container from the postrun image. All of a run's container measurements share that one container and run in order.\n- **Stored data:** runs store raw measured data, not scores. Scores and statistics are applied when you read the results.\n- **Denominators:** a rate counts only the runs that were actually measured. Crashed, skipped and stale runs are left out and listed with a reason, not counted as failures.\n- **Changing a metric:** editing a score or stat changes the numbers without a rerun. Changing the instrument or its config makes old measures stale until `thunderjar remeasure`.\n\nThe \"still to write\" list at the end now has two items left: remote runtimes, and the capture and remeasure commands plus the run data store schema.",
+    "ttft_ms": 1788,
+    "type": "result",
+    "duration_ms": 59856,
+    "uuid": "6e6fb987-d240-4432-8120-3d9a7a6512f0",
+    "ttft_stream_ms": 1086,
+    "time_to_request_ms": 213,
+    "first_content_frame_ms": 1088,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "turn": 6,
+  "prompt": "Add a section on remote runtimes: how a run works when the containers aren't on my machine.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.25724310000000017,
+  "total_cost_usd": 1.4878183000000005,
+  "num_turns": 8,
+  "duration_ms": 65479,
+  "wall_ms": 66573,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 1172841,
+    "cache_creation_input_tokens": 22074,
+    "output_tokens": 8475
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 422,
+      "cache_read_input_tokens": 207675,
+      "cache_creation_input_tokens": 652,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 652,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4DJpi2ewYDA3fMU3ox",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 186253,
+      "cache_creation_input_tokens": 503,
+      "output_tokens": 426
+    },
+    {
+      "id": "msg_011Chi4DamuNjzyismADmk4W",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 186756,
+      "cache_creation_input_tokens": 4929,
+      "output_tokens": 485
+    },
+    {
+      "id": "msg_011Chi4Dt8BsdMqhc24HWAHv",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 191685,
+      "cache_creation_input_tokens": 6934,
+      "output_tokens": 813
+    },
+    {
+      "id": "msg_011Chi4EQou2aa4dMcEGCTFY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 198619,
+      "cache_creation_input_tokens": 3234,
+      "output_tokens": 5765
+    },
+    {
+      "id": "msg_011Chi4HVgve83PyrFus9z5T",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 201853,
+      "cache_creation_input_tokens": 5822,
+      "output_tokens": 564
+    },
+    {
+      "id": "msg_011Chi4HqK8PL731v1FebDR6",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 207675,
+      "cache_creation_input_tokens": 652,
+      "output_tokens": 422
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 349747,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 1.4878183000000005,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 22074,
+      "cache_read_input_tokens": 1172841,
+      "output_tokens": 8475,
+      "output_tokens_details": {
+        "thinking_tokens": 2524
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 22074
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 422,
+          "cache_read_input_tokens": 207675,
+          "cache_creation_input_tokens": 652,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 652,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 84,
+        "outputTokens": 48155,
+        "thinkingTokens": 12664,
+        "cacheReadInputTokens": 4998753,
+        "cacheCreationInputTokens": 202490,
+        "cacheCreationEphemeral5mInputTokens": 202490,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 1.4878183000000005,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added section 6, \"Remote runtimes\", to `doc/reply.md`. I read the code but didn't run a remote execution, so none of it is checked against a live runtime.\n\n- **What stays local:** Thunderjar, the scheduler, the measurement code and the run data store all stay on your machine. The runtime only receives Docker commands.\n- **Image store:** a runtime requires an image store, because images reach it through a registry. Postrun images are pushed from the runtime and never exist locally.\n- **Fly client:** the section also covers the client in `.thunderjar/fly-client/`, how it starts and stops the machine, and its three idle-stop layers.\n- **Stale docs comment:** the `build.concurrency` comment in `src/api/declarations.ts` says runs start as soon as their own image is ready. The code builds all images first, so that comment looks out of date. The section says so.\n- **Docs gap:** `docs/remote-runtimes/index.md` is still just a `TODO`.\n\nOne thing worth knowing from the section: API key values travel from your machine to the remote daemon, because the local Docker CLI resolves `-e NAME` and sends the value with the container-create request.\n\nThe \"still to write\" list at the end now has one item left: capture and `remeasure` as commands, and the run data store schema.",
+    "ttft_ms": 1691,
+    "type": "result",
+    "duration_ms": 65479,
+    "uuid": "718b86ad-8bcf-4466-a2bd-b484ca75507b",
+    "ttft_stream_ms": 989,
+    "time_to_request_ms": 222,
+    "first_content_frame_ms": 989,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

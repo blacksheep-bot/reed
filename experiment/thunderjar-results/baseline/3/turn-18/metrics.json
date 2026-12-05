@@ -1,0 +1,151 @@
+{
+  "turn": 18,
+  "prompt": "Add a glossary at the end defining the terms the guide uses.",
+  "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.12058420000000014,
+  "total_cost_usd": 3.823815700000002,
+  "num_turns": 2,
+  "duration_ms": 31761,
+  "wall_ms": 33024,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 644112,
+    "cache_creation_input_tokens": 4798,
+    "output_tokens": 4417
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 149,
+      "cache_read_input_tokens": 322248,
+      "cache_creation_input_tokens": 4414,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4414,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4rzoJn9Qu8S29j458S",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 321864,
+      "cache_creation_input_tokens": 384,
+      "output_tokens": 4268
+    },
+    {
+      "id": "msg_011Chi4uBWnW7kNw8PsiLgJZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 322248,
+      "cache_creation_input_tokens": 4414,
+      "output_tokens": 149
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 806369,
+    "stop_reason": "end_turn",
+    "session_id": "22aa5be0-c448-4ce6-98d0-1d100b887e9a",
+    "total_cost_usd": 3.823815700000002,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 4798,
+      "cache_read_input_tokens": 644112,
+      "output_tokens": 4417,
+      "output_tokens_details": {
+        "thinking_tokens": 1520
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 4798
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 149,
+          "cache_read_input_tokens": 322248,
+          "cache_creation_input_tokens": 4414,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4414,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 196,
+        "outputTokens": 110901,
+        "thinkingTokens": 37318,
+        "cacheReadInputTokens": 19123512,
+        "cacheCreationInputTokens": 320825,
+        "cacheCreationEphemeral5mInputTokens": 320825,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 3.823815700000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a Glossary as the last section of `doc/reply.md`, after the \"Still to write\" note. It's a table of about 55 terms, in alphabetical order. Each has a one-sentence meaning and the section that explains it. If you'd rather the glossary come before the \"Still to write\" note, it's a one-block move.\n\nI wrote the definitions from the guide's own text and didn't re-check them against the code, so they inherit any mistakes in the earlier sections.",
+    "ttft_ms": 12699,
+    "type": "result",
+    "duration_ms": 31761,
+    "uuid": "2f087369-4ae3-4829-8eac-daf23f4e7625",
+    "ttft_stream_ms": 1157,
+    "time_to_request_ms": 243,
+    "first_content_frame_ms": 1157,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

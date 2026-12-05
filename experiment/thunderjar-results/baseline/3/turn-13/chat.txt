@@ -1,0 +1,3 @@
+I replaced the environment variables section with one sentence in `doc/reply.md`: run settings are read once in `src/cli/index.ts`, and the variables that a harness, test case or config names are read where they're used.
+
+Because the hooks bullet in the configuration section pointed at the removed table, I named the three hook variables in that bullet instead. Variables mentioned in passing in other sections, such as `THUNDERJAR_CONCURRENCY` in the scheduler and remote runtime sections, are still there.

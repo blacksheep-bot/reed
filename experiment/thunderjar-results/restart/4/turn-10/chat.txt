@@ -1,0 +1,6 @@
+I checked the remote runtimes section against the source and found nothing planned or removed in it. I made two changes. I did not run any of the code.
+
+- **Host Docker bullet:** it now says the host daemon also does the `preflight` `docker login` check, not only the `ensureImages` registry lookup.
+- **"Not checked" note:** I rewrote it.
+  - I dropped the `podman` and `ssh://` examples, which the section never used.
+  - `src/cli/HUMANS.md` still describes a `--local` option, but the source has no such option, so I left it out.

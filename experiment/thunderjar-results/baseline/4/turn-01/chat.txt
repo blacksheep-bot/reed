@@ -1,0 +1,3 @@
+I've written the overview of how a run works, from `thunderjar run <test case>` to the results being recorded, into `doc/reply.md`. It's from reading the code only. I didn't execute a run, and I didn't trace `remeasure` or `purge`. I couldn't compare the code against `project-md/human-safe-space/refactor-work/architecture-plan.md`, which `src/runNext/AGENTS.md` points to, because it isn't in this checkout.
+
+I haven't committed anything.

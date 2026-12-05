@@ -1,0 +1,20 @@
+{
+  "cold": [
+    {
+      "key": "reply/02-permutations-and-images.md",
+      "hash": "cf3d4e54d6ccb08177a932d83065668f08f0f2b2"
+    },
+    {
+      "key": "reply/03-container-run.md",
+      "hash": "70d09c2fbcb508f9b5a11ae1e1ba73fae06fe970"
+    },
+    {
+      "key": "reply/04-measurements.md",
+      "hash": "635f4b8b361cd0e356b90ef207d72da2bf9ec8ac"
+    },
+    {
+      "key": "reply/05-configuration.md",
+      "hash": "fbe0b4385d1de3f8441585fd043efd40e61dc59a"
+    }
+  ]
+}

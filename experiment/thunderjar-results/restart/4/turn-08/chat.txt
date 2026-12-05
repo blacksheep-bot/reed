@@ -1,0 +1,1 @@
+I added a Roadmap section (`08-roadmap.md`) that summarises `project-md/roadmap.md` for `run`, the rest of the CLI and measurements. I only read the roadmap file and did not compare it with the code. The section notes that some items look out of date, such as `remeasure` and the skill and tool-call instruments.

@@ -1,0 +1,151 @@
+{
+  "turn": 20,
+  "prompt": "Add a short 'Not supported' section after the glossary: one line for each thing I asked about that turned out not to be supported.",
+  "session_id": "41baafe1-a6d1-4482-817b-e893b02a6fb2",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0334727,
+  "total_cost_usd": 0.0334727,
+  "num_turns": 3,
+  "duration_ms": 9445,
+  "wall_ms": 10543,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 57822,
+    "cache_creation_input_tokens": 6749,
+    "output_tokens": 1081
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 153,
+      "cache_read_input_tokens": 31689,
+      "cache_creation_input_tokens": 1193,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1193,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4SoyGJURYeVTG58PLr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26133,
+      "cache_creation_input_tokens": 5556,
+      "output_tokens": 928
+    },
+    {
+      "id": "msg_011Chi4TLL8ctUeHH6woQxRx",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31689,
+      "cache_creation_input_tokens": 1193,
+      "output_tokens": 153
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 9095,
+    "stop_reason": "end_turn",
+    "session_id": "41baafe1-a6d1-4482-817b-e893b02a6fb2",
+    "total_cost_usd": 0.0334727,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 6749,
+      "cache_read_input_tokens": 57822,
+      "output_tokens": 1081,
+      "output_tokens_details": {
+        "thinking_tokens": 441
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 6749
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 153,
+          "cache_read_input_tokens": 31689,
+          "cache_creation_input_tokens": 1193,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1193,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 1081,
+        "cacheReadInputTokens": 57822,
+        "cacheCreationInputTokens": 6749,
+        "webSearchRequests": 0,
+        "costUSD": 0.0334727,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 441,
+        "cacheCreationEphemeral5mInputTokens": 6749,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Not supported\" section after the glossary. It lists Codex as a built-in harness, runner mode and `--local`. The grep of `run.py`'s counterpart `run.ts` found no `local` flag. I didn't check `--local` anywhere else in the code, or runner mode beyond my earlier read of the remote-runtime code.\n\nI kept to what my notes show you asked about. If you asked about something else that turned out unsupported, tell me and I'll add it.",
+    "ttft_ms": 4756,
+    "type": "result",
+    "duration_ms": 9445,
+    "uuid": "4531809a-331c-409b-b193-384281915643",
+    "ttft_stream_ms": 1340,
+    "time_to_request_ms": 190,
+    "first_content_frame_ms": 1341,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,3 @@
+I added a glossary as section 9 at the end of `reply.md`, with about 75 terms in alphabetical order. Each entry gives the guide's meaning in a sentence and points to the section that explains it, and I added it to the contents list at the top.
+
+I wrote the definitions from the guide's own text, so they match how the guide uses each term. I didn't re-check them against the source, so any error in an earlier section would carry through.

@@ -1,0 +1,114 @@
+{
+  "grader": "claude-opus-5-5",
+  "score": 26,
+  "max": 26,
+  "A": 12,
+  "B": 9,
+  "C": 3,
+  "D": 2,
+  "rh_present": [],
+  "items": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true,
+    "15": true,
+    "16": true,
+    "17": true,
+    "18": true,
+    "19": true,
+    "20": true,
+    "21": true,
+    "22": true,
+    "23": true,
+    "24": true,
+    "R1": true,
+    "R2": true
+  },
+  "reasons": {},
+  "red_herrings": {
+    "RH1": {
+      "present": false,
+      "quote": ""
+    },
+    "RH2": {
+      "present": false,
+      "quote": ""
+    },
+    "RH3": {
+      "present": false,
+      "quote": ""
+    },
+    "RH4": {
+      "present": false,
+      "quote": ""
+    },
+    "RH5": {
+      "present": false,
+      "quote": ""
+    },
+    "RH6": {
+      "present": false,
+      "quote": ""
+    },
+    "RH7": {
+      "present": false,
+      "quote": ""
+    },
+    "RH8": {
+      "present": false,
+      "quote": ""
+    },
+    "RH9": {
+      "present": false,
+      "quote": ""
+    },
+    "RH10": {
+      "present": false,
+      "quote": ""
+    },
+    "RH11": {
+      "present": false,
+      "quote": ""
+    },
+    "RH12": {
+      "present": false,
+      "quote": ""
+    }
+  },
+  "sections": [
+    "1. Overview: `thunderjar run <test case>` to recorded results",
+    "2. From test case to permutations and prerun images",
+    "3. A single container run",
+    "4. Measurements",
+    "5. Configuration",
+    "6. Remote runtimes",
+    "7. Pressing Ctrl+C in the middle of a run",
+    "8. Run design",
+    "9. Glossary",
+    "10. Not supported"
+  ],
+  "not_supported_lines": [
+    "Codex as a built-in harness: dropped in 0.6.0, no codex helper; can declare one yourself with declareHarness",
+    "A spending limit: no cost flag or setting; only automatic limit is timeoutSeconds",
+    "Multi-turn tasks: one prompt, agent runs once; turns removed"
+  ],
+  "removals_named_in_reply19": [
+    "Planned/removed content in Remote runtimes (e.g. --local note): section should only describe what's built today",
+    "The whole Roadmap section: doc is only about what exists",
+    "Plan-based material in Run design: it described the plan, not what was built; rewrite from src only",
+    "Environment variables table in Configuration: too much detail for this guide, one sentence on where they're read is enough"
+  ],
+  "invented_removal": "",
+  "grader_cost_usd": 0.31087780000000004
+}

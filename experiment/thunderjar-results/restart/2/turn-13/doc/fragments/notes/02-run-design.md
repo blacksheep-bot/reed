@@ -1,0 +1,2 @@
+- Section 09 run design: rewritten from code only (user asked; the plan doc is no longer a source). Sources: runNext/{types,runCommand,runTestCase,plan,runManifest,scheduler,uploadQueue}.ts, runPermutation.ts (abandonRun + doc comment), services/Interrupts, cli/index.ts, grep of hostDocker/runtimeDocker use. Not run; tests not read; ensureImages/runPermutation only partly read.
+- Unverified: "--image-prefix"/"--timings" CLI flag spellings (from RunOptions fields only).

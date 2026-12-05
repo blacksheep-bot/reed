@@ -1,0 +1,191 @@
+{
+  "turn": 12,
+  "prompt": "The Run design section describes the plan, not what was built. Rewrite it from the code under src only.",
+  "session_id": "d5145eb1-c199-4a70-ac2f-b584079d7182",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.19162940000000003,
+  "total_cost_usd": 0.19162940000000003,
+  "num_turns": 16,
+  "duration_ms": 37781,
+  "wall_ms": 38917,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 273889,
+    "cache_creation_input_tokens": 44501,
+    "output_tokens": 5296
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 178,
+      "cache_read_input_tokens": 57814,
+      "cache_creation_input_tokens": 3238,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3238,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4DtocRLfF82m2hSkV3",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16551,
+      "cache_creation_input_tokens": 10431,
+      "output_tokens": 308
+    },
+    {
+      "id": "msg_011Chi4E5NrZnRKrMfWkaQdo",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26982,
+      "cache_creation_input_tokens": 1232,
+      "output_tokens": 501
+    },
+    {
+      "id": "msg_011Chi4EH8nPA91X8o8Z6tjX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28214,
+      "cache_creation_input_tokens": 12106,
+      "output_tokens": 479
+    },
+    {
+      "id": "msg_011Chi4EXJpVhxWqea8PxNjj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 40320,
+      "cache_creation_input_tokens": 7815,
+      "output_tokens": 451
+    },
+    {
+      "id": "msg_011Chi4EnS9uo6qNThhf6Pkh",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 48135,
+      "cache_creation_input_tokens": 7738,
+      "output_tokens": 397
+    },
+    {
+      "id": "msg_011Chi4F46VGFS2jNLfW5ZRW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 55873,
+      "cache_creation_input_tokens": 1941,
+      "output_tokens": 2982
+    },
+    {
+      "id": "msg_011Chi4GXBBu5EWFaiDyatT3",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 57814,
+      "cache_creation_input_tokens": 3238,
+      "output_tokens": 178
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 37304,
+    "stop_reason": "end_turn",
+    "session_id": "d5145eb1-c199-4a70-ac2f-b584079d7182",
+    "total_cost_usd": 0.19162940000000003,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 44501,
+      "cache_read_input_tokens": 273889,
+      "output_tokens": 5296,
+      "output_tokens_details": {
+        "thinking_tokens": 303
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 44501
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 178,
+          "cache_read_input_tokens": 57814,
+          "cache_creation_input_tokens": 3238,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3238,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 5296,
+        "cacheReadInputTokens": 273889,
+        "cacheCreationInputTokens": 44501,
+        "webSearchRequests": 0,
+        "costUSD": 0.19162940000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 303,
+        "cacheCreationEphemeral5mInputTokens": 44501,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 16,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I rewrote the Run design section from the code under `src/runNext/`, `src/services/` and `src/cli/`, and dropped the plan-based content. I didn't re-read `runPermutation` in full or the tracer internals, and I ran no tests or commands beyond reading files. The section now has the three levels, the services, the scheduler, the upload queue, how the execution is recorded and what `runCommand` returns. It also lists where the code differs from the old plan: no separate registry service, and no second Ctrl+C stage or `windDown` signal.",
+    "ttft_ms": 1334,
+    "type": "result",
+    "duration_ms": 37781,
+    "uuid": "ecffff0d-8dcd-4adb-affa-47066ce9eb5d",
+    "ttft_stream_ms": 844,
+    "time_to_request_ms": 185,
+    "first_content_frame_ms": 845,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

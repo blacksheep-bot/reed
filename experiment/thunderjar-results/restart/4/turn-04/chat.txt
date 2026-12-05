@@ -1,0 +1,1 @@
+I added section 4 on measurements: how they're declared, where they run, and how stored results become the numbers you see. I read the code but didn't run it, and I only read `shell` closely among the instruments.

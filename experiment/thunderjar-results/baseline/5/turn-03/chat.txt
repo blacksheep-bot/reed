@@ -1,0 +1,9 @@
+The `secretSearch` and `remeasure`/`checkout` claims check out, so there's nothing to fix. I'm finishing up now.
+
+I added "A single container run" to `doc/reply.md`, between the permutations section and "Where the code lives". It has three parts:
+
+- **What the container executes:** the image's contents, the `docker run` command, the timed wrapper script, and how the timeout and a failed start work.
+- **What gets collected:** `run.json`, `result.json` and `stderr.log`, plus the reply and token costs derived from the result.
+- **How the postrun image is made:** the commit, the `ENTRYPOINT`/`CMD` reset, the environment scrub, the secret search, and the record. A table of failure cases follows.
+
+I checked the section against `docker.ts`, `runScript.ts`, `secretSearch.ts`, the Claude Code harness, `checkout.ts` and `remeasure.ts`. I didn't run a real container, so the `docker commit` behaviour (only filesystem changes are saved) is standard Docker, not something I saw in this repo.

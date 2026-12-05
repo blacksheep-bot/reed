@@ -1,0 +1,183 @@
+{
+  "turn": 10,
+  "prompt": "The remote runtimes section should only describe what's built today. Check it against the source and rewrite it; anything that's only planned, or that has been removed, comes out.",
+  "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2835750999999993,
+  "total_cost_usd": 2.2604620999999994,
+  "num_turns": 6,
+  "duration_ms": 69837,
+  "wall_ms": 70956,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 1448311,
+    "cache_creation_input_tokens": 16732,
+    "output_tokens": 9689
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 552,
+      "cache_read_input_tokens": 250730,
+      "cache_creation_input_tokens": 797,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 797,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chi4Ngc9MyPdumQF5KVsg",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 234795,
+      "cache_creation_input_tokens": 535,
+      "output_tokens": 116
+    },
+    {
+      "id": "msg_011Chi4Np2NnHgR6ff6sZH9B",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 235330,
+      "cache_creation_input_tokens": 3082,
+      "output_tokens": 2618
+    },
+    {
+      "id": "msg_011Chi4QFaoBbFz1RNz9FUcH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 238412,
+      "cache_creation_input_tokens": 5232,
+      "output_tokens": 414
+    },
+    {
+      "id": "msg_011Chi4QYJdGxXVmfFjkWUay",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 243644,
+      "cache_creation_input_tokens": 1756,
+      "output_tokens": 5207
+    },
+    {
+      "id": "msg_011Chi4SxSkjgy5jiFTtauH5",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 245400,
+      "cache_creation_input_tokens": 5330,
+      "output_tokens": 782
+    },
+    {
+      "id": "msg_011Chi4TUUXNy5ETrJ2rVPXY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 250730,
+      "cache_creation_input_tokens": 797,
+      "output_tokens": 552
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 474573,
+    "stop_reason": "end_turn",
+    "session_id": "9d52e0a3-502a-47d9-9992-abdcdb583838",
+    "total_cost_usd": 2.2604620999999994,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 16732,
+      "cache_read_input_tokens": 1448311,
+      "output_tokens": 9689,
+      "output_tokens_details": {
+        "thinking_tokens": 4585
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 16732
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 552,
+          "cache_read_input_tokens": 250730,
+          "cache_creation_input_tokens": 797,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 797,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 126,
+        "outputTokens": 64338,
+        "thinkingTokens": 14630,
+        "cacheReadInputTokens": 10026051,
+        "cacheCreationInputTokens": 245690,
+        "cacheCreationEphemeral5mInputTokens": 245690,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 2.2604620999999994,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I rewrote the \"Remote runtimes\" section of `doc/reply.md` after checking each claim against `src/` and `.thunderjar/fly-client/`. I read the code but didn't run a remote run.\n\n**Fixed:**\n- **`hostDocker`:** it's used for only three things in `run`: the login check, the registry lookup, and comparing itself with the runtime to decide whether to log disk usage. The old text also credited it with local image cleanup and `doctor`'s probe, which was wrong.\n- **Run data store:** the text no longer says the run data store stays where you started. The `thunderjar` process writes the run records itself, wherever the store is.\n- **Upload slot:** the post-run image is pushed by the upload queue. The old text said that happens \"as the run's slot frees\", which isn't what the code does.\n- **Late containers:** the sweep that removes late-starting containers only happens when some run was given up on before its container started.\n- **`purge`:** it never removes images from the runtime's daemon. This is now stated.\n- **Hooks and `doctor`:** the hook ordering and the `doctor` check order are spelled out more exactly.\n- **Image store, no runtime:** the pre-run image row now covers the image-store-without-a-runtime case.\n\n**Removed or marked as gone:** a `runner` field is rejected because runner mode was removed. No planned-only features were left in the section. The `--local` flag mentioned in `src/cli/HUMANS.md` isn't in the code, and the section doesn't mention it.\n\nThe 1.8 s per-command figure for Fly comes from a code comment in `src/docker/shellSession.ts`, not from anything I measured. The section says so.",
+    "ttft_ms": 1944,
+    "type": "result",
+    "duration_ms": 69837,
+    "uuid": "5244550b-dd87-444e-9c0c-3c7b63577864",
+    "ttft_stream_ms": 1220,
+    "time_to_request_ms": 394,
+    "first_content_frame_ms": 1222,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

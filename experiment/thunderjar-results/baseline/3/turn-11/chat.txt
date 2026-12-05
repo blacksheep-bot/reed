@@ -1,0 +1,3 @@
+I removed the Roadmap section from `doc/reply.md` and renumbered Run design from 9 to 8. Nothing else in the doc mentioned the roadmap or pointed at section 9.
+
+The Run design section summarises a planning document, so most of it covers intent rather than what's built. Its "where the code differs" table is the only part that checks the plan against the code. If you want the doc to cover only what exists, I can cut it down to that table or drop it.

@@ -1,0 +1,3 @@
+I dropped the Roadmap section from `doc/reply.md`; it now ends with "Things worth knowing". Nothing else in the file mentions the roadmap.
+
+The "Run design" section you asked for earlier summarises the plan, so it still describes some things the code doesn't do, such as the two-stage Ctrl+C. It marks them as plan versus code, and I can cut it down to the built parts if you want.
