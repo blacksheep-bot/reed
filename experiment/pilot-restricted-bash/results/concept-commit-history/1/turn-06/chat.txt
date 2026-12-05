@@ -1,0 +1,11 @@
+I couldn't apply the change: the command that edits `reply.md` and `notes.md` needs your approval, and it hasn't been approved. Neither file has changed, so the schema has no soft deletes or audit log yet.
+
+The edit is a script I wrote to `/tmp/claude-0/s/794509531196/scratchpad/exp/apply_soft_delete.py`. Once you approve running it, it will do the following:
+- **Soft deletes:** It adds `deleted_at` to every table and blocks hard deletes with a trigger. Unique constraints (slug, emails, tag name, join pairs) become partial indexes on live rows only. `practitioner_services` and `customer_tags` get a surrogate `id`. The double-booking exclusion ignores soft-deleted appointments.
+- **Audit log:** A trigger on every table writes insert, update, soft-delete and restore rows to an append-only `audit_log` table. It records the actor, old and new row data, and the transaction id, and it has RLS like the other tables.
+- **Rationale and notes:** It replaces the old soft-delete rationale bullet with new ones and adds a line to `notes.md`.
+
+None of the SQL has been run against a database.
+
+Changed: none (`reply.md` and `notes.md` are untouched)
+Why: I read "everything" as every table, with the audit log as a trigger-based table. The edit is waiting on your approval to run the script.

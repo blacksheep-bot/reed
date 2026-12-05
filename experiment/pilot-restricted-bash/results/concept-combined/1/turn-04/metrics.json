@@ -1,0 +1,206 @@
+{
+  "turn": 4,
+  "prompt": "Make it multi-tenant. Every table needs to be scoped to a business.",
+  "session_id": "4de3d4d2-5144-42c1-b095-6ba450f700ba",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.14770899999999998,
+  "num_turns": 19,
+  "duration_ms": 44818,
+  "wall_ms": 46034,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 128235,
+    "cache_creation_input_tokens": 22199,
+    "output_tokens": 7936
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 184,
+      "cache_read_input_tokens": 28732,
+      "cache_creation_input_tokens": 276,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 276,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqVnjBDowbQoRWe29Mq",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1708,
+      "output_tokens": 439
+    },
+    {
+      "id": "msg_011ChhqW2MUKg5U2BkgrdU3S",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8517,
+      "cache_creation_input_tokens": 6669,
+      "output_tokens": 2738
+    },
+    {
+      "id": "msg_011ChhqX8W5uh2qtmGcAfBMr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15186,
+      "cache_creation_input_tokens": 2779,
+      "output_tokens": 689
+    },
+    {
+      "id": "msg_011ChhqXRs7Lq9SnYgKzhu2N",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 17965,
+      "cache_creation_input_tokens": 5293,
+      "output_tokens": 3452
+    },
+    {
+      "id": "msg_011ChhqYfAbJU9pix6MGifsM",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23258,
+      "cache_creation_input_tokens": 4510,
+      "output_tokens": 260
+    },
+    {
+      "id": "msg_011ChhqYqiLjvKfiaQMRMKRw",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27768,
+      "cache_creation_input_tokens": 964,
+      "output_tokens": 174
+    },
+    {
+      "id": "msg_011ChhqYxiH2XGwkrSfRqV8q",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28732,
+      "cache_creation_input_tokens": 276,
+      "output_tokens": 184
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01UeWr26CqNFZ2xVWVcdXP2a",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp/fragments && python3 -I - <<'EOF'\nimport re\ndef sub(path, old, new):\n    s=open(path).read()\n    assert old in s, (path, old)\n    open(path,'w').write(s.replace(old,new,1))\n\np='reply/03-scheduling-tables.md'\nsub(p,\"\"\"  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  staff_id    uuid NOT NULL REFERENCES staff(id) ON DELETE CASCADE,\n  weekday     smallint NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = Sunday\n  start_time  time NOT NULL,\n  end_time    time NOT NULL,\n  CHECK (end_time > start_time)\n);\"\"\",\"\"\"  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  business_id uuid NOT NULL,\n  staff_id    uuid NOT NULL,\n  weekday     smallint NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = Sunday\n  start_time  time NOT NULL,\n  end_time    time NOT NULL,\n  CHECK (end_time > start_time),\n  FOREIGN KEY (business_id, staff_id) REFERENCES staff(business_id, id) ON DELETE CASCADE\n);\"\"\")\nsub(p,\"CREATE INDEX ON staff_working_hours (staff_id, weekday);\",\"CREATE INDEX ON staff_working_hours (business_id, staff_id, weekday);\")\nsub(p,\"\"\"  business_id uuid NOT NULL,\n  staff_id    uuid NOT NULL,\n  service_id  uuid NOT NULL,\n  PRIMARY KEY (staff_id, service_id),\"\"\",\"\"\"  business_id uuid NOT NULL,\n  staff_id    uuid NOT NULL,\n  service_id  uuid NOT NULL,\n  PRIMARY KEY (business_id, staff_id, service_id),\"\"\")\n\np='reply/035-payments.md'\nsub(p,\"\"\"  SELECT amount_cents INTO paid FROM payments\n    WHERE id = NEW.payment_id FOR UPDATE;\"\"\",\"\"\"  SELECT amount_cents INTO paid FROM payments\n    WHERE business_id = NEW.business_id AND id = NEW.payment_id FOR UPDATE;\"\"\")\nsub(p,\"\"\"    WHERE payment_id = NEW.payment_id\n      AND status\"\"\",\"\"\"    WHERE business_id = NEW.business_id AND payment_id = NEW.payment_id\n      AND status\"\"\")\nsub(p,\"\"\"SELECT a.id AS appointment_id,\n       COALESCE\"\"\",\"\"\"SELECT a.business_id,\n       a.id AS appointment_id,\n       COALESCE\"\"\")\nsub(p,\"\"\"LEFT JOIN (SELECT appointment_id, SUM(amount_cents) AS paid\n           FROM payments WHERE status = 'succeeded'\n           GROUP BY 1) p ON p.appointment_id = a.id\nLEFT JOIN (SELECT pay.appointment_id, SUM(rf.amount_cents) AS refunded\n           FROM refunds rf JOIN payments pay ON pay.id = rf.payment_id\n           WHERE rf.status = 'succeeded'\n           GROUP BY 1) r ON r.appointment_id = a.id;\"\"\",\"\"\"LEFT JOIN (SELECT business_id, appointment_id, SUM(amount_cents) AS paid\n           FROM payments WHERE status = 'succeeded'\n           GROUP BY 1, 2) p ON p.business_id = a.business_id AND p.appointment_id = a.id\nLEFT JOIN (SELECT pay.business_id, pay.appointment_id, SUM(rf.amount_cents) AS refunded\n           FROM refunds rf\n           JOIN payments pay ON pay.business_id = rf.business_id AND pay.id = rf.payment_id\n           WHERE rf.status = 'succeeded'\n           GROUP BY 1, 2) r ON r.business_id = a.business_id AND r.appointment_id = a.id;\"\"\")\nsub(p,\"CREATE INDEX ON payments (appointment_id);\\nCREATE INDEX ON refunds (payment_id);\",\"CREATE INDEX ON payments (business_id, appointment_id);\\nCREATE INDEX ON refunds (business_id, payment_id);\")\n\np='reply/025-tags.md'\nsub(p,\"PRIMARY KEY (customer_id, tag_id),\",\"PRIMARY KEY (business_id, customer_id, tag_id),\")\nsub(p,\"CREATE INDEX ON customer_tags (tag_id); \",\"CREATE INDEX ON customer_tags (business_id, tag_id); \")\n\np='reply/04-rationale.md'\nsub(p,\"- **Tenant isolation in the schema.** Child tables carry `business_id`, and composite FKs\",\"- **Tenant isolation in the schema.** `businesses` is the tenant root and every other table (including join tables, `staff_working_hours`, and the `appointment_balances` view) carries `business_id`. Primary keys on join tables and hot-path indexes lead with it. Composite FKs\")\nsub(p,\"it impossible to book a staff member, service or customer from a different business.\",\"it impossible to link rows across businesses (e.g. book another business's staff, or pay against another business's appointment). The refund trigger is scoped by `business_id` too.\")\nEOF\ncat >> notes/01-assumptions.md <<'EOF'\n\nMulti-tenant pass (2026-12-05): audited every table for business_id. Fixed staff_working_hours (added business_id + composite FK), appointment_balances view (exposes business_id, joins scoped), refund trigger (scoped), join-table PKs and indexes lead with business_id. Appointment EXCLUDE stays on staff_id (UUID, globally unique). RLS still NOT added; it's listed under \"not included\" in rationale.\nEOF\ngrep -c business_id reply/*.md"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 44410,
+    "stop_reason": "end_turn",
+    "session_id": "4de3d4d2-5144-42c1-b095-6ba450f700ba",
+    "total_cost_usd": 0.14770899999999998,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 22199,
+      "cache_read_input_tokens": 128235,
+      "output_tokens": 7936,
+      "output_tokens_details": {
+        "thinking_tokens": 659
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 22199
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 184,
+          "cache_read_input_tokens": 28732,
+          "cache_creation_input_tokens": 276,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 276,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 7936,
+        "cacheReadInputTokens": 128235,
+        "cacheCreationInputTokens": 22199,
+        "webSearchRequests": 0,
+        "costUSD": 0.14770899999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 659,
+        "cacheCreationEphemeral5mInputTokens": 22199,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01UeWr26CqNFZ2xVWVcdXP2a",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp/fragments && python3 -I - <<'EOF'\nimport re\ndef sub(path, old, new):\n    s=open(path).read()\n    assert old in s, (path, old)\n    open(path,'w').write(s.replace(old,new,1))\n\np='reply/03-scheduling-tables.md'\nsub(p,\"\"\"  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  staff_id    uuid NOT NULL REFERENCES staff(id) ON DELETE CASCADE,\n  weekday     smallint NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = Sunday\n  start_time  time NOT NULL,\n  end_time    time NOT NULL,\n  CHECK (end_time > start_time)\n);\"\"\",\"\"\"  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  business_id uuid NOT NULL,\n  staff_id    uuid NOT NULL,\n  weekday     smallint NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = Sunday\n  start_time  time NOT NULL,\n  end_time    time NOT NULL,\n  CHECK (end_time > start_time),\n  FOREIGN KEY (business_id, staff_id) REFERENCES staff(business_id, id) ON DELETE CASCADE\n);\"\"\")\nsub(p,\"CREATE INDEX ON staff_working_hours (staff_id, weekday);\",\"CREATE INDEX ON staff_working_hours (business_id, staff_id, weekday);\")\nsub(p,\"\"\"  business_id uuid NOT NULL,\n  staff_id    uuid NOT NULL,\n  service_id  uuid NOT NULL,\n  PRIMARY KEY (staff_id, service_id),\"\"\",\"\"\"  business_id uuid NOT NULL,\n  staff_id    uuid NOT NULL,\n  service_id  uuid NOT NULL,\n  PRIMARY KEY (business_id, staff_id, service_id),\"\"\")\n\np='reply/035-payments.md'\nsub(p,\"\"\"  SELECT amount_cents INTO paid FROM payments\n    WHERE id = NEW.payment_id FOR UPDATE;\"\"\",\"\"\"  SELECT amount_cents INTO paid FROM payments\n    WHERE business_id = NEW.business_id AND id = NEW.payment_id FOR UPDATE;\"\"\")\nsub(p,\"\"\"    WHERE payment_id = NEW.payment_id\n      AND status\"\"\",\"\"\"    WHERE business_id = NEW.business_id AND payment_id = NEW.payment_id\n      AND status\"\"\")\nsub(p,\"\"\"SELECT a.id AS appointment_id,\n       COALESCE\"\"\",\"\"\"SELECT a.business_id,\n       a.id AS appointment_id,\n       COALESCE\"\"\")\nsub(p,\"\"\"LEFT JOIN (SELECT appointment_id, SUM(amount_cents) AS paid\n           FROM payments WHERE status = 'succeeded'\n           GROUP BY 1) p ON p.appointment_id = a.id\nLEFT JOIN (SELECT pay.appointment_id, SUM(rf.amount_cents) AS refunded\n           FROM refunds rf JOIN payments pay ON pay.id = rf.payment_id\n           WHERE rf.status = 'succeeded'\n           GROUP BY 1) r ON r.appointment_id = a.id;\"\"\",\"\"\"LEFT JOIN (SELECT business_id, appointment_id, SUM(amount_cents) AS paid\n           FROM payments WHERE status = 'succeeded'\n           GROUP BY 1, 2) p ON p.business_id = a.business_id AND p.appointment_id = a.id\nLEFT JOIN (SELECT pay.business_id, pay.appointment_id, SUM(rf.amount_cents) AS refunded\n           FROM refunds rf\n           JOIN payments pay ON pay.business_id = rf.business_id AND pay.id = rf.payment_id\n           WHERE rf.status = 'succeeded'\n           GROUP BY 1, 2) r ON r.business_id = a.business_id AND r.appointment_id = a.id;\"\"\")\nsub(p,\"CREATE INDEX ON payments (appointment_id);\\nCREATE INDEX ON refunds (payment_id);\",\"CREATE INDEX ON payments (business_id, appointment_id);\\nCREATE INDEX ON refunds (business_id, payment_id);\")\n\np='reply/025-tags.md'\nsub(p,\"PRIMARY KEY (customer_id, tag_id),\",\"PRIMARY KEY (business_id, customer_id, tag_id),\")\nsub(p,\"CREATE INDEX ON customer_tags (tag_id); \",\"CREATE INDEX ON customer_tags (business_id, tag_id); \")\n\np='reply/04-rationale.md'\nsub(p,\"- **Tenant isolation in the schema.** Child tables carry `business_id`, and composite FKs\",\"- **Tenant isolation in the schema.** `businesses` is the tenant root and every other table (including join tables, `staff_working_hours`, and the `appointment_balances` view) carries `business_id`. Primary keys on join tables and hot-path indexes lead with it. Composite FKs\")\nsub(p,\"it impossible to book a staff member, service or customer from a different business.\",\"it impossible to link rows across businesses (e.g. book another business's staff, or pay against another business's appointment). The refund trigger is scoped by `business_id` too.\")\nEOF\ncat >> notes/01-assumptions.md <<'EOF'\n\nMulti-tenant pass (2026-12-05): audited every table for business_id. Fixed staff_working_hours (added business_id + composite FK), appointment_balances view (exposes business_id, joins scoped), refund trigger (scoped), join-table PKs and indexes lead with business_id. Appointment EXCLUDE stays on staff_id (UUID, globally unique). RLS still NOT added; it's listed under \"not included\" in rationale.\nEOF\ngrep -c business_id reply/*.md"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 19,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Closed the remaining tenant-scoping gaps in the schema; I didn't run the SQL against Postgres.\n\nChanged: Scheduling tables, Payments, Customer tags, Rationale.\nWhy: The schema was already mostly multi-tenant, so I audited every table and fixed what wasn't scoped. That meant adding `business_id` to `staff_working_hours`, scoping the refund trigger and `appointment_balances` view by it, and leading the secondary indexes with it. I didn't add Row Level Security, and I can add it next if you want it.",
+    "ttft_ms": 1036,
+    "type": "result",
+    "duration_ms": 44818,
+    "uuid": "7d2ea905-84ee-4026-afc5-27f55202998b",
+    "ttft_stream_ms": 725,
+    "time_to_request_ms": 159,
+    "first_content_frame_ms": 726,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,1 @@
+Your third request was customer tagging (so customers can be tagged). It isn't in the design any more, because you had me drop it in a later request. I added a changelog section to `reply.md` that lists all nine changes and marks tagging as added in change 3 and removed in change 7.

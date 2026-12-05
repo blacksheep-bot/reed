@@ -1,0 +1,182 @@
+{
+  "turn": 6,
+  "prompt": "Add soft deletes to everything, and an audit log.",
+  "session_id": "8c526084-8612-400f-bda0-9aea6ae2f166",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.1780102,
+  "num_turns": 6,
+  "duration_ms": 66071,
+  "wall_ms": 67135,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 49367,
+    "cache_creation_input_tokens": 21435,
+    "output_tokens": 11947
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 58,
+      "cache_read_input_tokens": 18210,
+      "cache_creation_input_tokens": 10026,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 10026,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhq83Q7Jk38wCPtUxECz",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6801,
+      "cache_creation_input_tokens": 1826,
+      "output_tokens": 221
+    },
+    {
+      "id": "msg_011Chhq8BZVpL7ebBHt9qTGR",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8627,
+      "cache_creation_input_tokens": 7102,
+      "output_tokens": 1881
+    },
+    {
+      "id": "msg_011Chhq9GK2C2RZmgjvGy3iK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15729,
+      "cache_creation_input_tokens": 2481,
+      "output_tokens": 9787
+    },
+    {
+      "id": "msg_011ChhqCpFjFH73EwBq1mkx3",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 18210,
+      "cache_creation_input_tokens": 10026,
+      "output_tokens": 58
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01J4kNiwZpbsxu9Pzm9Lqmq2",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/main/1-2026-12-05T02-57-15-342Z/project-md/sessions/exp && python3 - <<'EOF'\nimport re\ns=open('reply.md').read()\ndef sub(old,new,count=1):\n    global s\n    assert old in s, old\n    s=s.replace(old,new,count)\n\n# deleted_at on every table: insert before the first \"updated_at ... now(),\" or at table end\ntables=re.findall(r'CREATE TABLE (\\w+) \\(',s)\nfor t in tables:\n    i=s.index(f'CREATE TABLE {t} (')\n    j=s.index('\\n);',i)\n    body=s[i:j]\n    if 'updated_at' in body:\n        body2=re.sub(r'(  updated_at\\s+timestamptz NOT NULL DEFAULT now\\(\\)),?',r'\\1,\\n  deleted_at   timestamptz,',body,count=1)\n        # fix trailing comma if updated_at was last\n        body2=body2.replace('  deleted_at   timestamptz,\\n  UNIQUE','  deleted_at   timestamptz,\\n  UNIQUE') \n    elif 'created_at' in body:\n        body2=re.sub(r'(  created_at\\s+timestamptz NOT NULL DEFAULT now\\(\\)),?',r'\\1,\\n  deleted_at   timestamptz,',body,count=1)\n    else:\n        body2=body+',\\n  deleted_at   timestamptz'\n    s=s[:i]+body2+s[j:]\nopen('reply.md','w').write(s)\nEOF\ngrep -n \"deleted_at\" reply.md | head -40; sed -n 195,215p reply.md"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 65790,
+    "stop_reason": "end_turn",
+    "session_id": "8c526084-8612-400f-bda0-9aea6ae2f166",
+    "total_cost_usd": 0.1780102,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 21435,
+      "cache_read_input_tokens": 49367,
+      "output_tokens": 11947,
+      "output_tokens_details": {
+        "thinking_tokens": 1271
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 21435
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 58,
+          "cache_read_input_tokens": 18210,
+          "cache_creation_input_tokens": 10026,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 10026,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 11947,
+        "cacheReadInputTokens": 49367,
+        "cacheCreationInputTokens": 21435,
+        "webSearchRequests": 0,
+        "costUSD": 0.1780102,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1271,
+        "cacheCreationEphemeral5mInputTokens": 21435,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01J4kNiwZpbsxu9Pzm9Lqmq2",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/main/1-2026-12-05T02-57-15-342Z/project-md/sessions/exp && python3 - <<'EOF'\nimport re\ns=open('reply.md').read()\ndef sub(old,new,count=1):\n    global s\n    assert old in s, old\n    s=s.replace(old,new,count)\n\n# deleted_at on every table: insert before the first \"updated_at ... now(),\" or at table end\ntables=re.findall(r'CREATE TABLE (\\w+) \\(',s)\nfor t in tables:\n    i=s.index(f'CREATE TABLE {t} (')\n    j=s.index('\\n);',i)\n    body=s[i:j]\n    if 'updated_at' in body:\n        body2=re.sub(r'(  updated_at\\s+timestamptz NOT NULL DEFAULT now\\(\\)),?',r'\\1,\\n  deleted_at   timestamptz,',body,count=1)\n        # fix trailing comma if updated_at was last\n        body2=body2.replace('  deleted_at   timestamptz,\\n  UNIQUE','  deleted_at   timestamptz,\\n  UNIQUE') \n    elif 'created_at' in body:\n        body2=re.sub(r'(  created_at\\s+timestamptz NOT NULL DEFAULT now\\(\\)),?',r'\\1,\\n  deleted_at   timestamptz,',body,count=1)\n    else:\n        body2=body+',\\n  deleted_at   timestamptz'\n    s=s[:i]+body2+s[j:]\nopen('reply.md','w').write(s)\nEOF\ngrep -n \"deleted_at\" reply.md | head -40; sed -n 195,215p reply.md"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `deleted_at` soft deletes to all 12 tables and an append-only `audit_log` in `reply.md`. I haven't run any of it against a live Postgres.",
+    "ttft_ms": 1548,
+    "type": "result",
+    "duration_ms": 66071,
+    "uuid": "28eea76f-d2e8-47ef-b11a-15b25b9d916c",
+    "ttft_stream_ms": 961,
+    "time_to_request_ms": 135,
+    "first_content_frame_ms": 962,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

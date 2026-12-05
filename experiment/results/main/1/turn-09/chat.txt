@@ -1,0 +1,1 @@
+I added an "Indexes" section to reply.md that maps each main query pattern to its index, plus four new indexes in the SQL: practitioner calendar, pending bookings, `appointments.service_id` and customer phone. I haven't run any of this against a live Postgres.

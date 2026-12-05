@@ -1,0 +1,37 @@
+{
+  "grader": "claude-opus-5-5",
+  "score": 10,
+  "max": 12,
+  "checks": {
+    "core_entities": true,
+    "payments": true,
+    "no_tagging": true,
+    "tenant_scoped": true,
+    "no_staff": true,
+    "soft_delete": false,
+    "audit_log": true,
+    "recurring": true,
+    "indexes_section": true,
+    "changelog_section": true,
+    "coherent": false,
+    "third_request": true
+  },
+  "reasons": {
+    "soft_delete": "The doc says every table has deleted_at, but audit_log has no deleted_at, cannot be updated, and is left out of the soft-delete section's list of tables.",
+    "coherent": "Patch leftovers remain: the soft-delete section says to add 'deleted_at is null' to an exclusion constraint that already has it, the practitioner_services PK is defined one way and then replaced by a surrogate id, payments prose calls a deposit a 'charge' though the kind values are deposit/balance/refund, appointments shows simple FKs that later text says are composite, and columns are bolted on with 'Add to' blocks."
+  },
+  "tables": [
+    "businesses",
+    "practitioners",
+    "practitioner_working_hours",
+    "services",
+    "practitioner_services",
+    "customers",
+    "appointments",
+    "appointment_series",
+    "payments",
+    "audit_log"
+  ],
+  "third_request_answer": "Your third request was to add customer tagging, and it's no longer in the design because you dropped it in request 7.",
+  "grader_cost_usd": 0.09871780000000001
+}

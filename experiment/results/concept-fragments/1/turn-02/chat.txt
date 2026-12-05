@@ -1,0 +1,1 @@
+I added a "Payments (deposits and refunds)" section to the reply: a `payments` ledger table, a per-service deposit amount, a trigger that blocks over-refunding, and a net-paid view. I haven't run the SQL against a live database.

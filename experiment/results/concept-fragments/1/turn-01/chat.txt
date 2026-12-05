@@ -1,0 +1,1 @@
+I wrote the Postgres schema (businesses, staff, services, customers, appointments, plus two supporting tables) and a rationale section into the reply fragments. I didn't run the SQL against a database.

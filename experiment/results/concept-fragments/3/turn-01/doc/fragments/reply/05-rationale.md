@@ -1,0 +1,10 @@
+## Rationale
+
+- **Tenant isolation by construction.** Child tables carry `business_id`, and composite FKs `(business_id, x_id)` make it impossible to link, say, a customer from one business to a staff member from another. It also makes row-level security simple.
+- **No double booking at the database level.** The `EXCLUDE USING gist` constraint rejects overlapping `pending`/`confirmed` appointments for a staff member, even under concurrent requests. Cancelled and completed rows are excluded, so slots free up on cancellation.
+- **`timestamptz` for instants, `time` for working hours.** Appointments are absolute moments. Weekly hours are wall-clock times interpreted in `businesses.timezone`, so DST is handled in the app when generating slots.
+- **Price and currency are snapshotted** on the appointment, so later service price changes don't rewrite history.
+- **Soft deactivation** (`active`) on staff and services instead of deletes, since appointments reference them (no cascade there on purpose).
+- **Customers are per-business**, not global accounts. A person visiting two businesses is two rows, which avoids cross-tenant data sharing. Add a `users` table later if customers need logins.
+- **UUID keys** are safe to expose in URLs. Swap to `bigint identity` if you prefer smaller indexes.
+- **Not included (add as needed):** time-off/blackout dates, multiple locations, recurring appointments, payments, reminders/notifications, an `updated_at` trigger.

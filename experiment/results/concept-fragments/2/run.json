@@ -1,0 +1,135 @@
+{
+  "arm": "concept-fragments",
+  "ref": "origin/concept/fragments",
+  "sha": "8f98214d1a304a3a710535ed38aa089fb063b805",
+  "run": 2,
+  "runDir": "/tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-fragments/2-2026-12-05T03-21-38-315Z",
+  "model": "claude-sonnet-5-5",
+  "bash": "full",
+  "toolArgs": [
+    "--tools",
+    "Read,Write,Edit,Glob,Grep,Bash",
+    "--allowedTools",
+    "Read,Write,Edit,Glob,Grep,Bash",
+    "--disallowedTools",
+    "WebSearch,WebFetch,Task,Agent"
+  ],
+  "started": "2026-12-05T03:21:38.315Z",
+  "turns": [
+    {
+      "turn": 1,
+      "cost": 0.0780633,
+      "input_tokens": 4,
+      "cache_read_input_tokens": 13328,
+      "cache_creation_input_tokens": 9245,
+      "output_tokens": 5361,
+      "num_turns": 9,
+      "requests": 2,
+      "is_error": false
+    },
+    {
+      "turn": 2,
+      "cost": 0.0475435,
+      "input_tokens": 6,
+      "cache_read_input_tokens": 30390,
+      "cache_creation_input_tokens": 7605,
+      "output_tokens": 2548,
+      "num_turns": 4,
+      "requests": 3,
+      "is_error": false
+    },
+    {
+      "turn": 3,
+      "cost": 0.0395092,
+      "input_tokens": 6,
+      "cache_read_input_tokens": 29322,
+      "cache_creation_input_tokens": 8514,
+      "output_tokens": 1528,
+      "num_turns": 3,
+      "requests": 3,
+      "is_error": false
+    },
+    {
+      "turn": 4,
+      "cost": 0.0993346,
+      "input_tokens": 10,
+      "cache_read_input_tokens": 58721,
+      "cache_creation_input_tokens": 13921,
+      "output_tokens": 5864,
+      "num_turns": 5,
+      "requests": 5,
+      "is_error": false
+    },
+    {
+      "turn": 5,
+      "cost": 0.0294289,
+      "input_tokens": 8,
+      "cache_read_input_tokens": 35679,
+      "cache_creation_input_tokens": 5522,
+      "output_tokens": 1204,
+      "num_turns": 4,
+      "requests": 4,
+      "is_error": false
+    },
+    {
+      "turn": 6,
+      "cost": 0.1070799,
+      "input_tokens": 8,
+      "cache_read_input_tokens": 41689,
+      "cache_creation_input_tokens": 15782,
+      "output_tokens": 6344,
+      "num_turns": 4,
+      "requests": 4,
+      "is_error": false
+    },
+    {
+      "turn": 7,
+      "cost": 0.039968800000000006,
+      "input_tokens": 8,
+      "cache_read_input_tokens": 41178,
+      "cache_creation_input_tokens": 9826,
+      "output_tokens": 1127,
+      "num_turns": 4,
+      "requests": 4,
+      "is_error": false
+    },
+    {
+      "turn": 8,
+      "cost": 0.0915893,
+      "input_tokens": 8,
+      "cache_read_input_tokens": 57383,
+      "cache_creation_input_tokens": 17314,
+      "output_tokens": 4255,
+      "num_turns": 6,
+      "requests": 4,
+      "is_error": false
+    },
+    {
+      "turn": 9,
+      "cost": 0.0721815,
+      "input_tokens": 6,
+      "cache_read_input_tokens": 35320,
+      "cache_creation_input_tokens": 16039,
+      "output_tokens": 2854,
+      "num_turns": 3,
+      "requests": 3,
+      "is_error": false
+    },
+    {
+      "turn": 10,
+      "cost": 0.06727440000000001,
+      "input_tokens": 6,
+      "cache_read_input_tokens": 39549,
+      "cache_creation_input_tokens": 18935,
+      "output_tokens": 1597,
+      "num_turns": 5,
+      "requests": 3,
+      "is_error": false
+    }
+  ],
+  "status": "done",
+  "reedNew": "{\"decision\":\"block\",\"reason\":\"Created and switched to exp.\"}",
+  "docDir": "/tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-fragments/2-2026-12-05T03-21-38-315Z/project-md/sessions/exp",
+  "total_cost_usd": 0.6719733999999999,
+  "finished": "2026-12-05T03:25:33.821Z"
+}

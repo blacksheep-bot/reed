@@ -1,0 +1,1 @@
+I added a customer tags section to the schema: a per-business `tags` table and a `customer_tags` join table. I haven't run the SQL. I also added the new tables to the intro's table list.

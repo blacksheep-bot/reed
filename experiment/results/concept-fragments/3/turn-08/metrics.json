@@ -1,0 +1,167 @@
+{
+  "turn": 8,
+  "prompt": "Add recurring appointments.",
+  "session_id": "0d0d5a76-fed2-413e-abd0-29deeb98a820",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.08949449999999999,
+  "total_cost_usd": 0.08949449999999999,
+  "num_turns": 5,
+  "duration_ms": 30515,
+  "wall_ms": 31524,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 56010,
+    "cache_creation_input_tokens": 15875,
+    "output_tokens": 4419
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 114,
+      "cache_read_input_tokens": 22273,
+      "cache_creation_input_tokens": 413,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 413,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsXVdoi48s3JMbH8onU",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6811,
+      "cache_creation_input_tokens": 1699,
+      "output_tokens": 423
+    },
+    {
+      "id": "msg_011ChhsXipZWW2MzAtB17Nk4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8510,
+      "cache_creation_input_tokens": 9906,
+      "output_tokens": 3545
+    },
+    {
+      "id": "msg_011ChhsZQ9DSVEyi7emQaegy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 18416,
+      "cache_creation_input_tokens": 3857,
+      "output_tokens": 337
+    },
+    {
+      "id": "msg_011ChhsZc6oXsym69BzFvHAP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22273,
+      "cache_creation_input_tokens": 413,
+      "output_tokens": 114
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 30076,
+    "stop_reason": "end_turn",
+    "session_id": "0d0d5a76-fed2-413e-abd0-29deeb98a820",
+    "total_cost_usd": 0.08949449999999999,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 15875,
+      "cache_read_input_tokens": 56010,
+      "output_tokens": 4419,
+      "output_tokens_details": {
+        "thinking_tokens": 602
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 15875
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 114,
+          "cache_read_input_tokens": 22273,
+          "cache_creation_input_tokens": 413,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 413,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 4419,
+        "cacheReadInputTokens": 56010,
+        "cacheCreationInputTokens": 15875,
+        "webSearchRequests": 0,
+        "costUSD": 0.08949449999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 602,
+        "cacheCreationEphemeral5mInputTokens": 15875,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Recurring appointments\" section to the reply: an `appointment_series` table plus `series_id` and `occurrence_date` columns on `appointments`. I also updated the rationale and the audit trigger list, and fixed a trailing-comma syntax error in the `businesses` DDL. I haven't run any of the SQL against Postgres.",
+    "ttft_ms": 1177,
+    "type": "result",
+    "duration_ms": 30515,
+    "uuid": "bb865eca-f2b5-46ae-8627-69a83f68ada4",
+    "ttft_stream_ms": 786,
+    "time_to_request_ms": 197,
+    "first_content_frame_ms": 786,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,6 @@
+Added recurring appointments to the schema as an `appointment_series` table plus a function that generates the individual appointments.
+
+Changed: new "Recurring appointments" section. Edited Intro, Appointments, Soft deletes, Audit log and Rationale.
+Why: I read "recurring" as daily, weekly or monthly repeating bookings. Each occurrence is a normal `appointments` row, so double-booking protection, payments and per-occurrence cancel or move still work.
+
+I tested the daylight-saving handling, regeneration, weekly and monthly rules, and the audit trigger on Postgres 16. I didn't test the case where an occurrence clashes with another booking and is skipped.

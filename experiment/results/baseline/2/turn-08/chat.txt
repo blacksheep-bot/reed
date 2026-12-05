@@ -1,0 +1,10 @@
+I added recurring appointments to `reply.md`. I haven't run the SQL against a database.
+
+- **Rule table:** a new `appointment_series` table holds the rule. It supports daily, weekly or monthly repeats, every N intervals, and optional weekdays. A series can end on a date or after a count, or be open-ended.
+- **Generated rows:** a background job turns each rule into ordinary `appointments` rows a few weeks ahead. Appointments gained `series_id` and `original_starts_at`. Double-booking checks, per-visit payments and edits all work as before.
+- **Local time:** the rule stores local date and time, so a 9:00 slot stays at 9:00 across daylight-saving changes.
+- **No resurrection:** `UNIQUE (series_id, original_starts_at)` is deliberately not partial, so a cancelled or deleted occurrence is never regenerated.
+- **Conflicts:** an occurrence that clashes with an existing booking is rejected by the double-booking constraint. The generator job has to skip and report it. The schema doesn't record skipped occurrences. The rationale suggests an `appointment_series_conflicts` table if you need that.
+- **Editing:** the rationale explains how to edit "this one", "this and following", or "the whole series".
+- **Not modelled:** rules like "first Monday of the month" aren't supported.
+- **Wiring:** the new table is included in the row-level security and soft-delete/audit trigger lists.

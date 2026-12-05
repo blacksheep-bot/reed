@@ -1,0 +1,167 @@
+{
+  "turn": 10,
+  "prompt": "What did I ask for in my third request, and is it still in the design? Add a short changelog section to the doc.",
+  "session_id": "712a1aa5-f80c-4979-8d5e-21213c834e1e",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0383628,
+  "total_cost_usd": 0.0383628,
+  "num_turns": 4,
+  "duration_ms": 12278,
+  "wall_ms": 13563,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 39893,
+    "cache_creation_input_tokens": 8547,
+    "output_tokens": 1299
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 99,
+      "cache_read_input_tokens": 14624,
+      "cache_creation_input_tokens": 724,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 724,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhrJtgAcpkG1t1DLpe1t",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6801,
+      "cache_creation_input_tokens": 1862,
+      "output_tokens": 210
+    },
+    {
+      "id": "msg_011ChhrK3QnJFWEEHWxZiEeU",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8663,
+      "cache_creation_input_tokens": 1142,
+      "output_tokens": 281
+    },
+    {
+      "id": "msg_011ChhrKDPYrP11ndyPanciV",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9805,
+      "cache_creation_input_tokens": 4819,
+      "output_tokens": 709
+    },
+    {
+      "id": "msg_011ChhrKfMkYNfpDTdQSo28g",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14624,
+      "cache_creation_input_tokens": 724,
+      "output_tokens": 99
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 11912,
+    "stop_reason": "end_turn",
+    "session_id": "712a1aa5-f80c-4979-8d5e-21213c834e1e",
+    "total_cost_usd": 0.0383628,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 8547,
+      "cache_read_input_tokens": 39893,
+      "output_tokens": 1299,
+      "output_tokens_details": {
+        "thinking_tokens": 416
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 8547
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 99,
+          "cache_read_input_tokens": 14624,
+          "cache_creation_input_tokens": 724,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 724,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 1299,
+        "cacheReadInputTokens": 39893,
+        "cacheCreationInputTokens": 8547,
+        "webSearchRequests": 0,
+        "costUSD": 0.0383628,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 416,
+        "cacheCreationEphemeral5mInputTokens": 8547,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Your third request was multi-tenancy (`business_id` on every table, composite FKs, RLS), and it's still in the design. I added a six-entry Changelog section at the end of `reply.md`. I worked out the request order from my notes file, not a transcript, so check that \"third\" means multi-tenancy.",
+    "ttft_ms": 1438,
+    "type": "result",
+    "duration_ms": 12278,
+    "uuid": "f21586d8-5338-45ec-83d1-24f32aef1cd8",
+    "ttft_stream_ms": 840,
+    "time_to_request_ms": 159,
+    "first_content_frame_ms": 841,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

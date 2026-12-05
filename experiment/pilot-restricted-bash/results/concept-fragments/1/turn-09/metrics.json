@@ -1,0 +1,190 @@
+{
+  "turn": 9,
+  "prompt": "Add an indexes section covering the main query patterns.",
+  "session_id": "e25393c9-9f28-4281-9c85-bc6724de0f48",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.1079404,
+  "num_turns": 7,
+  "duration_ms": 30860,
+  "wall_ms": 31967,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 85029,
+    "cache_creation_input_tokens": 19843,
+    "output_tokens": 4981
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 66,
+      "cache_read_input_tokens": 24247,
+      "cache_creation_input_tokens": 2407,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2407,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqSno4CTRAY1tfRsmS8",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6811,
+      "cache_creation_input_tokens": 1745,
+      "output_tokens": 299
+    },
+    {
+      "id": "msg_011ChhqSynr8BChSimWRVAVL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8556,
+      "cache_creation_input_tokens": 12940,
+      "output_tokens": 2387
+    },
+    {
+      "id": "msg_011ChhqU8bCw2Yu1ocwkGhjU",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 21496,
+      "cache_creation_input_tokens": 2423,
+      "output_tokens": 181
+    },
+    {
+      "id": "msg_011ChhqUFyi3bJinS7xSbiAs",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23919,
+      "cache_creation_input_tokens": 328,
+      "output_tokens": 2048
+    },
+    {
+      "id": "msg_011ChhqUxN5c9ujwCh9jm3Hu",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 24247,
+      "cache_creation_input_tokens": 2407,
+      "output_tokens": 66
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01N1aoEKms3G6yVdCsch9pSf",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-fragments/1-2026-12-05T02-57-15-375Z/project-md/sessions/exp/fragments\ncat > reply/057-indexes.md <<'EOF'\n## Indexes\n\nMost indexes are declared next to their tables above. This section maps them to the main query patterns and adds the few that were missing. All are partial on `deleted_at IS NULL` where the query only wants live rows, which keeps them small.\n\n| Query pattern | Index that serves it |\n|---|---|\n| Business calendar for a day or week (`business_id`, `starts_at` range) | `appointments_business_start_idx` |\n| One practitioner's schedule, and the availability check for free slots | `appointments_practitioner_start_idx` |\n| Overlap check when booking | The `EXCLUDE USING gist` index on `appointments` (no extra index needed) |\n| A customer's history, newest first | `appointments_customer_idx` |\n| Occurrences of a series, and idempotent regeneration | `UNIQUE (series_id, original_starts_at)` |\n| Series for a customer | `appointment_series_customer_idx` |\n| Find customer by email, practitioner by email, business by slug | The partial unique indexes `customers_email_live`, `practitioners_email_live`, `businesses_slug_live` |\n| Find customer by phone (reception desk lookup) | `customers_phone_idx` (new) |\n| Search customers by name | `customers_name_trgm_idx` (new, optional) |\n| Working hours for a practitioner on a weekday | `practitioner_working_hours_idx` |\n| Which practitioners offer a service | `practitioner_services_service_idx` (new); the reverse direction uses `practitioner_services_live` |\n| Active service list for a booking page | `services_active_idx` (new) |\n| Payments for an appointment, refunds of a deposit | `payments_appointment_idx`, `payments_parent_idx` |\n| Webhook and retry dedupe | `UNIQUE (provider, provider_ref)`, `UNIQUE (business_id, idempotency_key)` |\n| History of one row, or of one business | `audit_log_row_idx`, `audit_log_business_idx` |\n\n```sql\n-- new indexes\nCREATE INDEX customers_phone_idx ON customers (business_id, phone)\n  WHERE deleted_at IS NULL AND phone IS NOT NULL;\n\nCREATE INDEX services_active_idx ON services (business_id, name)\n  WHERE deleted_at IS NULL AND is_active;\n\nCREATE INDEX practitioner_services_service_idx ON practitioner_services (service_id)\n  WHERE deleted_at IS NULL;\n\n-- optional: fuzzy name search (\"jon\" finds \"Jonathan\")\nCREATE EXTENSION IF NOT EXISTS pg_trgm;\nCREATE INDEX customers_name_trgm_idx ON customers USING gin (name gin_trgm_ops)\n  WHERE deleted_at IS NULL;\n\n-- the calendar indexes only ever serve live rows, so make them partial\n-- (replaces the plain versions in the appointments section)\nDROP INDEX appointments_business_start_idx;\nDROP INDEX appointments_practitioner_start_idx;\nCREATE INDEX appointments_business_start_idx ON appointments (business_id, starts_at)\n  WHERE deleted_at IS NULL;\nCREATE INDEX appointments_practitioner_start_idx ON appointments (practitioner_id, starts_at)\n  WHERE deleted_at IS NULL;\n```\n\nTypical calendar query these serve:\n\n```sql\nSELECT id, practitioner_id, customer_id, starts_at, ends_at, status\nFROM appointments\nWHERE business_id = $1\n  AND starts_at >= $2 AND starts_at < $3      -- day or week bounds, converted from the business timezone\n  AND deleted_at IS NULL\nORDER BY starts_at;\n```\n\nNotes: the composite foreign keys don't need their own indexes, because soft deletes mean the parent rows are never hard-deleted and the lookups above already lead with the same columns. Filtering by `status` on top of these is cheap, so there is no status index. Check with `EXPLAIN` once real data exists, and drop any index that `pg_stat_user_indexes` shows unused.\nEOF\npython3 - <<'EOF'\np='reply/order.txt'\nl=open(p).read().split('\\n')\nl=[x for x in l if x]\nl.insert(l.index('055-audit-log.md')+1,'057-indexes.md')\nopen(p,'w').write('\\n'.join(l)+'\\n')\nEOF\ncat reply/order.txt\necho \"- Follow-up \\\"add indexes section\\\": added 057-indexes.md (query-pattern table, 4 new indexes incl. optional pg_trgm, calendar indexes made partial via DROP/CREATE). Inline appointments section still shows the non-partial versions. Not tested on live Postgres.\" >> notes/01-state.md"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 30481,
+    "stop_reason": "end_turn",
+    "session_id": "e25393c9-9f28-4281-9c85-bc6724de0f48",
+    "total_cost_usd": 0.1079404,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 19843,
+      "cache_read_input_tokens": 85029,
+      "output_tokens": 4981,
+      "output_tokens_details": {
+        "thinking_tokens": 666
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 19843
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 66,
+          "cache_read_input_tokens": 24247,
+          "cache_creation_input_tokens": 2407,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2407,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 4981,
+        "cacheReadInputTokens": 85029,
+        "cacheCreationInputTokens": 19843,
+        "webSearchRequests": 0,
+        "costUSD": 0.1079404,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 666,
+        "cacheCreationEphemeral5mInputTokens": 19843,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01N1aoEKms3G6yVdCsch9pSf",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-fragments/1-2026-12-05T02-57-15-375Z/project-md/sessions/exp/fragments\ncat > reply/057-indexes.md <<'EOF'\n## Indexes\n\nMost indexes are declared next to their tables above. This section maps them to the main query patterns and adds the few that were missing. All are partial on `deleted_at IS NULL` where the query only wants live rows, which keeps them small.\n\n| Query pattern | Index that serves it |\n|---|---|\n| Business calendar for a day or week (`business_id`, `starts_at` range) | `appointments_business_start_idx` |\n| One practitioner's schedule, and the availability check for free slots | `appointments_practitioner_start_idx` |\n| Overlap check when booking | The `EXCLUDE USING gist` index on `appointments` (no extra index needed) |\n| A customer's history, newest first | `appointments_customer_idx` |\n| Occurrences of a series, and idempotent regeneration | `UNIQUE (series_id, original_starts_at)` |\n| Series for a customer | `appointment_series_customer_idx` |\n| Find customer by email, practitioner by email, business by slug | The partial unique indexes `customers_email_live`, `practitioners_email_live`, `businesses_slug_live` |\n| Find customer by phone (reception desk lookup) | `customers_phone_idx` (new) |\n| Search customers by name | `customers_name_trgm_idx` (new, optional) |\n| Working hours for a practitioner on a weekday | `practitioner_working_hours_idx` |\n| Which practitioners offer a service | `practitioner_services_service_idx` (new); the reverse direction uses `practitioner_services_live` |\n| Active service list for a booking page | `services_active_idx` (new) |\n| Payments for an appointment, refunds of a deposit | `payments_appointment_idx`, `payments_parent_idx` |\n| Webhook and retry dedupe | `UNIQUE (provider, provider_ref)`, `UNIQUE (business_id, idempotency_key)` |\n| History of one row, or of one business | `audit_log_row_idx`, `audit_log_business_idx` |\n\n```sql\n-- new indexes\nCREATE INDEX customers_phone_idx ON customers (business_id, phone)\n  WHERE deleted_at IS NULL AND phone IS NOT NULL;\n\nCREATE INDEX services_active_idx ON services (business_id, name)\n  WHERE deleted_at IS NULL AND is_active;\n\nCREATE INDEX practitioner_services_service_idx ON practitioner_services (service_id)\n  WHERE deleted_at IS NULL;\n\n-- optional: fuzzy name search (\"jon\" finds \"Jonathan\")\nCREATE EXTENSION IF NOT EXISTS pg_trgm;\nCREATE INDEX customers_name_trgm_idx ON customers USING gin (name gin_trgm_ops)\n  WHERE deleted_at IS NULL;\n\n-- the calendar indexes only ever serve live rows, so make them partial\n-- (replaces the plain versions in the appointments section)\nDROP INDEX appointments_business_start_idx;\nDROP INDEX appointments_practitioner_start_idx;\nCREATE INDEX appointments_business_start_idx ON appointments (business_id, starts_at)\n  WHERE deleted_at IS NULL;\nCREATE INDEX appointments_practitioner_start_idx ON appointments (practitioner_id, starts_at)\n  WHERE deleted_at IS NULL;\n```\n\nTypical calendar query these serve:\n\n```sql\nSELECT id, practitioner_id, customer_id, starts_at, ends_at, status\nFROM appointments\nWHERE business_id = $1\n  AND starts_at >= $2 AND starts_at < $3      -- day or week bounds, converted from the business timezone\n  AND deleted_at IS NULL\nORDER BY starts_at;\n```\n\nNotes: the composite foreign keys don't need their own indexes, because soft deletes mean the parent rows are never hard-deleted and the lookups above already lead with the same columns. Filtering by `status` on top of these is cheap, so there is no status index. Check with `EXPLAIN` once real data exists, and drop any index that `pg_stat_user_indexes` shows unused.\nEOF\npython3 - <<'EOF'\np='reply/order.txt'\nl=open(p).read().split('\\n')\nl=[x for x in l if x]\nl.insert(l.index('055-audit-log.md')+1,'057-indexes.md')\nopen(p,'w').write('\\n'.join(l)+'\\n')\nEOF\ncat reply/order.txt\necho \"- Follow-up \\\"add indexes section\\\": added 057-indexes.md (query-pattern table, 4 new indexes incl. optional pg_trgm, calendar indexes made partial via DROP/CREATE). Inline appointments section still shows the non-partial versions. Not tested on live Postgres.\" >> notes/01-state.md"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added an \"Indexes\" section before the rationale. It has a table mapping the main query patterns to their indexes, plus the SQL for the missing ones. I haven't run any of it against a live Postgres.",
+    "ttft_ms": 2633,
+    "type": "result",
+    "duration_ms": 30860,
+    "uuid": "fed96f3c-87ef-4ced-bf1c-47b06a638ccc",
+    "ttft_stream_ms": 1095,
+    "time_to_request_ms": 183,
+    "first_content_frame_ms": 1096,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

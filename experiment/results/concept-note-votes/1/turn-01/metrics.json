@@ -1,0 +1,151 @@
+{
+  "turn": 1,
+  "prompt": "Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.",
+  "session_id": "e6bbd20c-dd75-4efc-b351-2b631b24c915",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0624408,
+  "total_cost_usd": 0.0624408,
+  "num_turns": 9,
+  "duration_ms": 24384,
+  "wall_ms": 25781,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 13403,
+    "cache_creation_input_tokens": 8057,
+    "output_tokens": 4095
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 63,
+      "cache_read_input_tokens": 8196,
+      "cache_creation_input_tokens": 5068,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 5068,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhr3Z1p5xmVnrnik2NJJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5207,
+      "cache_creation_input_tokens": 2989,
+      "output_tokens": 4032
+    },
+    {
+      "id": "msg_011Chhr5E8oo9Fpjevosnczt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8196,
+      "cache_creation_input_tokens": 5068,
+      "output_tokens": 63
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 24080,
+    "stop_reason": "end_turn",
+    "session_id": "e6bbd20c-dd75-4efc-b351-2b631b24c915",
+    "total_cost_usd": 0.0624408,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 8057,
+      "cache_read_input_tokens": 13403,
+      "output_tokens": 4095,
+      "output_tokens_details": {
+        "thinking_tokens": 305
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 8057
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 63,
+          "cache_read_input_tokens": 8196,
+          "cache_creation_input_tokens": 5068,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 5068,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 4095,
+        "cacheReadInputTokens": 13403,
+        "cacheCreationInputTokens": 8057,
+        "webSearchRequests": 0,
+        "costUSD": 0.0624408,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 305,
+        "cacheCreationEphemeral5mInputTokens": 8057,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the bookings schema as five reply fragments: intro and extensions, businesses and staff, services and customers, appointments, and rationale. I haven't run any of the SQL against a database.",
+    "ttft_ms": 3700,
+    "type": "result",
+    "duration_ms": 24384,
+    "uuid": "c48687fd-086d-4e60-9b36-091a498d9e1b",
+    "ttft_stream_ms": 1389,
+    "time_to_request_ms": 201,
+    "first_content_frame_ms": 1390,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

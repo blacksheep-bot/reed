@@ -1,0 +1,1 @@
+I wrote the Postgres schema and rationale to `reply.md`. It covers businesses, staff, services, customers and appointments, plus join, working-hours and time-off tables. I haven't run the SQL against a database.

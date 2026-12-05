@@ -1,0 +1,4 @@
+Added an Indexes section that maps each main query pattern to its index. I haven't run the four new index definitions against Postgres.
+
+Changed: new "Indexes" section (`057-indexes.md`), placed after Payments. I also added a notes fragment.
+Why: I read "main query patterns" as a lookup table with the DDL for the gaps.

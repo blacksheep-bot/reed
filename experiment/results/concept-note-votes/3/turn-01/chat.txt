@@ -1,0 +1,1 @@
+I wrote the full schema into the reply fragments: seven tables with columns and types, an overlap-prevention constraint, and a rationale section. I haven't run the SQL against a database.

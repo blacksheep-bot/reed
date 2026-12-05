@@ -1,0 +1,1 @@
+I added a "Payments (deposits and refunds)" section to the reply, covering a `payments` ledger, deposit and payment-status columns on `appointments`, and refund-policy fields on `businesses`. I haven't run any of the SQL.

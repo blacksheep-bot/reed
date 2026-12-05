@@ -1,0 +1,4 @@
+I wrote the full bookings schema as the reply fragments, and I haven't run the SQL against a database.
+
+Changed: intro, extensions and types, core tables, scheduling tables, appointments, rationale. I also added one notes fragment with the design assumptions.
+Why: you asked for tables with columns and types plus a short rationale. I made it multi-tenant, with a database constraint that stops a staff member being double-booked.

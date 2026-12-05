@@ -1,0 +1,7 @@
+I added a "Payments (deposits and refunds)" section to the reply, plus a rationale bullet and a notes fragment. I haven't run the SQL against a live Postgres.
+
+The design is an append-only `payments` ledger with a `deposit_cents` column on services and appointments. A refund row points at the deposit it reverses, so partial and multiple refunds work. An `appointment_balances` view derives the net amount paid.
+
+The over-refund cap (total refunds can't exceed the deposit) is left to application code, which should lock the deposit row in a transaction. A plain constraint can't enforce a rule that spans rows. I can add a trigger if you want the database to enforce it.
+
+I assumed Stripe as the default provider and one currency per appointment. Fees, payouts and tips aren't modeled.

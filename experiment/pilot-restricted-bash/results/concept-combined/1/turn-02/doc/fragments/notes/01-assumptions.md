@@ -1,0 +1,1 @@
+Assumptions for the bookings schema: multi-tenant (business_id everywhere), single location per business, no payments/auth tables, UUID PKs, gist exclusion constraint for double-booking. Not yet asked: RLS, time-off table, locations.

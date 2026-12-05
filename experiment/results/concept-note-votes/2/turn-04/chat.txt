@@ -1,0 +1,1 @@
+The schema is now multi-tenant: every table has a `business_id`, FKs between tenant tables are composite, and a new "Tenant isolation" section covers row-level security. I haven't run the SQL against Postgres.

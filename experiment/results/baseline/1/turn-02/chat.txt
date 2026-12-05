@@ -1,0 +1,7 @@
+I added payments to `reply.md` as a ledger table where refunds are separate rows linked to the original charge. I haven't run the SQL, and the refund-limit trigger isn't written yet.
+
+- **New `payments` table:** it records deposits, balance payments and refunds, with provider IDs that are unique so retried webhooks don't double-record.
+- **Deposit columns:** `deposit_cents` is on `services` and is copied onto `appointments` when booked.
+- **Balance view:** an `appointment_balances` view shows net paid per appointment.
+- **Rationale:** it has new bullets on the ledger design, deposits, refund limits and cancellation policy.
+- **Open gap:** a rule like "refunds can't exceed the original charge" can't be a plain constraint. It needs a trigger or an app-level check, and the rationale says so.

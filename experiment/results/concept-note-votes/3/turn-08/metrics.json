@@ -1,0 +1,199 @@
+{
+  "turn": 8,
+  "prompt": "Add recurring appointments.",
+  "session_id": "2efd06ca-5766-47b5-9a54-0a26389f9fe8",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.09514089999999999,
+  "total_cost_usd": 0.09514089999999999,
+  "num_turns": 8,
+  "duration_ms": 32212,
+  "wall_ms": 33344,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 134514,
+    "cache_creation_input_tokens": 15771,
+    "output_tokens": 4223
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 108,
+      "cache_read_input_tokens": 22323,
+      "cache_creation_input_tokens": 261,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 261,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhsi1hM3pDGZMjSWsHLK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1730,
+      "output_tokens": 178
+    },
+    {
+      "id": "msg_011Chhsi9zREJfacFXQiipVL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8543,
+      "cache_creation_input_tokens": 7187,
+      "output_tokens": 150
+    },
+    {
+      "id": "msg_011ChhsiGHBv3w5d77vdVZN4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15730,
+      "cache_creation_input_tokens": 1650,
+      "output_tokens": 3111
+    },
+    {
+      "id": "msg_011ChhsjmkkepY8f17d16jQc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 17380,
+      "cache_creation_input_tokens": 3590,
+      "output_tokens": 174
+    },
+    {
+      "id": "msg_011Chhsju1Kj4nLz3gJJrg6Q",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20970,
+      "cache_creation_input_tokens": 250,
+      "output_tokens": 237
+    },
+    {
+      "id": "msg_011Chhsk3GugwQNd5rExz3YP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 21220,
+      "cache_creation_input_tokens": 315,
+      "output_tokens": 108
+    },
+    {
+      "id": "msg_011ChhskA9QKsMj9vHKqoijr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 21535,
+      "cache_creation_input_tokens": 788,
+      "output_tokens": 157
+    },
+    {
+      "id": "msg_011ChhskHVg14rcAkhHUsqtJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22323,
+      "cache_creation_input_tokens": 261,
+      "output_tokens": 108
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 31657,
+    "stop_reason": "end_turn",
+    "session_id": "2efd06ca-5766-47b5-9a54-0a26389f9fe8",
+    "total_cost_usd": 0.09514089999999999,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 15771,
+      "cache_read_input_tokens": 134514,
+      "output_tokens": 4223,
+      "output_tokens_details": {
+        "thinking_tokens": 536
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 15771
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 108,
+          "cache_read_input_tokens": 22323,
+          "cache_creation_input_tokens": 261,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 261,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 4223,
+        "cacheReadInputTokens": 134514,
+        "cacheCreationInputTokens": 15771,
+        "webSearchRequests": 0,
+        "costUSD": 0.09514089999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 536,
+        "cacheCreationEphemeral5mInputTokens": 15771,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Recurring appointments are in as a new \"Recurring appointments\" section: an `appointment_series` rule table, with each occurrence materialized as a normal `appointments` row. I also added the series table to the intro, the RLS, soft-delete and audit lists, the rationale and the notes. I haven't run any of the SQL against a database.",
+    "ttft_ms": 1170,
+    "type": "result",
+    "duration_ms": 32212,
+    "uuid": "9919cdeb-ba14-4d30-aae0-021fe1e6a64c",
+    "ttft_stream_ms": 804,
+    "time_to_request_ms": 129,
+    "first_content_frame_ms": 804,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

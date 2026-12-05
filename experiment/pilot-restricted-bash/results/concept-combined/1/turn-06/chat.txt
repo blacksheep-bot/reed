@@ -1,0 +1,4 @@
+Soft deletes now cover all 11 tables, and there is a new audit log section.
+
+Changed: Intro, Core tables, Customer tags, Scheduling tables, Payments, Audit log (new), Rationale.
+Why: I read "everything" as every table, including payments, refunds and the join tables. I treated the audit log as one database-level log, so it records changes made by scripts or `psql` too.

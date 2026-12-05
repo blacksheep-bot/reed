@@ -1,0 +1,4 @@
+Closed the remaining tenant-scoping gaps in the schema; I didn't run the SQL against Postgres.
+
+Changed: Scheduling tables, Payments, Customer tags, Rationale.
+Why: The schema was already mostly multi-tenant, so I audited every table and fixed what wasn't scoped. That meant adding `business_id` to `staff_working_hours`, scoping the refund trigger and `appointment_balances` view by it, and leading the secondary indexes with it. I didn't add Row Level Security, and I can add it next if you want it.

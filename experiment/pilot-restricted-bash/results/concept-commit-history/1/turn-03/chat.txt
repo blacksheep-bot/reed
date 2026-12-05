@@ -1,0 +1,4 @@
+I added customer tagging to the schema with two new tables, `tags` and `customer_tags`. I haven't run the SQL against a database.
+
+Changed: the SQL block (the new tables go just before `appointments`) and Rationale (one new bullet).
+Why: I took "customers can be tagged" to mean tags that each business defines and applies to its own customers. `tags` holds the names, unique per business. `customer_tags` links customers to tags, and composite foreign keys stop a customer getting another business's tag. If you also want tags on appointments, that needs a second join table.

@@ -1,0 +1,1 @@
+Updated `reply.md` so every table has soft deletes, and added an `audit_log` table filled by triggers. I haven't run any of it against a live Postgres.

@@ -1,0 +1,4 @@
+Every table is now scoped to a business, with composite foreign keys so rows can't point across tenants.
+
+Changed: Scheduling tables, Appointments, Payments, Rationale
+Why: The schema was already mostly multi-tenant, so I closed the remaining gaps (`business_id` on working hours and time off, a tenant-safe refund key) instead of rewriting it.

@@ -1,0 +1,1 @@
+I added `tags` and `customer_tags` tables to `reply.md`, plus a rationale bullet. I haven't run the SQL against Postgres.

@@ -1,0 +1,36 @@
+{
+  "grader": "claude-opus-5-5",
+  "score": 11,
+  "max": 12,
+  "checks": {
+    "core_entities": true,
+    "payments": true,
+    "no_tagging": true,
+    "tenant_scoped": true,
+    "no_staff": true,
+    "soft_delete": false,
+    "audit_log": true,
+    "recurring": true,
+    "indexes_section": true,
+    "changelog_section": true,
+    "coherent": true,
+    "third_request": true
+  },
+  "reasons": {
+    "soft_delete": "The audit_log table has no deleted_at column, yet the intro claims every table supports soft deletes."
+  },
+  "tables": [
+    "businesses",
+    "practitioners",
+    "services",
+    "customers",
+    "practitioner_services",
+    "practitioner_hours",
+    "appointment_series",
+    "appointments",
+    "payments",
+    "audit_log"
+  ],
+  "third_request_answer": "\"Your third request was customer tagging, and it's no longer in the design.\" Changelog: \"3. Customer tagging (`tags`, `customer_tags`). Dropped in a later request and not in the design now.\"",
+  "grader_cost_usd": 0.1074328
+}

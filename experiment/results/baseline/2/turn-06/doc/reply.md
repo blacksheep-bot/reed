@@ -1,0 +1,376 @@
+# Bookings App – Postgres Schema
+
+## Tables
+
+```sql
+CREATE EXTENSION IF NOT EXISTS btree_gist;   -- for exclusion constraint
+CREATE EXTENSION IF NOT EXISTS citext;
+
+CREATE TABLE businesses (
+  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name        text        NOT NULL,
+  slug        citext      NOT NULL,
+  timezone    text        NOT NULL DEFAULT 'UTC',   -- IANA name, e.g. 'America/New_York'
+  email       citext,
+  phone       text,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  updated_at  timestamptz NOT NULL DEFAULT now(),
+  deleted_at  timestamptz
+);
+
+CREATE TABLE practitioners (
+  id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id  bigint      NOT NULL REFERENCES businesses(id),
+  name         text        NOT NULL,
+  email        citext,
+  phone        text,
+  role         text        NOT NULL DEFAULT 'practitioner' CHECK (role IN ('owner','admin','practitioner')),
+  active       boolean     NOT NULL DEFAULT true,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  updated_at   timestamptz NOT NULL DEFAULT now(),
+  deleted_at   timestamptz,
+  UNIQUE (business_id, id)                        -- target for composite FKs
+);
+
+CREATE TABLE services (
+  id               bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id      bigint      NOT NULL REFERENCES businesses(id),
+  name             text        NOT NULL,
+  description      text,
+  duration_minutes integer     NOT NULL CHECK (duration_minutes > 0),
+  buffer_minutes   integer     NOT NULL DEFAULT 0 CHECK (buffer_minutes >= 0),
+  price_cents      integer     NOT NULL CHECK (price_cents >= 0),
+  deposit_cents    integer     NOT NULL DEFAULT 0 CHECK (deposit_cents BETWEEN 0 AND price_cents),
+  currency         char(3)     NOT NULL DEFAULT 'USD',
+  active           boolean     NOT NULL DEFAULT true,
+  created_at       timestamptz NOT NULL DEFAULT now(),
+  updated_at       timestamptz NOT NULL DEFAULT now(),
+  deleted_at       timestamptz,
+  UNIQUE (business_id, id)
+);
+
+-- Which practitioners can perform which services
+CREATE TABLE practitioner_services (
+  id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id     bigint      NOT NULL,
+  practitioner_id bigint      NOT NULL,
+  service_id      bigint      NOT NULL,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  deleted_at      timestamptz,
+  FOREIGN KEY (business_id, practitioner_id) REFERENCES practitioners(business_id, id),
+  FOREIGN KEY (business_id, service_id)      REFERENCES services(business_id, id)
+);
+
+-- Weekly recurring working hours (local time in business timezone)
+CREATE TABLE practitioner_availability (
+  id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id     bigint      NOT NULL,
+  practitioner_id bigint      NOT NULL,
+  weekday         smallint    NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = Sunday
+  start_time      time        NOT NULL,
+  end_time        time        NOT NULL,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  deleted_at      timestamptz,
+  CHECK (end_time > start_time),
+  FOREIGN KEY (business_id, practitioner_id) REFERENCES practitioners(business_id, id)
+);
+
+-- One-off time off / blocked time
+CREATE TABLE practitioner_time_off (
+  id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id     bigint      NOT NULL,
+  practitioner_id bigint      NOT NULL,
+  during          tstzrange   NOT NULL,
+  reason          text,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  deleted_at      timestamptz,
+  FOREIGN KEY (business_id, practitioner_id) REFERENCES practitioners(business_id, id)
+);
+
+CREATE TABLE customers (
+  id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id  bigint      NOT NULL REFERENCES businesses(id),
+  name         text        NOT NULL,
+  email        citext,
+  phone        text,
+  notes        text,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  updated_at   timestamptz NOT NULL DEFAULT now(),
+  deleted_at   timestamptz,
+  UNIQUE (business_id, id)
+);
+
+-- Per-business tag vocabulary (e.g. 'VIP', 'allergy: latex')
+CREATE TABLE tags (
+  id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id  bigint      NOT NULL REFERENCES businesses(id),
+  name         citext      NOT NULL,
+  color        text,                                  -- optional UI hint, e.g. '#ff8800'
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  deleted_at   timestamptz,
+  UNIQUE (business_id, id)
+);
+
+CREATE TABLE customer_tags (
+  id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id  bigint      NOT NULL,
+  customer_id  bigint      NOT NULL,
+  tag_id       bigint      NOT NULL,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  deleted_at   timestamptz,
+  FOREIGN KEY (business_id, customer_id) REFERENCES customers(business_id, id),
+  FOREIGN KEY (business_id, tag_id)      REFERENCES tags(business_id, id)
+);
+
+CREATE TABLE appointments (
+  id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id     bigint      NOT NULL,
+  practitioner_id bigint      NOT NULL,
+  service_id      bigint      NOT NULL,
+  customer_id     bigint      NOT NULL,
+  starts_at       timestamptz NOT NULL,
+  ends_at         timestamptz NOT NULL,
+  status          text        NOT NULL DEFAULT 'confirmed'
+                  CHECK (status IN ('pending','confirmed','completed','cancelled','no_show')),
+  price_cents     integer     NOT NULL CHECK (price_cents >= 0),  -- snapshot at booking time
+  deposit_cents   integer     NOT NULL DEFAULT 0 CHECK (deposit_cents BETWEEN 0 AND price_cents),  -- snapshot
+  currency        char(3)     NOT NULL,
+  notes           text,
+  cancelled_at    timestamptz,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  updated_at      timestamptz NOT NULL DEFAULT now(),
+  deleted_at      timestamptz,
+  CHECK (ends_at > starts_at),
+  UNIQUE (business_id, id),                       -- target for payments' composite FK
+  FOREIGN KEY (business_id, practitioner_id) REFERENCES practitioners(business_id, id),
+  FOREIGN KEY (business_id, service_id)      REFERENCES services(business_id, id),
+  FOREIGN KEY (business_id, customer_id)     REFERENCES customers(business_id, id),
+  -- no double-booking a practitioner (cancelled / soft-deleted rows free the slot)
+  EXCLUDE USING gist (
+    practitioner_id WITH =,
+    tstzrange(starts_at, ends_at) WITH &&
+  ) WHERE (status IN ('pending','confirmed') AND deleted_at IS NULL)
+);
+
+-- Money ledger: charges and refunds are separate, append-only rows.
+-- amount_cents is always positive; `kind` gives the direction.
+CREATE TABLE payments (
+  id                  bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id         bigint      NOT NULL,
+  appointment_id      bigint      NOT NULL,
+  customer_id         bigint      NOT NULL,
+  kind                text        NOT NULL CHECK (kind IN ('deposit','balance','refund')),
+  refund_of_id        bigint,                                -- set only when kind = 'refund'
+  amount_cents        integer     NOT NULL CHECK (amount_cents > 0),
+  currency            char(3)     NOT NULL,
+  status              text        NOT NULL DEFAULT 'pending'
+                      CHECK (status IN ('pending','succeeded','failed','cancelled')),
+  method              text,                                  -- 'card', 'cash', ...
+  provider            text,                                  -- e.g. 'stripe'
+  provider_payment_id text,                                  -- PaymentIntent / charge / refund id
+  failure_reason      text,
+  idempotency_key     text,
+  created_at          timestamptz NOT NULL DEFAULT now(),
+  updated_at          timestamptz NOT NULL DEFAULT now(),
+  deleted_at          timestamptz,
+  FOREIGN KEY (business_id, appointment_id) REFERENCES appointments(business_id, id),
+  FOREIGN KEY (business_id, customer_id)    REFERENCES customers(business_id, id),
+  FOREIGN KEY (business_id, refund_of_id)   REFERENCES payments(business_id, id),
+  CHECK ((kind = 'refund') = (refund_of_id IS NOT NULL)),
+  UNIQUE (business_id, id),
+  UNIQUE (provider, provider_payment_id),      -- deliberately NOT partial: replays must still dedupe
+  UNIQUE (business_id, idempotency_key)
+);
+
+-- Natural-key uniqueness applies to live rows only, so a deleted row doesn't block re-creating it
+CREATE UNIQUE INDEX businesses_slug_live            ON businesses (slug)                         WHERE deleted_at IS NULL;
+CREATE UNIQUE INDEX practitioners_email_live        ON practitioners (business_id, email)        WHERE deleted_at IS NULL;
+CREATE UNIQUE INDEX customers_email_live            ON customers (business_id, email)            WHERE deleted_at IS NULL;
+CREATE UNIQUE INDEX tags_name_live                  ON tags (business_id, name)                  WHERE deleted_at IS NULL;
+CREATE UNIQUE INDEX practitioner_services_live      ON practitioner_services (practitioner_id, service_id) WHERE deleted_at IS NULL;
+CREATE UNIQUE INDEX customer_tags_live              ON customer_tags (customer_id, tag_id)       WHERE deleted_at IS NULL;
+
+CREATE INDEX ON customer_tags (tag_id, customer_id) WHERE deleted_at IS NULL;   -- "all customers with tag X"
+CREATE INDEX ON payments (appointment_id);
+CREATE INDEX ON payments (refund_of_id) WHERE refund_of_id IS NOT NULL;
+CREATE INDEX ON payments (business_id);
+CREATE INDEX ON practitioners (business_id) WHERE deleted_at IS NULL;
+CREATE INDEX ON services (business_id) WHERE deleted_at IS NULL;
+CREATE INDEX ON practitioner_availability (business_id, practitioner_id, weekday) WHERE deleted_at IS NULL;
+CREATE INDEX ON practitioner_time_off USING gist (practitioner_id, during) WHERE deleted_at IS NULL;
+CREATE INDEX ON practitioner_time_off (business_id);
+CREATE INDEX ON appointments (business_id, starts_at) WHERE deleted_at IS NULL;
+CREATE INDEX ON appointments (customer_id, starts_at DESC) WHERE deleted_at IS NULL;
+```
+
+### Audit log
+
+```sql
+-- Append-only history of every insert / update / soft-delete / restore / hard delete.
+-- No FK to businesses and no deleted_at: the log must outlive the rows it describes.
+CREATE TABLE audit_log (
+  id               bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id      bigint      NOT NULL,
+  table_name       text        NOT NULL,
+  row_id           bigint      NOT NULL,
+  action           text        NOT NULL CHECK (action IN ('INSERT','UPDATE','SOFT_DELETE','RESTORE','DELETE')),
+  old_data         jsonb,                       -- NULL on INSERT
+  new_data         jsonb,                       -- NULL on DELETE
+  changed_columns  text[],                      -- UPDATE / SOFT_DELETE / RESTORE only
+  actor_type       text        NOT NULL DEFAULT 'system',   -- 'user', 'customer', 'system', 'webhook', ...
+  actor_id         text,
+  request_id       text,                        -- correlate with app logs
+  occurred_at      timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX ON audit_log (business_id, table_name, row_id, occurred_at DESC);   -- one row's history
+CREATE INDEX ON audit_log (business_id, occurred_at DESC);                        -- tenant activity feed
+
+-- Generic row trigger. SECURITY DEFINER so the app role needs no write access to audit_log.
+CREATE FUNCTION audit_row() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
+DECLARE
+  old_j jsonb; new_j jsonb; rec jsonb; act text; cols text[];
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    new_j := to_jsonb(NEW); rec := new_j; act := 'INSERT';
+  ELSIF TG_OP = 'UPDATE' THEN
+    old_j := to_jsonb(OLD); new_j := to_jsonb(NEW); rec := new_j;
+    IF old_j = new_j THEN RETURN NULL; END IF;                    -- no-op update
+    SELECT array_agg(n.key ORDER BY n.key) INTO cols
+      FROM jsonb_each(new_j) n WHERE old_j -> n.key IS DISTINCT FROM n.value;
+    act := CASE
+      WHEN old_j->>'deleted_at' IS NULL     AND new_j->>'deleted_at' IS NOT NULL THEN 'SOFT_DELETE'
+      WHEN old_j->>'deleted_at' IS NOT NULL AND new_j->>'deleted_at' IS NULL     THEN 'RESTORE'
+      ELSE 'UPDATE' END;
+  ELSE
+    old_j := to_jsonb(OLD); rec := old_j; act := 'DELETE';
+  END IF;
+
+  INSERT INTO audit_log (business_id, table_name, row_id, action, old_data, new_data,
+                         changed_columns, actor_type, actor_id, request_id)
+  VALUES (
+    CASE WHEN TG_TABLE_NAME = 'businesses' THEN (rec->>'id')::bigint
+         ELSE (rec->>'business_id')::bigint END,
+    TG_TABLE_NAME, (rec->>'id')::bigint, act, old_j, new_j, cols,
+    coalesce(nullif(current_setting('app.actor_type', true), ''), 'system'),
+    nullif(current_setting('app.actor_id',   true), ''),
+    nullif(current_setting('app.request_id', true), '')
+  );
+  RETURN NULL;
+END $$;
+
+-- Make the log immutable, even for the table owner
+CREATE FUNCTION audit_log_immutable() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN RAISE EXCEPTION 'audit_log is append-only'; END $$;
+
+CREATE TRIGGER audit_log_no_change BEFORE UPDATE OR DELETE ON audit_log
+  FOR EACH ROW EXECUTE FUNCTION audit_log_immutable();
+CREATE TRIGGER audit_log_no_truncate BEFORE TRUNCATE ON audit_log
+  FOR EACH STATEMENT EXECUTE FUNCTION audit_log_immutable();
+
+-- Per request / transaction, alongside app.business_id:
+--   SELECT set_config('app.actor_type', 'user', true), set_config('app.actor_id', '17', true),
+--          set_config('app.request_id', 'req_abc123', true);
+```
+
+### Soft delete
+
+```sql
+-- Turn any DELETE into "set deleted_at", so a stray DELETE can never destroy data.
+CREATE FUNCTION soft_delete() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  EXECUTE format('UPDATE %I.%I SET deleted_at = now() WHERE id = $1 AND deleted_at IS NULL',
+                 TG_TABLE_SCHEMA, TG_TABLE_NAME) USING OLD.id;
+  RETURN NULL;                                  -- cancel the real DELETE
+END $$;
+
+-- Attach soft-delete and audit triggers to every table
+DO $$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY[
+    'businesses','practitioners','services','practitioner_services','practitioner_availability',
+    'practitioner_time_off','customers','tags','customer_tags','appointments','payments'
+  ] LOOP
+    EXECUTE format('CREATE TRIGGER a_soft_delete BEFORE DELETE ON %I
+                    FOR EACH ROW EXECUTE FUNCTION soft_delete()', t);
+    EXECUTE format('CREATE TRIGGER z_audit AFTER INSERT OR UPDATE OR DELETE ON %I
+                    FOR EACH ROW EXECUTE FUNCTION audit_row()', t);
+  END LOOP;
+END $$;
+
+-- Restore:  UPDATE customers SET deleted_at = NULL WHERE id = 42;
+-- Live rows: WHERE deleted_at IS NULL    (or wrap each table in a `<table>_live` view)
+-- True erasure (e.g. GDPR): admin role runs  ALTER TABLE x DISABLE TRIGGER a_soft_delete;  then DELETEs.
+```
+
+### Tenant isolation (row-level security)
+
+Foreign keys stop cross-tenant *links*. RLS stops cross-tenant *reads and writes*, even if a query forgets its `WHERE business_id = …`.
+
+```sql
+DO $$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY[
+    'practitioners','services','practitioner_services','practitioner_availability','practitioner_time_off',
+    'customers','tags','customer_tags','appointments','payments'
+  ] LOOP
+    EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
+    EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', t);
+    EXECUTE format(
+      'CREATE POLICY tenant_isolation ON %I
+         USING      (business_id = current_setting(''app.business_id'')::bigint)
+         WITH CHECK (business_id = current_setting(''app.business_id'')::bigint)', t);
+  END LOOP;
+END $$;
+
+-- the tenant table itself is keyed on id
+ALTER TABLE businesses ENABLE ROW LEVEL SECURITY;
+ALTER TABLE businesses FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_isolation ON businesses
+  USING (id = current_setting('app.business_id')::bigint);
+
+-- audit_log: tenants can read their own history, never write it.
+-- (ENABLE only, not FORCE: the SECURITY DEFINER trigger runs as the owner and inserts.)
+ALTER TABLE audit_log ENABLE ROW LEVEL SECURITY;
+CREATE POLICY tenant_read ON audit_log FOR SELECT
+  USING (business_id = current_setting('app.business_id')::bigint);
+REVOKE ALL ON audit_log FROM PUBLIC;
+GRANT SELECT ON audit_log TO app_user;           -- app_user = the application's login role
+
+-- per request / transaction, after authenticating the user:
+--   SELECT set_config('app.business_id', '42', true);   -- true = transaction-local
+```
+
+The app must connect as a role that is **not** the table owner and does not have `BYPASSRLS`. Use a separate admin role for migrations and for signing up new businesses, since `INSERT` into `businesses` is blocked by the policy above.
+
+## Rationale
+
+- **Multi-tenancy via `business_id`, enforced in two layers.** `businesses` is the tenant root. Every other table carries a `NOT NULL business_id`, including the child tables (`practitioner_availability`, `practitioner_time_off`, `customer_tags`, `practitioner_services`). (1) Composite FKs `(business_id, x_id)` make it impossible to link rows across businesses: an appointment can't point at another business's practitioner, service, or customer, and a refund can't point at another business's payment. (2) Row-level security filters every query to the current business, taken from the transaction-local setting `app.business_id`. Unique constraints that should be per-tenant (email, tag name, idempotency key) are scoped to `business_id`.
+- **Deliberately global:** `UNIQUE (provider, provider_payment_id)`, because provider IDs are globally unique and webhooks need to find the row. `businesses.slug` is also global, since it's the public URL.
+- **Soft delete on every table** via a nullable `deleted_at timestamptz`, with `NULL` meaning live. A `BEFORE DELETE` trigger rewrites any `DELETE` into `UPDATE … SET deleted_at = now()`, so no code path, ORM, or ad-hoc query can destroy data by accident. Restoring is setting it back to `NULL`. `audit_log` is the one exception (see below).
+- **Consequences of soft delete, handled in the schema:**
+  - *Uniqueness is on live rows only.* Email, tag name, slug, and the join-table pairs use partial unique indexes (`WHERE deleted_at IS NULL`), so a deleted customer's email can be reused. This is also why the join tables got a surrogate `id`: a composite primary key would block re-adding a removed pair.
+  - *No more `ON DELETE CASCADE`.* Nothing is physically deleted, so cascades never fire. Soft-deleting a parent does **not** automatically hide its children. The app must delete or ignore them (for example, soft-delete a practitioner's availability and time-off in the same transaction).
+  - *Double-booking constraint* now ignores soft-deleted appointments, so a removed booking frees its slot.
+  - *Queries must filter `deleted_at IS NULL`.* Hot-path indexes are partial for the same reason. If forgetting the filter worries you, add a `<table>_live` view per table and query those.
+  - *Soft-deleted parents can still be referenced.* The FKs can't tell, so the app must refuse to book a deleted practitioner or service.
+  - *`active` stays.* It means "temporarily unavailable" (e.g. a practitioner on leave). `deleted_at` means "removed".
+- **Audit log** is one generic table fed by a row trigger on every table, so coverage can't be forgotten per feature. Each entry stores the full old and new row as `jsonb`, plus the list of changed columns. The action distinguishes `SOFT_DELETE` and `RESTORE` from a plain `UPDATE`. No-op updates are skipped. Trade-offs: `jsonb` snapshots survive schema changes without migrations, but are bulky and not strongly typed.
+- **Who did it** comes from transaction-local settings (`app.actor_type`, `app.actor_id`, `app.request_id`), set alongside `app.business_id`. If the app forgets, the row records `system` rather than failing.
+- **Audit integrity.** The trigger function is `SECURITY DEFINER`, so the app role can read the log (own tenant only, via RLS) but cannot write to it. Update, delete, and truncate are blocked by triggers, so entries are append-only even for the owner. Only a superuser can bypass that. The log has no FK to `businesses` and no `deleted_at`, so it outlives what it describes.
+- **Audit log and personal data.** Snapshots contain customer PII, so a true erasure request (the `DISABLE TRIGGER` route above) must also scrub matching `audit_log` rows. This needs a privileged, separately audited procedure, since the log is otherwise immutable.
+- **`timestamptz` everywhere**, with the business's IANA `timezone` stored on `businesses`. Weekly availability uses local `time` and is interpreted in that zone, so DST works correctly.
+- **Money as integer cents** plus a currency code. The appointment copies price and currency from the service at booking time, so later price changes don't rewrite history. `ends_at` is likewise stored, not derived, for the same reason.
+- **`practitioner_services` join table** models who can do what. Availability and time-off are separate tables, so slot search = availability − time off − existing appointments.
+- **Customers are per business**, with unique `(business_id, email)` among live rows. Postgres treats NULLs as distinct, so customers without email are fine. If you want a global login identity later, add a `users` table and link to it.
+- **Status as `text` + CHECK** rather than a native enum, because it's easier to change.
+- **Payments are an append-only ledger.** A deposit, a balance payment, and a refund are each their own row, with a positive amount and a `kind`. Nothing is edited into a negative or overwritten, so you keep a full audit trail. A partial refund is just a refund row smaller than the original, and multiple refunds per payment are allowed. Soft-deleting a payment row hides it from queries but should be reserved for data-entry mistakes: refunds are new rows, not deletions.
+- **Deposit amount is snapshotted** onto the appointment from `services.deposit_cents`, like price. Amount paid = `sum(succeeded deposit/balance) − sum(succeeded refund)`, counting only live rows. Only `succeeded` rows count, so failed or pending attempts stay visible without affecting balances.
+- **Refund integrity.** The CHECK ties `refund_of_id` to `kind = 'refund'`, and the composite FK keeps the refund in the same business as the original. **Not enforced by the schema:** that refunds don't exceed the original payment, and that the refund's appointment matches the original's. Enforce that in the app under a row lock on the original payment (`SELECT … FOR UPDATE`), or with a trigger.
+- **Idempotency and provider IDs.** `UNIQUE (provider, provider_payment_id)` makes webhook replays harmless. `idempotency_key` prevents double-charging on client retries. Both allow NULLs, which suits cash payments. They are deliberately not partial: a soft-deleted payment must still block a replay.
+- **Card data is never stored**, only the provider's reference IDs. Cancellation policy (whether the deposit is refunded) lives in app logic. It writes a refund row when appropriate.
+- **Tags are a per-business vocabulary plus a join table**, rather than a `text[]` on customers. Renaming or recoloring a tag is one row update, names stay consistent (case-insensitive unique via `citext`), and "all customers with tag X" is an indexed lookup. The composite FKs again prevent a customer from getting another business's tag. If you later want tags on other entities (appointments, practitioners), add a sibling join table such as `appointment_tags` that reuses `tags`.
+- **Not included (add as needed):** partitioning and a retention policy for `audit_log` (it grows with every write; partition by `occurred_at`), a purge job for old soft-deleted rows, `updated_at` triggers, payouts/fees reconciliation, reminders/notifications, recurring appointments, multi-location, and a `users` auth table.

@@ -1,0 +1,12 @@
+I added soft deletes and an audit log to `reply.md`. I haven't run the SQL.
+
+- **Soft deletes:**
+  - Every table now has `deleted_at`, including the join tables.
+  - Uniqueness on email, slug and tag name applies to live rows only.
+  - The double-booking constraint and the indexes ignore deleted rows.
+- **Audit log:**
+  - One trigger function writes an append-only `audit_log` row for every insert, update and delete on every table. It records who made the change, taken from `app.actor`, which the app must set.
+  - It logs soft deletes and restores as their own actions.
+  - The app role can only read it, and only its own business's rows.
+
+The database doesn't enforce three things, and the rationale says so. A soft delete doesn't cascade to child rows. Foreign keys don't check `deleted_at`. Every read has to filter on `deleted_at IS NULL`. The rationale also says soft-deleting payments is a last resort, because it changes the balance. A refund row is the right way to correct a mistake.

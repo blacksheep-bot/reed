@@ -1,0 +1,4 @@
+Recurring appointments are now in the schema in `reply.md`. I haven't run any of the SQL.
+
+Changed: new `appointment_series` section, `appointments` (`series_id`, `original_starts_at`, a uniqueness rule and a new index), and the Rationale and multi-tenant notes.
+Why: I read "recurring" as a repeat rule (daily, weekly or monthly) that generates ordinary appointment rows. That way the double-booking constraint, payments and cancellation keep working for each occurrence. Series must end by a date or a count, and conflicting occurrences are skipped and reported. Editing "this and following" splits the series in two. I didn't add full iCalendar RRULE support.

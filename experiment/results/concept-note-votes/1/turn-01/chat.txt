@@ -1,0 +1,1 @@
+I wrote the bookings schema as five reply fragments: intro and extensions, businesses and staff, services and customers, appointments, and rationale. I haven't run any of the SQL against a database.

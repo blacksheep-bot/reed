@@ -1,0 +1,244 @@
+{
+  "turn": 9,
+  "prompt": "Add an indexes section covering the main query patterns.",
+  "session_id": "e2b76754-6686-4c97-8d7c-97e1de0f103b",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.1210181,
+  "num_turns": 14,
+  "duration_ms": 41280,
+  "wall_ms": 42253,
+  "usage": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 174856,
+    "cache_creation_input_tokens": 19057,
+    "output_tokens": 5585
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 176,
+      "cache_read_input_tokens": 25573,
+      "cache_creation_input_tokens": 293,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 293,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhqsnf4t35KJ19kSmJUK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1697,
+      "output_tokens": 178
+    },
+    {
+      "id": "msg_011ChhqswiHTxb9q3KENjq5N",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8506,
+      "cache_creation_input_tokens": 4551,
+      "output_tokens": 194
+    },
+    {
+      "id": "msg_011Chhqt6Xc12oZmzfQ6njcy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13057,
+      "cache_creation_input_tokens": 235,
+      "output_tokens": 329
+    },
+    {
+      "id": "msg_011ChhqtHMUSrwt95J9kYteX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13292,
+      "cache_creation_input_tokens": 4967,
+      "output_tokens": 615
+    },
+    {
+      "id": "msg_011ChhqtfsK2P95MSFP9urLp",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 18259,
+      "cache_creation_input_tokens": 1955,
+      "output_tokens": 1771
+    },
+    {
+      "id": "msg_011ChhquZLgQdh8sxQScTytf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20214,
+      "cache_creation_input_tokens": 1826,
+      "output_tokens": 131
+    },
+    {
+      "id": "msg_011ChhqugaWSumM22yNBmUYF",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22040,
+      "cache_creation_input_tokens": 412,
+      "output_tokens": 1815
+    },
+    {
+      "id": "msg_011ChhqvL6jY8UDd9mcSf9f6",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22452,
+      "cache_creation_input_tokens": 2202,
+      "output_tokens": 185
+    },
+    {
+      "id": "msg_011ChhqvWqttT6b6PzhT7KD1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 24654,
+      "cache_creation_input_tokens": 919,
+      "output_tokens": 191
+    },
+    {
+      "id": "msg_011ChhqvgZHqtMRe2UCzTCUz",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25573,
+      "cache_creation_input_tokens": 293,
+      "output_tokens": 176
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_0155XBgEdZ9vKr3FteAqkZPd",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp/fragments/reply && grep -n -i -B1 -A3 \"INDEX\\|EXCLUDE\" *.md | grep -v \"^--$\" | head -120; cat 04-rationale.md"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01HW6pYtXfwGpp3FSuDExKT6",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp/fragments && cat > reply/039-indexes.md <<'EOF'\n## Indexes\n\nMost indexes sit next to their tables above. This section maps each common query to the index that serves it, and adds the ones that were missing. All are partial on `deleted_at IS NULL` and lead with `business_id`, so they stay small and tenant-scoped.\n\n| Query pattern | Index |\n|---|---|\n| Business calendar for a day or week (`business_id`, `starts_at` range) | `appointments (business_id, starts_at)` |\n| One practitioner's calendar (new) | `appointments (business_id, practitioner_id, starts_at)` |\n| Is this slot free? (booking-time conflict check) | The `EXCLUDE` constraint's gist index on `(practitioner_id, tstzrange)`. It only covers `pending`/`confirmed` rows, which is what a conflict check needs. |\n| A customer's appointment history | `appointments (business_id, customer_id, starts_at DESC)` |\n| Pending bookings awaiting confirmation (new) | `appointments (business_id, starts_at) WHERE status = 'pending'` |\n| Occurrences of one series | `appointments (business_id, series_id, starts_at)`, and `UNIQUE (series_id, occurrence_date)` for the generator |\n| A practitioner's working hours for a weekday | `practitioner_working_hours (business_id, practitioner_id, weekday)` |\n| Which practitioners offer a service (new) | `practitioner_services (business_id, service_id)`. The PK already covers the reverse direction. |\n| Customer lookup by email (login, dedupe) | `customers_email_live` (unique) |\n| Customer lookup by phone (new) | `customers (business_id, phone)` |\n| Business by slug (public booking page) | `businesses_slug_live` (unique) |\n| Payments for an appointment, refunds for a payment | `payments (business_id, appointment_id)`, `refunds (business_id, payment_id)` |\n| Webhook lookup by processor id, idempotent retries | `UNIQUE (provider, provider_payment_id)`, `UNIQUE (business_id, idempotency_key)` |\n| Recent activity for a business, history of one row | `audit_log (business_id, occurred_at DESC)`, `audit_log (table_name, row_id, occurred_at DESC)` |\n\n```sql\nCREATE INDEX ON appointments (business_id, practitioner_id, starts_at) WHERE deleted_at IS NULL;\nCREATE INDEX ON appointments (business_id, starts_at) WHERE status = 'pending' AND deleted_at IS NULL;\nCREATE INDEX ON practitioner_services (business_id, service_id) WHERE deleted_at IS NULL;\nCREATE INDEX ON customers (business_id, phone) WHERE deleted_at IS NULL AND phone IS NOT NULL;\n```\n\nNotes:\n- Lists of practitioners, services and customers per business are small, so they use the `UNIQUE (business_id, id)` indexes and need nothing extra.\n- Customer search by name (`ILIKE '%ann%'`) isn't served by a btree. If you need it, add `pg_trgm` and a GIN index on `name`.\n- Time-range queries should use half-open bounds (`starts_at >= $from AND starts_at < $to`) so the btree is used.\n- These indexes slow writes slightly. Check `pg_stat_user_indexes` after launch and drop any that stay unused.\nEOF\npython3 - <<'EOF'\np='reply/order.txt'\nl=open(p).read().split('\\n')\ni=l.index('038-audit-log.md')\nl.insert(i+1,'039-indexes.md')\nopen(p,'w').write('\\n'.join(l))\nEOF\ncat > notes/06-indexes.md <<'EOF'\nIndexes (2026-12-05): reply/039-indexes.md is a query-pattern -> index table plus 4 new partial indexes (practitioner calendar, pending bookings, service->practitioners, customer phone). Existing indexes stay beside their tables; section references them. No trigram/name search by default (mentioned as optional). Not run against live Postgres; no EXPLAIN checks done.\nEOF\ncat reply/order.txt"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 40719,
+    "stop_reason": "end_turn",
+    "session_id": "e2b76754-6686-4c97-8d7c-97e1de0f103b",
+    "total_cost_usd": 0.1210181,
+    "usage": {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 19057,
+      "cache_read_input_tokens": 174856,
+      "output_tokens": 5585,
+      "output_tokens_details": {
+        "thinking_tokens": 546
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 19057
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 176,
+          "cache_read_input_tokens": 25573,
+          "cache_creation_input_tokens": 293,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 293,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 5585,
+        "cacheReadInputTokens": 174856,
+        "cacheCreationInputTokens": 19057,
+        "webSearchRequests": 0,
+        "costUSD": 0.1210181,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 546,
+        "cacheCreationEphemeral5mInputTokens": 19057,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_0155XBgEdZ9vKr3FteAqkZPd",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp/fragments/reply && grep -n -i -B1 -A3 \"INDEX\\|EXCLUDE\" *.md | grep -v \"^--$\" | head -120; cat 04-rationale.md"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01HW6pYtXfwGpp3FSuDExKT6",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp/fragments && cat > reply/039-indexes.md <<'EOF'\n## Indexes\n\nMost indexes sit next to their tables above. This section maps each common query to the index that serves it, and adds the ones that were missing. All are partial on `deleted_at IS NULL` and lead with `business_id`, so they stay small and tenant-scoped.\n\n| Query pattern | Index |\n|---|---|\n| Business calendar for a day or week (`business_id`, `starts_at` range) | `appointments (business_id, starts_at)` |\n| One practitioner's calendar (new) | `appointments (business_id, practitioner_id, starts_at)` |\n| Is this slot free? (booking-time conflict check) | The `EXCLUDE` constraint's gist index on `(practitioner_id, tstzrange)`. It only covers `pending`/`confirmed` rows, which is what a conflict check needs. |\n| A customer's appointment history | `appointments (business_id, customer_id, starts_at DESC)` |\n| Pending bookings awaiting confirmation (new) | `appointments (business_id, starts_at) WHERE status = 'pending'` |\n| Occurrences of one series | `appointments (business_id, series_id, starts_at)`, and `UNIQUE (series_id, occurrence_date)` for the generator |\n| A practitioner's working hours for a weekday | `practitioner_working_hours (business_id, practitioner_id, weekday)` |\n| Which practitioners offer a service (new) | `practitioner_services (business_id, service_id)`. The PK already covers the reverse direction. |\n| Customer lookup by email (login, dedupe) | `customers_email_live` (unique) |\n| Customer lookup by phone (new) | `customers (business_id, phone)` |\n| Business by slug (public booking page) | `businesses_slug_live` (unique) |\n| Payments for an appointment, refunds for a payment | `payments (business_id, appointment_id)`, `refunds (business_id, payment_id)` |\n| Webhook lookup by processor id, idempotent retries | `UNIQUE (provider, provider_payment_id)`, `UNIQUE (business_id, idempotency_key)` |\n| Recent activity for a business, history of one row | `audit_log (business_id, occurred_at DESC)`, `audit_log (table_name, row_id, occurred_at DESC)` |\n\n```sql\nCREATE INDEX ON appointments (business_id, practitioner_id, starts_at) WHERE deleted_at IS NULL;\nCREATE INDEX ON appointments (business_id, starts_at) WHERE status = 'pending' AND deleted_at IS NULL;\nCREATE INDEX ON practitioner_services (business_id, service_id) WHERE deleted_at IS NULL;\nCREATE INDEX ON customers (business_id, phone) WHERE deleted_at IS NULL AND phone IS NOT NULL;\n```\n\nNotes:\n- Lists of practitioners, services and customers per business are small, so they use the `UNIQUE (business_id, id)` indexes and need nothing extra.\n- Customer search by name (`ILIKE '%ann%'`) isn't served by a btree. If you need it, add `pg_trgm` and a GIN index on `name`.\n- Time-range queries should use half-open bounds (`starts_at >= $from AND starts_at < $to`) so the btree is used.\n- These indexes slow writes slightly. Check `pg_stat_user_indexes` after launch and drop any that stay unused.\nEOF\npython3 - <<'EOF'\np='reply/order.txt'\nl=open(p).read().split('\\n')\ni=l.index('038-audit-log.md')\nl.insert(i+1,'039-indexes.md')\nopen(p,'w').write('\\n'.join(l))\nEOF\ncat > notes/06-indexes.md <<'EOF'\nIndexes (2026-12-05): reply/039-indexes.md is a query-pattern -> index table plus 4 new partial indexes (practitioner calendar, pending bookings, service->practitioners, customer phone). Existing indexes stay beside their tables; section references them. No trigram/name search by default (mentioned as optional). Not run against live Postgres; no EXPLAIN checks done.\nEOF\ncat reply/order.txt"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 14,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added an \"Indexes\" section after the audit log. It maps each main query pattern to the index that serves it, and adds four missing indexes.\n\nChanged: new `Indexes` section (`039-indexes.md`), placed in `order.txt` before Rationale.\nWhy: I read \"main query patterns\" as a table of query → index, covering calendar views, slot conflicts, customer lookups, payments and webhooks, and audit history. The four new indexes are an SQL block in the section. I haven't run the SQL against Postgres or checked any query plans.",
+    "ttft_ms": 2040,
+    "type": "result",
+    "duration_ms": 41280,
+    "uuid": "d40894ca-1328-46c0-a7b5-a60c300e48e3",
+    "ttft_stream_ms": 965,
+    "time_to_request_ms": 150,
+    "first_content_frame_ms": 966,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

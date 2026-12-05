@@ -1,0 +1,1 @@
+I added customer tagging to reply.md as two new tables, `tags` and `customer_tags`, plus a rationale bullet. I haven't run the SQL against a live Postgres.

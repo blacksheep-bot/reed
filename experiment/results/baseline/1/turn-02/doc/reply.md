@@ -1,0 +1,187 @@
+# Bookings App – Postgres Schema
+
+```sql
+CREATE EXTENSION IF NOT EXISTS btree_gist;   -- needed for the no-double-booking constraint
+CREATE EXTENSION IF NOT EXISTS citext;
+
+-- Businesses (tenants)
+CREATE TABLE businesses (
+  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name        text        NOT NULL,
+  slug        text        NOT NULL UNIQUE,
+  timezone    text        NOT NULL DEFAULT 'UTC',      -- IANA name, e.g. 'America/New_York'
+  email       citext,
+  phone       text,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  updated_at  timestamptz NOT NULL DEFAULT now(),
+  deleted_at  timestamptz
+);
+
+-- Staff
+CREATE TABLE staff (
+  id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id  bigint      NOT NULL REFERENCES businesses(id),
+  full_name    text        NOT NULL,
+  email        citext      NOT NULL,
+  phone        text,
+  role         text        NOT NULL DEFAULT 'staff' CHECK (role IN ('owner','admin','staff')),
+  is_active    boolean     NOT NULL DEFAULT true,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  updated_at   timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (business_id, email),
+  UNIQUE (business_id, id)                              -- target for composite FKs
+);
+
+-- Services
+CREATE TABLE services (
+  id               bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id      bigint        NOT NULL REFERENCES businesses(id),
+  name             text          NOT NULL,
+  description      text,
+  duration_minutes integer       NOT NULL CHECK (duration_minutes > 0),
+  buffer_minutes   integer       NOT NULL DEFAULT 0 CHECK (buffer_minutes >= 0),
+  price_cents      integer       NOT NULL CHECK (price_cents >= 0),
+  currency         char(3)       NOT NULL DEFAULT 'USD',
+  deposit_cents    integer       NOT NULL DEFAULT 0,        -- 0 = no deposit required
+  is_active        boolean       NOT NULL DEFAULT true,
+  created_at       timestamptz   NOT NULL DEFAULT now(),
+  updated_at       timestamptz   NOT NULL DEFAULT now(),
+  UNIQUE (business_id, id),
+  CHECK (deposit_cents BETWEEN 0 AND price_cents)
+);
+
+-- Which staff can perform which services (many-to-many)
+CREATE TABLE staff_services (
+  business_id  bigint NOT NULL,
+  staff_id     bigint NOT NULL,
+  service_id   bigint NOT NULL,
+  PRIMARY KEY (staff_id, service_id),
+  FOREIGN KEY (business_id, staff_id)   REFERENCES staff(business_id, id)    ON DELETE CASCADE,
+  FOREIGN KEY (business_id, service_id) REFERENCES services(business_id, id) ON DELETE CASCADE
+);
+
+-- Weekly recurring working hours
+CREATE TABLE staff_working_hours (
+  id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  staff_id   bigint   NOT NULL REFERENCES staff(id) ON DELETE CASCADE,
+  weekday    smallint NOT NULL CHECK (weekday BETWEEN 0 AND 6),   -- 0 = Sunday
+  start_time time     NOT NULL,
+  end_time   time     NOT NULL,
+  CHECK (end_time > start_time)
+);
+
+-- One-off time off / blocked time
+CREATE TABLE staff_time_off (
+  id        bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  staff_id  bigint      NOT NULL REFERENCES staff(id) ON DELETE CASCADE,
+  during    tstzrange   NOT NULL,
+  reason    text
+);
+
+-- Customers (scoped per business)
+CREATE TABLE customers (
+  id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id  bigint      NOT NULL REFERENCES businesses(id),
+  full_name    text        NOT NULL,
+  email        citext,
+  phone        text,
+  notes        text,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  updated_at   timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (business_id, email),
+  UNIQUE (business_id, id)
+);
+
+-- Appointments
+CREATE TABLE appointments (
+  id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id  bigint      NOT NULL,
+  staff_id     bigint      NOT NULL,
+  service_id   bigint      NOT NULL,
+  customer_id  bigint      NOT NULL,
+  starts_at    timestamptz NOT NULL,
+  ends_at      timestamptz NOT NULL,
+  status       text        NOT NULL DEFAULT 'booked'
+               CHECK (status IN ('booked','confirmed','completed','cancelled','no_show')),
+  price_cents  integer     NOT NULL CHECK (price_cents >= 0),   -- snapshot at booking time
+  currency     char(3)     NOT NULL,
+  deposit_cents integer    NOT NULL DEFAULT 0,                  -- snapshot of deposit due
+  notes        text,
+  cancelled_at timestamptz,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  updated_at   timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (business_id, id),
+  CHECK (ends_at > starts_at),
+  CHECK (deposit_cents BETWEEN 0 AND price_cents),
+  FOREIGN KEY (business_id, staff_id)    REFERENCES staff(business_id, id),
+  FOREIGN KEY (business_id, service_id)  REFERENCES services(business_id, id),
+  FOREIGN KEY (business_id, customer_id) REFERENCES customers(business_id, id),
+  -- a staff member can't have two active overlapping appointments
+  EXCLUDE USING gist (
+    staff_id WITH =,
+    tstzrange(starts_at, ends_at) WITH &&
+  ) WHERE (status IN ('booked','confirmed'))
+);
+
+-- Payments: an append-only ledger of money movements per appointment.
+-- Deposits/balance payments are charges; refunds are separate rows pointing at the charge.
+CREATE TABLE payments (
+  id                  bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id         bigint      NOT NULL,
+  appointment_id      bigint      NOT NULL,
+  kind                text        NOT NULL CHECK (kind IN ('deposit','balance','refund')),
+  refunds_payment_id  bigint      REFERENCES payments(id),      -- set only for refunds
+  amount_cents        integer     NOT NULL CHECK (amount_cents > 0),  -- always positive; kind gives direction
+  currency            char(3)     NOT NULL,
+  status              text        NOT NULL DEFAULT 'pending'
+                      CHECK (status IN ('pending','succeeded','failed')),
+  provider            text        NOT NULL DEFAULT 'stripe',
+  provider_payment_id text,                                     -- e.g. PaymentIntent / Refund id
+  failure_reason      text,
+  refund_reason       text,
+  created_at          timestamptz NOT NULL DEFAULT now(),
+  updated_at          timestamptz NOT NULL DEFAULT now(),
+  FOREIGN KEY (business_id, appointment_id) REFERENCES appointments(business_id, id),
+  CHECK ((kind = 'refund') = (refunds_payment_id IS NOT NULL)),
+  UNIQUE (provider, provider_payment_id)                        -- idempotency for webhooks
+);
+
+CREATE INDEX ON payments (appointment_id);
+CREATE INDEX ON payments (refunds_payment_id) WHERE refunds_payment_id IS NOT NULL;
+
+-- Net paid per appointment (succeeded charges minus succeeded refunds)
+CREATE VIEW appointment_balances AS
+SELECT a.id AS appointment_id,
+       a.price_cents,
+       COALESCE(SUM(CASE WHEN p.status = 'succeeded'
+                         THEN CASE WHEN p.kind = 'refund' THEN -p.amount_cents ELSE p.amount_cents END
+                    END), 0) AS net_paid_cents
+FROM appointments a
+LEFT JOIN payments p ON p.appointment_id = a.id
+GROUP BY a.id;
+
+CREATE INDEX ON appointments (business_id, starts_at);
+CREATE INDEX ON appointments (customer_id, starts_at DESC);
+CREATE INDEX ON staff (business_id) WHERE is_active;
+CREATE INDEX ON services (business_id) WHERE is_active;
+CREATE INDEX ON staff_time_off USING gist (staff_id, during);
+```
+
+## Rationale
+
+- **Multi-tenancy via `business_id`.** Every tenant-owned table carries it. Composite FKs `(business_id, x_id)` make it impossible for an appointment to link a staff member, service, or customer from a different business. This is also a straightforward hook for row-level security.
+- **No double booking in the database.** The `EXCLUDE USING gist` constraint on `(staff_id, tstzrange)` rejects overlapping active appointments even under concurrent requests, which app-level checks can't guarantee. Cancelled, completed and no-show rows are excluded so slots free up.
+- **`timestamptz` everywhere**, with an IANA `timezone` on the business for display and for interpreting `staff_working_hours` (local `time` values). Store the instant, convert at the edges.
+- **Money as integer cents + currency.** It avoids float errors. Appointments **snapshot** price and currency, so later edits to a service don't rewrite history. `ends_at` is also stored rather than derived, for the same reason (duration changes).
+- **`staff_services` join table** models who can perform what; availability = working hours − time off − existing appointments.
+- **Customers are per business**, not global accounts. This is simplest and keeps privacy boundaries clear. If you later want cross-business logins, add a `users` table and a nullable `customers.user_id`.
+- **Text + CHECK instead of enums** for `status`/`role`: easier to change in migrations.
+- **`citext`** for case-insensitive unique emails. Nullable customer email still allows multiple walk-ins without one (NULLs don't collide in unique indexes).
+- **Soft-delete / `is_active`** on entities referenced by history (staff, services) rather than hard deletes, so past appointments stay intact.
+- **Identity bigints** for PKs; swap to UUIDs if IDs are exposed publicly and you want them non-guessable.
+- **Payments are a ledger, not a column.** Each charge or refund is its own row, so partial refunds, multiple refunds, and a deposit followed by a balance payment all work, and history is never overwritten. `amount_cents` is always positive; `kind` determines direction. A CHECK ties `refunds_payment_id` to `kind = 'refund'`.
+- **Deposits are configured on the service and snapshotted on the appointment** (`deposit_cents`), like price, so changing a service's deposit doesn't alter existing bookings. Amount due = `deposit_cents` minus net paid.
+- **Refund limits need a trigger or app check.** "Total succeeded refunds ≤ the original charge" can't be expressed as a plain constraint. Enforce it in a `BEFORE INSERT` trigger (locking the original payment row) or in the service layer inside a transaction. I haven't written this trigger.
+- **Provider IDs are unique** `(provider, provider_payment_id)`, so retried webhooks are idempotent. Refunds start as `pending` and flip to `succeeded` or `failed` when the provider confirms.
+- **Cancellation policy stays in app logic.** Whether a cancelled appointment's deposit is refunded or kept is a business rule. The schema just records what happened (a refund row or none).
+- **Not included (add as needed):** locations/resources (rooms, chairs), recurring appointments, saved payment methods, disputes/chargebacks, tips and taxes, reminders/notifications, multi-service appointments (would need an `appointment_items` table), and an audit log.

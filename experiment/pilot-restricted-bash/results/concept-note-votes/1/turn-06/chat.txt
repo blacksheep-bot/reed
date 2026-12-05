@@ -1,0 +1,1 @@
+Added soft deletes (`deleted_at` on all tables) and a trigger-filled append-only `audit_log` to the schema reply; I haven't run the SQL against a database.

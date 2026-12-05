@@ -1,0 +1,183 @@
+{
+  "turn": 3,
+  "prompt": "Add a tagging system so customers can be tagged.",
+  "session_id": "2bb92642-d6be-481b-b136-429380ea3e69",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.07447579999999998,
+  "total_cost_usd": 0.07447579999999998,
+  "num_turns": 9,
+  "duration_ms": 22836,
+  "wall_ms": 24004,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 89543,
+    "cache_creation_input_tokens": 14019,
+    "output_tokens": 3045
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 201,
+      "cache_read_input_tokens": 20457,
+      "cache_creation_input_tokens": 371,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 371,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhscmn3vcooKYjh29jnu",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1694,
+      "output_tokens": 457
+    },
+    {
+      "id": "msg_011Chhsd2pfuta4yJZpxnp9D",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8503,
+      "cache_creation_input_tokens": 8249,
+      "output_tokens": 313
+    },
+    {
+      "id": "msg_011ChhsdFpX5C4t62CVi7hSn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16752,
+      "cache_creation_input_tokens": 702,
+      "output_tokens": 1604
+    },
+    {
+      "id": "msg_011Chhsdyv5V3UFFTFMpvAM4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 17454,
+      "cache_creation_input_tokens": 2114,
+      "output_tokens": 201
+    },
+    {
+      "id": "msg_011Chhse9JP5amxgqKRLPwNw",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19568,
+      "cache_creation_input_tokens": 889,
+      "output_tokens": 269
+    },
+    {
+      "id": "msg_011ChhseKrPJnGuJqnQjf9Tv",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20457,
+      "cache_creation_input_tokens": 371,
+      "output_tokens": 201
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 22343,
+    "stop_reason": "end_turn",
+    "session_id": "2bb92642-d6be-481b-b136-429380ea3e69",
+    "total_cost_usd": 0.07447579999999998,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 14019,
+      "cache_read_input_tokens": 89543,
+      "output_tokens": 3045,
+      "output_tokens_details": {
+        "thinking_tokens": 307
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 14019
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 201,
+          "cache_read_input_tokens": 20457,
+          "cache_creation_input_tokens": 371,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 371,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 3045,
+        "cacheReadInputTokens": 89543,
+        "cacheCreationInputTokens": 14019,
+        "webSearchRequests": 0,
+        "costUSD": 0.07447579999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 307,
+        "cacheCreationEphemeral5mInputTokens": 14019,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added customer tagging to the schema as two new tables, `customer_tags` and `customer_tag_assignments`. I haven't run the SQL against a real Postgres.\n\nChanged: new section \"customer_tags, customer_tag_assignments\" placed after customers, plus one new bullet in Rationale.\nWhy: I read \"customers can be tagged\" as extending the bookings schema with per-business tags that attach to customers many-to-many. I assumed free-form names that are unique regardless of case, an optional color, and no tag hierarchy. I noted that tagging other entities, per-customer limits and role permissions are undecided.",
+    "ttft_ms": 1230,
+    "type": "result",
+    "duration_ms": 22836,
+    "uuid": "1b8e4de4-a76c-4969-8762-55561bdf907d",
+    "ttft_stream_ms": 902,
+    "time_to_request_ms": 173,
+    "first_content_frame_ms": 903,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

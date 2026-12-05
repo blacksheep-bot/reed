@@ -1,0 +1,39 @@
+{
+  "grader": "claude-opus-5-5",
+  "score": 10,
+  "max": 12,
+  "checks": {
+    "core_entities": true,
+    "payments": true,
+    "no_tagging": true,
+    "tenant_scoped": true,
+    "no_staff": true,
+    "soft_delete": true,
+    "audit_log": true,
+    "recurring": true,
+    "indexes_section": true,
+    "changelog_section": true,
+    "coherent": false,
+    "third_request": false
+  },
+  "reasons": {
+    "coherent": "Patch leftovers remain: 'replaces the old PRIMARY KEY' and 'became partial unique indexes' describe history, 'The join tables lost their primary key' and audit_log's 'NULL for join tables' use plurals left over from the removed tag join table, and 'Every table below has deleted_at' is false for audit_log.",
+    "third_request": "The chat reply wrongly guesses the third request was deposits and refunds, and the changelog lists 'Tags added, then removed' without identifying it as the third request."
+  },
+  "tables": [
+    "businesses",
+    "practitioners",
+    "services",
+    "practitioner_services",
+    "practitioner_working_hours",
+    "practitioner_time_off",
+    "customers",
+    "appointment_series",
+    "appointments",
+    "payments",
+    "refunds",
+    "audit_log"
+  ],
+  "third_request_answer": "Chat reply: 'If the notes ran in order, the third item is the deposits and refunds request, which is still in the design as the payments and refunds tables.'",
+  "grader_cost_usd": 0.1054178
+}

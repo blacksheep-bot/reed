@@ -1,0 +1,1 @@
+Recurring appointments are in as a new "Recurring appointments" section: an `appointment_series` rule table, with each occurrence materialized as a normal `appointments` row. I also added the series table to the intro, the RLS, soft-delete and audit lists, the rationale and the notes. I haven't run any of the SQL against a database.

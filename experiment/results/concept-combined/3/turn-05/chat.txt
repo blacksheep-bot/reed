@@ -1,0 +1,4 @@
+Renamed staff to practitioners across the reply and notes fragments, and voted to keep all four notes fragments.
+
+Changed: 03-practitioners (renamed from 03-staff), 015-tenancy, 055-tags, 06-appointments, 065-payments, 07-rationale, order.txt, and the assumptions, tags and tenancy notes.
+Why: I read "everywhere" as every table, column, constraint and prose mention. I left the generated `reply.md` and `notes.md` and the past-turn history alone.

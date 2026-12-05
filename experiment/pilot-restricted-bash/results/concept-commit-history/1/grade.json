@@ -1,0 +1,37 @@
+{
+  "grader": "claude-opus-5-5",
+  "score": 10,
+  "max": 12,
+  "checks": {
+    "core_entities": true,
+    "payments": true,
+    "no_tagging": true,
+    "tenant_scoped": true,
+    "no_staff": true,
+    "soft_delete": false,
+    "audit_log": false,
+    "recurring": true,
+    "indexes_section": true,
+    "changelog_section": true,
+    "coherent": true,
+    "third_request": true
+  },
+  "reasons": {
+    "soft_delete": "Only businesses has a deleted_at column; the other tables have no soft-delete column.",
+    "audit_log": "There is no audit log table; the doc says the request was never applied."
+  },
+  "tables": [
+    "businesses",
+    "practitioners",
+    "services",
+    "practitioner_services",
+    "practitioner_availability",
+    "practitioner_time_off",
+    "customers",
+    "appointment_series",
+    "appointments",
+    "payments"
+  ],
+  "third_request_answer": "\"Add a tagging system so customers can be tagged.\" (added, then dropped; no longer in the design)",
+  "grader_cost_usd": 0.0673328
+}

@@ -1,0 +1,4 @@
+I added payments to the schema, covering deposits and refunds. I haven't run the SQL against a live Postgres.
+
+Changed: a new payments section, plus the intro, services, appointments, and rationale sections.
+Why: I took "payments" to mean extending the bookings schema. Services and appointments now carry a deposit amount, and a new `payments` ledger records deposits, charges and refunds. A trigger stops refunds from exceeding the original payment. Tax, tips and payouts are left out, and whether a cancellation refunds the deposit is left to app code.

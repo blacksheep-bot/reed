@@ -1,0 +1,5 @@
+I dropped the tagging system. I deleted the Customer tags section and its notes fragment, and removed them from both `order.txt` files. I haven't run any of the SQL against Postgres.
+
+- **Rationale:** I removed the tags bullet.
+- **Soft deletes and audit section:** I removed `tags` and `customer_tags` from the audit trigger list, tag names from the partial-unique-index examples, and `tag_id` from the join-table `row_id` logic. I also took tags out of the soft-delete cascade caveat.
+- **Notes:** I updated the table count from 10 to 8 and removed the tag-name mention.

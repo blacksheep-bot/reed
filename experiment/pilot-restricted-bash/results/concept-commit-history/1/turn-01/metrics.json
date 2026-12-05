@@ -1,0 +1,150 @@
+{
+  "turn": 1,
+  "prompt": "Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.",
+  "session_id": "8c4b825a-3f20-466f-be9b-9579e583c40a",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.051811699999999995,
+  "num_turns": 3,
+  "duration_ms": 20832,
+  "wall_ms": 22166,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 13412,
+    "cache_creation_input_tokens": 6493,
+    "output_tokens": 3423
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 172,
+      "cache_read_input_tokens": 8205,
+      "cache_creation_input_tokens": 3495,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3495,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqKrHTadBurgxSbUdKp",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5207,
+      "cache_creation_input_tokens": 2998,
+      "output_tokens": 3251
+    },
+    {
+      "id": "msg_011ChhqMEbfrjeQjUYDizBCw",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8205,
+      "cache_creation_input_tokens": 3495,
+      "output_tokens": 172
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 20566,
+    "stop_reason": "end_turn",
+    "session_id": "8c4b825a-3f20-466f-be9b-9579e583c40a",
+    "total_cost_usd": 0.051811699999999995,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 6493,
+      "cache_read_input_tokens": 13412,
+      "output_tokens": 3423,
+      "output_tokens_details": {
+        "thinking_tokens": 71
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 6493
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 172,
+          "cache_read_input_tokens": 8205,
+          "cache_creation_input_tokens": 3495,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3495,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 3423,
+        "cacheReadInputTokens": 13412,
+        "cacheCreationInputTokens": 6493,
+        "webSearchRequests": 0,
+        "costUSD": 0.051811699999999995,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 71,
+        "cacheCreationEphemeral5mInputTokens": 6493,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the Postgres bookings schema and a short rationale to `reply.md`. I haven't run the SQL against a database.\n\nChanged: `reply.md` (full schema and rationale), `notes.md` (assumptions and scope).\nWhy: You asked for tables with columns and types plus a short rationale. I added three scheduling tables beyond your five: `staff_services`, `staff_availability` and `staff_time_off`. I also made the schema multi-tenant, with a database constraint that stops a staff member being double-booked.",
+    "ttft_ms": 1482,
+    "type": "result",
+    "duration_ms": 20832,
+    "uuid": "7dc45d2b-939d-401f-97ed-7c4cc3c999f6",
+    "ttft_stream_ms": 713,
+    "time_to_request_ms": 162,
+    "first_content_frame_ms": 713,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

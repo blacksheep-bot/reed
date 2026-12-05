@@ -1,0 +1,1 @@
+Your third request was customer tags (`tags` and `customer_tags`). It is no longer in the design, because you removed it in request 6. I added a changelog section at the end of the doc that records this. I rebuilt the request history from my saved notes, not from the original messages.

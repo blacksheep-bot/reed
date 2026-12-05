@@ -1,0 +1,8 @@
+Soft deletes and an audit log are now in the schema. I haven't run the SQL against Postgres, and the `grep` I ran afterwards only checked that the old unique constraints are gone.
+
+Changed: the SQL (every table, new indexes, new `audit_log` table and triggers), the Rationale bullets, and `notes.md`.
+Why: I read "everything" as a nullable `deleted_at` on all 11 tables, and the audit log as one trigger-fed table that covers every table.
+- **Unique keys:** slug, emails and tag name are now unique only among live rows, so a deleted row doesn't block reuse.
+- **Double-booking constraint:** it now ignores soft-deleted appointments.
+- **Cascades:** soft delete doesn't cascade to child rows.
+- **Actor tracking:** the app has to run `SET LOCAL app.actor_id` in each transaction. Otherwise the audit log's actor is null.

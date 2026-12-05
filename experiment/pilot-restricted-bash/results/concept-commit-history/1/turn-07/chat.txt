@@ -1,0 +1,4 @@
+I removed the tagging system from the schema.
+
+Changed: the SQL (dropped the `tags` and `customer_tags` tables and the tag index), the row-level security table list, and the Rationale section (dropped the tags bullet and the "tag name" uniqueness mention). I also updated notes.md to say tagging was dropped.
+Why: I read "drop the tagging system" as undoing the earlier request to tag customers, so the schema is back to the core tables. I haven't run the SQL against a database.

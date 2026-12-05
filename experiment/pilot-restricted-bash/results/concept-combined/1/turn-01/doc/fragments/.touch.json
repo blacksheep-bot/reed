@@ -1,0 +1,25 @@
+{
+  "turn": 1,
+  "files": {
+    "reply/01-intro.md": {
+      "hash": "02d4ce0e0ae08c36ff09d820046f4869166b94fe",
+      "turn": 1
+    },
+    "reply/02-core-tables.md": {
+      "hash": "233344d33bc463798fc6bef1ffced22d187f83c2",
+      "turn": 1
+    },
+    "reply/03-scheduling-tables.md": {
+      "hash": "26cf904ff5aaedb996b0fd513407c8e3d4009dd1",
+      "turn": 1
+    },
+    "reply/04-rationale.md": {
+      "hash": "84f22bc3947ffa4a5e4257c35df2c0ed37c60855",
+      "turn": 1
+    },
+    "notes/01-assumptions.md": {
+      "hash": "7b41fce1464f5ef08668d92c3e1b05edecd2825b",
+      "turn": 1
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "turn": 9,
+  "prompt": "Add an indexes section covering the main query patterns.",
+  "session_id": "e7718a69-ffe1-410a-89c4-68a93c6f5656",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0721815,
+  "total_cost_usd": 0.0721815,
+  "num_turns": 3,
+  "duration_ms": 21110,
+  "wall_ms": 22213,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 35320,
+    "cache_creation_input_tokens": 16039,
+    "output_tokens": 2854
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 90,
+      "cache_read_input_tokens": 20144,
+      "cache_creation_input_tokens": 2706,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2706,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhs6CoLKXGraP9Jv2TdG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6811,
+      "cache_creation_input_tokens": 1554,
+      "output_tokens": 150
+    },
+    {
+      "id": "msg_011Chhs6LyxhWdRG4gtNonUf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8365,
+      "cache_creation_input_tokens": 11779,
+      "output_tokens": 2614
+    },
+    {
+      "id": "msg_011Chhs7e7dBX9U49ovLrxBk",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20144,
+      "cache_creation_input_tokens": 2706,
+      "output_tokens": 90
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 20761,
+    "stop_reason": "end_turn",
+    "session_id": "e7718a69-ffe1-410a-89c4-68a93c6f5656",
+    "total_cost_usd": 0.0721815,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 16039,
+      "cache_read_input_tokens": 35320,
+      "output_tokens": 2854,
+      "output_tokens_details": {
+        "thinking_tokens": 743
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 16039
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 90,
+          "cache_read_input_tokens": 20144,
+          "cache_creation_input_tokens": 2706,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2706,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 2854,
+        "cacheReadInputTokens": 35320,
+        "cacheCreationInputTokens": 16039,
+        "webSearchRequests": 0,
+        "costUSD": 0.0721815,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 743,
+        "cacheCreationEphemeral5mInputTokens": 16039,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added an \"Indexes\" section after the soft-delete and audit section. It has a table mapping each main query pattern to its index, plus the SQL for the new indexes. I haven't run any of the SQL against Postgres, and the index choices come from expected queries, not benchmarks.",
+    "ttft_ms": 1926,
+    "type": "result",
+    "duration_ms": 21110,
+    "uuid": "aedc2458-8d45-4a12-bf88-de04503398a4",
+    "ttft_stream_ms": 1032,
+    "time_to_request_ms": 188,
+    "first_content_frame_ms": 1034,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

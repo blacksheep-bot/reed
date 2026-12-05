@@ -1,0 +1,1 @@
+I added a `payments` and `refunds` section to the schema, with deposit amounts on `services` and `appointments`. I didn't run the SQL against a database.

@@ -1,0 +1,1 @@
+I added a "Customer tags" section to the schema reply. It has a per-business `tags` table and a `customer_tags` join table, and I haven't run the SQL against a database.

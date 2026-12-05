@@ -1,0 +1,198 @@
+{
+  "turn": 2,
+  "prompt": "Add payments. We take deposits and can refund.",
+  "session_id": "17f92fbc-d521-4805-a6a0-4a4d1592d447",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.058448,
+  "num_turns": 10,
+  "duration_ms": 22837,
+  "wall_ms": 23673,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 69240,
+    "cache_creation_input_tokens": 8224,
+    "output_tokens": 3094
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 89,
+      "cache_read_input_tokens": 14777,
+      "cache_creation_input_tokens": 260,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 260,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhq1ZUAxQrkiEG39XcTG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 3507,
+      "output_tokens": 213
+    },
+    {
+      "id": "msg_011Chhq1jbdPLaY3Lo8GYTxa",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 10320,
+      "cache_creation_input_tokens": 475,
+      "output_tokens": 1555
+    },
+    {
+      "id": "msg_011Chhq2Ux6CcgNk95sG49pn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 10795,
+      "cache_creation_input_tokens": 1739,
+      "output_tokens": 983
+    },
+    {
+      "id": "msg_011Chhq2sVQs6zeeJHQKea7w",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 12534,
+      "cache_creation_input_tokens": 1467,
+      "output_tokens": 98
+    },
+    {
+      "id": "msg_011Chhq2zLfw4BYLXPQa55s7",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14001,
+      "cache_creation_input_tokens": 776,
+      "output_tokens": 156
+    },
+    {
+      "id": "msg_011Chhq37W2i98pdFix5kxxf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14777,
+      "cache_creation_input_tokens": 260,
+      "output_tokens": 89
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01ExdCF6iUYZ7diSwMiCsw14",
+      "tool_input": {
+        "command": "printf '01-overview.md\\n02-businesses-staff.md\\n03-services-customers.md\\n04-appointments.md\\n045-payments.md\\n05-rationale.md\\n' > reply/order.txt\npython3 - <<'E'\np='reply/05-rationale.md'\ns=open(p).read()\ns=s.replace(\"payments, reminders, and auth\",\"reminders, and auth\")\ns=s.replace(\"- **Deliberately left out:**\",\"- **Append-only payment ledger:** refunds are separate rows linked to the original charge, so partial and multiple refunds work and history is auditable. The unique `idempotency_key` and provider id guard against double charges and duplicate webhooks.\\n- **Deliberately left out:**\")\nopen(p,'w').write(s)\np='notes/01-assumptions.md'\ns=open(p).read()\ns=s.replace(\"time off, group or multi-service bookings, payments, reminders, auth\",\"time off, group or multi-service bookings, reminders, auth\")\ns+=\"- Payments added on request (\\\"deposits and refunds\\\"): single `payments` ledger, deposit amount per service, processor assumed Stripe-like. Not modelled: payouts, fees, disputes, tips, tax, stored cards.\\n\"\nopen(p,'w').write(s)\nE\ngrep -n \"payments\" reply/05-rationale.md notes/01-assumptions.md"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 22439,
+    "stop_reason": "end_turn",
+    "session_id": "17f92fbc-d521-4805-a6a0-4a4d1592d447",
+    "total_cost_usd": 0.058448,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 8224,
+      "cache_read_input_tokens": 69240,
+      "output_tokens": 3094,
+      "output_tokens_details": {
+        "thinking_tokens": 122
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 8224
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 89,
+          "cache_read_input_tokens": 14777,
+          "cache_creation_input_tokens": 260,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 260,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 3094,
+        "cacheReadInputTokens": 69240,
+        "cacheCreationInputTokens": 8224,
+        "webSearchRequests": 0,
+        "costUSD": 0.058448,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 122,
+        "cacheCreationEphemeral5mInputTokens": 8224,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01ExdCF6iUYZ7diSwMiCsw14",
+        "tool_input": {
+          "command": "printf '01-overview.md\\n02-businesses-staff.md\\n03-services-customers.md\\n04-appointments.md\\n045-payments.md\\n05-rationale.md\\n' > reply/order.txt\npython3 - <<'E'\np='reply/05-rationale.md'\ns=open(p).read()\ns=s.replace(\"payments, reminders, and auth\",\"reminders, and auth\")\ns=s.replace(\"- **Deliberately left out:**\",\"- **Append-only payment ledger:** refunds are separate rows linked to the original charge, so partial and multiple refunds work and history is auditable. The unique `idempotency_key` and provider id guard against double charges and duplicate webhooks.\\n- **Deliberately left out:**\")\nopen(p,'w').write(s)\np='notes/01-assumptions.md'\ns=open(p).read()\ns=s.replace(\"time off, group or multi-service bookings, payments, reminders, auth\",\"time off, group or multi-service bookings, reminders, auth\")\ns+=\"- Payments added on request (\\\"deposits and refunds\\\"): single `payments` ledger, deposit amount per service, processor assumed Stripe-like. Not modelled: payouts, fees, disputes, tips, tax, stored cards.\\n\"\nopen(p,'w').write(s)\nE\ngrep -n \"payments\" reply/05-rationale.md notes/01-assumptions.md"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a `payments` section to the reply: one ledger table where a deposit is a charge row and a refund is a row linked to the charge it reverses. I also added `deposit_cents` to services and appointments, and updated the rationale and notes. I haven't run any of the SQL.",
+    "ttft_ms": 2319,
+    "type": "result",
+    "duration_ms": 22837,
+    "uuid": "b252e036-1013-43a2-b004-69a7564bc6a7",
+    "ttft_stream_ms": 1232,
+    "time_to_request_ms": 120,
+    "first_content_frame_ms": 1232,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

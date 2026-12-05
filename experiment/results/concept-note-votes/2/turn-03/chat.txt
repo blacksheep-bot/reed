@@ -1,0 +1,1 @@
+I added a "Customer tags" section after Services and customers. It covers per-business `tags` and a `customer_tags` join table, with an index and an example query. I also updated the notes.

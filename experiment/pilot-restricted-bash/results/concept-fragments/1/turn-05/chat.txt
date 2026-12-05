@@ -1,0 +1,7 @@
+I renamed staff to practitioners in every reply fragment and in the notes. I haven't run the schema on a live Postgres.
+
+- **Tables:** `staff` is now `practitioners`, `staff_working_hours` is `practitioner_working_hours`, and `staff_services` is `practitioner_services`.
+- **Columns and constraints:** every `staff_id` is now `practitioner_id`, including the foreign keys, the double-booking `EXCLUDE` constraint and the appointments index. The role value `'staff'` is now `'practitioner'`.
+- **Text:** the section title, intro, rationale and "staff member" wording all use practitioner. The fragment file is now `02-businesses-practitioners.md`, and `order.txt` points to it.
+
+Two leftover mentions of "staff" remain. One is in `.touch.json`, which is generated, so I left it. The other is in `notes/01-state.md`, where the entry recording this rename quotes the old name.

@@ -1,0 +1,7 @@
+I added a `payments` section for deposits and refunds, plus deposit amounts on services and appointments. I haven't run any of the SQL against a live Postgres.
+
+- **Payments:** the new `payments` table holds one row per deposit or refund. A refund points at the deposit it reverses, and a trigger stops total refunds from going over that deposit. The section also has a query for the net amount held per appointment.
+- **Deposit amounts:** services and appointments gain a `deposit_cents` column. The appointment copy is a snapshot taken at booking time, like the price.
+- **Rationale:** updated to cover the payments design.
+
+I assumed the table isn't tied to one payment provider and that only deposits are taken, with no balance payments.

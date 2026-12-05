@@ -1,0 +1,1 @@
+I added an "Indexes" section before the rationale, and the index notes in the appointments, payments and recurring sections now point to it.

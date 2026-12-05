@@ -1,0 +1,12 @@
+# Bookings schema: decisions
+- Task: Postgres schema for businesses, practitioners, services, customers, appointments, plus short rationale.
+- Chose multi-tenant with business_id everywhere and composite FKs; exclusion constraint (btree_gist) for overlaps; UUID PKs; citext emails.
+- Extras added: practitioners_services, practitioners_working_hours. Left out: time off, locations.
+- Possible follow-ups: RLS policies, availability query, migrations as one SQL file.
+- Payments added (deposits + refunds): payments/refunds tables, services.deposit_cents, appointments.deposit_cents snapshot. Refund total <= payment enforced by trigger. Provider-agnostic (provider + provider_payment_id). Not modeled: balance/tip payments beyond kind column, payouts, disputes.
+- Multi-tenant pass: audited all tables (all have business_id + composite FKs), added UNIQUE(business_id,id) on appointments, business_id in refund trigger lookups and appointments index, new 048-rls.md with RLS policies (set_config app.business_id). Webhook/slug lookups need definer functions.
+- Soft delete + audit pass: new 049-soft-delete-audit.md. deleted_at on all tables via DO block, app role has DELETE revoked, partial unique indexes (shown for customers email; repeat for practitioners/slug), overlap constraint excludes deleted. Provider ids stay globally unique. audit_log via AFTER row triggers (jsonb old/new, actor from app.actor_id), RLS select+insert only. Did not add deleted_at rows to each column table; intro points to the section. Not done: live-row views, partitioning.
+
+- Tagging system dropped at user request (removed tags/customer_tags everywhere). Do not re-add.- Recurring appointments: new 0455-recurring.md. appointment_series (frequency daily/weekly/monthly, interval_count, by_weekday, start_date/start_time local, until_date or occurrence_count required) materialized into appointments with series_id + occurrence_date, unique(series_id, occurrence_date). ON CONFLICT DO NOTHING handles overlaps; skipped dates reported by app. Added series to RLS and deleted_at arrays. Audit list updated too. Not done: exceptions table, iCal RRULE text storage, time-off interplay.
+
+- Indexes pass: new 0495-indexes.md (table of query patterns + DDL). Tenant-leading, partial on deleted_at IS NULL; payments/refunds indexes not partial. Replaces plain appointments indexes in 04 section (not edited there; the section says so). Cross-tenant job indexes lack business_id. Added pg_trgm/btree_gin for customer name search. Not done: partial-index edit inside 04 fragment.

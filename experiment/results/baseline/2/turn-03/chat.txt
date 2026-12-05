@@ -1,0 +1,1 @@
+I added customer tagging to `reply.md`. There's a per-business `tags` table and a `customer_tags` join table, with a rationale bullet. I haven't run the SQL against a database.

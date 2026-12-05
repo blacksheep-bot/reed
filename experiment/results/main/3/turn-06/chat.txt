@@ -1,0 +1,1 @@
+I updated `reply.md` to add soft deletes (`deleted_at`) on all 12 tables, plus an append-only `audit_log` filled by triggers. I haven't run the SQL against a live Postgres.

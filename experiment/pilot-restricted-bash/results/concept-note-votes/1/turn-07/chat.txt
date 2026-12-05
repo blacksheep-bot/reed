@@ -1,0 +1,1 @@
+I removed the customer tagging system: the `tags` and `customer_tags` section is gone, and I took the tag references out of the overview, the soft-delete section and my notes. I haven't rebuilt or re-read `reply.md`.

@@ -1,0 +1,159 @@
+{
+  "turn": 9,
+  "prompt": "Add an indexes section covering the main query patterns.",
+  "session_id": "bf7fc2da-9a69-43fe-be2a-196223e138f7",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.7397854,
+  "num_turns": 4,
+  "duration_ms": 42107,
+  "wall_ms": 43080,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 198356,
+    "cache_creation_input_tokens": 6383,
+    "output_tokens": 5902
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 286,
+      "cache_read_input_tokens": 69428,
+      "cache_creation_input_tokens": 1166,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1166,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqKR5u4qp91RUQuq5ph",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 64211,
+      "cache_creation_input_tokens": 506,
+      "output_tokens": 4638
+    },
+    {
+      "id": "msg_011ChhqMoCyEbxAWWSsaifnW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 64717,
+      "cache_creation_input_tokens": 4711,
+      "output_tokens": 978
+    },
+    {
+      "id": "msg_011ChhqNKdKC8Rcwg6k6Hq2c",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 69428,
+      "cache_creation_input_tokens": 1166,
+      "output_tokens": 286
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 299449,
+    "stop_reason": "end_turn",
+    "session_id": "bf7fc2da-9a69-43fe-be2a-196223e138f7",
+    "total_cost_usd": 0.7397854,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 6383,
+      "cache_read_input_tokens": 198356,
+      "output_tokens": 5902,
+      "output_tokens_details": {
+        "thinking_tokens": 2734
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 6383
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 286,
+          "cache_read_input_tokens": 69428,
+          "cache_creation_input_tokens": 1166,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1166,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 78,
+        "outputTokens": 47383,
+        "thinkingTokens": 12387,
+        "cacheReadInputTokens": 1023544,
+        "cacheCreationInputTokens": 65378,
+        "cacheCreationEphemeral5mInputTokens": 65378,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.7397854,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added an Indexes section to `reply.md`. I haven't run the SQL or checked any query plans.\n\nIt has a table mapping each main query pattern to the index that serves it. Most are indexes already declared with the tables. Five are new:\n- practitioner schedule, by practitioner and start time\n- appointments by service\n- customer lookup by phone\n- trigram search on customer name\n- stale pending payments\n\nThe section also has notes on how to use the indexes, and a list of what I left unindexed and why. Availability queries only use the double-booking constraint's index if they repeat its status and `deleted_at` conditions. `practitioner_id`, `service_id` and `split_from_id` on `appointment_series` have no index, which only matters if purging practitioners or services gets slow. These indexes are chosen from the expected queries, not measured, so run `EXPLAIN` on realistic data before launch.",
+    "ttft_ms": 17989,
+    "type": "result",
+    "duration_ms": 42107,
+    "uuid": "11bbee4a-c330-408f-adcb-a92fe375991f",
+    "ttft_stream_ms": 794,
+    "time_to_request_ms": 136,
+    "first_content_frame_ms": 795,
+    "queued_turn_count": 0,
+    "result_index": 0
+  },
+  "turn_cost_usd": 0.0948291
+}

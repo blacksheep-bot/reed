@@ -1,0 +1,4 @@
+I added an "Indexes" section after the audit log. It maps each main query pattern to the index that serves it, and adds four missing indexes.
+
+Changed: new `Indexes` section (`039-indexes.md`), placed in `order.txt` before Rationale.
+Why: I read "main query patterns" as a table of query → index, covering calendar views, slot conflicts, customer lookups, payments and webhooks, and audit history. The four new indexes are an SQL block in the section. I haven't run the SQL against Postgres or checked any query plans.

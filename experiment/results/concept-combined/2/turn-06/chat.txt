@@ -1,0 +1,4 @@
+Every table now has `deleted_at`, and a new append-only `audit_log` is filled by a trigger on every table.
+
+Changed: Intro, Core tables, Scheduling tables, Appointments, Payments, Customer tags, new "Soft deletes" and "Audit log" sections, Rationale.
+Why: I read "everything" literally, so payments and the join tables get `deleted_at` too. The audit log records before/after row images, labels soft deletes and restores, and takes the actor from `app.actor`.

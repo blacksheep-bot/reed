@@ -1,0 +1,10 @@
+I added an Indexes section to `reply.md`. I haven't run the SQL or checked any query plans.
+
+It has a table mapping each main query pattern to the index that serves it. Most are indexes already declared with the tables. Five are new:
+- practitioner schedule, by practitioner and start time
+- appointments by service
+- customer lookup by phone
+- trigram search on customer name
+- stale pending payments
+
+The section also has notes on how to use the indexes, and a list of what I left unindexed and why. Availability queries only use the double-booking constraint's index if they repeat its status and `deleted_at` conditions. `practitioner_id`, `service_id` and `split_from_id` on `appointment_series` have no index, which only matters if purging practitioners or services gets slow. These indexes are chosen from the expected queries, not measured, so run `EXPLAIN` on realistic data before launch.

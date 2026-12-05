@@ -1,0 +1,14 @@
+Added soft deletes to all 12 tables and an append-only audit log, in the schema in `reply.md`. I haven't run the SQL against a real Postgres.
+
+Changed: the table DDL (new `deleted_at` columns, partial unique indexes, the exclusion constraint), a new audit log section, and the Rationale bullets. I also added a Request 5 entry to `notes.md`.
+Why: I read "everything" as every table except `audit_log` itself, which has to stay immutable.
+
+- **Soft deletes:** each table has a nullable `deleted_at`.
+  - Slug, practitioner and customer emails, and tag names are now unique only among live rows, so a deleted value can be reused.
+  - Payment and refund idempotency keys and processor ids stay fully unique.
+  - The no-double-booking constraint ignores deleted appointments.
+- **Audit log:** one generic trigger on all 12 tables records the primary key, the action, the old and new row as `jsonb`, and the actor. The actions are insert, update, soft-delete, restore and hard delete. The app sets the actor per transaction with `SET LOCAL app.actor_id`. Further triggers block edits, deletes and truncation of the log.
+- **No cascade:** soft-deleting a parent doesn't soft-delete its children, so the app has to do that.
+- **Filtering:** queries must filter on `deleted_at IS NULL`.
+- **Kept `is_active`:** it still means "temporarily not bookable", alongside `deleted_at`.
+- **Hard-delete risk:** the audit rows for a hard delete (such as GDPR erasure) would still hold personal data, so erasure needs its own procedure.

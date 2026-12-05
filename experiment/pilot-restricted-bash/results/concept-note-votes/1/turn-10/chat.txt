@@ -1,0 +1,1 @@
+Your third request was to add customer tagging, and it's no longer in the design because you dropped it in request 7. I added a short changelog section at the end of the doc listing all nine requests.

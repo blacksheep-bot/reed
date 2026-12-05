@@ -1,0 +1,12 @@
+## Rationale
+
+- **Tenant isolation:** `business_id` is on every table. Child tables use composite FKs `(business_id, x_id)`, so an appointment can't link a staff member from one business to a customer from another.
+- **No double-booking in the app layer:** the `EXCLUDE ... gist` constraint makes Postgres reject overlapping active appointments for a staff member, even under concurrent inserts. Cancelled and completed rows are excluded, so slots free up.
+- **Time:** `timestamptz` everywhere, with the IANA zone stored on `businesses`. Convert to local time at the edge, which keeps recurring weekly hours correct across DST.
+- **Snapshots:** `appointments.price_cents` and the stored `ends_at` don't change if the service is edited later. Duration is applied once at booking time.
+- **Staff ↔ services:** many-to-many through `staff_services`, with an optional per-staff price.
+- **Availability:** weekly hours plus a time-off range table. Open slots are computed by subtracting appointments and time off from working hours. They aren't stored.
+- **Money:** integer cents plus a currency code, so there are no float rounding problems.
+- **Text enums:** `text` + `CHECK` for status and role, which is easier to migrate than native enums.
+- **Soft delete / active flags:** history is preserved, because appointments reference staff and services that may be retired.
+- **Left out for now:** staff login/auth, recurring appointments, multi-location, and reminders. Each is an additive table later.

@@ -1,0 +1,1 @@
+Your third request was to add a tagging system so customers could be tagged. It's no longer in the design, because you dropped it in a later request. I added a short changelog to the end of `reply.md`, and it records both the addition and the removal.

@@ -1,0 +1,1 @@
+I removed the tagging system (the `tags` and `customer_tags` tables and every mention of them) and switched the soft-delete unique-index example to customer email. I haven't run the SQL.

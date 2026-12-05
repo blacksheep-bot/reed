@@ -1,0 +1,1 @@
+Added `business_id` and composite FKs to `staff_working_hours` and `staff_services`, the only two tables that lacked it. I also documented the tenancy rule in the overview.

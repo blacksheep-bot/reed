@@ -1,0 +1,175 @@
+{
+  "turn": 3,
+  "prompt": "Add a tagging system so customers can be tagged.",
+  "session_id": "5d3d672d-49f3-4d74-bfd0-c70f6d0403dd",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.043328099999999994,
+  "total_cost_usd": 0.043328099999999994,
+  "num_turns": 6,
+  "duration_ms": 14789,
+  "wall_ms": 15983,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 57381,
+    "cache_creation_input_tokens": 7580,
+    "output_tokens": 1862
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 58,
+      "cache_read_input_tokens": 14133,
+      "cache_creation_input_tokens": 260,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 260,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhrtagsz5gLi6VH2rfYF",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 4495,
+      "output_tokens": 212
+    },
+    {
+      "id": "msg_011ChhrtjtH7TWPLhp9pVECe",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11308,
+      "cache_creation_input_tokens": 488,
+      "output_tokens": 1312
+    },
+    {
+      "id": "msg_011ChhruGqrtF7TAt7UFoP6g",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11796,
+      "cache_creation_input_tokens": 1535,
+      "output_tokens": 124
+    },
+    {
+      "id": "msg_011ChhruQENE9iHwqiA1zSZp",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13331,
+      "cache_creation_input_tokens": 802,
+      "output_tokens": 156
+    },
+    {
+      "id": "msg_011ChhruYb9oiTntkrvp9VmS",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14133,
+      "cache_creation_input_tokens": 260,
+      "output_tokens": 58
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 14407,
+    "stop_reason": "end_turn",
+    "session_id": "5d3d672d-49f3-4d74-bfd0-c70f6d0403dd",
+    "total_cost_usd": 0.043328099999999994,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 7580,
+      "cache_read_input_tokens": 57381,
+      "output_tokens": 1862,
+      "output_tokens_details": {
+        "thinking_tokens": 76
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 7580
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 58,
+          "cache_read_input_tokens": 14133,
+          "cache_creation_input_tokens": 260,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 260,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 1862,
+        "cacheReadInputTokens": 57381,
+        "cacheCreationInputTokens": 7580,
+        "webSearchRequests": 0,
+        "costUSD": 0.043328099999999994,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 76,
+        "cacheCreationEphemeral5mInputTokens": 7580,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a \"Customer tags\" section after Services and customers. It covers per-business `tags` and a `customer_tags` join table, with an index and an example query. I also updated the notes.",
+    "ttft_ms": 1589,
+    "type": "result",
+    "duration_ms": 14789,
+    "uuid": "92829d1d-ddc7-4032-afbc-84333a238406",
+    "ttft_stream_ms": 806,
+    "time_to_request_ms": 150,
+    "first_content_frame_ms": 807,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

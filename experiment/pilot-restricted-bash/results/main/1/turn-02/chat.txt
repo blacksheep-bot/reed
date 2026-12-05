@@ -1,0 +1,1 @@
+I added deposits and refunds to `reply.md`: `payments` and `refunds` tables, a deposit amount on services and appointments, and a trigger that stops refunds from totaling more than the payment. I haven't run the SQL against a live Postgres.

@@ -1,0 +1,1 @@
+I added a "Recurring appointments" section to the schema: a series table holding the repeat rule, and normal appointment rows for each occurrence. I haven't run any of the SQL against a database.

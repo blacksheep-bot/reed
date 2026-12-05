@@ -1,0 +1,175 @@
+{
+  "turn": 9,
+  "prompt": "Add an indexes section covering the main query patterns.",
+  "session_id": "eb292c6f-b32e-4418-97c9-f0a01cfefea5",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.11565670000000006,
+  "total_cost_usd": 0.7126771000000001,
+  "num_turns": 6,
+  "duration_ms": 43249,
+  "wall_ms": 44332,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 331427,
+    "cache_creation_input_tokens": 9156,
+    "output_tokens": 5960
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 502,
+      "cache_read_input_tokens": 69890,
+      "cache_creation_input_tokens": 3339,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3339,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhs9ZuB6pagomrD9rSTy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 64073,
+      "cache_creation_input_tokens": 501,
+      "output_tokens": 195
+    },
+    {
+      "id": "msg_011Chhs9jabG6yYPTcnakoeV",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 64574,
+      "cache_creation_input_tokens": 1096,
+      "output_tokens": 147
+    },
+    {
+      "id": "msg_011Chhs9sAW1FS75NyK9ziea",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 65670,
+      "cache_creation_input_tokens": 1550,
+      "output_tokens": 2023
+    },
+    {
+      "id": "msg_011ChhsAzjSPPAxvL9fkki6H",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 67220,
+      "cache_creation_input_tokens": 2670,
+      "output_tokens": 3093
+    },
+    {
+      "id": "msg_011ChhsCTFA6TPJpG3X6dtSo",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 69890,
+      "cache_creation_input_tokens": 3339,
+      "output_tokens": 502
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 275123,
+    "stop_reason": "end_turn",
+    "session_id": "eb292c6f-b32e-4418-97c9-f0a01cfefea5",
+    "total_cost_usd": 0.7126771000000001,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 9156,
+      "cache_read_input_tokens": 331427,
+      "output_tokens": 5960,
+      "output_tokens_details": {
+        "thinking_tokens": 1943
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 9156
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 502,
+          "cache_read_input_tokens": 69890,
+          "cache_creation_input_tokens": 3339,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3339,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 72,
+        "outputTokens": 43816,
+        "thinkingTokens": 10170,
+        "cacheReadInputTokens": 1043406,
+        "cacheCreationInputTokens": 68013,
+        "cacheCreationEphemeral5mInputTokens": 68013,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.7126771000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added an \"Indexes\" section to `reply.md`, grouped by query pattern. I haven't run the SQL against a database.\n\n- **Patterns covered:** practitioner calendar, business-wide schedule, slot search, booking-flow pickers, customer lookup, payments, recurring series, background jobs, and the audit log.\n- **Moved:** the index statements that were scattered through the table definitions and the audit-log block now live in this section.\n- **Added:** `pg_trgm` for fuzzy customer-name search, plus indexes for phone lookup, service-to-practitioner lookup, reminders, stale pending payments, and extending open-ended series.\n- **Dropped:** the generic `business_id` indexes on child tables. Real queries already lead with a more selective column. The section lists these and a few other deliberate omissions.\n- **Query predicates:** most indexes are partial on `deleted_at IS NULL`, so every query has to repeat that filter. The slot-search query also has to repeat the exclusion constraint's status predicate to use its index. The comments and the rationale say so.\n- **Admin role:** the reminder, stale-payment and series-extension indexes have no `business_id`, so those jobs must run as the admin role.",
+    "ttft_ms": 1457,
+    "type": "result",
+    "duration_ms": 43249,
+    "uuid": "9c0ae172-5a8b-4cb7-ab51-6cb2828466ee",
+    "ttft_stream_ms": 824,
+    "time_to_request_ms": 154,
+    "first_content_frame_ms": 825,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

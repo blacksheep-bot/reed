@@ -1,0 +1,1 @@
+I added an "Indexes" section before the rationale, with a table of query patterns, the DDL and notes. I haven't run the DDL against a database or checked it with `EXPLAIN`.

@@ -1,0 +1,4 @@
+Dropped the tagging system: the `tags` and `customer_tags` tables are gone, along with every mention of them.
+
+Changed: removed the "Customer tags" section. Cleaned up the intro table list, soft-deletes, audit log, rationale, and notes.
+Why: I read "drop the tagging system" as removing tags completely. The rest of the schema is untouched.

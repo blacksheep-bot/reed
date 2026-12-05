@@ -1,0 +1,16 @@
+I added soft deletes and an audit log to the schema in `reply.md`. I didn't run any of the SQL.
+
+Changed: every table, plus new "Soft deletes" and "audit_log" sections and updates to the Rationale. `notes.md` has the assumptions.
+Why: I read "everything" as every table, including the join tables and `payments`, and the audit log as a trigger-written history of all changes.
+
+- **Soft deletes:** each table gets a `deleted_at` column.
+  - Uniqueness now applies only to live rows, so a deleted email or slug can be reused. The exception is the `payments` idempotency key, which stays fully unique so a retry can't double-charge.
+  - Soft-deleting a parent also soft-deletes its link and hours rows.
+  - Appointments and payments are not soft-deleted along with a practitioner, service or customer, since they record what happened.
+  - A deleted appointment frees its slot.
+  - A deleted payment does not undo the money movement, so the net-paid query ignores `deleted_at`.
+- **Audit log:** an append-only `audit_log` table, filled by one generic trigger attached to every table.
+  - It records who, when, old and new values, and the changed fields, and separates soft deletes and restores from ordinary updates.
+  - The app role can't update or delete log rows.
+  - The log holds customer PII, so the section covers how to scrub it for erasure requests.
+- **My assumptions:** the app sets `app.actor_id` and `app.request_id` per transaction, next to `app.business_id`. The trigger sketch is partly pseudocode: the `VALUES (...)` line is not filled in.

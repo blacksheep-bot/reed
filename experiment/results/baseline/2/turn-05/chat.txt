@@ -1,0 +1,7 @@
+I renamed staff to practitioners throughout `reply.md`. I haven't run the SQL against a database.
+
+- **Tables:** `staff` is now `practitioners`. The three child tables are now `practitioner_services`, `practitioner_availability` and `practitioner_time_off`.
+- **Columns, indexes and policies:** every `staff_id` column is now `practitioner_id`. The foreign keys, indexes, the double-booking exclusion constraint and the row-level security table list are updated to match.
+- **Rationale:** the text uses the new names.
+- **Role value:** the role value `'staff'` is now `'practitioner'`, with the same default. That is a data value rather than a table or column name, so say if you'd rather keep `'staff'`.
+- **Alignment:** the longer names threw off some column alignment in the SQL. I left it as is.

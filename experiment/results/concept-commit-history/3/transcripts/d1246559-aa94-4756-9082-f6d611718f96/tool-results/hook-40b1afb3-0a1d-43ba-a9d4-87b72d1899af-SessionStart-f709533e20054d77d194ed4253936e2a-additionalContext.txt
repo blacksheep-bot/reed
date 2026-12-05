@@ -1,0 +1,185 @@
+You are working in reed session "exp".
+
+- reply.md is the user's answer. It is the current state, not a transcript.
+  Edit it in place: fold new requests into the existing structure
+  (add a column, fix a row) rather than appending sections.
+- notes.md is for you. Keep sources, assumptions and anything the next
+  session needs. Your context is cleared after every reply; anything not
+  in these two files is lost.
+- Never put the answer in chat. Your chat reply has this format:
+    <one line saying what changed>
+
+    Changed: <the sections you touched>
+    Why: <one or two lines on how you read the request>
+  A hook commits every turn in /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/3-2026-12-05T03-30-18-423Z/project-md/sessions/exp with the user's prompt and this
+  reply as the commit message.
+- That commit log is the history of what the user has asked for. When a
+  request refers to something earlier, or you need to know how the answer
+  got to its current state, run `git -C /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/3-2026-12-05T03-30-18-423Z/project-md/sessions/exp log` (and
+  `git -C /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/3-2026-12-05T03-30-18-423Z/project-md/sessions/exp show <sha>`) before answering.
+
+Files: /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/3-2026-12-05T03-30-18-423Z/project-md/sessions/exp/reply.md and /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/3-2026-12-05T03-30-18-423Z/project-md/sessions/exp/notes.md
+
+--- reply.md ---
+# Bookings app: Postgres schema
+
+```sql
+CREATE EXTENSION IF NOT EXISTS btree_gist;  -- for exclusion constraints
+CREATE EXTENSION IF NOT EXISTS citext;
+
+CREATE TYPE appointment_status AS ENUM
+  ('pending', 'confirmed', 'completed', 'cancelled', 'no_show');
+
+CREATE TYPE payment_kind   AS ENUM ('deposit', 'refund');
+CREATE TYPE payment_status AS ENUM ('pending', 'succeeded', 'failed');
+```
+
+## businesses
+| column | type | notes |
+|---|---|---|
+| id | bigint generated always as identity PK | |
+| name | text NOT NULL | |
+| slug | citext NOT NULL UNIQUE | public URL handle |
+| timezone | text NOT NULL | IANA name, e.g. `Europe/Berlin` |
+| email | citext | |
+| phone | text | |
+| created_at | timestamptz NOT NULL default now() | |
+| deleted_at | timestamptz | soft delete |
+
+## staff
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| business_id | bigint NOT NULL FK → businesses | |
+| name | text NOT NULL | |
+| email | citext | UNIQUE (business_id, email) |
+| phone | text | |
+| role | text NOT NULL default 'staff' | e.g. owner / admin / staff |
+| is_active | boolean NOT NULL default true | |
+| created_at | timestamptz NOT NULL default now() | |
+
+Also `UNIQUE (business_id, id)` so child tables can enforce same-business FKs.
+
+## services
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| business_id | bigint NOT NULL FK → businesses | UNIQUE (business_id, id) |
+| name | text NOT NULL | |
+| description | text | |
+| duration_minutes | integer NOT NULL CHECK (> 0) | |
+| buffer_minutes | integer NOT NULL default 0 CHECK (>= 0) | cleanup time after |
+| price_cents | integer NOT NULL CHECK (>= 0) | |
+| deposit_cents | integer NOT NULL default 0 CHECK (>= 0 AND <= price_cents) | 0 = no deposit required |
+| currency | char(3) NOT NULL | ISO 4217 |
+| is_active | boolean NOT NULL default true | |
+
+## staff_services (who can perform what)
+| column | type | notes |
+|---|---|---|
+| staff_id | bigint FK → staff | |
+| service_id | bigint FK → services | |
+| | PRIMARY KEY (staff_id, service_id) | |
+
+## staff_working_hours
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| staff_id | bigint NOT NULL FK → staff | |
+| weekday | smallint NOT NULL CHECK (0–6) | 0 = Sunday |
+| start_time | time NOT NULL | local to business timezone |
+| end_time | time NOT NULL CHECK (> start_time) | |
+
+## customers
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| business_id | bigint NOT NULL FK → businesses | UNIQUE (business_id, id) |
+| name | text NOT NULL | |
+| email | citext | UNIQUE (business_id, email) |
+| phone | text | |
+| notes | text | |
+| created_at | timestamptz NOT NULL default now() | |
+
+## appointments
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| business_id | bigint NOT NULL | |
+| staff_id | bigint NOT NULL | |
+| service_id | bigint NOT NULL | |
+| customer_id | bigint NOT NULL | |
+| starts_at | timestamptz NOT NULL | |
+| ends_at | timestamptz NOT NULL CHECK (> starts_at) | |
+| status | appointment_status NOT NULL default 'pending' | |
+| price_cents | integer NOT NULL | snapshot at booking time |
+| deposit_cents | integer NOT NULL default 0 | snapshot of deposit due |
+| currency | char(3) NOT NULL | snapshot |
+| notes | text | |
+| cancelled_at | timestamptz | |
+| created_at / updated_at | timestamptz NOT NULL default now() | |
+
+Constraints:
+- Composite FKs `(business_id, staff_id)`, `(business_id, service_id)`, `(business_id, customer_id)` → the `UNIQUE (business_id, id)` keys, so an appointment can never mix tenants.
+- No double booking per staff member:
+  ```sql
+  EXCLUDE USING gist (
+    staff_id WITH =,
+    tstzrange(starts_at, ends_at) WITH &&
+  ) WHERE (status IN ('pending', 'confirmed'))
+  ```
+- Indexes: `(business_id, starts_at)`, `(staff_id, starts_at)`, `(customer_id, starts_at)`.
+
+## payments
+One row per money movement (an append-only ledger). A deposit is a `deposit` row. A refund is a `refund` row pointing at the deposit it reverses. Amounts are always positive, and `kind` gives the direction.
+
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| business_id | bigint NOT NULL | |
+| appointment_id | bigint NOT NULL | composite FK `(business_id, appointment_id)` → appointments |
+| kind | payment_kind NOT NULL | |
+| status | payment_status NOT NULL default 'pending' | |
+| amount_cents | integer NOT NULL CHECK (> 0) | |
+| currency | char(3) NOT NULL | must match the appointment |
+| refunds_payment_id | bigint FK → payments | required for refunds, NULL for deposits |
+| provider | text NOT NULL | e.g. `stripe` |
+| provider_ref | text | charge or refund ID at the processor |
+| idempotency_key | text NOT NULL | UNIQUE (business_id, idempotency_key), so retries never double-charge |
+| reason | text | refund reason |
+| created_at / updated_at | timestamptz NOT NULL default now() | |
+
+Constraints and indexes:
+- `CHECK ((kind = 'refund') = (refunds_payment_id IS NOT NULL))`.
+- `UNIQUE (provider, provider_ref)` where `provider_ref IS NOT NULL`.
+- Refunds can't exceed the deposit. Enforce this in a trigger, or in a transaction that locks the deposit row and checks `sum(succeeded and pending refunds) + new <= deposit.amount_cents`.
+- Index `(appointment_id)`, `(business_id, created_at)`.
+
+Net paid for an appointment:
+```sql
+SELECT coalesce(sum(CASE kind WHEN 'deposit' THEN amount_cents ELSE -amount_cents END), 0)
+FROM payments WHERE appointment_id = $1 AND status = 'succeeded';
+```
+
+Flow: booking with `deposit_cents > 0` creates the appointment as `pending` plus a `pending` deposit. When the processor confirms, the deposit becomes `succeeded` and the appointment becomes `confirmed`. Cancelling inserts a refund row, with the amount set by the business's cancellation policy.
+
+## Rationale
+- **Multi-tenant by `business_id`.** Every tenant-owned table carries it, and composite FKs enforce that related rows belong to the same business. This also makes row-level security straightforward.
+- **Exclusion constraint for overlaps.** The database, not application code, prevents double booking, and it is race-free. Cancelled and no-show rows are excluded so slots free up.
+- **`timestamptz` for instants, `time` for working hours.** Appointments are absolute moments. Weekly hours are wall-clock times interpreted in `businesses.timezone`, which handles DST correctly.
+- **Stored `ends_at`.** Duration can change later, so the end is computed from the service at booking time and kept on the row. Price and currency are snapshotted for the same reason.
+- **Customers scoped per business.** The same person at two businesses is two rows. This avoids cross-tenant data leaks and keeps privacy simple. A global identity table can be added later if needed.
+- **Identity bigint keys and `citext` emails.** Compact, ordered keys and case-insensitive uniqueness.
+- **Soft delete and `is_active`.** Historical appointments keep valid references, so use deactivation instead of deleting staff or services.
+- **Payments as a ledger.** Rows are never updated except for `status`. Refunds are separate rows, so partial and multiple refunds work and the history stays auditable. Deposit amounts are snapshotted onto the appointment like price.
+- **Idempotency key and provider ref.** Both guard against double charges and duplicate webhooks.
+- **Not included (add when needed):** staff time off or blocked slots, multi-service appointments (an `appointment_services` join table), balance payments at the visit (the `payment_kind` enum can be extended), stored payment methods, cancellation-policy rules, reminders and notifications, and auth or users.
+
+--- notes.md ---
+# Notes
+- Request: Postgres schema for bookings app (businesses, staff, services, customers, appointments), tables with columns/types plus short rationale.
+- Assumptions: multi-tenant SaaS; one service per appointment; customers scoped per business; no auth.
+- Added staff_services and staff_working_hours as supporting tables (not requested explicitly).
+- Needs btree_gist and citext extensions.
+- Payments request: "take deposits and can refund". Added payments ledger (deposit/refund rows, refunds_payment_id), services.deposit_cents, appointments.deposit_cents snapshot.
+- Assumptions: single processor (Stripe-like), full balance paid in person (not tracked), refund amount per cancellation policy (policy not modelled), refunds only against deposits.

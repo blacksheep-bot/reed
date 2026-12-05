@@ -1,0 +1,199 @@
+{
+  "turn": 8,
+  "prompt": "Add recurring appointments.",
+  "session_id": "a9498010-71c5-4fd5-b617-b999ef554528",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.16294830000000002,
+  "total_cost_usd": 0.16294830000000002,
+  "num_turns": 20,
+  "duration_ms": 54962,
+  "wall_ms": 55978,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 178688,
+    "cache_creation_input_tokens": 26023,
+    "output_tokens": 7999
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 209,
+      "cache_read_input_tokens": 32513,
+      "cache_creation_input_tokens": 319,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 319,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhstisNYEV8pKhxoyQrG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1690,
+      "output_tokens": 424
+    },
+    {
+      "id": "msg_011ChhstxHGoYPpzDHnzdUaE",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8499,
+      "cache_creation_input_tokens": 13879,
+      "output_tokens": 1132
+    },
+    {
+      "id": "msg_011ChhsugmQEqU1qyvoS14TN",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22378,
+      "cache_creation_input_tokens": 1418,
+      "output_tokens": 2221
+    },
+    {
+      "id": "msg_011Chhsvpp7X4axvrU9ePu6y",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23796,
+      "cache_creation_input_tokens": 2329,
+      "output_tokens": 482
+    },
+    {
+      "id": "msg_011Chhsw5DnuRQPDpQepRKFc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26125,
+      "cache_creation_input_tokens": 899,
+      "output_tokens": 3105
+    },
+    {
+      "id": "msg_011ChhsxH9RAJpmbP8nVZXLc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27024,
+      "cache_creation_input_tokens": 4520,
+      "output_tokens": 209
+    },
+    {
+      "id": "msg_011ChhsxTYzL62BQDKBwwPPn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31544,
+      "cache_creation_input_tokens": 969,
+      "output_tokens": 217
+    },
+    {
+      "id": "msg_011Chhsxc9v2m4PH7a1x888Z",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 32513,
+      "cache_creation_input_tokens": 319,
+      "output_tokens": 209
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 54426,
+    "stop_reason": "end_turn",
+    "session_id": "a9498010-71c5-4fd5-b617-b999ef554528",
+    "total_cost_usd": 0.16294830000000002,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 26023,
+      "cache_read_input_tokens": 178688,
+      "output_tokens": 7999,
+      "output_tokens_details": {
+        "thinking_tokens": 1174
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 26023
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 209,
+          "cache_read_input_tokens": 32513,
+          "cache_creation_input_tokens": 319,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 319,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 7999,
+        "cacheReadInputTokens": 178688,
+        "cacheCreationInputTokens": 26023,
+        "webSearchRequests": 0,
+        "costUSD": 0.16294830000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1174,
+        "cacheCreationEphemeral5mInputTokens": 26023,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 20,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added recurring appointments as a new `appointment_series` table, with each occurrence stored as a normal appointment row.\n\nChanged: new \"Recurring appointments\" section, plus small edits to Appointments, Tenant scoping, Soft deletes, Audit log and Rationale.\nWhy: you gave no detail, so I assumed daily, weekly and monthly rules that must end by a date or a count. Local time is stored with the time zone so daylight saving doesn't shift it. Notes list what I assumed and what's still undecided, such as whether a deposit is charged once per series or per occurrence. The SQL hasn't been run against Postgres.",
+    "ttft_ms": 1011,
+    "type": "result",
+    "duration_ms": 54962,
+    "uuid": "88487f9c-9a71-4520-84b7-07a8e824c672",
+    "ttft_stream_ms": 883,
+    "time_to_request_ms": 179,
+    "first_content_frame_ms": 884,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

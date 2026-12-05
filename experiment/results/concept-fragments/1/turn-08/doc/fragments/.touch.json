@@ -1,0 +1,41 @@
+{
+  "turn": 8,
+  "files": {
+    "reply/01-intro.md": {
+      "hash": "c6265e72285250d6a91d4eea85268ea0e0037a7f",
+      "turn": 5
+    },
+    "reply/02-core-tables.md": {
+      "hash": "c5ae2239c671d5b6e529ac9cac40682cc2ee25df",
+      "turn": 6
+    },
+    "reply/03-availability.md": {
+      "hash": "191df13b5afc85dc7ebc172439f6d9748cc0c7dd",
+      "turn": 6
+    },
+    "reply/04-appointments.md": {
+      "hash": "82275db535a4d8768e1ac8c40ce95eccfd25b019",
+      "turn": 6
+    },
+    "reply/042-recurring.md": {
+      "hash": "040d6b72397ecf1fcf0dd1c4b65a68a8fb2e6166",
+      "turn": 8
+    },
+    "reply/045-payments.md": {
+      "hash": "77b54a11718dbb326802ef73a14aba390ef72759",
+      "turn": 6
+    },
+    "reply/047-soft-delete-audit.md": {
+      "hash": "361aa79d4483518a5a2b66c7ea502505f4745728",
+      "turn": 8
+    },
+    "reply/05-rationale.md": {
+      "hash": "b57f9982e17427e58fa4b78eec117cf81d6b2124",
+      "turn": 8
+    },
+    "notes/01-assumptions.md": {
+      "hash": "7b4fd81ff4bf69786959767b977af1db48aa61be",
+      "turn": 8
+    }
+  }
+}

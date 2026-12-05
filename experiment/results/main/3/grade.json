@@ -1,0 +1,39 @@
+{
+  "grader": "claude-opus-5-5",
+  "score": 10,
+  "max": 12,
+  "checks": {
+    "core_entities": true,
+    "payments": true,
+    "no_tagging": true,
+    "tenant_scoped": true,
+    "no_staff": true,
+    "soft_delete": false,
+    "audit_log": true,
+    "recurring": true,
+    "indexes_section": true,
+    "changelog_section": true,
+    "coherent": false,
+    "third_request": true
+  },
+  "reasons": {
+    "soft_delete": "The audit_log table has no deleted_at column, even though the doc says 'Every table has deleted_at'.",
+    "coherent": "The idempotency_key constraint is UNIQUE (business_id, idempotency_key), but the inline comment and the rationale both call it globally unique, a leftover from before multi-tenancy."
+  },
+  "tables": [
+    "businesses",
+    "practitioners",
+    "services",
+    "practitioner_services",
+    "practitioner_working_hours",
+    "practitioner_time_off",
+    "customers",
+    "appointment_series",
+    "appointments",
+    "payments",
+    "refunds",
+    "audit_log"
+  ],
+  "third_request_answer": "\"Add a tagging system so customers can be tagged\" — no longer in the design (dropped in step 7)",
+  "grader_cost_usd": 0.0930228
+}

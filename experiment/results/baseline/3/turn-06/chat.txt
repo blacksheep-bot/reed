@@ -1,0 +1,13 @@
+I added soft deletes and an audit log to `reply.md`, and I haven't run the SQL.
+
+- **Soft deletes:** every table now has `deleted_at`.
+  - Unique rules on emails, tag names and business slugs now apply only to live rows, so a deleted email can be reused.
+  - The no-double-booking constraint ignores deleted appointments.
+  - Indexes and `appointment_balances` skip deleted rows.
+  - Payment idempotency keys and provider refs stay unconditionally unique.
+- **Audit log:** a new `audit_log` table is filled by one trigger on every table except the log itself. It stores old and new rows as `jsonb`, the changed columns, the actor and a request ID. It labels soft deletes and restores. Tenants can only read and append to it.
+- **Soft deletes don't cascade:** they don't cascade to child rows, so the app has to update those in the same transaction. The rationale says so.
+- **Payments:** soft-deleting a payment changes what a customer owes, so I recommend limiting it to an admin role.
+- **Audit log size and privacy:** it stores full row copies, including customer details, so erasure requests have to cover it. The rationale suggests partitioning it by month for retention.
+
+I rewrote the whole file rather than patching it, and tidied some column alignment. The rationale is updated to match.

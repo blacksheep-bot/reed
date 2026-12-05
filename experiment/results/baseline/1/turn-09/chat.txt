@@ -1,0 +1,13 @@
+I added an Indexes section to `reply.md`. It's a table of 21 query patterns, each paired with the index that serves it. I haven't run the SQL or benchmarked anything, and the section says so.
+
+- **SQL:** I replaced the old scattered index statements with one grouped block covering appointments, availability, lookups, series and payments. It adds a few new indexes:
+  - `appointments (practitioner_id, starts_at)` for a practitioner's calendar.
+  - A small index on open appointments for reminder and no-show jobs.
+  - `(practitioner_id, weekday)` on working hours, which replaces the old working-hours index.
+  - `(service_id, practitioner_id)` on `practitioner_services`.
+  - A phone lookup on customers.
+  - Indexes for stale pending payments and for a customer's or practitioner's series.
+- **Table notes:** the double-booking constraint's own index covers the "is this slot free" check, and the occurrence and provider-ID unique indexes double as lookups.
+- **Left unindexed:** foreign keys that only matter when a parent is hard-deleted, and trash views. The reminder jobs must run as a role that bypasses row-level security, or loop per business. The section also covers write cost and how to spot unused indexes.
+- **Cleanup:** I dropped the `practitioner_time_off (business_id)` index, because no main query used it.
+- **Optional:** fuzzy customer-name search is a commented-out trigram index, so it doesn't force an extension.

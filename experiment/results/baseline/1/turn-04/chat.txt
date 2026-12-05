@@ -1,0 +1,7 @@
+Every table in `reply.md` is now scoped to a business, but I haven't run the SQL against a database.
+
+- **Missing `business_id`:** `staff_working_hours` and `staff_time_off` now have it, with composite foreign keys to `staff`.
+- **Refund link:** a refund's link to its original payment is now a composite foreign key. A refund can't point at another business's payment.
+- **Row-level security:** every table has a policy filtering on `app.business_id`, and `businesses` is limited to the session's own row. Policies are forced, so the table owner is subject to them too. If the setting is missing, queries error instead of returning data.
+- **Balance view:** `appointment_balances` is now `security_invoker`, so it respects the caller's policies. This needs Postgres 15 or later.
+- **Rationale:** the section now explains the two layers of isolation. It also covers per-business uniqueness and the caveats: superusers and `BYPASSRLS` roles skip the policies, and the setting must be applied per transaction when using a connection pooler.

@@ -1,0 +1,1 @@
+I wrote the schema as five reply fragments: intro, businesses and staff, services and customers, appointments, and rationale. I haven't run the SQL against a live Postgres.

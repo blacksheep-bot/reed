@@ -1,0 +1,183 @@
+{
+  "turn": 4,
+  "prompt": "Make it multi-tenant. Every table needs to be scoped to a business.",
+  "session_id": "ad2f7c9c-e93e-44e7-aea6-7e30f5115cf7",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1583264,
+  "total_cost_usd": 0.1583264,
+  "num_turns": 27,
+  "duration_ms": 52045,
+  "wall_ms": 53115,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 114074,
+    "cache_creation_input_tokens": 24218,
+    "output_tokens": 8635
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 201,
+      "cache_read_input_tokens": 30675,
+      "cache_creation_input_tokens": 352,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 352,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhseYD2nsf9AG7dSfNRs",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1717,
+      "output_tokens": 499
+    },
+    {
+      "id": "msg_011Chhsep5GPg6AiM7diEp1L",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8526,
+      "cache_creation_input_tokens": 8099,
+      "output_tokens": 1728
+    },
+    {
+      "id": "msg_011ChhsfbQJLWPyqEHZYgn1g",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16625,
+      "cache_creation_input_tokens": 5437,
+      "output_tokens": 5363
+    },
+    {
+      "id": "msg_011ChhshiPJ8sB5nGJ2sQTZj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22062,
+      "cache_creation_input_tokens": 7315,
+      "output_tokens": 594
+    },
+    {
+      "id": "msg_011Chhsi2sYH9aCgEhyMWbWB",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 29377,
+      "cache_creation_input_tokens": 1298,
+      "output_tokens": 250
+    },
+    {
+      "id": "msg_011ChhsiDYV1i6XHaA9GvJ31",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30675,
+      "cache_creation_input_tokens": 352,
+      "output_tokens": 201
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 51609,
+    "stop_reason": "end_turn",
+    "session_id": "ad2f7c9c-e93e-44e7-aea6-7e30f5115cf7",
+    "total_cost_usd": 0.1583264,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 24218,
+      "cache_read_input_tokens": 114074,
+      "output_tokens": 8635,
+      "output_tokens_details": {
+        "thinking_tokens": 1403
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 24218
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 201,
+          "cache_read_input_tokens": 30675,
+          "cache_creation_input_tokens": 352,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 352,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 8635,
+        "cacheReadInputTokens": 114074,
+        "cacheCreationInputTokens": 24218,
+        "webSearchRequests": 0,
+        "costUSD": 0.1583264,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1403,
+        "cacheCreationEphemeral5mInputTokens": 24218,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 27,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added tenant scoping to the schema: a new \"Tenant scoping\" section with RLS, plus fixes to the missing `business_id` FKs, the `appointments` unique key and the tenant-leading indexes.\n\nChanged: Tenant scoping (new), appointments, payments/refunds, staff_services, intro, Rationale.\nWhy: I read \"scoped to a business\" as meaning every table needs a `business_id` and the database should enforce it. Most tables already had the column, so I fixed the gaps and added row-level security.\n\nI voted all three notes fragments (assumptions, payments, tags) as still relevant.",
+    "ttft_ms": 1092,
+    "type": "result",
+    "duration_ms": 52045,
+    "uuid": "7e3d5034-1add-4f2f-a2ea-bf68d57805a8",
+    "ttft_stream_ms": 707,
+    "time_to_request_ms": 133,
+    "first_content_frame_ms": 708,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

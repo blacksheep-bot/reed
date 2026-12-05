@@ -1,0 +1,4 @@
+Dropped the tagging system from the schema.
+
+Changed: the "Customer tags" section is deleted. I also removed the tag entries from the audit log section and the rationale, and updated the table count there to 9. The tags notes fragment is gone, and the assumptions note records that tags were dropped.
+Why: I read "drop the tagging system" as removing the `tags` and `customer_tags` tables and everything that referred to them. The rest of the schema is unchanged.

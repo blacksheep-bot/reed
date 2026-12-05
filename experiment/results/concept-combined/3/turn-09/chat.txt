@@ -1,0 +1,4 @@
+I added an Indexes section that lists each index under the query it serves. I haven't run it against Postgres, and I picked the indexes from the expected queries rather than from `EXPLAIN` on real data.
+
+Changed: new "Indexes" section, placed after Audit log and before Rationale.
+Why: you gave no detail, so I covered calendars, availability, customer history, lookups, payments and webhooks, recurring-series generation, and the audit log. I also noted which older per-table index lines it duplicates.

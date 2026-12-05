@@ -1,0 +1,4 @@
+Renamed staff to practitioners throughout the schema in `reply.md` and in `notes.md`.
+
+Changed: the table `practitioners`, `practitioner_services`, `practitioner_working_hours`, every `practitioner_id` column and foreign key, the constraints, indexes, RLS examples and rationale text, and the notes.
+Why: I read "everywhere" as every occurrence, including the role default and the prose. The role default `'staff'` is now `'practitioner'`, and "staff member" is now "practitioner". A search afterwards found no remaining "staff".

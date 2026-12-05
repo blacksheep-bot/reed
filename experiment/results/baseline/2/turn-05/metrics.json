@@ -1,0 +1,167 @@
+{
+  "turn": 5,
+  "prompt": "Rename staff to practitioners everywhere.",
+  "session_id": "eb292c6f-b32e-4418-97c9-f0a01cfefea5",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.032695500000000016,
+  "total_cost_usd": 0.216126,
+  "num_turns": 4,
+  "duration_ms": 11088,
+  "wall_ms": 12203,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 106230,
+    "cache_creation_input_tokens": 3925,
+    "output_tokens": 1224
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 279,
+      "cache_read_input_tokens": 28824,
+      "cache_creation_input_tokens": 236,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 236,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhrwBwjqWFedyFRpUGPV",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 25135,
+      "cache_creation_input_tokens": 361,
+      "output_tokens": 114
+    },
+    {
+      "id": "msg_011ChhrwKMyPoRpFiU76VdQ2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25496,
+      "cache_creation_input_tokens": 1279,
+      "output_tokens": 631
+    },
+    {
+      "id": "msg_011Chhrwh5SiL8KspRrDcxfm",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26775,
+      "cache_creation_input_tokens": 2049,
+      "output_tokens": 200
+    },
+    {
+      "id": "msg_011ChhrwpgaznQPk3vmqThJi",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28824,
+      "cache_creation_input_tokens": 236,
+      "output_tokens": 279
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 81341,
+    "stop_reason": "end_turn",
+    "session_id": "eb292c6f-b32e-4418-97c9-f0a01cfefea5",
+    "total_cost_usd": 0.216126,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 3925,
+      "cache_read_input_tokens": 106230,
+      "output_tokens": 1224,
+      "output_tokens_details": {
+        "thinking_tokens": 408
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 3925
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 279,
+          "cache_read_input_tokens": 28824,
+          "cache_creation_input_tokens": 236,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 236,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 36,
+        "outputTokens": 13291,
+        "thinkingTokens": 1289,
+        "cacheReadInputTokens": 235340,
+        "cacheCreationInputTokens": 23844,
+        "cacheCreationEphemeral5mInputTokens": 23844,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.216126,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I renamed staff to practitioners throughout `reply.md`. I haven't run the SQL against a database.\n\n- **Tables:** `staff` is now `practitioners`. The three child tables are now `practitioner_services`, `practitioner_availability` and `practitioner_time_off`.\n- **Columns, indexes and policies:** every `staff_id` column is now `practitioner_id`. The foreign keys, indexes, the double-booking exclusion constraint and the row-level security table list are updated to match.\n- **Rationale:** the text uses the new names.\n- **Role value:** the role value `'staff'` is now `'practitioner'`, with the same default. That is a data value rather than a table or column name, so say if you'd rather keep `'staff'`.\n- **Alignment:** the longer names threw off some column alignment in the SQL. I left it as is.",
+    "ttft_ms": 1750,
+    "type": "result",
+    "duration_ms": 11088,
+    "uuid": "fbf50247-610d-4cfe-993a-31d661bff8ec",
+    "ttft_stream_ms": 1042,
+    "time_to_request_ms": 191,
+    "first_content_frame_ms": 1044,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

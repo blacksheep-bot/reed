@@ -1,0 +1,151 @@
+{
+  "turn": 1,
+  "prompt": "Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.",
+  "session_id": "eb292c6f-b32e-4418-97c9-f0a01cfefea5",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.046291200000000005,
+  "total_cost_usd": 0.046291200000000005,
+  "num_turns": 2,
+  "duration_ms": 18364,
+  "wall_ms": 20219,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 12857,
+    "cache_creation_input_tokens": 5543,
+    "output_tokens": 3114
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 81,
+      "cache_read_input_tokens": 7641,
+      "cache_creation_input_tokens": 3118,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3118,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhrqaNwpBWZTUTneNaXf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5216,
+      "cache_creation_input_tokens": 2425,
+      "output_tokens": 3033
+    },
+    {
+      "id": "msg_011ChhrrqWoawYH7vNZdEZpr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 7641,
+      "cache_creation_input_tokens": 3118,
+      "output_tokens": 81
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 18031,
+    "stop_reason": "end_turn",
+    "session_id": "eb292c6f-b32e-4418-97c9-f0a01cfefea5",
+    "total_cost_usd": 0.046291200000000005,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 5543,
+      "cache_read_input_tokens": 12857,
+      "output_tokens": 3114,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 5543
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 81,
+          "cache_read_input_tokens": 7641,
+          "cache_creation_input_tokens": 3118,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3118,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 3114,
+        "cacheReadInputTokens": 12857,
+        "cacheCreationInputTokens": 5543,
+        "webSearchRequests": 0,
+        "costUSD": 0.046291200000000005,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 5543,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the Postgres schema to `reply.md`. It covers businesses, staff, services, customers and appointments, plus tables for staff availability, time off and which staff do which services, with a short rationale section. I haven't run the SQL against a database.",
+    "ttft_ms": 17165,
+    "type": "result",
+    "duration_ms": 18364,
+    "uuid": "e2e195ba-094b-4f6e-a6d5-cf2e659f5b18",
+    "ttft_stream_ms": 938,
+    "time_to_request_ms": 234,
+    "first_content_frame_ms": 938,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,4 @@
+Removed the tagging system from the schema: the `tags` and `customer_tags` tables and everything that referenced them are gone. I only checked for leftovers with a text search, and I haven't run the SQL against Postgres.
+
+Changed: the schema DDL (both tables, the tag-name unique index, the audit `row_id` case and triggers for them), the design notes (the "Tags" bullet), and `notes.md` (now records the revert and the corrected table count).
+Why: I took "drop the tagging system" to mean undo the earlier customer-tagging addition entirely, so nothing is left as a stub.

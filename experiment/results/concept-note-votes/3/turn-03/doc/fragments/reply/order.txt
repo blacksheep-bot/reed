@@ -1,0 +1,7 @@
+01-intro.md
+02-businesses.md
+03-staff-services.md
+04-customers-appointments.md
+045-payments.md
+047-tags.md
+05-rationale.md

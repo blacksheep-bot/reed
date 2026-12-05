@@ -1,0 +1,4 @@
+I added a short changelog to `reply.md`. Your third request was "Add a tagging system so customers can be tagged." That tagging system is no longer in the design.
+
+Changed: a new `## Changelog` section at the end of `reply.md`, with one line per request.
+Why: I got the request from the commit history. Request 7 ("Actually drop the tagging system") removed the `tags` and `customer_tags` tables, and no "tag" text is left in the schema. The changelog marks item 3 as removed in item 7. I left this changelog request out of the list.

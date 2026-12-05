@@ -1,0 +1,1 @@
+I added `tags` and `customer_tags` tables to reply.md, along with a rationale bullet for them. Tags belong to one business, and the foreign keys stop a customer from getting another business's tag. I didn't run the schema against a database.

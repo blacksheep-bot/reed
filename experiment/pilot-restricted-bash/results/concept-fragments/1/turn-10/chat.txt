@@ -1,0 +1,1 @@
+Your third request was to add payments (deposits and refunds), and it is still in the design. I added a short Changelog section at the end of the doc, listing all nine requests so far and marking which ones are still in the design.

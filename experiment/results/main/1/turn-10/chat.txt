@@ -1,0 +1,1 @@
+Your third request was multi-tenancy (`business_id` on every table, composite FKs, RLS), and it's still in the design. I added a six-entry Changelog section at the end of `reply.md`. I worked out the request order from my notes file, not a transcript, so check that "third" means multi-tenancy.

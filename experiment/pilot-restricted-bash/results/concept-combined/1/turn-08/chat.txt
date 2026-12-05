@@ -1,0 +1,4 @@
+Added recurring appointments: a new `appointment_series` table and a `generate_occurrences()` function that creates the individual appointments. I haven't run the SQL against Postgres, so the weekly and monthly date math needs testing first.
+
+Changed: new "Recurring appointments" section; "Scheduling tables"; "Audit log"; "Rationale".
+Why: I read "recurring" as repeating bookings (daily, weekly on chosen days, or monthly) stored as real appointments, so double-booking, payments and the audit log work for each visit.

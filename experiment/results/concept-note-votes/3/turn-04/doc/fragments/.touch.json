@@ -1,0 +1,41 @@
+{
+  "turn": 4,
+  "files": {
+    "reply/01-intro.md": {
+      "hash": "b8ae894bfaced12b2823a39e1f0e7452832f83db",
+      "turn": 4
+    },
+    "reply/02-businesses.md": {
+      "hash": "1821c15e95523c1a78e6b0ff549b75cf540971f3",
+      "turn": 1
+    },
+    "reply/03-staff-services.md": {
+      "hash": "b3a97096f878b3a48da8e59dd62d997a587e17d4",
+      "turn": 2
+    },
+    "reply/04-customers-appointments.md": {
+      "hash": "e8022227751aa3c449e7bdc9c45efab3f6b0d1a3",
+      "turn": 4
+    },
+    "reply/045-payments.md": {
+      "hash": "648c65465cf2752da23ce61b502b77bcd71a73ae",
+      "turn": 4
+    },
+    "reply/047-tags.md": {
+      "hash": "50c205611df28469f6ca655fbcea2393fbd0713f",
+      "turn": 3
+    },
+    "reply/048-rls.md": {
+      "hash": "191239639b05e76fba94c6eb418c89b6094d414a",
+      "turn": 4
+    },
+    "reply/05-rationale.md": {
+      "hash": "3d4e775399bdc640b18c407625216eb55a481265",
+      "turn": 2
+    },
+    "notes/01-design-decisions.md": {
+      "hash": "63b953e165c1e7b104b6824542d1ab21f991af0f",
+      "turn": 4
+    }
+  }
+}

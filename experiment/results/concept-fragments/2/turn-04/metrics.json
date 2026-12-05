@@ -1,0 +1,175 @@
+{
+  "turn": 4,
+  "prompt": "Make it multi-tenant. Every table needs to be scoped to a business.",
+  "session_id": "ff27c2a3-daa4-4e43-9a1b-2629c06be498",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0993346,
+  "total_cost_usd": 0.0993346,
+  "num_turns": 5,
+  "duration_ms": 37309,
+  "wall_ms": 38620,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 58721,
+    "cache_creation_input_tokens": 13921,
+    "output_tokens": 5864
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 471,
+      "cache_read_input_tokens": 18929,
+      "cache_creation_input_tokens": 1803,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1803,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhrvRneugRoysbn9xVBT",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6811,
+      "cache_creation_input_tokens": 1725,
+      "output_tokens": 162
+    },
+    {
+      "id": "msg_011ChhrvZnrtrzm2FStQcasu",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8536,
+      "cache_creation_input_tokens": 618,
+      "output_tokens": 156
+    },
+    {
+      "id": "msg_011ChhrvfmXmgAQsjRZPf59z",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9154,
+      "cache_creation_input_tokens": 6137,
+      "output_tokens": 3381
+    },
+    {
+      "id": "msg_011ChhrxBmrAWQcsiAiz4kUo",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15291,
+      "cache_creation_input_tokens": 3638,
+      "output_tokens": 1694
+    },
+    {
+      "id": "msg_011ChhrxsNbJ4wQaRsxwyM8u",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 18929,
+      "cache_creation_input_tokens": 1803,
+      "output_tokens": 471
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 36827,
+    "stop_reason": "end_turn",
+    "session_id": "ff27c2a3-daa4-4e43-9a1b-2629c06be498",
+    "total_cost_usd": 0.0993346,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 13921,
+      "cache_read_input_tokens": 58721,
+      "output_tokens": 5864,
+      "output_tokens_details": {
+        "thinking_tokens": 762
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 13921
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 471,
+          "cache_read_input_tokens": 18929,
+          "cache_creation_input_tokens": 1803,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1803,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 5864,
+        "cacheReadInputTokens": 58721,
+        "cacheCreationInputTokens": 13921,
+        "webSearchRequests": 0,
+        "costUSD": 0.0993346,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 762,
+        "cacheCreationEphemeral5mInputTokens": 13921,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I've updated the reply fragments so every table is scoped to a business. I haven't run any of the SQL against Postgres.\n\nThe schema was already mostly multi-tenant. Here is what changed:\n- **`staff_working_hours`:** it had no `business_id`. It now has one, plus a composite foreign key to `staff`.\n- **`refunds.refunded_by`:** it pointed at `staff(id)` alone, so a refund could name another business's staff member. It now uses a composite key on `business_id`.\n- **`appointments`:** the unique constraint on `(business_id, id)` is now declared inline instead of in a separate `ALTER`.\n- **Net-paid query:** it now filters by `business_id`.\n- **Row-level security:** a new last section adds a tenant policy on every table. The app sets `app.business_id` once per transaction. If it isn't set, no rows are visible.\n\nI kept the unique constraints on the payment provider's reference ids global. A payment webhook arrives before you know which business it belongs to, and the provider's ids are already unique.\n\nRow-level security only works if the app connects as a role that isn't a superuser and lacks `BYPASSRLS`. Lookups that happen before the tenant is known, like finding a business by `slug` or matching a webhook, need a separate privileged role or a `SECURITY DEFINER` function.",
+    "ttft_ms": 1236,
+    "type": "result",
+    "duration_ms": 37309,
+    "uuid": "03471744-2d90-4546-9079-5748475641db",
+    "ttft_stream_ms": 858,
+    "time_to_request_ms": 137,
+    "first_content_frame_ms": 858,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

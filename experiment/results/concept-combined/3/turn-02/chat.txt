@@ -1,0 +1,4 @@
+I added deposits and refunds to the schema as new `payments` and `refunds` tables. I also added a deposit amount to `services` and `appointments`. I haven't run any of the SQL.
+
+Changed: new "payments, refunds" section, plus `services`, `appointments` and the Rationale list.
+Why: I read "payments" as deposit charges tied to appointments, with refunds as their own rows so partial refunds and history are kept.

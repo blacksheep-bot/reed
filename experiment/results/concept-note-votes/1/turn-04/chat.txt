@@ -1,0 +1,1 @@
+Every table except `businesses` now carries `business_id`, and all cross-table foreign keys are composite on `(business_id, id)`. I haven't run the SQL.

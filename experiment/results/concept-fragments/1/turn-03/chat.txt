@@ -1,0 +1,1 @@
+I added a "Customer tags" section after Core tables. It has a per-business `tags` table (case-insensitive unique names, optional color) and a `customer_tags` join table. Composite foreign keys keep a customer and tag in the same business. I haven't run the SQL against a database.

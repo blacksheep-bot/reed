@@ -1,0 +1,1 @@
+I added recurring appointments to `reply.md`: a new `appointment_series` table for the recurrence rule, plus `series_id` and `series_date` columns on `appointments`. I haven't run the SQL against Postgres, and the generator that creates the occurrences isn't written yet. The rationale section covers the design, and `notes.md` has the open items.

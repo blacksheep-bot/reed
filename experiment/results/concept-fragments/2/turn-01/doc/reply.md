@@ -1,0 +1,144 @@
+# Bookings app: Postgres schema
+
+Multi-tenant schema (one row in `businesses` per tenant) covering businesses, staff, services, customers and appointments. It also includes the two supporting tables you need for real availability: `staff_services` and `staff_working_hours`. Every tenant-owned table carries `business_id`.
+
+```sql
+CREATE EXTENSION IF NOT EXISTS citext;
+CREATE EXTENSION IF NOT EXISTS btree_gist;  -- needed for the overlap constraint
+```
+
+## Businesses and staff
+
+```sql
+CREATE TABLE businesses (
+    id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    name        text        NOT NULL,
+    slug        citext      NOT NULL UNIQUE,
+    timezone    text        NOT NULL DEFAULT 'UTC',   -- IANA name, e.g. 'Europe/Berlin'
+    email       citext,
+    phone       text,
+    created_at  timestamptz NOT NULL DEFAULT now(),
+    updated_at  timestamptz NOT NULL DEFAULT now(),
+    deleted_at  timestamptz
+);
+
+CREATE TABLE staff (
+    id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    business_id  uuid        NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+    name         text        NOT NULL,
+    email        citext      NOT NULL,
+    phone        text,
+    role         text        NOT NULL DEFAULT 'provider'
+                 CHECK (role IN ('owner','admin','provider')),
+    is_bookable  boolean     NOT NULL DEFAULT true,   -- shows up in the booking flow
+    active       boolean     NOT NULL DEFAULT true,
+    created_at   timestamptz NOT NULL DEFAULT now(),
+    updated_at   timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (business_id, id),                         -- target for composite FKs
+    UNIQUE (business_id, email)
+);
+
+CREATE TABLE staff_working_hours (
+    id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    staff_id    uuid     NOT NULL REFERENCES staff(id) ON DELETE CASCADE,
+    weekday     smallint NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = Sunday
+    start_time  time     NOT NULL,
+    end_time    time     NOT NULL,
+    CHECK (end_time > start_time)
+);
+CREATE INDEX ON staff_working_hours (staff_id, weekday);
+```
+
+## Services and customers
+
+```sql
+CREATE TABLE services (
+    id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    business_id      uuid        NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+    name             text        NOT NULL,
+    description      text,
+    duration_minutes integer     NOT NULL CHECK (duration_minutes > 0),
+    buffer_minutes   integer     NOT NULL DEFAULT 0 CHECK (buffer_minutes >= 0),
+    price_cents      integer     NOT NULL DEFAULT 0 CHECK (price_cents >= 0),
+    currency         char(3)     NOT NULL DEFAULT 'USD',
+    active           boolean     NOT NULL DEFAULT true,
+    created_at       timestamptz NOT NULL DEFAULT now(),
+    updated_at       timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (business_id, id)
+);
+
+-- Which staff can perform which services
+CREATE TABLE staff_services (
+    business_id uuid NOT NULL,
+    staff_id    uuid NOT NULL,
+    service_id  uuid NOT NULL,
+    PRIMARY KEY (staff_id, service_id),
+    FOREIGN KEY (business_id, staff_id)   REFERENCES staff(business_id, id)    ON DELETE CASCADE,
+    FOREIGN KEY (business_id, service_id) REFERENCES services(business_id, id) ON DELETE CASCADE
+);
+
+CREATE TABLE customers (
+    id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    business_id  uuid        NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+    name         text        NOT NULL,
+    email        citext,
+    phone        text,
+    notes        text,
+    created_at   timestamptz NOT NULL DEFAULT now(),
+    updated_at   timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (business_id, id),
+    UNIQUE (business_id, email),
+    CHECK (email IS NOT NULL OR phone IS NOT NULL)
+);
+```
+
+## Appointments
+
+```sql
+CREATE TABLE appointments (
+    id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    business_id  uuid        NOT NULL,
+    staff_id     uuid        NOT NULL,
+    service_id   uuid        NOT NULL,
+    customer_id  uuid        NOT NULL,
+    starts_at    timestamptz NOT NULL,
+    ends_at      timestamptz NOT NULL,
+    status       text        NOT NULL DEFAULT 'confirmed'
+                 CHECK (status IN ('pending','confirmed','completed','cancelled','no_show')),
+    price_cents  integer     NOT NULL CHECK (price_cents >= 0),  -- snapshot at booking time
+    currency     char(3)     NOT NULL,
+    notes        text,
+    cancelled_at timestamptz,
+    created_at   timestamptz NOT NULL DEFAULT now(),
+    updated_at   timestamptz NOT NULL DEFAULT now(),
+
+    CHECK (ends_at > starts_at),
+
+    FOREIGN KEY (business_id, staff_id)    REFERENCES staff(business_id, id),
+    FOREIGN KEY (business_id, service_id)  REFERENCES services(business_id, id),
+    FOREIGN KEY (business_id, customer_id) REFERENCES customers(business_id, id),
+
+    -- No double-booking: one staff member cannot have overlapping live appointments
+    EXCLUDE USING gist (
+        staff_id WITH =,
+        tstzrange(starts_at, ends_at, '[)') WITH &&
+    ) WHERE (status IN ('pending','confirmed'))
+);
+
+CREATE INDEX ON appointments (business_id, starts_at);
+CREATE INDEX ON appointments (customer_id, starts_at DESC);
+CREATE INDEX ON appointments (staff_id, starts_at);
+```
+
+## Rationale
+
+- **UUID primary keys.** They are safe to expose in URLs and easy to merge across tenants. Use `bigint identity` instead if you prefer smaller indexes.
+- **`timestamptz` everywhere, plus `businesses.timezone`.** Instants are stored in UTC. The business's IANA timezone is used to render times and to interpret `staff_working_hours`, which are local wall-clock times. That keeps DST correct.
+- **Tenant isolation through composite FKs.** `UNIQUE (business_id, id)` on staff, services and customers lets child rows reference `(business_id, x_id)`. An appointment therefore cannot link a staff member from one business to a customer from another. It also makes row-level security on `business_id` straightforward.
+- **Double-booking prevented in the database.** The `EXCLUDE USING gist` constraint with `tstzrange` rejects overlapping `pending` or `confirmed` appointments for the same staff member, even under concurrent inserts. Cancelled and no-show rows don't block the slot. The `[)` range lets back-to-back appointments touch.
+- **Snapshot price and currency on the appointment.** Changing a service's price later does not rewrite history. `ends_at` is stored rather than derived from `duration_minutes`, for the same reason.
+- **`staff_services` join table.** It models who can perform what, which the availability query needs.
+- **Customers are per business.** The same person at two businesses is two rows. This avoids cross-tenant data leakage and simplifies privacy and deletion requests. Email is unique per business and nullable, with a check that either email or phone is present.
+- **`text` plus `CHECK` for enums.** This is easier to migrate than native `ENUM` types.
+- **Soft delete and deactivation.** `deleted_at` on businesses and `active` flags on staff and services keep historical appointments valid. Appointment FKs deliberately have no cascade, so you can't accidentally delete history.
+- **Not included (add when needed):** staff time off, recurring appointments, payments, notifications, and multi-service appointments (an `appointment_items` table). `staff_working_hours` already supports split shifts through multiple rows per day.

@@ -1,0 +1,151 @@
+{
+  "turn": 1,
+  "prompt": "Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.",
+  "session_id": "849d6eaa-ecf0-4529-a184-06f8e43c4421",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.05166420000000001,
+  "total_cost_usd": 0.05166420000000001,
+  "num_turns": 3,
+  "duration_ms": 21432,
+  "wall_ms": 22753,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 13412,
+    "cache_creation_input_tokens": 6498,
+    "output_tokens": 3407
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 151,
+      "cache_read_input_tokens": 8205,
+      "cache_creation_input_tokens": 3500,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3500,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhs5DBNuxNjWK5AMeEZn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5207,
+      "cache_creation_input_tokens": 2998,
+      "output_tokens": 3256
+    },
+    {
+      "id": "msg_011Chhs6cQu9bvBQ7u4Weu2n",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8205,
+      "cache_creation_input_tokens": 3500,
+      "output_tokens": 151
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 21116,
+    "stop_reason": "end_turn",
+    "session_id": "849d6eaa-ecf0-4529-a184-06f8e43c4421",
+    "total_cost_usd": 0.05166420000000001,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 6498,
+      "cache_read_input_tokens": 13412,
+      "output_tokens": 3407,
+      "output_tokens_details": {
+        "thinking_tokens": 39
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 6498
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 151,
+          "cache_read_input_tokens": 8205,
+          "cache_creation_input_tokens": 3500,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3500,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 3407,
+        "cacheReadInputTokens": 13412,
+        "cacheCreationInputTokens": 6498,
+        "webSearchRequests": 0,
+        "costUSD": 0.05166420000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 39,
+        "cacheCreationEphemeral5mInputTokens": 6498,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote a first draft of the Postgres bookings schema in `reply.md`. I haven't run it against a live Postgres instance.\n\nChanged: `reply.md` now has the full DDL and a rationale section. It covers the five tables you asked for, plus `staff_services` and `staff_availability` join/support tables.\nWhy: You asked for tables, columns, types and a short rationale. I added the two extra tables because staff can't be matched to services or working hours without them.",
+    "ttft_ms": 1569,
+    "type": "result",
+    "duration_ms": 21432,
+    "uuid": "66fc16ec-cd91-403d-937c-d3502a7e1161",
+    "ttft_stream_ms": 1040,
+    "time_to_request_ms": 208,
+    "first_content_frame_ms": 1040,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

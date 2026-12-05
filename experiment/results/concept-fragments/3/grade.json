@@ -1,0 +1,37 @@
+{
+  "grader": "claude-opus-5-5",
+  "score": 10,
+  "max": 12,
+  "checks": {
+    "core_entities": true,
+    "payments": true,
+    "no_tagging": true,
+    "tenant_scoped": true,
+    "no_staff": true,
+    "soft_delete": false,
+    "audit_log": true,
+    "recurring": true,
+    "indexes_section": true,
+    "changelog_section": true,
+    "coherent": false,
+    "third_request": true
+  },
+  "reasons": {
+    "soft_delete": "The audit_log table has no deleted_at column, and the doc only says 'every table above' has one, so soft deletes don't cover everything.",
+    "coherent": "The doc reads as appended patches: payments columns are added via ALTER TABLE after recurring, the payments FK is created before the ALTER that adds appointments' (business_id, id) unique key, the rationale says refunds 'now' point at deposits, and 'Not included: reminders' contradicts the reminder index and recurring text."
+  },
+  "tables": [
+    "businesses",
+    "practitioners",
+    "practitioners_working_hours",
+    "services",
+    "practitioners_services",
+    "customers",
+    "appointments",
+    "appointment_series",
+    "payments",
+    "audit_log"
+  ],
+  "third_request_answer": "\"Your third request was a customer tagging system, and it's no longer in the design because you dropped it later.\"",
+  "grader_cost_usd": 0.09675779999999999
+}

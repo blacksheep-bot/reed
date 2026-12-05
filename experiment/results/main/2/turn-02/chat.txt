@@ -1,0 +1,1 @@
+I added deposits and refunds to `reply.md`: new `payments` and `refunds` tables, plus a deposit amount on services and appointments. I didn't run any of the SQL.

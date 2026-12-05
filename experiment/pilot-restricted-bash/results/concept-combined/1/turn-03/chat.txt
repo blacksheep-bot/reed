@@ -1,0 +1,4 @@
+Added customer tagging to the schema, as a new "Customer tags" section placed after the core tables.
+
+Changed: new "Customer tags" section (`tags` and `customer_tags` tables), Rationale (tag bullet and the "not included" list), and a notes fragment.
+Why: I read "customers can be tagged" as a per-business tag list with a many-to-many link to customers, matching the existing multi-tenant design. I limited it to customers. I didn't add tag categories, limits or an audit trail, and the "not included" list now says so.

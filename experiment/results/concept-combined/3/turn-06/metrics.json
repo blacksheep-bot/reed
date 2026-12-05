@@ -1,0 +1,191 @@
+{
+  "turn": 6,
+  "prompt": "Add soft deletes to everything, and an audit log.",
+  "session_id": "082fd723-3104-46cf-9c1e-95395a885fda",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2747138,
+  "total_cost_usd": 0.2747138,
+  "num_turns": 40,
+  "duration_ms": 95328,
+  "wall_ms": 96574,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 187758,
+    "cache_creation_input_tokens": 38304,
+    "output_tokens": 16015
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 257,
+      "cache_read_input_tokens": 44816,
+      "cache_creation_input_tokens": 297,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 297,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsjvWN5Vk9Ly79PK67w",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1697,
+      "output_tokens": 447
+    },
+    {
+      "id": "msg_011ChhskAn6tbNjUUidR913R",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8506,
+      "cache_creation_input_tokens": 9971,
+      "output_tokens": 2622
+    },
+    {
+      "id": "msg_011ChhsmRqFRm5qDYmyzS8bt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 18477,
+      "cache_creation_input_tokens": 9982,
+      "output_tokens": 6146
+    },
+    {
+      "id": "msg_011Chhsoe5kdUAmL3F6DtB2G",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28459,
+      "cache_creation_input_tokens": 8635,
+      "output_tokens": 5853
+    },
+    {
+      "id": "msg_011ChhsrK1cj378Nw91HjKvF",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 37094,
+      "cache_creation_input_tokens": 6503,
+      "output_tokens": 495
+    },
+    {
+      "id": "msg_011ChhsrdiWaMcESAxNMAqhy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 43597,
+      "cache_creation_input_tokens": 1219,
+      "output_tokens": 195
+    },
+    {
+      "id": "msg_011ChhsrnGTqYjth3gEBUBdc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 44816,
+      "cache_creation_input_tokens": 297,
+      "output_tokens": 257
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 94847,
+    "stop_reason": "end_turn",
+    "session_id": "082fd723-3104-46cf-9c1e-95395a885fda",
+    "total_cost_usd": 0.2747138,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 38304,
+      "cache_read_input_tokens": 187758,
+      "output_tokens": 16015,
+      "output_tokens_details": {
+        "thinking_tokens": 3070
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 38304
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 257,
+          "cache_read_input_tokens": 44816,
+          "cache_creation_input_tokens": 297,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 297,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 16015,
+        "cacheReadInputTokens": 187758,
+        "cacheCreationInputTokens": 38304,
+        "webSearchRequests": 0,
+        "costUSD": 0.2747138,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 3070,
+        "cacheCreationEphemeral5mInputTokens": 38304,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 40,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `deleted_at` to every table and a trigger-based `audit_log`, as fragment edits in the schema doc. The SQL has not been run against a real Postgres.\n\nChanged: Soft deletes (new), Audit log (new), `businesses`, `practitioners` and its three child tables, `services`, `customers`, tags, `appointments`, payments/refunds, Tenant scoping, Rationale. Notes: new soft-delete/audit fragment, and the tags note updated.\nWhy: I read \"everything\" literally, so all 13 tables get `deleted_at`. For payments and refunds it only hides a row entered by mistake, and net-paid sums ignore it. Unique keys became partial indexes that skip deleted rows, and tag assignments no longer cascade on delete.",
+    "ttft_ms": 889,
+    "type": "result",
+    "duration_ms": 95328,
+    "uuid": "f6cc0a34-62bf-4ac2-bbd6-1be858b32faa",
+    "ttft_stream_ms": 726,
+    "time_to_request_ms": 142,
+    "first_content_frame_ms": 727,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

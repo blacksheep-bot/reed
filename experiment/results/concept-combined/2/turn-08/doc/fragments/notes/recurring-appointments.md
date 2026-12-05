@@ -1,0 +1,5 @@
+# Recurring appointments
+- Design: `appointment_series` (rule: daily/weekly/monthly, interval_count, weekdays 0=Sun, local first_date + start_time, until_date XOR max_count) + materialised `appointments` rows with `series_id` + `occurrence_date`; `UNIQUE (series_id, occurrence_date)` makes generation idempotent.
+- `generate_series_occurrences(series, through_date)` uses ON CONFLICT DO NOTHING (covers unique and exclusion clashes) and returns created true/false per date. Price/deposit snapshot from the service at generation time; status 'confirmed'. Weeks start Sunday. Monthly skips months lacking the day (RRULE-like).
+- Tested on Postgres 16: DST shift (08:00 -> 07:00 UTC across 2027-03-28), cancelled occurrence not recreated, biweekly + max_count, monthly on the 31st, audit trigger fires. Overlap-clash skip path not explicitly tested.
+- Not done (offer if asked): editing whole series in place, "this and following" edits beyond the cancel example, a scheduled job to extend open-ended series, `count` with skipped dates counts them toward max_count.

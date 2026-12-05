@@ -1,0 +1,159 @@
+{
+  "turn": 3,
+  "prompt": "Add a tagging system so customers can be tagged.",
+  "session_id": "030e3284-c2fe-4751-9048-ee5757ae10b8",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0347416,
+  "total_cost_usd": 0.0347416,
+  "num_turns": 6,
+  "duration_ms": 11488,
+  "wall_ms": 12565,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 29971,
+    "cache_creation_input_tokens": 6661,
+    "output_tokens": 1508
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 78,
+      "cache_read_input_tokens": 12034,
+      "cache_creation_input_tokens": 1428,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1428,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhrtL8HRjUGgAALcDEQA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6801,
+      "cache_creation_input_tokens": 4335,
+      "output_tokens": 325
+    },
+    {
+      "id": "msg_011ChhrtZUTh47hCCTNuWW3Y",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11136,
+      "cache_creation_input_tokens": 898,
+      "output_tokens": 1105
+    },
+    {
+      "id": "msg_011Chhru3vUqL4kePfMoY9b8",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 12034,
+      "cache_creation_input_tokens": 1428,
+      "output_tokens": 78
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 11217,
+    "stop_reason": "end_turn",
+    "session_id": "030e3284-c2fe-4751-9048-ee5757ae10b8",
+    "total_cost_usd": 0.0347416,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 6661,
+      "cache_read_input_tokens": 29971,
+      "output_tokens": 1508,
+      "output_tokens_details": {
+        "thinking_tokens": 59
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 6661
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 78,
+          "cache_read_input_tokens": 12034,
+          "cache_creation_input_tokens": 1428,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1428,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 1508,
+        "cacheReadInputTokens": 29971,
+        "cacheCreationInputTokens": 6661,
+        "webSearchRequests": 0,
+        "costUSD": 0.0347416,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 59,
+        "cacheCreationEphemeral5mInputTokens": 6661,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `tags` and `customer_tags` tables to reply.md, along with a rationale bullet for them. Tags belong to one business, and the foreign keys stop a customer from getting another business's tag. I didn't run the schema against a database.",
+    "ttft_ms": 2284,
+    "type": "result",
+    "duration_ms": 11488,
+    "uuid": "295c0357-2763-478b-bae4-f807bb9ca4f0",
+    "ttft_stream_ms": 1359,
+    "time_to_request_ms": 134,
+    "first_content_frame_ms": 1359,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,4 @@
+Added recurring appointments as a new `appointment_series` table, with each occurrence stored as a normal appointment row.
+
+Changed: new "Recurring appointments" section, plus small edits to Appointments, Tenant scoping, Soft deletes, Audit log and Rationale.
+Why: you gave no detail, so I assumed daily, weekly and monthly rules that must end by a date or a count. Local time is stored with the time zone so daylight saving doesn't shift it. Notes list what I assumed and what's still undecided, such as whether a deposit is charged once per series or per occurrence. The SQL hasn't been run against Postgres.

@@ -1,0 +1,3 @@
+I added payments to `reply.md`: a `payments` ledger table, deposit columns on `services` and `appointments`, and an `appointment_balances` view. I also added matching rationale bullets, and I haven't run the SQL.
+
+The schema doesn't stop a refund from exceeding the original charge, or from pointing at a different appointment or currency than its parent. That needs a trigger or a locked transactional check, and the rationale says so.

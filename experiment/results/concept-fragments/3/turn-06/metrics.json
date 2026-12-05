@@ -1,0 +1,159 @@
+{
+  "turn": 6,
+  "prompt": "Add soft deletes to everything, and an audit log.",
+  "session_id": "056e3bc5-9033-4ea3-8145-4b017acc0bae",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.11519430000000001,
+  "total_cost_usd": 0.11519430000000001,
+  "num_turns": 4,
+  "duration_ms": 44954,
+  "wall_ms": 45974,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 31673,
+    "cache_creation_input_tokens": 16422,
+    "output_tokens": 7096
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 89,
+      "cache_read_input_tokens": 16373,
+      "cache_creation_input_tokens": 6860,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 6860,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsTCmBujdEvhJSPckTZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6811,
+      "cache_creation_input_tokens": 1678,
+      "output_tokens": 420
+    },
+    {
+      "id": "msg_011ChhsTS7NGiofb9G1ebb52",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8489,
+      "cache_creation_input_tokens": 7884,
+      "output_tokens": 6587
+    },
+    {
+      "id": "msg_011ChhsWPLmBx4d8MLtHaRLN",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16373,
+      "cache_creation_input_tokens": 6860,
+      "output_tokens": 89
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 44578,
+    "stop_reason": "end_turn",
+    "session_id": "056e3bc5-9033-4ea3-8145-4b017acc0bae",
+    "total_cost_usd": 0.11519430000000001,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 16422,
+      "cache_read_input_tokens": 31673,
+      "output_tokens": 7096,
+      "output_tokens_details": {
+        "thinking_tokens": 1740
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 16422
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 89,
+          "cache_read_input_tokens": 16373,
+          "cache_creation_input_tokens": 6860,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6860,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 7096,
+        "cacheReadInputTokens": 31673,
+        "cacheCreationInputTokens": 16422,
+        "webSearchRequests": 0,
+        "costUSD": 0.11519430000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1740,
+        "cacheCreationEphemeral5mInputTokens": 16422,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `deleted_at` to all 10 tables and a trigger-based, append-only `audit_log`. A new \"Soft deletes and audit log\" section covers both, and the table sections and rationale are updated to match. I haven't run any of the SQL against a live Postgres.",
+    "ttft_ms": 1351,
+    "type": "result",
+    "duration_ms": 44954,
+    "uuid": "7a1a5980-7a74-4485-953d-1fe04f60ae6d",
+    "ttft_stream_ms": 909,
+    "time_to_request_ms": 195,
+    "first_content_frame_ms": 910,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,6 @@
+Added tenant scoping to the schema: a new "Tenant scoping" section with RLS, plus fixes to the missing `business_id` FKs, the `appointments` unique key and the tenant-leading indexes.
+
+Changed: Tenant scoping (new), appointments, payments/refunds, staff_services, intro, Rationale.
+Why: I read "scoped to a business" as meaning every table needs a `business_id` and the database should enforce it. Most tables already had the column, so I fixed the gaps and added row-level security.
+
+I voted all three notes fragments (assumptions, payments, tags) as still relevant.

@@ -1,0 +1,4 @@
+I removed the tagging system: the `customer_tags` and `customer_tag_assignments` tables and every mention of them are gone.
+
+Changed: deleted the tags section, removed tag references from Tenant scoping, Soft deletes, Audit log and Rationale, and added a short "tags dropped" note in the notes.
+Why: I read "drop the tagging system" as removing the feature entirely, not hiding it. The examples that used tags now use other tables. Soft deletes now apply to 11 tables.

@@ -1,0 +1,6 @@
+I scoped the last two unscoped tables, `staff_working_hours` and `staff_time_off`, to a business in `reply.md`. I haven't run the SQL against Postgres. Every table except `businesses` (the tenant root) now has a `NOT NULL business_id`.
+
+- **New columns:** both tables got `business_id` with a composite foreign key to `staff(business_id, id)`. That stops a row from pointing at another business's staff member.
+- **Bug fixed:** `appointments` was missing `UNIQUE (business_id, id)`, which the `payments` composite foreign key needs, so the schema would have failed to create. I added it.
+- **Indexes:** I added two for the new `business_id` lookups, on `staff_working_hours` and `payments`.
+- **Not done:** I haven't written row-level security policies, so isolation currently depends on the foreign keys and on your queries filtering by `business_id`. I can add the policies if you want them.

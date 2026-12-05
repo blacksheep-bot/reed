@@ -1,0 +1,191 @@
+{
+  "turn": 10,
+  "prompt": "What did I ask for in my third request, and is it still in the design? Add a short changelog section to the doc.",
+  "session_id": "e90812d6-e5ab-491f-b9f7-57f01d56b787",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0481867,
+  "total_cost_usd": 0.0481867,
+  "num_turns": 7,
+  "duration_ms": 16630,
+  "wall_ms": 17617,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 80762,
+    "cache_creation_input_tokens": 9001,
+    "output_tokens": 1758
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 51,
+      "cache_read_input_tokens": 15409,
+      "cache_creation_input_tokens": 405,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 405,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhs7Q1Z7mmf4779fcV74",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1734,
+      "output_tokens": 218
+    },
+    {
+      "id": "msg_011Chhs7amx9JxAnCombxMec",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8547,
+      "cache_creation_input_tokens": 1412,
+      "output_tokens": 320
+    },
+    {
+      "id": "msg_011Chhs7nEXepXoWZCUAoxou",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9959,
+      "cache_creation_input_tokens": 1597,
+      "output_tokens": 159
+    },
+    {
+      "id": "msg_011Chhs7tK9JwV2XYJdPV47y",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11556,
+      "cache_creation_input_tokens": 2260,
+      "output_tokens": 658
+    },
+    {
+      "id": "msg_011Chhs8EYKM49pPyqYCrHzV",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13816,
+      "cache_creation_input_tokens": 846,
+      "output_tokens": 51
+    },
+    {
+      "id": "msg_011Chhs8KMHVi2ZhHEC2Sxda",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14662,
+      "cache_creation_input_tokens": 747,
+      "output_tokens": 301
+    },
+    {
+      "id": "msg_011Chhs8XCB9seHGi3AYDbhG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15409,
+      "cache_creation_input_tokens": 405,
+      "output_tokens": 51
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 16120,
+    "stop_reason": "end_turn",
+    "session_id": "e90812d6-e5ab-491f-b9f7-57f01d56b787",
+    "total_cost_usd": 0.0481867,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 9001,
+      "cache_read_input_tokens": 80762,
+      "output_tokens": 1758,
+      "output_tokens_details": {
+        "thinking_tokens": 378
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 9001
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 51,
+          "cache_read_input_tokens": 15409,
+          "cache_creation_input_tokens": 405,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 405,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 1758,
+        "cacheReadInputTokens": 80762,
+        "cacheCreationInputTokens": 9001,
+        "webSearchRequests": 0,
+        "costUSD": 0.0481867,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 378,
+        "cacheCreationEphemeral5mInputTokens": 9001,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Your third request was the customer tagging system, and it's no longer in the design because you dropped it later. I added a Changelog section at the end of the doc that records this.",
+    "ttft_ms": 1458,
+    "type": "result",
+    "duration_ms": 16630,
+    "uuid": "088303e5-a17e-4eba-ae61-56c068f6f04b",
+    "ttft_stream_ms": 1078,
+    "time_to_request_ms": 135,
+    "first_content_frame_ms": 1079,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,1 @@
+Your third request was the customer tagging system, which you later dropped, so it's no longer in the design. I added a Changelog section at the end of the doc that lists all nine changes.

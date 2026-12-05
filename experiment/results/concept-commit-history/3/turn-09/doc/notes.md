@@ -1,0 +1,13 @@
+# Notes
+- Request: Postgres schema for bookings app (businesses, practitioners, services, customers, appointments), tables with columns/types plus short rationale.
+- Assumptions: multi-tenant SaaS; one service per appointment; customers scoped per business; no auth.
+- Added practitioner_services and practitioner_working_hours as supporting tables (not requested explicitly).
+- Needs btree_gist and citext extensions.
+- Payments request: "take deposits and can refund". Added payments ledger (deposit/refund rows, refunds_payment_id), services.deposit_cents, appointments.deposit_cents snapshot.
+- Assumptions: single processor (Stripe-like), full balance paid in person (not tracked), refund amount per cancellation policy (policy not modelled), refunds only against deposits.
+- Tagging request: "tagging system so customers can be tagged". Added tags (per business, citext name unique) + customer_tags join. Assumed only customers are taggable, no tag categories/permissions.
+- Multi-tenant request: audited all tables. Added business_id + composite FKs to practitioner_services, practitioner_working_hours, payments.refunds_payment_id; UNIQUE(business_id,id) on appointments/payments; RLS section in rationale. Assumed app.business_id session setting. provider_ref unique stays global (processor IDs).
+- Soft delete + audit request: 'everything'. Added deleted_at to every table (incl. join tables, payments), 'Soft deletes' section (partial uniques, soft cascade instead of ON DELETE CASCADE, payments caveat), audit_log table + generic trigger section. Assumptions: actor via app.actor_id, payments idempotency_key stays fully unique, appointments/payments not cascaded from parent soft deletes.
+- Tagging system dropped per user request: removed tags, customer_tags and all references.
+- Indexes request: added 'Indexes' section (table by query pattern) before Rationale; replaced the old index bullet in appointments with a link. Assumptions: calendar/customer/status/payments queries are the main ones; pg_trgm optional for name search; payments indexes deliberately not partial. Index DDL not written out, only described.
+- Recurring request: added appointment_series (rule: frequency/interval/by_weekday/local_start_time/until or max_occurrences/generated_until) + appointments.series_id/original_starts_at; occurrences materialized as real appointment rows. Assumptions: no RRULE/exdate parsing, bounded series only, conflicts skipped per occurrence, edit-following = split series. Series has deleted_at; audit trigger should be attached to it too.

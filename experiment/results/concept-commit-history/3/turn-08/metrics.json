@@ -1,0 +1,159 @@
+{
+  "turn": 8,
+  "prompt": "Add recurring appointments.",
+  "session_id": "4a7bf0c1-445f-43ed-92de-0db0f4f6e968",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.05885309999999999,
+  "total_cost_usd": 0.05885309999999999,
+  "num_turns": 3,
+  "duration_ms": 19976,
+  "wall_ms": 21195,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 31361,
+    "cache_creation_input_tokens": 11458,
+    "output_tokens": 2706
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 231,
+      "cache_read_input_tokens": 15929,
+      "cache_creation_input_tokens": 2342,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2342,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsejvjRRryVKWmsY1wt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1806,
+      "output_tokens": 139
+    },
+    {
+      "id": "msg_011ChhserKTcW9EbvS3sSoLK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8619,
+      "cache_creation_input_tokens": 7310,
+      "output_tokens": 2336
+    },
+    {
+      "id": "msg_011Chhsg1BncVfnEqqp4ovX8",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15929,
+      "cache_creation_input_tokens": 2342,
+      "output_tokens": 231
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 19598,
+    "stop_reason": "end_turn",
+    "session_id": "4a7bf0c1-445f-43ed-92de-0db0f4f6e968",
+    "total_cost_usd": 0.05885309999999999,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 11458,
+      "cache_read_input_tokens": 31361,
+      "output_tokens": 2706,
+      "output_tokens_details": {
+        "thinking_tokens": 187
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 11458
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 231,
+          "cache_read_input_tokens": 15929,
+          "cache_creation_input_tokens": 2342,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2342,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 2706,
+        "cacheReadInputTokens": 31361,
+        "cacheCreationInputTokens": 11458,
+        "webSearchRequests": 0,
+        "costUSD": 0.05885309999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 187,
+        "cacheCreationEphemeral5mInputTokens": 11458,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Recurring appointments are now in the schema in `reply.md`. I haven't run any of the SQL.\n\nChanged: new `appointment_series` section, `appointments` (`series_id`, `original_starts_at`, a uniqueness rule and a new index), and the Rationale and multi-tenant notes.\nWhy: I read \"recurring\" as a repeat rule (daily, weekly or monthly) that generates ordinary appointment rows. That way the double-booking constraint, payments and cancellation keep working for each occurrence. Series must end by a date or a count, and conflicting occurrences are skipped and reported. Editing \"this and following\" splits the series in two. I didn't add full iCalendar RRULE support.",
+    "ttft_ms": 1534,
+    "type": "result",
+    "duration_ms": 19976,
+    "uuid": "9dcdc6b1-8078-4a09-a7bf-455e27f8cd26",
+    "ttft_stream_ms": 706,
+    "time_to_request_ms": 166,
+    "first_content_frame_ms": 708,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

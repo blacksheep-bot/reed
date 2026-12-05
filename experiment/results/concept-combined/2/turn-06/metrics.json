@@ -1,0 +1,215 @@
+{
+  "turn": 6,
+  "prompt": "Add soft deletes to everything, and an audit log.",
+  "session_id": "5020a524-9128-475c-8575-55f076575153",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.2107847,
+  "total_cost_usd": 0.2107847,
+  "num_turns": 11,
+  "duration_ms": 80138,
+  "wall_ms": 81593,
+  "usage": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 233197,
+    "cache_creation_input_tokens": 26538,
+    "output_tokens": 12108
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 167,
+      "cache_read_input_tokens": 33091,
+      "cache_creation_input_tokens": 256,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 256,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsGuTrUTky441pZUCxM",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1691,
+      "output_tokens": 469
+    },
+    {
+      "id": "msg_011ChhsH9ZfySidFfbdAKXyP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8500,
+      "cache_creation_input_tokens": 10063,
+      "output_tokens": 217
+    },
+    {
+      "id": "msg_011ChhsHJYfjW8uhobxiWVjH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 18563,
+      "cache_creation_input_tokens": 681,
+      "output_tokens": 7398
+    },
+    {
+      "id": "msg_011ChhsLQhLsyd4r4chKr7k8",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19244,
+      "cache_creation_input_tokens": 7642,
+      "output_tokens": 1061
+    },
+    {
+      "id": "msg_011ChhsLzX527vnyA99K7UAx",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26886,
+      "cache_creation_input_tokens": 1236,
+      "output_tokens": 703
+    },
+    {
+      "id": "msg_011ChhsMTRpuh2kx9Y1mZJ2p",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28122,
+      "cache_creation_input_tokens": 917,
+      "output_tokens": 1036
+    },
+    {
+      "id": "msg_011ChhsMv1ycCsHezPTpgCwX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 29039,
+      "cache_creation_input_tokens": 1961,
+      "output_tokens": 427
+    },
+    {
+      "id": "msg_011ChhsND78eZC7c38HfJyW2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31000,
+      "cache_creation_input_tokens": 943,
+      "output_tokens": 476
+    },
+    {
+      "id": "msg_011ChhsNWww4YdynmGC8mH2j",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 31943,
+      "cache_creation_input_tokens": 1148,
+      "output_tokens": 154
+    },
+    {
+      "id": "msg_011ChhsNfkGLjJj8sx81PCcc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 33091,
+      "cache_creation_input_tokens": 256,
+      "output_tokens": 167
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 78048,
+    "stop_reason": "end_turn",
+    "session_id": "5020a524-9128-475c-8575-55f076575153",
+    "total_cost_usd": 0.2107847,
+    "usage": {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 26538,
+      "cache_read_input_tokens": 233197,
+      "output_tokens": 12108,
+      "output_tokens_details": {
+        "thinking_tokens": 1810
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 26538
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 167,
+          "cache_read_input_tokens": 33091,
+          "cache_creation_input_tokens": 256,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 256,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 12108,
+        "cacheReadInputTokens": 233197,
+        "cacheCreationInputTokens": 26538,
+        "webSearchRequests": 0,
+        "costUSD": 0.2107847,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1810,
+        "cacheCreationEphemeral5mInputTokens": 26538,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Every table now has `deleted_at`, and a new append-only `audit_log` is filled by a trigger on every table.\n\nChanged: Intro, Core tables, Scheduling tables, Appointments, Payments, Customer tags, new \"Soft deletes\" and \"Audit log\" sections, Rationale.\nWhy: I read \"everything\" literally, so payments and the join tables get `deleted_at` too. The audit log records before/after row images, labels soft deletes and restores, and takes the actor from `app.actor`.",
+    "ttft_ms": 1104,
+    "type": "result",
+    "duration_ms": 80138,
+    "uuid": "c447b831-0aed-44f8-a98b-8ecd179efa35",
+    "ttft_stream_ms": 754,
+    "time_to_request_ms": 160,
+    "first_content_frame_ms": 755,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

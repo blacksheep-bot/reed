@@ -1,0 +1,57 @@
+{
+  "turn": 9,
+  "files": {
+    "reply/01-intro.md": {
+      "hash": "ce7938123bf4077ce61d9b98b4857f732187dd05",
+      "turn": 8
+    },
+    "reply/01b-tenant-isolation.md": {
+      "hash": "46326ef26c029acc25156fe1a3abed5302dbe01a",
+      "turn": 7
+    },
+    "reply/02-businesses-practitioners.md": {
+      "hash": "b44b1cdd13527c789deef2b62dedc7aa18cf5f72",
+      "turn": 5
+    },
+    "reply/03-services-customers.md": {
+      "hash": "66da07bf2e6fd16fdeb838f223844e5eaa78109e",
+      "turn": 5
+    },
+    "reply/04-appointments.md": {
+      "hash": "755b245789967650e20e19237671831a239299a3",
+      "turn": 5
+    },
+    "reply/04b-recurring.md": {
+      "hash": "aa56768318cab70a15611bed8565447785df4375",
+      "turn": 8
+    },
+    "reply/05-payments.md": {
+      "hash": "c1d30f8c1cb3d443ec51702949e31d94fe2107c8",
+      "turn": 4
+    },
+    "reply/05b-indexes.md": {
+      "hash": "a6dab9895b3cc7183394feb7eb9bb49c4c662eb6",
+      "turn": 9
+    },
+    "reply/07-soft-deletes.md": {
+      "hash": "ef9b80a12fbb01bd1fe8f0bf522212b55e0fff68",
+      "turn": 7
+    },
+    "reply/08-audit-log.md": {
+      "hash": "7f84b765d9da5385abcee6bb4ee6cb942e094301",
+      "turn": 6
+    },
+    "reply/06-rationale.md": {
+      "hash": "644081770f697ca08110bdbef5d6b5d5de29a836",
+      "turn": 8
+    },
+    "notes/01-assumptions.md": {
+      "hash": "bca671844114595c31679b8ef248351198476d3c",
+      "turn": 8
+    },
+    "notes/02-indexes.md": {
+      "hash": "4dd0d998ee97290e4da94a85d01142d4e28fbd0a",
+      "turn": 9
+    }
+  }
+}

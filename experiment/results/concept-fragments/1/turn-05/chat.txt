@@ -1,0 +1,1 @@
+I renamed staff to practitioners throughout the reply fragments and the notes. That covers the `practitioners` table, `practitioner_id` columns, `practitioner_services`, `practitioner_working_hours`, the index names, the default role value `'practitioner'`, and the prose. I didn't rebuild or open `reply.md`, and I haven't run the SQL.

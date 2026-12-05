@@ -1,0 +1,1 @@
+I added customer tagging to `reply.md`, but I haven't run the SQL. There's a `tags` table per business and a `customer_tags` join table. Tag names are unique per business and ignore case. Composite foreign keys stop a customer from getting another business's tag. The rationale has a new bullet on this.

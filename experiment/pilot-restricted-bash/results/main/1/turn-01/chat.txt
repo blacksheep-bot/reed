@@ -1,0 +1,1 @@
+I wrote the full schema and rationale to `reply.md`. It covers the five tables you asked for, plus `staff_services`, `staff_working_hours` and `staff_time_off`. I haven't run the SQL against a live Postgres.

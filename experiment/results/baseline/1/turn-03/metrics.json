@@ -1,0 +1,151 @@
+{
+  "turn": 3,
+  "prompt": "Add a tagging system so customers can be tagged.",
+  "session_id": "b02fdfea-e37d-4e1c-b71c-8b9203f8814a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.017336199999999996,
+  "total_cost_usd": 0.10730899999999999,
+  "num_turns": 3,
+  "duration_ms": 6809,
+  "wall_ms": 7913,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 28867,
+    "cache_creation_input_tokens": 1463,
+    "output_tokens": 1078
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 100,
+      "cache_read_input_tokens": 14581,
+      "cache_creation_input_tokens": 1168,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1168,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhr6aSxtqrMEj3o6Za9y",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 14286,
+      "cache_creation_input_tokens": 295,
+      "output_tokens": 978
+    },
+    {
+      "id": "msg_011Chhr6zGgVWqwqdMLmeoRG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14581,
+      "cache_creation_input_tokens": 1168,
+      "output_tokens": 100
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 44447,
+    "stop_reason": "end_turn",
+    "session_id": "b02fdfea-e37d-4e1c-b71c-8b9203f8814a",
+    "total_cost_usd": 0.10730899999999999,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 1463,
+      "cache_read_input_tokens": 28867,
+      "output_tokens": 1078,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 1463
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 100,
+          "cache_read_input_tokens": 14581,
+          "cache_creation_input_tokens": 1168,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1168,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 7458,
+        "thinkingTokens": 224,
+        "cacheReadInputTokens": 63645,
+        "cacheCreationInputTokens": 10533,
+        "cacheCreationEphemeral5mInputTokens": 10533,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.10730899999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added customer tagging to `reply.md`, but I haven't run the SQL. There's a `tags` table per business and a `customer_tags` join table. Tag names are unique per business and ignore case. Composite foreign keys stop a customer from getting another business's tag. The rationale has a new bullet on this.",
+    "ttft_ms": 3844,
+    "type": "result",
+    "duration_ms": 6809,
+    "uuid": "5ee193d9-aa3d-4e07-9b1b-e6c410ae7968",
+    "ttft_stream_ms": 785,
+    "time_to_request_ms": 164,
+    "first_content_frame_ms": 785,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

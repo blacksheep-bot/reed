@@ -1,0 +1,7 @@
+Renamed staff to practitioners throughout `reply.md`. I've fixed one slip from the rename, and I'm done editing.
+
+- **Tables and columns:** `staff` is now `practitioners`. `staff_id` is now `practitioner_id`. The join and schedule tables are `practitioner_services`, `practitioner_working_hours` and `practitioner_time_off`.
+- **Role value:** the default role is now `'practitioner'`.
+- **Prose:** the rationale text and comments use the new name.
+- **Slip fixed:** the rename had turned `'practitioners'` into `'practitioner'` in the row-level security table list. I changed it back, so that policy now covers the right table.
+- **Not checked:** I haven't run the SQL. Some column alignment in the SQL is slightly off after the rename, which doesn't affect it.

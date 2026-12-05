@@ -1,0 +1,4 @@
+I added customer tagging to the schema as two new tables, `customer_tags` and `customer_tag_assignments`. I haven't run the SQL against a real Postgres.
+
+Changed: new section "customer_tags, customer_tag_assignments" placed after customers, plus one new bullet in Rationale.
+Why: I read "customers can be tagged" as extending the bookings schema with per-business tags that attach to customers many-to-many. I assumed free-form names that are unique regardless of case, an optional color, and no tag hierarchy. I noted that tagging other entities, per-customer limits and role permissions are undecided.

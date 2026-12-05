@@ -1,0 +1,4 @@
+Your third request was a customer tagging system. It's no longer in the design, because you later asked to drop it. I added a short Changelog section at the end of the doc.
+
+Changed: new "Changelog" section.
+Why: I rebuilt the request history from the session's commit log, and the changelog marks tagging as removed in request 7.

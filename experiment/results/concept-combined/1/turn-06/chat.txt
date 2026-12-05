@@ -1,0 +1,4 @@
+Soft deletes and an audit log are now in the schema. I haven't run any of the SQL against a live Postgres.
+
+Changed: the table sections (businesses/practitioners, services/customers, tags, appointments, payments), a new "soft deletes and the audit log" section, the intro and the rationale.
+Why: I read "everything" as every table. Each one gets a `deleted_at` column, and one trigger-fed `audit_log` table records every change.

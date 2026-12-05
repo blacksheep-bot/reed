@@ -1,0 +1,1 @@
+I wrote the bookings schema to `reply.md`: tables, columns and types, constraints and a rationale section. It includes two tables you didn't ask for, `staff_working_hours` and `staff_services`. I haven't run the DDL against a database.

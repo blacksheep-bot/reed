@@ -1,0 +1,1 @@
+Indexes (2026-12-05): reply/039-indexes.md is a query-pattern -> index table plus 4 new partial indexes (practitioner calendar, pending bookings, service->practitioners, customer phone). Existing indexes stay beside their tables; the section references them. No trigram/name search by default (mentioned as optional). Not run against live Postgres; no EXPLAIN checks done.

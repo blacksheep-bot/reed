@@ -1,0 +1,548 @@
+You are working in reed session "exp" at /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp.
+
+- The user's answer lives as fragment files in /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp/fragments/reply/, one
+  `##` section per file (the first fragment may hold the title and intro).
+  A hook rebuilds reply.md from them after every turn. Never edit reply.md
+  or notes.md directly; only edit, create or delete fragment files.
+- The answer is the current state, not a transcript. Edit fragments in
+  place: fold new requests into the existing structure (add a column, fix a
+  row) rather than appending sections.
+- To add a section, create a new fragment file and add its filename to
+  fragments/reply/order.txt on the line where it should appear. order.txt
+  is the document order, one filename per line.
+- /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp/fragments/notes/ works the same way and is for you. Keep sources,
+  assumptions and anything the next session needs, one topic per fragment.
+  Your context is cleared after every reply; anything not in a fragment is
+  lost.
+- At the end of each turn you will be asked to vote on whether each notes
+  fragment is still relevant. Fragments voted irrelevant several turns
+  running are deleted for you, so keep one topic per fragment.
+- Never put the answer in chat. Your chat reply has this format:
+    <one line saying what changed>
+
+    Changed: <the sections you touched>
+    Why: <one or two lines on how you read the request>
+  A hook commits every turn in /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp with the user's prompt and this
+  reply as the commit message.
+- That commit log is the history of what the user has asked for. When a
+  request refers to something earlier, or you need to know how the answer
+  got to its current state, run `git -C /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp log` (and
+  `git -C /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp show <sha>`) before answering.
+
+The fragments follow, least recently changed first. That is NOT document
+order; the document order is listed at the end.
+
+--- fragments/notes/02-payments.md ---
+Payments added: payments + refunds tables, refund-cap trigger, appointment_balances view. Assumed single generic processor (provider column), deposits are just payments on an appointment. No required-deposit amount yet (could add deposit_cents to services, snapshot on appointments). No payouts/fees/disputes. Added UNIQUE (business_id, id) to appointments.
+
+--- fragments/reply/01-intro.md ---
+# Bookings app: Postgres schema
+
+Multi-tenant: every row belongs to a business. Every table is soft-deleted (`deleted_at timestamptz`, NULL = live) and every change is recorded in an audit log. Requires `CREATE EXTENSION IF NOT EXISTS btree_gist; CREATE EXTENSION IF NOT EXISTS citext;`
+
+To soft-delete, run `UPDATE <table> SET deleted_at = now() WHERE ...` instead of `DELETE`. To restore, set it back to NULL. Queries must filter `deleted_at IS NULL`. Before writing, the app should run `SET LOCAL app.actor_id = '<user id>'` in the transaction, so the audit log knows who acted.
+
+```sql
+CREATE TYPE appointment_status AS ENUM
+  ('pending', 'confirmed', 'completed', 'cancelled', 'no_show');
+```
+
+--- fragments/reply/02-core-tables.md ---
+## Core tables
+
+```sql
+CREATE TABLE businesses (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name        text NOT NULL,
+  slug        citext NOT NULL,
+  timezone    text NOT NULL DEFAULT 'UTC',      -- IANA name, e.g. 'Europe/Berlin'
+  email       citext,
+  phone       text,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  deleted_at  timestamptz
+);
+-- Unique among live rows only, so a deleted slug can be reused
+CREATE UNIQUE INDEX businesses_slug_live ON businesses (slug) WHERE deleted_at IS NULL;
+
+CREATE TABLE practitioners (
+  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  business_id  uuid NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  name         text NOT NULL,
+  email        citext,
+  phone        text,
+  is_active    boolean NOT NULL DEFAULT true,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  deleted_at   timestamptz,
+  UNIQUE (business_id, id)                      -- target for composite FKs
+);
+
+CREATE TABLE services (
+  id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  business_id      uuid NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  name             text NOT NULL,
+  description      text,
+  duration_minutes integer NOT NULL CHECK (duration_minutes > 0),
+  price_cents      integer NOT NULL DEFAULT 0 CHECK (price_cents >= 0),
+  currency         char(3) NOT NULL DEFAULT 'USD',
+  is_active        boolean NOT NULL DEFAULT true,
+  created_at       timestamptz NOT NULL DEFAULT now(),
+  deleted_at       timestamptz,
+  UNIQUE (business_id, id)
+);
+
+CREATE TABLE customers (
+  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  business_id  uuid NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  name         text NOT NULL,
+  email        citext,
+  phone        text,
+  notes        text,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  deleted_at   timestamptz,
+  UNIQUE (business_id, id)
+);
+-- NULL emails allowed multiple times; a deleted customer's email can be reused
+CREATE UNIQUE INDEX customers_email_live ON customers (business_id, email) WHERE deleted_at IS NULL;
+```
+
+--- fragments/reply/035-payments.md ---
+## Payments (deposits and refunds)
+
+```sql
+CREATE TYPE payment_status AS ENUM ('pending', 'succeeded', 'failed');
+CREATE TYPE refund_status  AS ENUM ('pending', 'succeeded', 'failed');
+
+-- Money in: a deposit (or any payment) against an appointment
+CREATE TABLE payments (
+  id                  uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  business_id         uuid NOT NULL,
+  appointment_id      uuid NOT NULL,
+  amount_cents        integer NOT NULL CHECK (amount_cents > 0),
+  currency            char(3) NOT NULL,
+  status              payment_status NOT NULL DEFAULT 'pending',
+  provider            text NOT NULL,             -- e.g. 'stripe'
+  provider_payment_id text,                      -- processor's charge/intent id
+  idempotency_key     text NOT NULL,
+  created_at          timestamptz NOT NULL DEFAULT now(),
+  paid_at             timestamptz,
+  deleted_at          timestamptz,
+  -- processor ids and idempotency keys stay unique even after soft delete,
+  -- so a webhook retry can't resurrect a duplicate
+  UNIQUE (business_id, id),
+  UNIQUE (provider, provider_payment_id),
+  UNIQUE (business_id, idempotency_key),
+  FOREIGN KEY (business_id, appointment_id)
+    REFERENCES appointments(business_id, id)
+);
+
+-- Money out: partial or full refund of one payment
+CREATE TABLE refunds (
+  id                 uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  business_id        uuid NOT NULL,
+  payment_id         uuid NOT NULL,
+  amount_cents       integer NOT NULL CHECK (amount_cents > 0),
+  status             refund_status NOT NULL DEFAULT 'pending',
+  reason             text,
+  provider_refund_id text UNIQUE,
+  idempotency_key    text NOT NULL,
+  created_at         timestamptz NOT NULL DEFAULT now(),
+  refunded_at        timestamptz,
+  deleted_at         timestamptz,
+  UNIQUE (business_id, idempotency_key),
+  FOREIGN KEY (business_id, payment_id)
+    REFERENCES payments(business_id, id)
+);
+
+CREATE INDEX ON payments (business_id, appointment_id) WHERE deleted_at IS NULL;
+CREATE INDEX ON refunds (business_id, payment_id) WHERE deleted_at IS NULL;
+
+-- Guard: refunds can never exceed what was paid (soft-deleted refunds don't count)
+CREATE FUNCTION check_refund_total() RETURNS trigger AS $$
+DECLARE paid integer; refunded integer;
+BEGIN
+  IF NEW.status = 'failed' OR NEW.deleted_at IS NOT NULL THEN
+    RETURN NEW;
+  END IF;
+  SELECT amount_cents INTO paid FROM payments
+    WHERE business_id = NEW.business_id AND id = NEW.payment_id
+    FOR UPDATE;                                -- serialises concurrent refunds
+  SELECT COALESCE(SUM(amount_cents), 0) INTO refunded FROM refunds
+    WHERE business_id = NEW.business_id AND payment_id = NEW.payment_id
+      AND status <> 'failed' AND deleted_at IS NULL AND id <> NEW.id;
+  IF refunded + NEW.amount_cents > paid THEN
+    RAISE EXCEPTION 'refund exceeds payment amount';
+  END IF;
+  RETURN NEW;
+END $$ LANGUAGE plpgsql;
+
+CREATE TRIGGER refunds_check BEFORE INSERT OR UPDATE ON refunds
+  FOR EACH ROW EXECUTE FUNCTION check_refund_total();
+
+-- Net amount held per live appointment
+CREATE VIEW appointment_balances AS
+SELECT a.business_id,
+       a.id AS appointment_id,
+       COALESCE(p.paid, 0)     AS paid_cents,
+       COALESCE(r.refunded, 0) AS refunded_cents,
+       COALESCE(p.paid, 0) - COALESCE(r.refunded, 0) AS net_cents
+FROM appointments a
+LEFT JOIN (SELECT business_id, appointment_id, SUM(amount_cents) AS paid
+           FROM payments WHERE status = 'succeeded' AND deleted_at IS NULL
+           GROUP BY 1, 2) p
+       ON p.business_id = a.business_id AND p.appointment_id = a.id
+LEFT JOIN (SELECT pay.business_id, pay.appointment_id, SUM(rf.amount_cents) AS refunded
+           FROM refunds rf
+           JOIN payments pay ON pay.business_id = rf.business_id AND pay.id = rf.payment_id
+           WHERE rf.status = 'succeeded' AND rf.deleted_at IS NULL AND pay.deleted_at IS NULL
+           GROUP BY 1, 2) r
+       ON r.business_id = a.business_id AND r.appointment_id = a.id
+WHERE a.deleted_at IS NULL;
+```
+
+--- fragments/notes/01-assumptions.md ---
+Assumptions for the bookings schema: multi-tenant (business_id everywhere), single location per business, no auth tables, UUID PKs, gist exclusion constraint for double-booking. Tags (tags/customer_tags) were added, then dropped at user request 2026-12-05; don't re-add. Not yet asked: RLS, time-off table, locations.
+
+Multi-tenant pass (2026-12-05): audited every table. Fixed practitioner_working_hours (added business_id + composite FK), appointment_balances view (exposes business_id, joins scoped), refund trigger (scoped), secondary indexes now lead with business_id. Left join-table PKs as-is (practitioner_services, customer_tags: still unique, composite FKs enforce tenant). Appointment EXCLUDE stays on practitioner_id (UUID, globally unique). RLS deliberately NOT added; listed under "not included" in rationale. Offer it as a follow-up.
+
+--- fragments/notes/04-soft-delete-audit.md ---
+Soft delete + audit pass (2026-12-05): deleted_at timestamptz on ALL 9 tables (incl. payments/refunds and the join table). Unique constraints on slug/customer email became partial unique indexes WHERE deleted_at IS NULL; payment/refund idempotency keys and provider ids deliberately stay globally unique. EXCLUDE, refund trigger, balances view, secondary indexes all made deleted-aware. Soft delete does NOT cascade (decision left to app). Hard DELETE not blocked (cascade purge still works); offered as follow-up. Audit: reply/038-audit-log.md, one audit_log table + generic trigger audit_row_change(pk cols as args), actor via SET LOCAL app.actor_id, append-only triggers. Not run against a live Postgres; SQL reviewed by eye only.
+
+--- fragments/notes/05-recurring.md ---
+Recurring appointments (2026-12-05): appointment_series table (in 03-scheduling-tables.md, before appointments) + appointments.series_id/occurrence_date, UNIQUE (series_id, occurrence_date). generate_occurrences() plpgsql lives in reply/034-recurring.md. Chose materialised rows over computed occurrences so EXCLUDE/payments/audit work per visit. Supported: daily/weekly(+weekdays)/monthly(same day, skips short months), interval_count, ends_on only (no count, no RRULE, no exdates). Clashing dates are skipped silently by ON CONFLICT DO NOTHING. Added appointment_series to audit trigger list (now 10 tables). Not run against a live Postgres; SQL reviewed by eye only, so the weekly/monthly modulo math is the first thing to test. Possible follow-ups: skipped-date reporting, count-based end, series-level soft-delete cascade to future occurrences, working-hours check on generation (not enforced anywhere today).
+
+--- fragments/reply/03-scheduling-tables.md ---
+## Scheduling tables
+
+```sql
+-- Which practitioners can perform which services
+CREATE TABLE practitioner_services (
+  business_id     uuid NOT NULL,
+  practitioner_id uuid NOT NULL,
+  service_id      uuid NOT NULL,
+  deleted_at      timestamptz,
+  PRIMARY KEY (practitioner_id, service_id),
+  FOREIGN KEY (business_id, practitioner_id) REFERENCES practitioners(business_id, id) ON DELETE CASCADE,
+  FOREIGN KEY (business_id, service_id)      REFERENCES services(business_id, id)      ON DELETE CASCADE
+);
+
+-- Weekly recurring availability, in the business's local time
+CREATE TABLE practitioner_working_hours (
+  id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  business_id     uuid NOT NULL,
+  practitioner_id uuid NOT NULL,
+  weekday         smallint NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = Sunday
+  start_time      time NOT NULL,
+  end_time        time NOT NULL,
+  deleted_at      timestamptz,
+  CHECK (end_time > start_time),
+  FOREIGN KEY (business_id, practitioner_id) REFERENCES practitioners(business_id, id) ON DELETE CASCADE
+);
+
+CREATE TYPE recurrence_frequency AS ENUM ('daily', 'weekly', 'monthly');
+
+-- The rule for a repeating appointment (see "Recurring appointments")
+CREATE TABLE appointment_series (
+  id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  business_id      uuid NOT NULL,
+  practitioner_id  uuid NOT NULL,
+  service_id       uuid NOT NULL,
+  customer_id      uuid NOT NULL,
+  frequency        recurrence_frequency NOT NULL,
+  interval_count   smallint NOT NULL DEFAULT 1 CHECK (interval_count > 0),  -- every N days/weeks/months
+  weekdays         smallint[],                  -- weekly only; 0 = Sunday; NULL = weekday of start_date
+  start_date       date NOT NULL,               -- first occurrence, business-local date
+  start_time       time NOT NULL,               -- business-local wall-clock time
+  ends_on          date,                        -- last possible date; NULL = open-ended
+  duration_minutes integer NOT NULL CHECK (duration_minutes > 0),   -- snapshots, as on appointments
+  price_cents      integer NOT NULL CHECK (price_cents >= 0),
+  currency         char(3) NOT NULL,
+  notes            text,
+  generated_through date,                       -- occurrences exist up to this date
+  created_at       timestamptz NOT NULL DEFAULT now(),
+  deleted_at       timestamptz,
+  CHECK (ends_on IS NULL OR ends_on >= start_date),
+  CHECK (weekdays IS NULL OR (frequency = 'weekly'
+         AND cardinality(weekdays) > 0
+         AND weekdays <@ ARRAY[0,1,2,3,4,5,6]::smallint[])),
+  UNIQUE (business_id, id),
+  FOREIGN KEY (business_id, practitioner_id) REFERENCES practitioners(business_id, id),
+  FOREIGN KEY (business_id, service_id)      REFERENCES services(business_id, id),
+  FOREIGN KEY (business_id, customer_id)     REFERENCES customers(business_id, id)
+);
+
+CREATE TABLE appointments (
+  id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  business_id     uuid NOT NULL,
+  practitioner_id uuid NOT NULL,
+  service_id      uuid NOT NULL,
+  customer_id     uuid NOT NULL,
+  series_id       uuid,                         -- set if generated from a recurring series
+  occurrence_date date,                         -- the local date this occurrence was generated for
+  starts_at       timestamptz NOT NULL,
+  ends_at         timestamptz NOT NULL,
+  status          appointment_status NOT NULL DEFAULT 'pending',
+  price_cents     integer NOT NULL CHECK (price_cents >= 0),  -- snapshot at booking time
+  currency        char(3) NOT NULL,
+  notes           text,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  updated_at      timestamptz NOT NULL DEFAULT now(),
+  cancelled_at    timestamptz,
+  deleted_at      timestamptz,
+  CHECK (ends_at > starts_at),
+  CHECK ((series_id IS NULL) = (occurrence_date IS NULL)),
+  UNIQUE (business_id, id),                     -- target for payments FK
+  -- one row per series date, even after soft delete, so regenerating can't duplicate
+  UNIQUE (series_id, occurrence_date),
+  FOREIGN KEY (business_id, practitioner_id) REFERENCES practitioners(business_id, id),
+  FOREIGN KEY (business_id, service_id)      REFERENCES services(business_id, id),
+  FOREIGN KEY (business_id, customer_id)     REFERENCES customers(business_id, id),
+  FOREIGN KEY (business_id, series_id)       REFERENCES appointment_series(business_id, id),
+  -- no double-booking a practitioner (a soft-deleted appointment frees its slot)
+  EXCLUDE USING gist (
+    practitioner_id WITH =,
+    tstzrange(starts_at, ends_at) WITH &&
+  ) WHERE (status IN ('pending', 'confirmed') AND deleted_at IS NULL)
+);
+
+CREATE INDEX ON appointments (business_id, starts_at) WHERE deleted_at IS NULL;
+CREATE INDEX ON appointments (business_id, customer_id, starts_at DESC) WHERE deleted_at IS NULL;
+CREATE INDEX ON practitioner_working_hours (business_id, practitioner_id, weekday) WHERE deleted_at IS NULL;
+```
+
+--- fragments/reply/034-recurring.md ---
+## Recurring appointments
+
+A recurring booking is an `appointment_series` row (the rule, defined above) plus ordinary `appointments` rows, one per date. Because each occurrence is a real appointment, the double-booking constraint, payments, status and audit log all work on it unchanged. Cancelling or moving one visit is just an edit to that row.
+
+Rules: `daily`, `weekly` (optionally on several `weekdays`) or `monthly` (same day of month; months without that day, such as the 31st, are skipped), every `interval_count` periods. The series ends at `ends_on`, or never if that is NULL. For "10 times", the app works out the end date.
+
+Times are stored as local `start_date` and `start_time` and converted with the business's timezone for each date, so a 09:00 visit stays at 09:00 across DST changes.
+
+```sql
+-- Create any missing occurrences up to p_through. Returns how many were created.
+-- Safe to re-run. A date whose slot is taken (or that already has a row, even a
+-- cancelled or deleted one) is skipped, not overwritten.
+CREATE FUNCTION generate_occurrences(p_series uuid, p_through date) RETURNS integer AS $$
+DECLARE
+  s       appointment_series;
+  tz      text;
+  d       date;
+  from_d  date;
+  to_d    date;
+  created integer := 0;
+  made    integer;
+BEGIN
+  SELECT * INTO s FROM appointment_series
+    WHERE id = p_series AND deleted_at IS NULL FOR UPDATE;   -- one generator at a time
+  IF NOT FOUND THEN RETURN 0; END IF;
+
+  SELECT timezone INTO tz FROM businesses WHERE id = s.business_id;
+  from_d := GREATEST(s.start_date, COALESCE(s.generated_through + 1, s.start_date));
+  to_d   := LEAST(p_through, COALESCE(s.ends_on, p_through));
+
+  FOR d IN SELECT g::date FROM generate_series(from_d, to_d, interval '1 day') g LOOP
+    IF CASE s.frequency
+         WHEN 'daily' THEN
+           (d - s.start_date) % s.interval_count = 0
+         WHEN 'weekly' THEN
+           extract(dow FROM d)::int = ANY (COALESCE(s.weekdays, ARRAY[extract(dow FROM s.start_date)::smallint]))
+           AND ((((d - extract(dow FROM d)::int) - (s.start_date - extract(dow FROM s.start_date)::int)) / 7)
+                % s.interval_count) = 0
+         WHEN 'monthly' THEN
+           extract(day FROM d) = extract(day FROM s.start_date)
+           AND ((extract(year FROM d) * 12 + extract(month FROM d))
+              - (extract(year FROM s.start_date) * 12 + extract(month FROM s.start_date)))::int
+               % s.interval_count = 0
+       END
+    THEN
+      INSERT INTO appointments (business_id, practitioner_id, service_id, customer_id,
+                                series_id, occurrence_date, starts_at, ends_at,
+                                price_cents, currency, notes)
+      VALUES (s.business_id, s.practitioner_id, s.service_id, s.customer_id,
+              s.id, d,
+              (d + s.start_time) AT TIME ZONE tz,
+              (d + s.start_time) AT TIME ZONE tz + make_interval(mins => s.duration_minutes),
+              s.price_cents, s.currency, s.notes)
+      ON CONFLICT DO NOTHING;                  -- covers the overlap and the series/date unique key
+      GET DIAGNOSTICS made = ROW_COUNT;
+      created := created + made;
+    END IF;
+  END LOOP;
+
+  UPDATE appointment_series SET generated_through = GREATEST(COALESCE(generated_through, to_d), to_d)
+    WHERE id = s.id;
+  RETURN created;
+END $$ LANGUAGE plpgsql;
+
+CREATE INDEX ON appointments (business_id, series_id, starts_at) WHERE series_id IS NOT NULL AND deleted_at IS NULL;
+CREATE INDEX ON appointment_series (business_id, customer_id) WHERE deleted_at IS NULL;
+```
+
+Typical use:
+
+```sql
+-- Every Tuesday and Thursday at 09:00 for 8 weeks
+INSERT INTO appointment_series (business_id, practitioner_id, service_id, customer_id,
+    frequency, weekdays, start_date, start_time, ends_on, duration_minutes, price_cents, currency)
+VALUES (:biz, :pract, :svc, :cust, 'weekly', '{2,4}', '2026-12-08', '09:00', '2027-02-02', 45, 6000, 'USD')
+RETURNING id;
+
+SELECT generate_occurrences(:series_id, current_date + 90);   -- run again nightly for open-ended series
+
+-- Cancel the rest of a series from a date (future visits, past ones stay as history)
+UPDATE appointments SET status = 'cancelled', cancelled_at = now()
+ WHERE business_id = :biz AND series_id = :series_id
+   AND starts_at >= :from AND status IN ('pending', 'confirmed') AND deleted_at IS NULL;
+UPDATE appointment_series SET ends_on = (:from)::date - 1 WHERE id = :series_id;
+```
+
+To change "this and all following" (new time, new practitioner), end the old series as above and create a new one starting at that date.
+
+--- fragments/reply/038-audit-log.md ---
+## Audit log
+
+One append-only table, filled by a trigger on every table above. Run it after all the `CREATE TABLE` statements.
+
+```sql
+CREATE TABLE audit_log (
+  id             bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  occurred_at    timestamptz NOT NULL DEFAULT now(),
+  business_id    uuid,                          -- no FK: log outlives hard-deleted businesses
+  table_name     text NOT NULL,
+  row_id         text NOT NULL,                 -- PK value; composite keys joined with ':'
+  action         text NOT NULL CHECK (action IN ('insert', 'update', 'soft_delete', 'restore', 'delete')),
+  actor_id       text,                          -- from SET LOCAL app.actor_id
+  txid           bigint NOT NULL DEFAULT txid_current(),
+  changed_fields text[],                        -- updates only
+  old_data       jsonb,
+  new_data       jsonb
+);
+
+CREATE INDEX ON audit_log (business_id, occurred_at DESC);
+CREATE INDEX ON audit_log (table_name, row_id, occurred_at DESC);   -- history of one row
+
+-- Generic trigger. Optional args name the PK columns (default: 'id').
+CREATE FUNCTION audit_row_change() RETURNS trigger AS $$
+DECLARE
+  old_j   jsonb := CASE WHEN TG_OP <> 'INSERT' THEN to_jsonb(OLD) END;
+  new_j   jsonb := CASE WHEN TG_OP <> 'DELETE' THEN to_jsonb(NEW) END;
+  rec     jsonb := COALESCE(new_j, old_j);
+  act     text;
+  changed text[];
+  pk_cols text[] := CASE WHEN TG_NARGS = 0 THEN ARRAY['id'] ELSE TG_ARGV END;
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    act := 'insert';
+  ELSIF TG_OP = 'DELETE' THEN
+    act := 'delete';                            -- hard delete (e.g. cascade from a business)
+  ELSE
+    SELECT array_agg(n.key ORDER BY n.key) INTO changed
+      FROM jsonb_each(new_j) AS n(key, value)
+      WHERE n.value IS DISTINCT FROM (old_j -> n.key);
+    IF changed IS NULL THEN RETURN NULL; END IF;   -- no-op update, nothing to log
+    act := CASE
+      WHEN old_j->>'deleted_at' IS NULL     AND new_j->>'deleted_at' IS NOT NULL THEN 'soft_delete'
+      WHEN old_j->>'deleted_at' IS NOT NULL AND new_j->>'deleted_at' IS NULL     THEN 'restore'
+      ELSE 'update' END;
+  END IF;
+
+  INSERT INTO audit_log (business_id, table_name, row_id, action, actor_id,
+                         changed_fields, old_data, new_data)
+  VALUES (
+    (CASE WHEN TG_TABLE_NAME = 'businesses' THEN rec->>'id' ELSE rec->>'business_id' END)::uuid,
+    TG_TABLE_NAME,
+    (SELECT string_agg(rec->>c, ':' ORDER BY ord) FROM unnest(pk_cols) WITH ORDINALITY AS u(c, ord)),
+    act,
+    NULLIF(current_setting('app.actor_id', true), ''),
+    changed, old_j, new_j
+  );
+  RETURN NULL;
+END $$ LANGUAGE plpgsql;
+
+-- Attach to every table with a single-column "id" key
+DO $$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['businesses', 'practitioners', 'services', 'customers',
+                           'practitioner_working_hours', 'appointment_series', 'appointments',
+                           'payments', 'refunds']
+  LOOP
+    EXECUTE format('CREATE TRIGGER %I AFTER INSERT OR UPDATE OR DELETE ON %I
+                    FOR EACH ROW EXECUTE FUNCTION audit_row_change()', t || '_audit', t);
+  END LOOP;
+END $$;
+
+-- The join table has a composite key
+CREATE TRIGGER practitioner_services_audit AFTER INSERT OR UPDATE OR DELETE ON practitioner_services
+  FOR EACH ROW EXECUTE FUNCTION audit_row_change('practitioner_id', 'service_id');
+
+-- The log itself can't be edited or removed
+CREATE FUNCTION audit_log_immutable() RETURNS trigger AS $$
+BEGIN RAISE EXCEPTION 'audit_log is append-only'; END $$ LANGUAGE plpgsql;
+
+CREATE TRIGGER audit_log_no_change BEFORE UPDATE OR DELETE ON audit_log
+  FOR EACH ROW EXECUTE FUNCTION audit_log_immutable();
+CREATE TRIGGER audit_log_no_truncate BEFORE TRUNCATE ON audit_log
+  FOR EACH STATEMENT EXECUTE FUNCTION audit_log_immutable();
+```
+
+--- fragments/reply/04-rationale.md ---
+## Rationale
+
+- **Tenant isolation in the schema.** `businesses` is the tenant root. Every other table carries a `NOT NULL business_id`, including the join tables (`practitioner_services`) and `practitioner_working_hours`. The `appointment_balances` view exposes it too. Composite FKs `(business_id, id)` make it impossible to link rows across businesses: you can't book another business's practitioner, service or customer, or pay against another business's appointment. The refund trigger and view joins are scoped by `business_id`, and indexes lead with it so tenant-filtered queries stay fast.
+- **No double-booking by constraint.** The `EXCLUDE USING gist` constraint rejects overlapping active appointments for one practitioner at the database level. This avoids races that app-level checks miss. Cancelled, completed and no-show rows are excluded so they don't block slots.
+- **`timestamptz` for instants, `time` for recurring hours.** Appointments are absolute moments. Working hours are wall-clock times interpreted in `businesses.timezone`, so they stay correct across DST.
+- **Price snapshot on appointments.** Editing a service's price later doesn't rewrite history. `ends_at` is stored (start plus duration) for the same reason: changing a service's duration doesn't move past bookings.
+- **`practitioner_services` join table.** Many-to-many: not every practitioner does every service.
+- **Customers scoped per business.** The same person can be a customer of several businesses without cross-tenant data sharing. Email is `citext`, so uniqueness is case-insensitive.
+- **UUID primary keys** are safe to expose in URLs. Small internal tables (working hours) use identity bigints.
+- **Soft deletes everywhere.** Every table has a nullable `deleted_at`. `is_active` (hide from booking) and `status` (appointment lifecycle) remain separate from it (deleted = gone from the app). Hard-delete `ON DELETE CASCADE` only fires on a real `DELETE`, which should be reserved for purges such as GDPR erasure.
+- **Soft-delete side effects handled in the schema.** Uniqueness on business slug and customer email is now a partial unique index over live rows, so deleted values can be reused. The double-booking constraint ignores deleted appointments, so deleting one frees its slot. The refund guard and `appointment_balances` skip deleted rows. Processor ids and idempotency keys stay globally unique, so webhook retries can't create duplicates. Secondary indexes are partial (`WHERE deleted_at IS NULL`).
+- **Soft delete does not cascade.** Deleting a customer or practitioner leaves their appointments and so on live, and the app decides what to do with them. Composite FKs still point at the soft-deleted row, which is intentional: history stays joinable.
+- **One generic audit log.** A single trigger function writes insert, update, soft_delete, restore and hard-delete events with before/after JSON, the changed column names and the acting user (`app.actor_id`) for all 10 tables. It lives in the database, so nothing the app, a script or a manual `psql` session does can bypass it. No-op updates are skipped. The log has no FK to `businesses`, so it survives purges, and it rejects `UPDATE`, `DELETE` and `TRUNCATE`. Audit rows hold customer data in JSON, so a GDPR erasure needs a separate, deliberate redaction procedure.
+- **Payments are an append-only ledger.** Deposits live in `payments`, refunds in `refunds` (many per payment, so partial refunds work). Balances are derived, never stored. A row-locking trigger stops concurrent refunds from exceeding the amount paid. Unique idempotency keys and processor ids make webhook retries safe. Amounts are integer cents.
+- **Cancelling doesn't auto-refund.** Refund policy (e.g. deposit forfeited for late cancellations) belongs in app code: it inserts a `refunds` row, and the processor webhook flips it to `succeeded`.
+- **Recurrence is materialised, not computed.** The rule lives in `appointment_series`, and each date becomes a real `appointments` row. That keeps the double-booking constraint, payments and audit trail working per visit, and lets one visit be moved or cancelled without touching the rest. `UNIQUE (series_id, occurrence_date)` makes regeneration idempotent. The rule is stored as local date and time, so DST doesn't shift visits.
+- **Open-ended series are generated on a rolling horizon.** Run `generate_occurrences` nightly (cron or `pg_cron`). A date that clashes with another booking is skipped silently, so the job should compare the returned count with what it expected and alert the business. There is no RRULE or count-based end, and no "except these dates" list (cancel the occurrence instead).
+- **Not included (add as needed):** a trigger that blocks hard `DELETE`, cascading soft deletes, `deleted_by` columns (the audit log already records the actor), audit-log partitioning or retention, `active_*` views, time-off or exceptions table, practitioner login/users, required-deposit amounts on services, payouts/fees/disputes, reminders/notifications, multiple locations, and Row Level Security policies keyed on `business_id`.
+
+--- fragments/notes/06-indexes.md ---
+Indexes (2026-12-05): reply/039-indexes.md is a query-pattern -> index table plus 4 new partial indexes (practitioner calendar, pending bookings, service->practitioners, customer phone). Existing indexes stay beside their tables; the section references them. No trigram/name search by default (mentioned as optional). Not run against live Postgres; no EXPLAIN checks done.
+
+--- fragments/reply/039-indexes.md ---
+## Indexes
+
+Most indexes sit next to their tables above. This section maps each common query to the index that serves it, and adds the ones that were missing. All are partial on `deleted_at IS NULL` and lead with `business_id`, so they stay small and tenant-scoped.
+
+| Query pattern | Index |
+|---|---|
+| Business calendar for a day or week (`business_id`, `starts_at` range) | `appointments (business_id, starts_at)` |
+| One practitioner's calendar (new) | `appointments (business_id, practitioner_id, starts_at)` |
+| Is this slot free? (booking-time conflict check) | The `EXCLUDE` constraint's gist index on `(practitioner_id, tstzrange)`. It only covers `pending`/`confirmed` rows, which is what a conflict check needs. |
+| A customer's appointment history | `appointments (business_id, customer_id, starts_at DESC)` |
+| Pending bookings awaiting confirmation (new) | `appointments (business_id, starts_at) WHERE status = 'pending'` |
+| Occurrences of one series | `appointments (business_id, series_id, starts_at)`, and `UNIQUE (series_id, occurrence_date)` for the generator |
+| A practitioner's working hours for a weekday | `practitioner_working_hours (business_id, practitioner_id, weekday)` |
+| Which practitioners offer a service (new) | `practitioner_services (business_id, service_id)`. The PK already covers the reverse direction. |
+| Customer lookup by email (login, dedupe) | `customers_email_live` (unique) |
+| Customer lookup by phone (new) | `customers (business_id, phone)` |
+| Business by slug (public booking page) | `businesses_slug_live` (unique) |
+| Payments for an appointment, refunds for a payment | `payments (business_id, appointment_id)`, `refunds (business_id, payment_id)` |
+| Webhook lookup by processor id, idempotent retries | `UNIQUE (provider, provider_payment_id)`, `UNIQUE (business_id, idempotency_key)` |
+| Recent activity for a business, history of one row | `audit_log (business_id, occurred_at DESC)`, `audit_log (table_name, row_id, occurred_at DESC)` |
+
+```sql
+CREATE INDEX ON appointments (business_id, practitioner_id, starts_at) WHERE deleted_at IS NULL;
+CREATE INDEX ON appointments (business_id, starts_at) WHERE status = 'pending' AND deleted_at IS NULL;
+CREATE INDEX ON practitioner_services (business_id, service_id) WHERE deleted_at IS NULL;
+CREATE INDEX ON customers (business_id, phone) WHERE deleted_at IS NULL AND phone IS NOT NULL;
+```
+
+Notes:
+- Lists of practitioners, services and customers per business are small, so they use the `UNIQUE (business_id, id)` indexes and need nothing extra.
+- Customer search by name (`ILIKE '%ann%'`) isn't served by a btree. If you need it, add `pg_trgm` and a GIN index on `name`.
+- Time-range queries should use half-open bounds (`starts_at >= $from AND starts_at < $to`) so the btree is used.
+- These indexes slow writes slightly. Check `pg_stat_user_indexes` after launch and drop any that stay unused.
+
+reply order: 01-intro.md, 02-core-tables.md, 03-scheduling-tables.md, 034-recurring.md, 035-payments.md, 038-audit-log.md, 039-indexes.md, 04-rationale.md
+notes order: 01-assumptions.md, 02-payments.md, 04-soft-delete-audit.md, 05-recurring.md, 06-indexes.md

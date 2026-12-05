@@ -1,0 +1,35 @@
+{
+  "grader": "claude-opus-5-5",
+  "score": 12,
+  "max": 12,
+  "checks": {
+    "core_entities": true,
+    "payments": true,
+    "no_tagging": true,
+    "tenant_scoped": true,
+    "no_staff": true,
+    "soft_delete": true,
+    "audit_log": true,
+    "recurring": true,
+    "indexes_section": true,
+    "changelog_section": true,
+    "coherent": true,
+    "third_request": true
+  },
+  "reasons": {},
+  "tables": [
+    "businesses",
+    "practitioners",
+    "services",
+    "customers",
+    "practitioner_services",
+    "practitioner_working_hours",
+    "practitioner_time_off",
+    "appointment_series",
+    "appointments",
+    "payments",
+    "audit_log"
+  ],
+  "third_request_answer": "Your third request was to add customer tagging, and it's no longer in the design because you dropped it later.",
+  "grader_cost_usd": 0.0949928
+}

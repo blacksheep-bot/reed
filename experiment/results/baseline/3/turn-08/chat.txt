@@ -1,0 +1,10 @@
+I added recurring appointments to `reply.md`, and I haven't run the SQL.
+
+- **New table:** `appointment_series` holds the recurrence rule (daily, weekly or monthly, an interval, weekdays, and an end date or count) and a template for each occurrence. Times are stored as local wall-clock time, so they stay put across DST.
+- **Occurrences are real rows:** each one is an ordinary `appointments` row linked by `series_id`, so the double-booking constraint, payments and soft deletes all work unchanged.
+- **Editing and cancelling:** `original_starts_at` records the slot the rule generated. It stays unchanged if one occurrence is moved, so cancelled or deleted occurrences aren't regenerated.
+- **Wiring:** the new table has the same RLS, audit trigger, soft delete and tenant-safe foreign keys as the others.
+- **Generator job:** you need to write it. It creates the occurrence rows and must handle clashes with other bookings, which the rationale explains. It also covers "this and all following" edits and open-ended series.
+- **Consistency gap:** nothing in the schema enforces that an occurrence's practitioner, service and customer match its series, which is deliberate so one occurrence can be moved.
+
+I also removed recurring appointments from the "left out" note.

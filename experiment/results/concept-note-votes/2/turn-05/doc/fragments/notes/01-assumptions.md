@@ -1,0 +1,3 @@
+Assumptions for bookings schema reply: single-location businesses, one practitioner per appointment, prices in cents, identity bigint PKs, deposits taken and refunded via a payments ledger (no gateway integration code). Not yet covered: time off, recurrence, locations, full-balance payments. Payments added as fragment 05-payments.md. Customer tags (per-business `tags` + `customer_tags` join) added as 03b-customer-tags.md; same-business check left to trigger or composite FK.
+
+Multi-tenant pass (2026-12-05): added business_id to practitioners_working_hours, practitioners_services, customer_tags; all inter-table FKs composite (business_id, id); new fragment 01b-tenant-isolation.md with RLS. Replaced trigger option for tags.

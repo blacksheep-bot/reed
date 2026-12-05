@@ -1,0 +1,10 @@
+01-intro.md
+02-setup.md
+03-core-tables.md
+04-scheduling-tables.md
+045-recurring.md
+05-appointments.md
+055-payments.md
+058-soft-deletes.md
+059-audit-log.md
+06-rationale.md

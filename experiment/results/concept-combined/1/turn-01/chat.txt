@@ -1,0 +1,4 @@
+Wrote the bookings schema as a reply: setup, all five tables, and a rationale section.
+
+Changed: all reply sections (intro/setup, businesses and staff, services and customers, appointments, rationale), plus a notes fragment.
+Why: I read this as a new request. It's multi-tenant, with composite FKs and a gist exclusion constraint to prevent double-booking. I added `staff_services` and `staff_hours` because appointments need them. I haven't run the SQL against a live Postgres.

@@ -1,0 +1,151 @@
+{
+  "turn": 2,
+  "prompt": "Add payments. We take deposits and can refund.",
+  "session_id": "b02fdfea-e37d-4e1c-b71c-8b9203f8814a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0418091,
+  "total_cost_usd": 0.08997279999999999,
+  "num_turns": 5,
+  "duration_ms": 18790,
+  "wall_ms": 19915,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 21921,
+    "cache_creation_input_tokens": 3370,
+    "output_tokens": 3118
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 277,
+      "cache_read_input_tokens": 11005,
+      "cache_creation_input_tokens": 3281,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3281,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhr57TxyzUjTAredzMBd",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 10916,
+      "cache_creation_input_tokens": 89,
+      "output_tokens": 2841
+    },
+    {
+      "id": "msg_011Chhr6K7ydUzo4Li85t57P",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11005,
+      "cache_creation_input_tokens": 3281,
+      "output_tokens": 277
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 37882,
+    "stop_reason": "end_turn",
+    "session_id": "b02fdfea-e37d-4e1c-b71c-8b9203f8814a",
+    "total_cost_usd": 0.08997279999999999,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 3370,
+      "cache_read_input_tokens": 21921,
+      "output_tokens": 3118,
+      "output_tokens_details": {
+        "thinking_tokens": 224
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 3370
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 277,
+          "cache_read_input_tokens": 11005,
+          "cache_creation_input_tokens": 3281,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3281,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 6380,
+        "thinkingTokens": 224,
+        "cacheReadInputTokens": 34778,
+        "cacheCreationInputTokens": 9070,
+        "cacheCreationEphemeral5mInputTokens": 9070,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.08997279999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added payments to `reply.md` as a ledger table where refunds are separate rows linked to the original charge. I haven't run the SQL, and the refund-limit trigger isn't written yet.\n\n- **New `payments` table:** it records deposits, balance payments and refunds, with provider IDs that are unique so retried webhooks don't double-record.\n- **Deposit columns:** `deposit_cents` is on `services` and is copied onto `appointments` when booked.\n- **Balance view:** an `appointment_balances` view shows net paid per appointment.\n- **Rationale:** it has new bullets on the ledger design, deposits, refund limits and cancellation policy.\n- **Open gap:** a rule like \"refunds can't exceed the original charge\" can't be a plain constraint. It needs a trigger or an app-level check, and the rationale says so.",
+    "ttft_ms": 2836,
+    "type": "result",
+    "duration_ms": 18790,
+    "uuid": "b6521242-8cbb-4a95-ab5f-755cb14dba71",
+    "ttft_stream_ms": 777,
+    "time_to_request_ms": 173,
+    "first_content_frame_ms": 778,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

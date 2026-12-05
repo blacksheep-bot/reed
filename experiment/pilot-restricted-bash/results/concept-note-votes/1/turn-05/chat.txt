@@ -1,0 +1,1 @@
+Renamed staff to practitioners across all the reply and notes fragments (tables, columns, constraint, prose), and renamed the `02-businesses-staff.md` fragment to `02-businesses-practitioners.md`.

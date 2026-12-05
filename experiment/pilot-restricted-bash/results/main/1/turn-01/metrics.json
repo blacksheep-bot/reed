@@ -1,0 +1,150 @@
+{
+  "turn": 1,
+  "prompt": "Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.",
+  "session_id": "1c06ed8d-d556-4238-a20a-1081ee269766",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.06136989999999999,
+  "num_turns": 3,
+  "duration_ms": 25893,
+  "wall_ms": 27136,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 13044,
+    "cache_creation_input_tokens": 7031,
+    "output_tokens": 4248
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 79,
+      "cache_read_input_tokens": 7837,
+      "cache_creation_input_tokens": 4401,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 4401,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhpyhNdJDS6yBvLpiJMN",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5207,
+      "cache_creation_input_tokens": 2630,
+      "output_tokens": 4169
+    },
+    {
+      "id": "msg_011Chhq1WHRp23wgnmLHog5o",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 7837,
+      "cache_creation_input_tokens": 4401,
+      "output_tokens": 79
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 25646,
+    "stop_reason": "end_turn",
+    "session_id": "1c06ed8d-d556-4238-a20a-1081ee269766",
+    "total_cost_usd": 0.06136989999999999,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 7031,
+      "cache_read_input_tokens": 13044,
+      "output_tokens": 4248,
+      "output_tokens_details": {
+        "thinking_tokens": 504
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 7031
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 79,
+          "cache_read_input_tokens": 7837,
+          "cache_creation_input_tokens": 4401,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4401,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 4248,
+        "cacheReadInputTokens": 13044,
+        "cacheCreationInputTokens": 7031,
+        "webSearchRequests": 0,
+        "costUSD": 0.06136989999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 504,
+        "cacheCreationEphemeral5mInputTokens": 7031,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the full schema and rationale to `reply.md`. It covers the five tables you asked for, plus `staff_services`, `staff_working_hours` and `staff_time_off`. I haven't run the SQL against a live Postgres.",
+    "ttft_ms": 4824,
+    "type": "result",
+    "duration_ms": 25893,
+    "uuid": "19c3502b-6231-4e60-953b-87543c4a9aaa",
+    "ttft_stream_ms": 1005,
+    "time_to_request_ms": 155,
+    "first_content_frame_ms": 1005,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

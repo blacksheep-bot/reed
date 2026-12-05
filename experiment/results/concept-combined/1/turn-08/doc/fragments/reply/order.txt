@@ -1,0 +1,9 @@
+01-intro.md
+02-businesses-practitioners.md
+03-services-customers.md
+035-recurring-series.md
+04-appointments.md
+046-recurring-materialize.md
+045-payments.md
+06-soft-deletes-audit.md
+05-rationale.md

@@ -1,0 +1,183 @@
+{
+  "turn": 6,
+  "prompt": "Add soft deletes to everything, and an audit log.",
+  "session_id": "4514469b-93c8-4890-9a68-6df732521ba8",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.12947539999999996,
+  "total_cost_usd": 0.12947539999999996,
+  "num_turns": 6,
+  "duration_ms": 56910,
+  "wall_ms": 57983,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 84514,
+    "cache_creation_input_tokens": 16532,
+    "output_tokens": 7967
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 83,
+      "cache_read_input_tokens": 23084,
+      "cache_creation_input_tokens": 261,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 261,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhscUC8P7SgeMWXqaD9z",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1730,
+      "output_tokens": 164
+    },
+    {
+      "id": "msg_011ChhscbfbNXUWxhM1BWGqu",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8543,
+      "cache_creation_input_tokens": 636,
+      "output_tokens": 151
+    },
+    {
+      "id": "msg_011ChhschMQ6qfWNtdGyZW22",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9179,
+      "cache_creation_input_tokens": 5798,
+      "output_tokens": 6926
+    },
+    {
+      "id": "msg_011Chhsg6ZjWZa7jChHtELpt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14977,
+      "cache_creation_input_tokens": 6941,
+      "output_tokens": 486
+    },
+    {
+      "id": "msg_011ChhsgQYiktM5v5AKDHRuf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 21918,
+      "cache_creation_input_tokens": 1166,
+      "output_tokens": 157
+    },
+    {
+      "id": "msg_011ChhsgYcu333XvXeJT2Bbn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23084,
+      "cache_creation_input_tokens": 261,
+      "output_tokens": 83
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 56442,
+    "stop_reason": "end_turn",
+    "session_id": "4514469b-93c8-4890-9a68-6df732521ba8",
+    "total_cost_usd": 0.12947539999999996,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 16532,
+      "cache_read_input_tokens": 84514,
+      "output_tokens": 7967,
+      "output_tokens_details": {
+        "thinking_tokens": 3144
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 16532
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 83,
+          "cache_read_input_tokens": 23084,
+          "cache_creation_input_tokens": 261,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 261,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 7967,
+        "cacheReadInputTokens": 84514,
+        "cacheCreationInputTokens": 16532,
+        "webSearchRequests": 0,
+        "costUSD": 0.12947539999999996,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 3144,
+        "cacheCreationEphemeral5mInputTokens": 16532,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a soft-delete and audit-log section to the schema (`deleted_at` on every table, plus an append-only `audit_log` fed by triggers) and updated the intro, tags, RLS and rationale to match. I haven't run any of the SQL.",
+    "ttft_ms": 1131,
+    "type": "result",
+    "duration_ms": 56910,
+    "uuid": "ff910b88-338a-4399-b19d-91820512348f",
+    "ttft_stream_ms": 795,
+    "time_to_request_ms": 147,
+    "first_content_frame_ms": 795,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

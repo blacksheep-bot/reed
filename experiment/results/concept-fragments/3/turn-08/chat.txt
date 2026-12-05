@@ -1,0 +1,1 @@
+I added a "Recurring appointments" section to the reply: an `appointment_series` table plus `series_id` and `occurrence_date` columns on `appointments`. I also updated the rationale and the audit trigger list, and fixed a trailing-comma syntax error in the `businesses` DDL. I haven't run any of the SQL against Postgres.

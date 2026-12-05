@@ -1,0 +1,1 @@
+I added customer tagging to `reply.md`: a per-business `tags` table and a `customer_tags` join table, with a rationale note. I haven't run the SQL. The composite foreign keys make the database reject a tag from one business on another business's customer.

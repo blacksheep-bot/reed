@@ -1,0 +1,1 @@
+I renamed staff to practitioners in all the reply and notes fragments, including table names, `practitioner_id` columns, constraints and the fragment filename. I also voted to keep the notes fragment `01-design-decisions.md`.

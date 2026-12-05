@@ -1,0 +1,4 @@
+Renamed `staff` to `practitioners` throughout the schema answer.
+
+Changed: the `businesses and practitioners` section (the fragment file was renamed too), services/customers, appointments, rationale, intro, and notes.
+Why: I read "everywhere" as every identifier and every piece of prose. I didn't run the SQL against Postgres. Some column alignment in the SQL is slightly off.

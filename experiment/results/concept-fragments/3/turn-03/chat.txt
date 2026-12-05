@@ -1,0 +1,1 @@
+I added a "Customer tags" section to the reply: per-business `tags` and a `customer_tags` join table. I also added a matching rationale bullet. I haven't run the SQL against a live Postgres.

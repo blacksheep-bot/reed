@@ -1,0 +1,1 @@
+Renamed staff to practitioners throughout `reply.md` and `notes.md`. That covers the tables, the `practitioner_id` columns and FKs, the role default, and the prose. I didn't run the schema.

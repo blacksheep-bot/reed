@@ -1,0 +1,4 @@
+I added an "indexes and query patterns" section, and I haven't run any of the SQL against a live Postgres.
+
+Changed: new section `07-indexes.md`, placed before Rationale.
+Why: I read the request as a new section that ties each main query to the index serving it. It maps 16 query patterns to indexes and adds 5 new ones. I left the existing index definitions alone.

@@ -1,0 +1,3 @@
+I added payments to `reply.md`. There is a new append-only `payments` table, where deposits, balance payments and refunds are separate rows. There are also `deposit_cents` columns on `services` and `appointments`, plus new rationale bullets. I haven't run the SQL against a database.
+
+The schema doesn't stop a refund from exceeding the original payment. The rationale says to enforce that in the app (row lock) or with a trigger.

@@ -1,0 +1,3 @@
+design-assumptions.md
+recurring-appointments.md
+indexes.md

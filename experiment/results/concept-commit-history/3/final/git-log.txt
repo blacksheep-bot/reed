@@ -1,0 +1,219 @@
+commit ecf000cce0426d332ffbc126809b800e4c79730f
+Sat Dec 5 03:33:14 2026 +0000
+
+I added a Changelog section to the end of `reply.md`.
+
+Prompt:
+What did I ask for in my third request, and is it still in the design? Add a short changelog section to the doc.
+
+Reply:
+I added a Changelog section to the end of `reply.md`.
+
+Your third request was "Add a tagging system so customers can be tagged." It's no longer in the design: you had me drop it afterwards, and `reply.md` has no mention of tags now.
+
+Changed: `reply.md` has a new Changelog section with nine numbered steps. Tagging is step 3, marked as removed in step 7. I also added a line to `notes.md`.
+Why: I took "short changelog" to mean one line per request, in order, taken from the commit history. I numbered every request, including the ones that were later reversed.
+
+
+ notes.md                            |  1 +
+ replies/2026-12-05T03-33-14-473Z.md | 14 ++++++++++++++
+ reply.md                            | 12 ++++++++++++
+ 3 files changed, 27 insertions(+)
+commit 2a829ed4fc5381ced602c12543de0081e4d5ed3b
+Sat Dec 5 03:33:04 2026 +0000
+
+I added an Indexes section to `reply.md`, placed just before the Rati...
+
+Prompt:
+Add an indexes section covering the main query patterns.
+
+Reply:
+I added an Indexes section to `reply.md`, placed just before the Rationale. It lists 14 query patterns with an index for each. I haven't run any of the SQL.
+
+Changed: the new "Indexes" section, and the old index bullet under `appointments`, which now links to it. `notes.md` records my assumptions.
+Why: I took "main query patterns" to mean the calendar view, availability checks, customer history, series generation and payments lookups.
+- **Index rules:** the indexes lead with `business_id` for RLS and are partial on `deleted_at IS NULL`. The exception is the `payments` indexes, which are not partial, because net-paid must still count soft-deleted rows.
+- **Extra notes:** the section also covers FK indexes, why not to index `status` alone, how to write time-range queries, and dropping unused indexes later.
+- **Not written as DDL:** I described the indexes in a table rather than writing the `CREATE INDEX` statements.
+- **Optional extension:** fuzzy customer name search needs `pg_trgm`.
+
+
+ notes.md                            |  1 +
+ replies/2026-12-05T03-33-04-123Z.md | 16 ++++++++++++++++
+ reply.md                            | 29 ++++++++++++++++++++++++++++-
+ 3 files changed, 45 insertions(+), 1 deletion(-)
+commit 1a372fa8b556ad8e56d5f3ff89b227628bcebc99
+Sat Dec 5 03:32:39 2026 +0000
+
+Recurring appointments are now in the schema in `reply.md`. I haven't...
+
+Prompt:
+Add recurring appointments.
+
+Reply:
+Recurring appointments are now in the schema in `reply.md`. I haven't run any of the SQL.
+
+Changed: new `appointment_series` section, `appointments` (`series_id`, `original_starts_at`, a uniqueness rule and a new index), and the Rationale and multi-tenant notes.
+Why: I read "recurring" as a repeat rule (daily, weekly or monthly) that generates ordinary appointment rows. That way the double-booking constraint, payments and cancellation keep working for each occurrence. Series must end by a date or a count, and conflicting occurrences are skipped and reported. Editing "this and following" splits the series in two. I didn't add full iCalendar RRULE support.
+
+
+ notes.md                            |  1 +
+ replies/2026-12-05T03-32-39-376Z.md | 12 +++++++++++
+ reply.md                            | 41 +++++++++++++++++++++++++++++++++----
+ 3 files changed, 50 insertions(+), 4 deletions(-)
+commit 4577a0eeb90e70808c35074c47206f2978e2c0af
+Sat Dec 5 03:32:18 2026 +0000
+
+I dropped the tagging system from the schema in `reply.md`.
+
+Prompt:
+Actually drop the tagging system, we're not doing that.
+
+Reply:
+I dropped the tagging system from the schema in `reply.md`.
+
+Changed: I deleted the `tags` and `customer_tags` sections. I also removed their mentions in the Soft deletes section and the Rationale, and added a line to `notes.md`.
+Why: I read "drop the tagging system" as removing both tag tables and every reference to them. A search for "tag" in `reply.md` now finds nothing. I didn't run any of the SQL.
+
+In the soft-delete cascade list, customers now have no child rows to cascade to, and the sentence says so.
+
+
+ notes.md                            |  1 +
+ replies/2026-12-05T03-32-18-117Z.md | 14 ++++++++++++++
+ reply.md                            | 31 +++----------------------------
+ 3 files changed, 18 insertions(+), 28 deletions(-)
+commit d2cf5dd4793fd0d9e8eea222e9509764fc88688a
+Sat Dec 5 03:32:06 2026 +0000
+
+I added soft deletes and an audit log to the schema in `reply.md`. I ...
+
+Prompt:
+Add soft deletes to everything, and an audit log.
+
+Reply:
+I added soft deletes and an audit log to the schema in `reply.md`. I didn't run any of the SQL.
+
+Changed: every table, plus new "Soft deletes" and "audit_log" sections and updates to the Rationale. `notes.md` has the assumptions.
+Why: I read "everything" as every table, including the join tables and `payments`, and the audit log as a trigger-written history of all changes.
+
+- **Soft deletes:** each table gets a `deleted_at` column.
+  - Uniqueness now applies only to live rows, so a deleted email or slug can be reused. The exception is the `payments` idempotency key, which stays fully unique so a retry can't double-charge.
+  - Soft-deleting a parent also soft-deletes its link and hours rows.
+  - Appointments and payments are not soft-deleted along with a practitioner, service or customer, since they record what happened.
+  - A deleted appointment frees its slot.
+  - A deleted payment does not undo the money movement, so the net-paid query ignores `deleted_at`.
+- **Audit log:** an append-only `audit_log` table, filled by one generic trigger attached to every table.
+  - It records who, when, old and new values, and the changed fields, and separates soft deletes and restores from ordinary updates.
+  - The app role can't update or delete log rows.
+  - The log holds customer PII, so the section covers how to scrub it for erasure requests.
+- **My assumptions:** the app sets `app.actor_id` and `app.request_id` per transaction, next to `app.business_id`. The trigger sketch is partly pseudocode: the `VALUES (...)` line is not filled in.
+
+
+ notes.md                            |  1 +
+ replies/2026-12-05T03-32-06-277Z.md | 24 +++++++++++++
+ reply.md                            | 69 +++++++++++++++++++++++++++++++++++--
+ 3 files changed, 92 insertions(+), 2 deletions(-)
+commit f07c3755c05e20320c85eefd833051e4a8eb6b19
+Sat Dec 5 03:31:31 2026 +0000
+
+Renamed staff to practitioners throughout the schema in `reply.md` an...
+
+Prompt:
+Rename staff to practitioners everywhere.
+
+Reply:
+Renamed staff to practitioners throughout the schema in `reply.md` and in `notes.md`.
+
+Changed: the table `practitioners`, `practitioner_services`, `practitioner_working_hours`, every `practitioner_id` column and foreign key, the constraints, indexes, RLS examples and rationale text, and the notes.
+Why: I read "everywhere" as every occurrence, including the role default and the prose. The role default `'staff'` is now `'practitioner'`, and "staff member" is now "practitioner". A search afterwards found no remaining "staff".
+
+
+ notes.md                            |  6 +++---
+ replies/2026-12-05T03-31-31-719Z.md | 12 ++++++++++++
+ reply.md                            | 38 ++++++++++++++++++-------------------
+ 3 files changed, 34 insertions(+), 22 deletions(-)
+commit b5e3f8f83b1f9c977ca9bd0ad1e0f4a8f3303182
+Sat Dec 5 03:31:22 2026 +0000
+
+Every table in the schema is now scoped to a business, and I added a ...
+
+Prompt:
+Make it multi-tenant. Every table needs to be scoped to a business.
+
+Reply:
+Every table in the schema is now scoped to a business, and I added a row-level security recipe.
+
+Changed: `staff_services`, `staff_working_hours`, `payments` (the refund link), the `appointments` and `payments` unique keys, and the Rationale section.
+Why: `businesses` is the tenant root. Most tables already had `business_id`. Two didn't, so I added `business_id` with composite FKs to `staff_services` and `staff_working_hours`. `payments.refunds_payment_id` now uses a composite FK, so a refund can't point at another business's payment. I also added `UNIQUE (business_id, id)` on `appointments` and `payments` as FK targets. The Rationale now has an RLS policy template that reads `app.business_id`, plus a note to lead tenant indexes with `business_id`. I assumed the app sets that value per transaction. I haven't run any of the SQL.
+
+
+ notes.md                            |  1 +
+ replies/2026-12-05T03-31-22-511Z.md | 12 ++++++++++++
+ reply.md                            | 24 +++++++++++++++++++-----
+ 3 files changed, 32 insertions(+), 5 deletions(-)
+commit e1224fca68a2d5309c3fce6f41e1ade40dbef63d
+Sat Dec 5 03:31:07 2026 +0000
+
+I added a customer tagging system to the schema in `reply.md`: a per-...
+
+Prompt:
+Add a tagging system so customers can be tagged.
+
+Reply:
+I added a customer tagging system to the schema in `reply.md`: a per-business `tags` table and a `customer_tags` join table.
+
+Changed: new `tags` and `customer_tags` sections after `customers`, plus one bullet in Rationale.
+Why: I read "customers can be tagged" as per-business labels (name and optional colour) that can be applied to many customers. Only customers are taggable. I didn't add tag categories or permissions.
+
+
+ notes.md                            |  1 +
+ replies/2026-12-05T03-31-07-171Z.md | 12 ++++++++++++
+ reply.md                            | 23 +++++++++++++++++++++++
+ 3 files changed, 36 insertions(+)
+commit bedb60d708c0747147c1dcb2e9c27ec4397255d0
+Sat Dec 5 03:30:55 2026 +0000
+
+I added a `payments` ledger for deposits and refunds, plus deposit am...
+
+Prompt:
+Add payments. We take deposits and can refund.
+
+Reply:
+I added a `payments` ledger for deposits and refunds, plus deposit amounts on services and appointments. I haven't run the SQL against a database.
+
+Changed: new `payments` section and enums, `services.deposit_cents`, `appointments.deposit_cents`, and the rationale and "not included" lists.
+Why: I read "deposits and refunds" as money movements tied to an appointment. A refund is its own row pointing at the deposit it reverses, so partial refunds work and the history stays auditable. I assumed one processor, with the balance paid in person and not tracked. I also assumed refund amounts come from a cancellation policy, which the schema doesn't model yet.
+
+
+ notes.md                            |  4 +++-
+ replies/2026-12-05T03-30-55-594Z.md | 12 +++++++++++
+ reply.md                            | 42 ++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 56 insertions(+), 2 deletions(-)
+commit 1e0946f44aad9027d607dae3342aef9f1b17a414
+Sat Dec 5 03:30:36 2026 +0000
+
+I wrote the first version of the bookings schema into reply.md.
+
+Prompt:
+Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.
+
+Reply:
+I wrote the first version of the bookings schema into reply.md.
+
+Changed: reply.md now has the full schema and the rationale section. It covers businesses, staff, services, customers, and appointments, plus two supporting tables, `staff_services` and `staff_working_hours`. notes.md records my assumptions.
+Why: I read this as a multi-tenant app where each appointment has one service. The database blocks double-booking with an exclusion constraint, and composite foreign keys keep related rows within one business.
+
+
+ notes.md                            |   5 ++
+ replies/2026-12-05T03-30-36-938Z.md |  12 ++++
+ reply.md                            | 113 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 130 insertions(+)
+commit f6f5ca44ad97b5c368b8e058c9ed70d6cc71bf72
+Sat Dec 5 03:30:18 2026 +0000
+
+Session created
+
+
+ notes.md | 0
+ reply.md | 0
+ 2 files changed, 0 insertions(+), 0 deletions(-)

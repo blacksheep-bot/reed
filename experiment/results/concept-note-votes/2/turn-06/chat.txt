@@ -1,0 +1,1 @@
+I added "Soft deletes" and "Audit log" sections to the reply, and updated the intro and rationale to match. Nothing has been run, and sections 02–05 don't yet show `deleted_at` or the partial uniques.

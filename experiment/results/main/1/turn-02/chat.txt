@@ -1,0 +1,1 @@
+I added deposits and refunds to the schema in `reply.md`: a `payments` ledger table, deposit amounts on services and appointments, and a balance view. I haven't run any of it against Postgres.

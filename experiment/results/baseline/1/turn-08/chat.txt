@@ -1,0 +1,11 @@
+I added recurring appointments to `reply.md`. I haven't run the SQL, and the job that generates the occurrences isn't written.
+
+- **New tables:** `appointment_series` holds the rule: daily, weekly on chosen weekdays, or monthly on a day, every N. It can end by date, by count, or never. `appointment_series_skips` records occurrences that couldn't be created, such as a clash with another booking or time off.
+- **`appointments` changes:** it gets `series_id`, `occurrence_date` and `is_exception` columns, plus a unique index so each occurrence exists only once. Each occurrence is a normal appointment row, so double-booking checks, deposits, refunds, soft delete and the audit log all work per occurrence.
+- **Time zones:** a series keeps the local start time and the business timezone, so a 9:00 slot stays at 9:00 across daylight-saving changes.
+- **Existing lists:** the new tables are added to the audit and row-level security lists. The audit log now covers 11 tables, and recurring appointments are off the "not included" list.
+- **My decision:** price and deposit are copied from the service when each occurrence is generated. A later price change affects occurrences not yet generated. If you want the price locked for the whole series, it needs price columns on the series. The rationale says so.
+- **Limits:**
+  - Soft-deleting a series doesn't cancel its future appointments, so the app has to do that.
+  - Monthly rules on day 29 to 31 record a skip in shorter months.
+  - How to handle local times that don't exist at a daylight-saving change is left to the generator.

@@ -1,0 +1,174 @@
+{
+  "turn": 1,
+  "prompt": "Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.",
+  "session_id": "bd8b2896-15e8-4110-b643-e67a8bc692f5",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.11653719999999998,
+  "num_turns": 10,
+  "duration_ms": 45183,
+  "wall_ms": 47010,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 25602,
+    "cache_creation_input_tokens": 12226,
+    "output_tokens": 8340
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 91,
+      "cache_read_input_tokens": 12274,
+      "cache_creation_input_tokens": 5159,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 5159,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhpyjvR5mWFsNcYh3dbF",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5207,
+      "cache_creation_input_tokens": 2914,
+      "output_tokens": 4115
+    },
+    {
+      "id": "msg_011Chhq1ZxwabVPQxTd2Z91L",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8121,
+      "cache_creation_input_tokens": 4153,
+      "output_tokens": 4134
+    },
+    {
+      "id": "msg_011Chhq2wtprRdnoFeCfMa9V",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 12274,
+      "cache_creation_input_tokens": 5159,
+      "output_tokens": 91
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01FssDS8vpKb45EK3hG8oo45",
+      "tool_input": {
+        "command": "d=/tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-fragments/1-2026-12-05T02-57-15-375Z/project-md/sessions/exp/fragments\nmkdir -p $d/reply $d/notes\ncat > $d/reply/01-intro.md <<'EOF'\n# Bookings app: Postgres schema\n\nMulti-tenant (one row in `businesses` per tenant). All keys are `uuid`, all timestamps are `timestamptz`. Every child table carries `business_id` so tenant isolation is enforceable by constraint.\n\n```sql\nCREATE EXTENSION IF NOT EXISTS citext;\nCREATE EXTENSION IF NOT EXISTS btree_gist;  -- for the no-double-booking constraint\n```\nEOF\ncat > $d/reply/02-businesses-staff.md <<'EOF'\n## Businesses and staff\n\n```sql\nCREATE TABLE businesses (\n  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  name        text NOT NULL,\n  slug        text NOT NULL UNIQUE,\n  timezone    text NOT NULL DEFAULT 'UTC',      -- IANA name, e.g. 'Europe/Berlin'\n  email       citext,\n  phone       text,\n  created_at  timestamptz NOT NULL DEFAULT now(),\n  updated_at  timestamptz NOT NULL DEFAULT now()\n);\n\nCREATE TABLE staff (\n  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id  uuid NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,\n  name         text NOT NULL,\n  email        citext,\n  phone        text,\n  role         text NOT NULL DEFAULT 'staff' CHECK (role IN ('owner','admin','staff')),\n  is_active    boolean NOT NULL DEFAULT true,\n  created_at   timestamptz NOT NULL DEFAULT now(),\n  UNIQUE (business_id, id),                      -- target for composite FKs\n  UNIQUE (business_id, email)\n);\n\nCREATE TABLE staff_working_hours (\n  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  staff_id    uuid NOT NULL REFERENCES staff(id) ON DELETE CASCADE,\n  weekday     smallint NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = Sunday\n  start_time  time NOT NULL,                     -- local to businesses.timezone\n  end_time    time NOT NULL,\n  CHECK (end_time > start_time)\n);\n```\nEOF\ncat > $d/reply/03-services-customers.md <<'EOF'\n## Services and customers\n\n```sql\nCREATE TABLE services (\n  id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id      uuid NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,\n  name             text NOT NULL,\n  description      text,\n  duration_minutes integer NOT NULL CHECK (duration_minutes > 0),\n  buffer_minutes   integer NOT NULL DEFAULT 0 CHECK (buffer_minutes >= 0),\n  price_cents      integer NOT NULL DEFAULT 0 CHECK (price_cents >= 0),\n  currency         char(3) NOT NULL DEFAULT 'USD',\n  is_active        boolean NOT NULL DEFAULT true,\n  created_at       timestamptz NOT NULL DEFAULT now(),\n  UNIQUE (business_id, id)\n);\n\n-- which staff can perform which services\nCREATE TABLE staff_services (\n  staff_id    uuid NOT NULL REFERENCES staff(id) ON DELETE CASCADE,\n  service_id  uuid NOT NULL REFERENCES services(id) ON DELETE CASCADE,\n  PRIMARY KEY (staff_id, service_id)\n);\n\nCREATE TABLE customers (\n  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id  uuid NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,\n  name         text NOT NULL,\n  email        citext,\n  phone        text,\n  notes        text,\n  created_at   timestamptz NOT NULL DEFAULT now(),\n  UNIQUE (business_id, id),\n  UNIQUE (business_id, email)\n);\n```\nEOF\ncat > $d/reply/04-appointments.md <<'EOF'\n## Appointments\n\n```sql\nCREATE TABLE appointments (\n  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id  uuid NOT NULL,\n  staff_id     uuid NOT NULL,\n  service_id   uuid NOT NULL,\n  customer_id  uuid NOT NULL,\n  starts_at    timestamptz NOT NULL,\n  ends_at      timestamptz NOT NULL,\n  status       text NOT NULL DEFAULT 'confirmed'\n               CHECK (status IN ('pending','confirmed','completed','cancelled','no_show')),\n  price_cents  integer NOT NULL CHECK (price_cents >= 0),  -- snapshot at booking time\n  currency     char(3) NOT NULL,\n  notes        text,\n  cancelled_at timestamptz,\n  created_at   timestamptz NOT NULL DEFAULT now(),\n  updated_at   timestamptz NOT NULL DEFAULT now(),\n  CHECK (ends_at > starts_at),\n\n  -- same-tenant guarantees\n  FOREIGN KEY (business_id, staff_id)    REFERENCES staff(business_id, id),\n  FOREIGN KEY (business_id, service_id)  REFERENCES services(business_id, id),\n  FOREIGN KEY (business_id, customer_id) REFERENCES customers(business_id, id),\n\n  -- a staff member cannot have overlapping active appointments\n  EXCLUDE USING gist (\n    staff_id WITH =,\n    tstzrange(starts_at, ends_at) WITH &&\n  ) WHERE (status IN ('pending','confirmed'))\n);\n\nCREATE INDEX appointments_business_start_idx ON appointments (business_id, starts_at);\nCREATE INDEX appointments_customer_idx       ON appointments (customer_id, starts_at DESC);\nCREATE INDEX appointments_staff_start_idx    ON appointments (staff_id, starts_at);\n```\nEOF\ncat > $d/reply/05-rationale.md <<'EOF'\n## Rationale\n\n- **Double-booking is prevented by the database.** The `EXCLUDE ... gist` constraint rejects overlapping `pending`/`confirmed` appointments for one staff member, so races between concurrent requests can't slip through. Cancelled and no-show rows drop out of the constraint and keep history.\n- **Tenant integrity via composite FKs.** `(business_id, x_id)` references stop an appointment from pointing at a staff member, service or customer from a different business. It also makes row-level security simple (`business_id = current_setting(...)`).\n- **`timestamptz` everywhere, timezone on the business.** Instants are stored in UTC. `businesses.timezone` is used to interpret `staff_working_hours` and to render times.\n- **`ends_at` is stored, not derived.** If a service's duration changes later, existing appointments keep their original length. `price_cents`/`currency` are snapshotted for the same reason.\n- **Customers are per business.** The same person at two businesses is two rows. That avoids cross-tenant data sharing. Add a global `users` table later if you want customer logins across businesses.\n- **`staff_services` join table** models who can perform what, which is needed for availability queries.\n- **Money as integer cents** plus a currency code, so there are no float rounding issues.\n- **Text + CHECK instead of enums.** It is easier to change statuses in a migration. `citext` makes emails case-insensitive.\n- **Soft state, not soft deletes.** `is_active` and `status` retire staff, services and appointments without breaking history. FKs from `appointments` have no cascade, so records with bookings can't be deleted by accident.\n- **Not included, on purpose:** time off or holidays, recurring appointments, payments, reminders. Each fits as a new table keyed on `staff_id` or `appointment_id`.\nEOF\nprintf '%s\\n' 01-intro.md 02-businesses-staff.md 03-services-customers.md 04-appointments.md 05-rationale.md > $d/reply/order.txt\ncat > $d/notes/01-state.md <<'EOF'\n# Notes\n- Task: Postgres schema for bookings app (businesses, staff, services, customers, appointments) + short rationale.\n- Done in one pass: reply fragments 01-05. Extras added: staff_services, staff_working_hours.\n- Key design: uuid PKs, timestamptz, composite tenant FKs, gist EXCLUDE for no double-booking, price snapshot.\n- Not tested against a live Postgres.\nEOF\nprintf '01-state.md\\n' > $d/notes/order.txt"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 44877,
+    "stop_reason": "end_turn",
+    "session_id": "bd8b2896-15e8-4110-b643-e67a8bc692f5",
+    "total_cost_usd": 0.11653719999999998,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 12226,
+      "cache_read_input_tokens": 25602,
+      "output_tokens": 8340,
+      "output_tokens_details": {
+        "thinking_tokens": 939
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 12226
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 91,
+          "cache_read_input_tokens": 12274,
+          "cache_creation_input_tokens": 5159,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 5159,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 8340,
+        "cacheReadInputTokens": 25602,
+        "cacheCreationInputTokens": 12226,
+        "webSearchRequests": 0,
+        "costUSD": 0.11653719999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 939,
+        "cacheCreationEphemeral5mInputTokens": 12226,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01FssDS8vpKb45EK3hG8oo45",
+        "tool_input": {
+          "command": "d=/tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-fragments/1-2026-12-05T02-57-15-375Z/project-md/sessions/exp/fragments\nmkdir -p $d/reply $d/notes\ncat > $d/reply/01-intro.md <<'EOF'\n# Bookings app: Postgres schema\n\nMulti-tenant (one row in `businesses` per tenant). All keys are `uuid`, all timestamps are `timestamptz`. Every child table carries `business_id` so tenant isolation is enforceable by constraint.\n\n```sql\nCREATE EXTENSION IF NOT EXISTS citext;\nCREATE EXTENSION IF NOT EXISTS btree_gist;  -- for the no-double-booking constraint\n```\nEOF\ncat > $d/reply/02-businesses-staff.md <<'EOF'\n## Businesses and staff\n\n```sql\nCREATE TABLE businesses (\n  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  name        text NOT NULL,\n  slug        text NOT NULL UNIQUE,\n  timezone    text NOT NULL DEFAULT 'UTC',      -- IANA name, e.g. 'Europe/Berlin'\n  email       citext,\n  phone       text,\n  created_at  timestamptz NOT NULL DEFAULT now(),\n  updated_at  timestamptz NOT NULL DEFAULT now()\n);\n\nCREATE TABLE staff (\n  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id  uuid NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,\n  name         text NOT NULL,\n  email        citext,\n  phone        text,\n  role         text NOT NULL DEFAULT 'staff' CHECK (role IN ('owner','admin','staff')),\n  is_active    boolean NOT NULL DEFAULT true,\n  created_at   timestamptz NOT NULL DEFAULT now(),\n  UNIQUE (business_id, id),                      -- target for composite FKs\n  UNIQUE (business_id, email)\n);\n\nCREATE TABLE staff_working_hours (\n  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  staff_id    uuid NOT NULL REFERENCES staff(id) ON DELETE CASCADE,\n  weekday     smallint NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = Sunday\n  start_time  time NOT NULL,                     -- local to businesses.timezone\n  end_time    time NOT NULL,\n  CHECK (end_time > start_time)\n);\n```\nEOF\ncat > $d/reply/03-services-customers.md <<'EOF'\n## Services and customers\n\n```sql\nCREATE TABLE services (\n  id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id      uuid NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,\n  name             text NOT NULL,\n  description      text,\n  duration_minutes integer NOT NULL CHECK (duration_minutes > 0),\n  buffer_minutes   integer NOT NULL DEFAULT 0 CHECK (buffer_minutes >= 0),\n  price_cents      integer NOT NULL DEFAULT 0 CHECK (price_cents >= 0),\n  currency         char(3) NOT NULL DEFAULT 'USD',\n  is_active        boolean NOT NULL DEFAULT true,\n  created_at       timestamptz NOT NULL DEFAULT now(),\n  UNIQUE (business_id, id)\n);\n\n-- which staff can perform which services\nCREATE TABLE staff_services (\n  staff_id    uuid NOT NULL REFERENCES staff(id) ON DELETE CASCADE,\n  service_id  uuid NOT NULL REFERENCES services(id) ON DELETE CASCADE,\n  PRIMARY KEY (staff_id, service_id)\n);\n\nCREATE TABLE customers (\n  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id  uuid NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,\n  name         text NOT NULL,\n  email        citext,\n  phone        text,\n  notes        text,\n  created_at   timestamptz NOT NULL DEFAULT now(),\n  UNIQUE (business_id, id),\n  UNIQUE (business_id, email)\n);\n```\nEOF\ncat > $d/reply/04-appointments.md <<'EOF'\n## Appointments\n\n```sql\nCREATE TABLE appointments (\n  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id  uuid NOT NULL,\n  staff_id     uuid NOT NULL,\n  service_id   uuid NOT NULL,\n  customer_id  uuid NOT NULL,\n  starts_at    timestamptz NOT NULL,\n  ends_at      timestamptz NOT NULL,\n  status       text NOT NULL DEFAULT 'confirmed'\n               CHECK (status IN ('pending','confirmed','completed','cancelled','no_show')),\n  price_cents  integer NOT NULL CHECK (price_cents >= 0),  -- snapshot at booking time\n  currency     char(3) NOT NULL,\n  notes        text,\n  cancelled_at timestamptz,\n  created_at   timestamptz NOT NULL DEFAULT now(),\n  updated_at   timestamptz NOT NULL DEFAULT now(),\n  CHECK (ends_at > starts_at),\n\n  -- same-tenant guarantees\n  FOREIGN KEY (business_id, staff_id)    REFERENCES staff(business_id, id),\n  FOREIGN KEY (business_id, service_id)  REFERENCES services(business_id, id),\n  FOREIGN KEY (business_id, customer_id) REFERENCES customers(business_id, id),\n\n  -- a staff member cannot have overlapping active appointments\n  EXCLUDE USING gist (\n    staff_id WITH =,\n    tstzrange(starts_at, ends_at) WITH &&\n  ) WHERE (status IN ('pending','confirmed'))\n);\n\nCREATE INDEX appointments_business_start_idx ON appointments (business_id, starts_at);\nCREATE INDEX appointments_customer_idx       ON appointments (customer_id, starts_at DESC);\nCREATE INDEX appointments_staff_start_idx    ON appointments (staff_id, starts_at);\n```\nEOF\ncat > $d/reply/05-rationale.md <<'EOF'\n## Rationale\n\n- **Double-booking is prevented by the database.** The `EXCLUDE ... gist` constraint rejects overlapping `pending`/`confirmed` appointments for one staff member, so races between concurrent requests can't slip through. Cancelled and no-show rows drop out of the constraint and keep history.\n- **Tenant integrity via composite FKs.** `(business_id, x_id)` references stop an appointment from pointing at a staff member, service or customer from a different business. It also makes row-level security simple (`business_id = current_setting(...)`).\n- **`timestamptz` everywhere, timezone on the business.** Instants are stored in UTC. `businesses.timezone` is used to interpret `staff_working_hours` and to render times.\n- **`ends_at` is stored, not derived.** If a service's duration changes later, existing appointments keep their original length. `price_cents`/`currency` are snapshotted for the same reason.\n- **Customers are per business.** The same person at two businesses is two rows. That avoids cross-tenant data sharing. Add a global `users` table later if you want customer logins across businesses.\n- **`staff_services` join table** models who can perform what, which is needed for availability queries.\n- **Money as integer cents** plus a currency code, so there are no float rounding issues.\n- **Text + CHECK instead of enums.** It is easier to change statuses in a migration. `citext` makes emails case-insensitive.\n- **Soft state, not soft deletes.** `is_active` and `status` retire staff, services and appointments without breaking history. FKs from `appointments` have no cascade, so records with bookings can't be deleted by accident.\n- **Not included, on purpose:** time off or holidays, recurring appointments, payments, reminders. Each fits as a new table keyed on `staff_id` or `appointment_id`.\nEOF\nprintf '%s\\n' 01-intro.md 02-businesses-staff.md 03-services-customers.md 04-appointments.md 05-rationale.md > $d/reply/order.txt\ncat > $d/notes/01-state.md <<'EOF'\n# Notes\n- Task: Postgres schema for bookings app (businesses, staff, services, customers, appointments) + short rationale.\n- Done in one pass: reply fragments 01-05. Extras added: staff_services, staff_working_hours.\n- Key design: uuid PKs, timestamptz, composite tenant FKs, gist EXCLUDE for no double-booking, price snapshot.\n- Not tested against a live Postgres.\nEOF\nprintf '01-state.md\\n' > $d/notes/order.txt"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the bookings schema as five reply fragments: an intro, businesses and staff, services and customers, appointments, and a rationale. I also added `staff_services` and `staff_working_hours`, which weren't in your list. I didn't run the SQL against a live Postgres.",
+    "ttft_ms": 7241,
+    "type": "result",
+    "duration_ms": 45183,
+    "uuid": "7f8b11bb-9b75-4a7f-9b2c-6731178f5429",
+    "ttft_stream_ms": 1245,
+    "time_to_request_ms": 172,
+    "first_content_frame_ms": 1245,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

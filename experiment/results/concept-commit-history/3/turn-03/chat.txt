@@ -1,0 +1,4 @@
+I added a customer tagging system to the schema in `reply.md`: a per-business `tags` table and a `customer_tags` join table.
+
+Changed: new `tags` and `customer_tags` sections after `customers`, plus one bullet in Rationale.
+Why: I read "customers can be tagged" as per-business labels (name and optional colour) that can be applied to many customers. Only customers are taggable. I didn't add tag categories or permissions.

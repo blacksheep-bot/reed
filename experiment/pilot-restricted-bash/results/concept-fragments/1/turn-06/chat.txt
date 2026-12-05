@@ -1,0 +1,12 @@
+I added `deleted_at` to every table and a new `audit_log` table with triggers. I haven't run any of it on a live Postgres.
+
+- **Soft deletes:** all 10 tables now have a nullable `deleted_at`, where `NULL` means live. Hard `DELETE` is blocked by trigger unless a purge job sets `app.allow_hard_delete`.
+- **Unique rules:** emails, slugs, tag names and the two join-table pairs are now partial unique indexes on live rows, so a deleted value can be re-used. `practitioner_services` and `customer_tags` got an `id` primary key so rows can be deleted and re-added. The double-booking constraint ignores deleted appointments.
+- **Queries updated:** the tag search, the net-deposit query and the refund total now skip deleted rows.
+- **Audit log:** one trigger records every insert, update, soft delete, restore and purge, with the old and new row, the changed columns and the actor. The actor comes from `app.actor_id`, which your app sets per transaction. The log is append-only and has no foreign key to `businesses`, so it survives a purge.
+- **Limits to know:**
+  - Soft deletes don't cascade. Deleting a customer leaves their appointments live, so do that explicitly if you want it.
+  - Foreign keys don't check `deleted_at`.
+  - The audit log copies full rows, including customer details, so it needs its own retention and redaction policy.
+
+The changes are in the schema fragments, the new `055-audit-log.md`, and the rationale.

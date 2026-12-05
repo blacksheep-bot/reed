@@ -1,0 +1,151 @@
+{
+  "turn": 1,
+  "prompt": "Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.",
+  "session_id": "6f8a6e76-4eb8-451d-8063-2a2883f5b6ed",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0541258,
+  "total_cost_usd": 0.0541258,
+  "num_turns": 2,
+  "duration_ms": 23544,
+  "wall_ms": 25179,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 13403,
+    "cache_creation_input_tokens": 6607,
+    "output_tokens": 3626
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 60,
+      "cache_read_input_tokens": 8196,
+      "cache_creation_input_tokens": 3618,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3618,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsUxPoCGukZ3Q115gsH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5207,
+      "cache_creation_input_tokens": 2989,
+      "output_tokens": 3566
+    },
+    {
+      "id": "msg_011ChhsWa4SB23tvxENFd6dv",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8196,
+      "cache_creation_input_tokens": 3618,
+      "output_tokens": 60
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 23209,
+    "stop_reason": "end_turn",
+    "session_id": "6f8a6e76-4eb8-451d-8063-2a2883f5b6ed",
+    "total_cost_usd": 0.0541258,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 6607,
+      "cache_read_input_tokens": 13403,
+      "output_tokens": 3626,
+      "output_tokens_details": {
+        "thinking_tokens": 808
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 6607
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 60,
+          "cache_read_input_tokens": 8196,
+          "cache_creation_input_tokens": 3618,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3618,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 3626,
+        "cacheReadInputTokens": 13403,
+        "cacheCreationInputTokens": 6607,
+        "webSearchRequests": 0,
+        "costUSD": 0.0541258,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 808,
+        "cacheCreationEphemeral5mInputTokens": 6607,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the full schema into the reply fragments: seven tables with columns and types, an overlap-prevention constraint, and a rationale section. I haven't run the SQL against a database.",
+    "ttft_ms": 6741,
+    "type": "result",
+    "duration_ms": 23544,
+    "uuid": "0e547d20-5c63-4560-8a18-5e9381d97850",
+    "ttft_stream_ms": 1178,
+    "time_to_request_ms": 224,
+    "first_content_frame_ms": 1178,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

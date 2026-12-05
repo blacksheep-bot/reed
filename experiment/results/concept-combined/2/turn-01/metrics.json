@@ -1,0 +1,159 @@
+{
+  "turn": 1,
+  "prompt": "Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.",
+  "session_id": "f0441dc2-fcfe-4f62-9feb-c60838ab1aba",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.06540660000000001,
+  "total_cost_usd": 0.06540660000000001,
+  "num_turns": 3,
+  "duration_ms": 26656,
+  "wall_ms": 28352,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 23446,
+    "cache_creation_input_tokens": 7984,
+    "output_tokens": 4309
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 137,
+      "cache_read_input_tokens": 9723,
+      "cache_creation_input_tokens": 3468,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3468,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhs8jtv1VEKQUNv9q2qP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5207,
+      "cache_creation_input_tokens": 3309,
+      "output_tokens": 863
+    },
+    {
+      "id": "msg_011Chhs9Bx4xnEqWtHbf5N77",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8516,
+      "cache_creation_input_tokens": 1207,
+      "output_tokens": 3309
+    },
+    {
+      "id": "msg_011ChhsAYNgHj6JoNDFNkwgc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9723,
+      "cache_creation_input_tokens": 3468,
+      "output_tokens": 137
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 26271,
+    "stop_reason": "end_turn",
+    "session_id": "f0441dc2-fcfe-4f62-9feb-c60838ab1aba",
+    "total_cost_usd": 0.06540660000000001,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 7984,
+      "cache_read_input_tokens": 23446,
+      "output_tokens": 4309,
+      "output_tokens_details": {
+        "thinking_tokens": 718
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 7984
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 137,
+          "cache_read_input_tokens": 9723,
+          "cache_creation_input_tokens": 3468,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3468,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 4309,
+        "cacheReadInputTokens": 23446,
+        "cacheCreationInputTokens": 7984,
+        "webSearchRequests": 0,
+        "costUSD": 0.06540660000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 718,
+        "cacheCreationEphemeral5mInputTokens": 7984,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the full bookings schema as the reply fragments, and I haven't run the SQL against a database.\n\nChanged: intro, extensions and types, core tables, scheduling tables, appointments, rationale. I also added one notes fragment with the design assumptions.\nWhy: you asked for tables with columns and types plus a short rationale. I made it multi-tenant, with a database constraint that stops a staff member being double-booked.",
+    "ttft_ms": 5576,
+    "type": "result",
+    "duration_ms": 26656,
+    "uuid": "f0724b00-9667-4b36-8b6a-98e210e95eb9",
+    "ttft_stream_ms": 1076,
+    "time_to_request_ms": 205,
+    "first_content_frame_ms": 1077,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

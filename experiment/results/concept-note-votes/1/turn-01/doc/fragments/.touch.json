@@ -1,0 +1,29 @@
+{
+  "turn": 1,
+  "files": {
+    "reply/01-intro.md": {
+      "hash": "03e33cdbee4d58d1d4d563b92ca75941b5ab6384",
+      "turn": 1
+    },
+    "reply/02-businesses-staff.md": {
+      "hash": "5fbd8e3f026b56da7f2a63460bf33af81ca77cf1",
+      "turn": 1
+    },
+    "reply/03-services-customers.md": {
+      "hash": "2d06629f69a81f2ae8e4a2f1f609dd155ea3af51",
+      "turn": 1
+    },
+    "reply/04-appointments.md": {
+      "hash": "65aa5f82bea5038ebc2e8bf5cdb2110acd9d2865",
+      "turn": 1
+    },
+    "reply/05-rationale.md": {
+      "hash": "ff8dbdb1136e86784bccddb58c943790d3fe45cf",
+      "turn": 1
+    },
+    "notes/01-assumptions.md": {
+      "hash": "04d3bc2fd0cd37f8dd51091f97fdeaff4825e9d5",
+      "turn": 1
+    }
+  }
+}

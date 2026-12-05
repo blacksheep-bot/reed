@@ -1,0 +1,1 @@
+Added a payments section to the reply: a `payments` ledger table where each deposit and each refund is its own row, plus a `deposit_cents` column on services and appointments. I also updated the rationale and notes fragments, but I haven't run any of the SQL against Postgres.

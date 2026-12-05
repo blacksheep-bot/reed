@@ -1,0 +1,4 @@
+Every table is now scoped to a business. `businesses` is the tenant root, and the other tables already had `business_id`, except two.
+
+Changed: the `staff_availability` and `staff_services` tables in the SQL, and a new "Every table is scoped" bullet in the Rationale.
+Why: I added `business_id` to those two tables, and they now reference `staff` and `services` through composite `(business_id, id)` foreign keys. A row can't point at another tenant's data. I only suggested row-level security in the rationale and didn't implement it, and I haven't run the schema against Postgres.

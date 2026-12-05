@@ -1,0 +1,1 @@
+I wrote the schema (five tables plus two join/helper tables) and a rationale section into the reply fragments. I haven't run the SQL against a live Postgres.

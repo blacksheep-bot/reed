@@ -1,0 +1,8 @@
+I added recurring appointments to the schema as a new `appointment_series` table plus two new columns on `appointments`. I haven't run the SQL against a database.
+
+Changed: the SQL block (new `appointment_series` table, `series_id` and `original_starts_at` on `appointments`, new indexes, and the row-level security list), the Rationale section (three new bullets, and recurring appointments removed from "Not included"), and `notes.md`.
+Why:
+- **Rule plus real rows:** I read "recurring" as a rule that gets expanded into ordinary appointment rows. The double-booking constraint, payments and cancellation then work unchanged.
+- **Local time:** The rule stores the date and time in the business timezone, so a 09:00 slot stays at 09:00 across daylight saving.
+- **Single occurrences:** You can move or cancel one occurrence without touching the rest of the series.
+- **Not built:** The job that generates the occurrences isn't written, and there's no full iCalendar-style (RRULE) support. Monthly repeats on short months aren't defined yet.

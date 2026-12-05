@@ -1,0 +1,1 @@
+Renamed "staff" to "practitioners" in all the reply and notes fragments, including the table, column and constraint names and the section filename. I also wrote `votes.json` with a true vote for `01-assumptions.md`.

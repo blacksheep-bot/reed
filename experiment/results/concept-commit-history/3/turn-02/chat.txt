@@ -1,0 +1,4 @@
+I added a `payments` ledger for deposits and refunds, plus deposit amounts on services and appointments. I haven't run the SQL against a database.
+
+Changed: new `payments` section and enums, `services.deposit_cents`, `appointments.deposit_cents`, and the rationale and "not included" lists.
+Why: I read "deposits and refunds" as money movements tied to an appointment. A refund is its own row pointing at the deposit it reverses, so partial refunds work and the history stays auditable. I assumed one processor, with the balance paid in person and not tracked. I also assumed refund amounts come from a cancellation policy, which the schema doesn't model yet.

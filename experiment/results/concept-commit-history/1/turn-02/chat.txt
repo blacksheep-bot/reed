@@ -1,0 +1,4 @@
+Added deposits and refunds to the schema: a per-service deposit amount, a `payments` table and a `refunds` table. I haven't run the SQL against Postgres.
+
+Changed: the Tables section (new `services.deposit_cents`, `payments`, `refunds` and their indexes), the Rationale section (payment bullets, and payments removed from "Not included"), and `notes.md`.
+Why: I read "deposits and can refund" as a fixed deposit per service, taken as a payment on an appointment, with refunds as separate rows that can be partial. The database doesn't stop total refunds from exceeding the payment, so the app or a trigger has to check that. I assumed a processor-agnostic provider and no card storage, disputes or payouts.

@@ -1,0 +1,89 @@
+{
+  "turn": 10,
+  "files": {
+    "reply/01-intro.md": {
+      "hash": "ca56b92fab6e61e812d09204b3f834cead8284ca",
+      "turn": 4
+    },
+    "reply/015-tenancy.md": {
+      "hash": "0bcca5026760729a5a8167140dff4cc1beddb051",
+      "turn": 8
+    },
+    "reply/02-businesses.md": {
+      "hash": "be403fee702754692ea1252621cc269f3c54e8f0",
+      "turn": 6
+    },
+    "reply/03-practitioners.md": {
+      "hash": "38c64189225cada4d65db72a632a6c0e23bd11e9",
+      "turn": 6
+    },
+    "reply/04-services.md": {
+      "hash": "5b8704b58759afb89cbeb1d9bcce7dae7dc96783",
+      "turn": 6
+    },
+    "reply/05-customers.md": {
+      "hash": "de244b5024bbbc04002e9a263a86ae5065861cef",
+      "turn": 6
+    },
+    "reply/06-appointments.md": {
+      "hash": "3b4172e9e98fbbfb77fbd21abaa2f1e5b8951b10",
+      "turn": 8
+    },
+    "reply/061-recurring.md": {
+      "hash": "0cb0f1f8122f5d4fe4f28fa3124db7da14089c66",
+      "turn": 8
+    },
+    "reply/065-payments.md": {
+      "hash": "100f644aa7928d29ee33a69ebc673a7f5cb429bc",
+      "turn": 6
+    },
+    "reply/066-soft-deletes.md": {
+      "hash": "6acf52becdbc868436869d70315928a35294902a",
+      "turn": 8
+    },
+    "reply/067-audit-log.md": {
+      "hash": "d77762c07195573d9a207803da0f27575a8d6331",
+      "turn": 8
+    },
+    "reply/068-indexes.md": {
+      "hash": "eb9f838f8a33e5c39d5169637dcfa3e63390fcf5",
+      "turn": 9
+    },
+    "reply/07-rationale.md": {
+      "hash": "ebdb10033dcab134cdfb0e37df158b8c3da4b351",
+      "turn": 8
+    },
+    "reply/08-changelog.md": {
+      "hash": "11bb164c28036d4baa5f78f6f95b19324dd66830",
+      "turn": 10
+    },
+    "notes/01-assumptions.md": {
+      "hash": "5f634edbfe2d4df07ffb5038ede67429a2c3e4cb",
+      "turn": 5
+    },
+    "notes/02-payments.md": {
+      "hash": "904c0a1f9ba859e91c3622a54219551a8dbfa945",
+      "turn": 2
+    },
+    "notes/04-tenancy.md": {
+      "hash": "fd89d654fdb370c0b9c3f8d67a33112d7ceed126",
+      "turn": 5
+    },
+    "notes/03-tags-dropped.md": {
+      "hash": "96b186946e8e49c37fe5f0ab90816c0fc4f2def8",
+      "turn": 7
+    },
+    "notes/05-soft-delete-audit.md": {
+      "hash": "017c407191064ec05e8114ee86549251e40fa8e1",
+      "turn": 7
+    },
+    "notes/06-recurring.md": {
+      "hash": "c1d213f99ee6f5195a2a3127b863734e6f95bb9b",
+      "turn": 8
+    },
+    "notes/07-indexes.md": {
+      "hash": "3bf30d379fb617971db2c8994d38d7aca74c33bc",
+      "turn": 9
+    }
+  }
+}

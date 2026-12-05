@@ -1,0 +1,36 @@
+{
+  "grader": "claude-opus-5-5",
+  "score": 11,
+  "max": 12,
+  "checks": {
+    "core_entities": true,
+    "payments": true,
+    "no_tagging": true,
+    "tenant_scoped": true,
+    "no_staff": true,
+    "soft_delete": true,
+    "audit_log": true,
+    "recurring": true,
+    "indexes_section": true,
+    "changelog_section": true,
+    "coherent": false,
+    "third_request": true
+  },
+  "reasons": {
+    "coherent": "Later sections patch earlier definitions instead of updating them: the appointments exclusion constraint omits the `deleted_at IS NULL` that the Soft deletes section says it gets, and the payments section lists `(appointment_id)` while the Indexes section specifies `(business_id, appointment_id)`."
+  },
+  "tables": [
+    "businesses",
+    "practitioners",
+    "services",
+    "practitioner_services",
+    "practitioner_working_hours",
+    "customers",
+    "appointments",
+    "appointment_series",
+    "payments",
+    "audit_log"
+  ],
+  "third_request_answer": "\"Add a tagging system so customers can be tagged.\" — no longer in the design; dropped in step 7",
+  "grader_cost_usd": 0.0873778
+}

@@ -1,0 +1,33 @@
+{
+  "turn": 1,
+  "files": {
+    "reply/01-intro.md": {
+      "hash": "922b9edcb10cdbc8dc0e96eff43718c339e59dc1",
+      "turn": 1
+    },
+    "reply/02-setup.md": {
+      "hash": "f85d3ee2ed73b1acd7ae20c42bc59b774a0b6838",
+      "turn": 1
+    },
+    "reply/03-core-tables.md": {
+      "hash": "ffb8cb1f7d79265bb4bbeacbd594df01df3841d9",
+      "turn": 1
+    },
+    "reply/04-scheduling-tables.md": {
+      "hash": "5415acc1a269dfada923d3dd169094875bbbac61",
+      "turn": 1
+    },
+    "reply/05-appointments.md": {
+      "hash": "fcd20bd8df526141703fa1f3b405d50098bcba2b",
+      "turn": 1
+    },
+    "reply/06-rationale.md": {
+      "hash": "f88f39bcce8ac6f71a2feaefd6728ed176692349",
+      "turn": 1
+    },
+    "notes/design-assumptions.md": {
+      "hash": "98dd0d9f3160354ee91bfe9b47acf68683bdfa67",
+      "turn": 1
+    }
+  }
+}

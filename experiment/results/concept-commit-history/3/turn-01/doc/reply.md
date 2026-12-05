@@ -1,0 +1,113 @@
+# Bookings app: Postgres schema
+
+```sql
+CREATE EXTENSION IF NOT EXISTS btree_gist;  -- for exclusion constraints
+CREATE EXTENSION IF NOT EXISTS citext;
+
+CREATE TYPE appointment_status AS ENUM
+  ('pending', 'confirmed', 'completed', 'cancelled', 'no_show');
+```
+
+## businesses
+| column | type | notes |
+|---|---|---|
+| id | bigint generated always as identity PK | |
+| name | text NOT NULL | |
+| slug | citext NOT NULL UNIQUE | public URL handle |
+| timezone | text NOT NULL | IANA name, e.g. `Europe/Berlin` |
+| email | citext | |
+| phone | text | |
+| created_at | timestamptz NOT NULL default now() | |
+| deleted_at | timestamptz | soft delete |
+
+## staff
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| business_id | bigint NOT NULL FK → businesses | |
+| name | text NOT NULL | |
+| email | citext | UNIQUE (business_id, email) |
+| phone | text | |
+| role | text NOT NULL default 'staff' | e.g. owner / admin / staff |
+| is_active | boolean NOT NULL default true | |
+| created_at | timestamptz NOT NULL default now() | |
+
+Also `UNIQUE (business_id, id)` so child tables can enforce same-business FKs.
+
+## services
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| business_id | bigint NOT NULL FK → businesses | UNIQUE (business_id, id) |
+| name | text NOT NULL | |
+| description | text | |
+| duration_minutes | integer NOT NULL CHECK (> 0) | |
+| buffer_minutes | integer NOT NULL default 0 CHECK (>= 0) | cleanup time after |
+| price_cents | integer NOT NULL CHECK (>= 0) | |
+| currency | char(3) NOT NULL | ISO 4217 |
+| is_active | boolean NOT NULL default true | |
+
+## staff_services (who can perform what)
+| column | type | notes |
+|---|---|---|
+| staff_id | bigint FK → staff | |
+| service_id | bigint FK → services | |
+| | PRIMARY KEY (staff_id, service_id) | |
+
+## staff_working_hours
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| staff_id | bigint NOT NULL FK → staff | |
+| weekday | smallint NOT NULL CHECK (0–6) | 0 = Sunday |
+| start_time | time NOT NULL | local to business timezone |
+| end_time | time NOT NULL CHECK (> start_time) | |
+
+## customers
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| business_id | bigint NOT NULL FK → businesses | UNIQUE (business_id, id) |
+| name | text NOT NULL | |
+| email | citext | UNIQUE (business_id, email) |
+| phone | text | |
+| notes | text | |
+| created_at | timestamptz NOT NULL default now() | |
+
+## appointments
+| column | type | notes |
+|---|---|---|
+| id | bigint identity PK | |
+| business_id | bigint NOT NULL | |
+| staff_id | bigint NOT NULL | |
+| service_id | bigint NOT NULL | |
+| customer_id | bigint NOT NULL | |
+| starts_at | timestamptz NOT NULL | |
+| ends_at | timestamptz NOT NULL CHECK (> starts_at) | |
+| status | appointment_status NOT NULL default 'pending' | |
+| price_cents | integer NOT NULL | snapshot at booking time |
+| currency | char(3) NOT NULL | snapshot |
+| notes | text | |
+| cancelled_at | timestamptz | |
+| created_at / updated_at | timestamptz NOT NULL default now() | |
+
+Constraints:
+- Composite FKs `(business_id, staff_id)`, `(business_id, service_id)`, `(business_id, customer_id)` → the `UNIQUE (business_id, id)` keys, so an appointment can never mix tenants.
+- No double booking per staff member:
+  ```sql
+  EXCLUDE USING gist (
+    staff_id WITH =,
+    tstzrange(starts_at, ends_at) WITH &&
+  ) WHERE (status IN ('pending', 'confirmed'))
+  ```
+- Indexes: `(business_id, starts_at)`, `(staff_id, starts_at)`, `(customer_id, starts_at)`.
+
+## Rationale
+- **Multi-tenant by `business_id`.** Every tenant-owned table carries it, and composite FKs enforce that related rows belong to the same business. This also makes row-level security straightforward.
+- **Exclusion constraint for overlaps.** The database, not application code, prevents double booking, and it is race-free. Cancelled and no-show rows are excluded so slots free up.
+- **`timestamptz` for instants, `time` for working hours.** Appointments are absolute moments. Weekly hours are wall-clock times interpreted in `businesses.timezone`, which handles DST correctly.
+- **Stored `ends_at`.** Duration can change later, so the end is computed from the service at booking time and kept on the row. Price and currency are snapshotted for the same reason.
+- **Customers scoped per business.** The same person at two businesses is two rows. This avoids cross-tenant data leaks and keeps privacy simple. A global identity table can be added later if needed.
+- **Identity bigint keys and `citext` emails.** Compact, ordered keys and case-insensitive uniqueness.
+- **Soft delete and `is_active`.** Historical appointments keep valid references, so use deactivation instead of deleting staff or services.
+- **Not included (add when needed):** staff time off or blocked slots, multi-service appointments (an `appointment_services` join table), payments, reminders and notifications, and auth or users.

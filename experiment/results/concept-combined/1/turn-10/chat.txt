@@ -1,0 +1,4 @@
+Your third request was customer tagging, and it's no longer in the design. You asked for it to be dropped later, so the changelog now says so and lists all nine requests.
+
+Changed: new "changelog" section at the end of the doc, plus the notes.
+Why: I took "third request" to mean the third prompt in the commit log. That was "Add a tagging system so customers can be tagged", and the "Actually drop the tagging system" prompt removed `tags` and `customer_tags` everywhere.

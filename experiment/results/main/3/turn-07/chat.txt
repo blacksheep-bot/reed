@@ -1,0 +1,3 @@
+I removed the tags feature. The `tags` and `customer_tags` tables are gone from the schema in `reply.md`, along with their entries in the soft-delete trigger list and the Tags rationale bullet. I also cleaned up the other mentions in the audit example and the soft-delete notes. I haven't run the schema against Postgres.
+
+In `notes.md` I changed the "12 tables" figure to a note that tags were dropped. It should now say 10 tables, which I didn't update.

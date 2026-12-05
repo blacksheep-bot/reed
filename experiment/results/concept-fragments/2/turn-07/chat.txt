@@ -1,0 +1,1 @@
+I removed the customer tagging system: I deleted the "Customer tags" section, and `tags` and `customer_tags` no longer appear in the soft-delete, RLS, audit trigger or rationale sections. I haven't run the SQL against Postgres.

@@ -1,0 +1,1 @@
+I added a soft-delete and audit-log section to the schema (`deleted_at` on every table, plus an append-only `audit_log` fed by triggers) and updated the intro, tags, RLS and rationale to match. I haven't run any of the SQL.

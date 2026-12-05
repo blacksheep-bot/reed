@@ -1,0 +1,159 @@
+{
+  "turn": 9,
+  "prompt": "Add an indexes section covering the main query patterns.",
+  "session_id": "b02fdfea-e37d-4e1c-b71c-8b9203f8814a",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.09858860000000003,
+  "total_cost_usd": 0.6733742,
+  "num_turns": 3,
+  "duration_ms": 43537,
+  "wall_ms": 44503,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 174351,
+    "cache_creation_input_tokens": 8351,
+    "output_tokens": 6026
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 666,
+      "cache_read_input_tokens": 59341,
+      "cache_creation_input_tokens": 6243,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 6243,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhrMH6MH1fQHh7qRrVBz",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 57233,
+      "cache_creation_input_tokens": 544,
+      "output_tokens": 342
+    },
+    {
+      "id": "msg_011ChhrMYKPk4Jfoj8wnracn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 57777,
+      "cache_creation_input_tokens": 1564,
+      "output_tokens": 5018
+    },
+    {
+      "id": "msg_011ChhrQ6G4xNnRfhfipVzt8",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 59341,
+      "cache_creation_input_tokens": 6243,
+      "output_tokens": 666
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 271513,
+    "stop_reason": "end_turn",
+    "session_id": "b02fdfea-e37d-4e1c-b71c-8b9203f8814a",
+    "total_cost_usd": 0.6733742,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 8351,
+      "cache_read_input_tokens": 174351,
+      "output_tokens": 6026,
+      "output_tokens_details": {
+        "thinking_tokens": 2454
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 8351
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 666,
+          "cache_read_input_tokens": 59341,
+          "cache_creation_input_tokens": 6243,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6243,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 78,
+        "outputTokens": 42721,
+        "thinkingTokens": 10021,
+        "cacheReadInputTokens": 950882,
+        "cacheCreationInputTokens": 60368,
+        "cacheCreationEphemeral5mInputTokens": 60368,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.6733742,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added an Indexes section to `reply.md`. It's a table of 21 query patterns, each paired with the index that serves it. I haven't run the SQL or benchmarked anything, and the section says so.\n\n- **SQL:** I replaced the old scattered index statements with one grouped block covering appointments, availability, lookups, series and payments. It adds a few new indexes:\n  - `appointments (practitioner_id, starts_at)` for a practitioner's calendar.\n  - A small index on open appointments for reminder and no-show jobs.\n  - `(practitioner_id, weekday)` on working hours, which replaces the old working-hours index.\n  - `(service_id, practitioner_id)` on `practitioner_services`.\n  - A phone lookup on customers.\n  - Indexes for stale pending payments and for a customer's or practitioner's series.\n- **Table notes:** the double-booking constraint's own index covers the \"is this slot free\" check, and the occurrence and provider-ID unique indexes double as lookups.\n- **Left unindexed:** foreign keys that only matter when a parent is hard-deleted, and trash views. The reminder jobs must run as a role that bypasses row-level security, or loop per business. The section also covers write cost and how to spot unused indexes.\n- **Cleanup:** I dropped the `practitioner_time_off (business_id)` index, because no main query used it.\n- **Optional:** fuzzy customer-name search is a commented-out trigram index, so it doesn't force an extension.",
+    "ttft_ms": 2380,
+    "type": "result",
+    "duration_ms": 43537,
+    "uuid": "ac79704a-d339-4af7-832c-9f4ff135c1fb",
+    "ttft_stream_ms": 866,
+    "time_to_request_ms": 157,
+    "first_content_frame_ms": 867,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

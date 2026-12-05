@@ -1,0 +1,151 @@
+{
+  "turn": 1,
+  "prompt": "Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.",
+  "session_id": "4b95cd83-07ef-45d3-96a8-a6401b1c3301",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0430749,
+  "total_cost_usd": 0.0430749,
+  "num_turns": 3,
+  "duration_ms": 17767,
+  "wall_ms": 18977,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 13044,
+    "cache_creation_input_tokens": 5565,
+    "output_tokens": 2785
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 82,
+      "cache_read_input_tokens": 7837,
+      "cache_creation_input_tokens": 2935,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2935,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhrqXyb3LhrYn6sDW9qt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5207,
+      "cache_creation_input_tokens": 2630,
+      "output_tokens": 2703
+    },
+    {
+      "id": "msg_011ChhrrjknVKMBN5UoWaXsC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 7837,
+      "cache_creation_input_tokens": 2935,
+      "output_tokens": 82
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 17458,
+    "stop_reason": "end_turn",
+    "session_id": "4b95cd83-07ef-45d3-96a8-a6401b1c3301",
+    "total_cost_usd": 0.0430749,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 5565,
+      "cache_read_input_tokens": 13044,
+      "output_tokens": 2785,
+      "output_tokens_details": {
+        "thinking_tokens": 104
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 5565
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 82,
+          "cache_read_input_tokens": 7837,
+          "cache_creation_input_tokens": 2935,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2935,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 2785,
+        "cacheReadInputTokens": 13044,
+        "cacheCreationInputTokens": 5565,
+        "webSearchRequests": 0,
+        "costUSD": 0.0430749,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 104,
+        "cacheCreationEphemeral5mInputTokens": 5565,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the bookings schema to `reply.md`: tables, columns and types, constraints and a rationale section. It includes two tables you didn't ask for, `staff_working_hours` and `staff_services`. I haven't run the DDL against a database.",
+    "ttft_ms": 1690,
+    "type": "result",
+    "duration_ms": 17767,
+    "uuid": "b8d81a08-e041-435c-9b91-d5114e92e8ca",
+    "ttft_stream_ms": 794,
+    "time_to_request_ms": 196,
+    "first_content_frame_ms": 795,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

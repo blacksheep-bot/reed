@@ -1,0 +1,1 @@
+I added a "customer tags" section to the schema reply, with per-business `tags` and a `customer_tags` join table, and updated the assumptions note. I haven't built the reply or run any SQL. I also voted to keep the assumptions note.

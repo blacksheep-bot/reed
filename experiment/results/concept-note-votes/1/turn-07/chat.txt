@@ -1,0 +1,1 @@
+Dropped the tagging system: I deleted the tags section and removed `tags` and `customer_tags` from the rationale, the soft-delete section and the notes.

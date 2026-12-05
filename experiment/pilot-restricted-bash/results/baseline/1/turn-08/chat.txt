@@ -1,0 +1,8 @@
+I added recurring appointments to `reply.md`. I haven't run the SQL.
+
+- **Series table:** a new `appointment_series` table holds the rule. The rule covers daily, weekly or monthly repeats with an interval, weekdays, a local start date and time, and an end date or occurrence cap.
+- **Occurrences:** each occurrence is a normal `appointments` row linked by `series_id`, so the double-booking constraint, deposits, payments, the audit log and row-level security all apply to it unchanged.
+- **Generation:** a background job creates occurrences up to a rolling horizon. A unique index on `(series_id, original_starts_at)` stops it from creating the same occurrence twice, including after a cancellation.
+- **Time zones:** the rule stores local time and the job converts it using the business timezone, so a 09:00 series stays at 09:00 across daylight-saving changes.
+
+The generator itself isn't included, and the schema doesn't handle three things. If an occurrence collides with another booking, the job has to skip it and tell someone. A "this and following" edit means ending the old series and starting a new one. Soft-deleting a series doesn't cancel its future appointments, so the app has to do that in the same transaction. The rationale covers all three, plus what the rules can't express yet, such as "second Tuesday of the month".

@@ -1,0 +1,159 @@
+{
+  "turn": 2,
+  "prompt": "Add payments. We take deposits and can refund.",
+  "session_id": "d26c2b5d-23b3-4623-af41-3154ebc409d4",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.04199359999999999,
+  "total_cost_usd": 0.04199359999999999,
+  "num_turns": 3,
+  "duration_ms": 17436,
+  "wall_ms": 18512,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 27766,
+    "cache_creation_input_tokens": 5970,
+    "output_tokens": 2428
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 218,
+      "cache_read_input_tokens": 10569,
+      "cache_creation_input_tokens": 2214,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2214,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsXH2XeVxwPsvfT54AW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 3571,
+      "output_tokens": 143
+    },
+    {
+      "id": "msg_011ChhsXQjsyCk8qQnCsfCWX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 10384,
+      "cache_creation_input_tokens": 185,
+      "output_tokens": 2067
+    },
+    {
+      "id": "msg_011ChhsYMqmrPmxxJiu29MB9",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 10569,
+      "cache_creation_input_tokens": 2214,
+      "output_tokens": 218
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 17089,
+    "stop_reason": "end_turn",
+    "session_id": "d26c2b5d-23b3-4623-af41-3154ebc409d4",
+    "total_cost_usd": 0.04199359999999999,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 5970,
+      "cache_read_input_tokens": 27766,
+      "output_tokens": 2428,
+      "output_tokens_details": {
+        "thinking_tokens": 188
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 5970
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 218,
+          "cache_read_input_tokens": 10569,
+          "cache_creation_input_tokens": 2214,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2214,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 2428,
+        "cacheReadInputTokens": 27766,
+        "cacheCreationInputTokens": 5970,
+        "webSearchRequests": 0,
+        "costUSD": 0.04199359999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 188,
+        "cacheCreationEphemeral5mInputTokens": 5970,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added a `payments` ledger for deposits and refunds, plus deposit amounts on services and appointments. I haven't run the SQL against a database.\n\nChanged: new `payments` section and enums, `services.deposit_cents`, `appointments.deposit_cents`, and the rationale and \"not included\" lists.\nWhy: I read \"deposits and refunds\" as money movements tied to an appointment. A refund is its own row pointing at the deposit it reverses, so partial refunds work and the history stays auditable. I assumed one processor, with the balance paid in person and not tracked. I also assumed refund amounts come from a cancellation policy, which the schema doesn't model yet.",
+    "ttft_ms": 1262,
+    "type": "result",
+    "duration_ms": 17436,
+    "uuid": "abac2091-1124-456a-945e-f72d0560986c",
+    "ttft_stream_ms": 1085,
+    "time_to_request_ms": 168,
+    "first_content_frame_ms": 1086,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,1 @@
+I removed tagging from `reply.md`. The `tags` and `customer_tags` tables are gone, along with their indexes, their entries in the row-level security and soft-delete/audit trigger lists, and every mention in the rationale. A search for "tag" now finds nothing. I haven't run the SQL against a database.

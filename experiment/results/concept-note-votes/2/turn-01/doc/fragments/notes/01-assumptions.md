@@ -1,0 +1,1 @@
+Assumptions for bookings schema reply: single-location businesses, one staff member per appointment, prices in cents, identity bigint PKs, no payments. Not yet covered: time off, recurrence, payments, locations.

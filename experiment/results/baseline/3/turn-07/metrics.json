@@ -1,0 +1,151 @@
+{
+  "turn": 7,
+  "prompt": "Actually drop the tagging system, we're not doing that.",
+  "session_id": "ecb62efd-317e-4a58-a05e-02b0b2bc2d6f",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.02183010000000002,
+  "total_cost_usd": 0.4470609,
+  "num_turns": 2,
+  "duration_ms": 6712,
+  "wall_ms": 7823,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 99131,
+    "cache_creation_input_tokens": 1322,
+    "output_tokens": 860
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 166,
+      "cache_read_input_tokens": 49797,
+      "cache_creation_input_tokens": 859,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 859,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsMpgFshMEYNYeEeCi9",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 49334,
+      "cache_creation_input_tokens": 463,
+      "output_tokens": 694
+    },
+    {
+      "id": "msg_011ChhsNAcpJ9dAUwnhqWGhn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 49797,
+      "cache_creation_input_tokens": 859,
+      "output_tokens": 166
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 172746,
+    "stop_reason": "end_turn",
+    "session_id": "ecb62efd-317e-4a58-a05e-02b0b2bc2d6f",
+    "total_cost_usd": 0.4470609,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 1322,
+      "cache_read_input_tokens": 99131,
+      "output_tokens": 860,
+      "output_tokens_details": {
+        "thinking_tokens": 64
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 1322
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 166,
+          "cache_read_input_tokens": 49797,
+          "cache_creation_input_tokens": 859,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 859,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 48,
+        "outputTokens": 29141,
+        "thinkingTokens": 4626,
+        "cacheReadInputTokens": 419549,
+        "cacheCreationInputTokens": 45440,
+        "cacheCreationEphemeral5mInputTokens": 45440,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.4470609,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I removed the tagging system from `reply.md`. A search for \"tag\" now finds nothing left.\n\nI dropped the `tags` and `customer_tags` tables and their audit triggers, indexes and RLS entries. I also took the tag bullet out of the rationale and edited the other bullets that mentioned tags.",
+    "ttft_ms": 4376,
+    "type": "result",
+    "duration_ms": 6712,
+    "uuid": "381019ee-4fbc-4c67-913f-0af95d9227ad",
+    "ttft_stream_ms": 903,
+    "time_to_request_ms": 149,
+    "first_content_frame_ms": 905,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

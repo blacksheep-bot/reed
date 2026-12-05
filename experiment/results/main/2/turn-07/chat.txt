@@ -1,0 +1,1 @@
+I removed the `tags` and `customer_tags` tables and every mention of them from reply.md, including the soft-delete, audit-trigger and rationale sections. The audit trigger example now uses `practitioner_services` as its join-table case. notes.md now records that tagging was dropped.

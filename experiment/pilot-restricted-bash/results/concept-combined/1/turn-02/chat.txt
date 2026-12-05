@@ -1,0 +1,4 @@
+Added a payments section to the schema, with `payments` and `refunds` tables for deposits and refunds.
+
+Changed: new "Payments (deposits and refunds)" section, a `UNIQUE (business_id, id)` constraint on `appointments`, and the rationale bullets.
+Why: I read "deposits and refunds" as money in and money out against an appointment, with partial refunds allowed and capped at the amount paid.

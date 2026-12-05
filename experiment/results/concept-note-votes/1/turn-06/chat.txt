@@ -1,0 +1,1 @@
+I added a soft-deletes and audit-log section to the reply and updated the intro and rationale to match.

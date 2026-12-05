@@ -1,0 +1,1 @@
+Tags added: tags (per business, citext name, optional hex color) + customer_tags join table with composite FKs. Customers only, not other entities. No tag limits, no tag groups/categories, no audit of who applied a tag. Placed as reply/025-tags.md after core tables (needs customers).

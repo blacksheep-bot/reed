@@ -1,0 +1,1 @@
+Added a "recurring appointments" section with a new `appointment_series` table and `series_id`/`occurrence_date` on appointments. I also updated the overview, soft-delete list, rationale and notes to match.

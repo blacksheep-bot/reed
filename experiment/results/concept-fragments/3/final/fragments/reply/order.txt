@@ -1,0 +1,10 @@
+01-intro.md
+02-businesses-practitioners.md
+03-services-customers.md
+04-appointments.md
+042-recurring.md
+045-payments.md
+055-soft-delete-audit.md
+052-indexes.md
+05-rationale.md
+06-changelog.md

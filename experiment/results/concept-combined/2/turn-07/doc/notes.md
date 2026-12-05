@@ -1,0 +1,8 @@
+# Design assumptions
+- Multi-tenant (business_id everywhere), Postgres 13+ (gen_random_uuid built in), needs btree_gist and citext.
+- Buffers between appointments, recurrence, and user logins deliberately left out; offer if asked.
+- Weekday convention: 0 = Sunday.
+- Payments: ledger of deposit/refund rows, provider-agnostic (provider + provider_ref). Refund cap via trigger on INSERT only; a status update to succeeded on a refund is not re-checked. Partial refunds allowed. Deposit amount comes from services.deposit_cents, snapshotted on appointments.
+- Tenancy audit done: all tables have business_id with composite FKs (working_hours, time_off, payments.refunds_payment_id were added). Row-level security (RLS) not added; offer if asked.
+- Soft deletes: `deleted_at` on ALL tables incl. payments and join tables (user said "everything"). Unique rules on slug/email are partial (live rows only); `(business_id, id)` unique keys stay full for composite FKs; payments `(provider, provider_ref)` stays full (webhook idempotency). No cascading of soft deletes, no `active_*` views, no RLS; offer if asked.
+- Audit log: single `audit_log` table + generic AFTER row trigger `audit_row()` on every table (join tables pass PK cols as trigger args). Full old/new jsonb row images (PII like customer email/notes is copied in; mention for GDPR erasure). Actor via `set_config('app.actor', ..., true)`. Append-only via triggers (a superuser/owner can still drop them). Tested on Postgres 16 (schema loads; partial uniques, soft_delete/restore actions, no-op skip, append-only all verified). Restoring a soft-deleted row can fail if a live row now owns its email/slug/name.

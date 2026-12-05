@@ -1,0 +1,4 @@
+Renamed staff to practitioners across the reply and notes fragments.
+
+Changed: `01-intro`, `03-core-tables`, `04-scheduling-tables`, `05-appointments`, `06-rationale`, and the `design-assumptions` note.
+Why: I read "everywhere" as covering SQL identifiers as well as prose. That meant the `staff` table, `staff_id` columns, the `staff_services`, `staff_working_hours` and `staff_time_off` tables, the index names, and the `'staff'` role value, which is now `'practitioner'`. "Staff member" became "practitioner". I didn't touch `reply.md` or the `replies/` history.

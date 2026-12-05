@@ -1,0 +1,4 @@
+I added a short changelog section at the end of the doc. It records that your third request, customer tagging, was added and then dropped in your eighth request, so it is not in the design.
+
+Changed: new "Changelog" section (`05-changelog.md`), plus a notes fragment (`07-changelog.md`).
+Why: I read "short changelog" as one line per request, taken from the session's commit history.

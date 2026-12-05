@@ -1,0 +1,4 @@
+Dropped the tagging system from the reply.
+
+Changed: removed the customer tags section (`tags` and `customer_tags`) and every reference to it. Those were in the intro, the tenancy and rationale bullets, and the soft-delete and audit section. I also updated the notes.
+Why: I read "drop the tagging system" as removing the feature entirely, not just hiding it.

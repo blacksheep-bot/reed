@@ -1,0 +1,4 @@
+Added a `payments` ledger for deposits and refunds, and linked services and appointments to it with a deposit amount.
+
+Changed: intro, core tables (`services.deposit_cents`), appointments (deposit snapshot), a new Payments section (`055-payments.md`), rationale, and the notes.
+Why: I read "take deposits and can refund" as a provider-agnostic, append-only payment record where a refund is its own row linked to the original deposit. I haven't run the SQL against Postgres.

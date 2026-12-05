@@ -1,0 +1,4 @@
+Your third request was to add customer tagging, and it's no longer in the design because you dropped it later. I added a short "Changelog" section at the end of the doc.
+
+Changed: new "Changelog" section (`07-changelog.md`).
+Why: I read your question as a lookup in the request history, then added the changelog from that history.

@@ -1,0 +1,198 @@
+{
+  "turn": 2,
+  "prompt": "Add payments. We take deposits and can refund.",
+  "session_id": "0a6c325e-f6e0-4571-888d-b0fb5eabbc9a",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.1031301,
+  "num_turns": 11,
+  "duration_ms": 38477,
+  "wall_ms": 39543,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 82961,
+    "cache_creation_input_tokens": 12328,
+    "output_tokens": 6399
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 138,
+      "cache_read_input_tokens": 18881,
+      "cache_creation_input_tokens": 256,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 256,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqRP1nxnXRhgBYr61b4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 4418,
+      "output_tokens": 2650
+    },
+    {
+      "id": "msg_011ChhqSZvesAH8GT4EBqi5j",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11227,
+      "cache_creation_input_tokens": 2674,
+      "output_tokens": 178
+    },
+    {
+      "id": "msg_011ChhqSisuxbLYKRxLofdAW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13901,
+      "cache_creation_input_tokens": 285,
+      "output_tokens": 3027
+    },
+    {
+      "id": "msg_011ChhqTmVTDvXkMq95zj3bB",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14186,
+      "cache_creation_input_tokens": 3771,
+      "output_tokens": 252
+    },
+    {
+      "id": "msg_011ChhqTxjdDyjDcxGT6AVRY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 17957,
+      "cache_creation_input_tokens": 924,
+      "output_tokens": 154
+    },
+    {
+      "id": "msg_011ChhqU5fM3d5Yu7R8c4ayg",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 18881,
+      "cache_creation_input_tokens": 256,
+      "output_tokens": 138
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01TVFsthS9BwD3tHDe8ck1rk",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp/fragments && cat > reply/035-payments.md <<'EOF'\n## Payments (deposits and refunds)\n\n```sql\nCREATE TYPE payment_status AS ENUM\n  ('pending', 'succeeded', 'failed');\nCREATE TYPE refund_status AS ENUM\n  ('pending', 'succeeded', 'failed');\n\n-- Money in: a deposit (or any payment) against an appointment\nCREATE TABLE payments (\n  id                 uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id        uuid NOT NULL,\n  appointment_id     uuid NOT NULL,\n  amount_cents       integer NOT NULL CHECK (amount_cents > 0),\n  currency           char(3) NOT NULL,\n  status             payment_status NOT NULL DEFAULT 'pending',\n  provider           text NOT NULL,              -- e.g. 'stripe'\n  provider_payment_id text,                      -- processor's charge/intent id\n  idempotency_key    text NOT NULL,\n  created_at         timestamptz NOT NULL DEFAULT now(),\n  paid_at            timestamptz,\n  UNIQUE (business_id, id),\n  UNIQUE (provider, provider_payment_id),\n  UNIQUE (business_id, idempotency_key),\n  FOREIGN KEY (business_id, appointment_id)\n    REFERENCES appointments(business_id, id)\n);\n-- appointments needs: UNIQUE (business_id, id)\n\n-- Money out: partial or full refund of one payment\nCREATE TABLE refunds (\n  id                 uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id        uuid NOT NULL,\n  payment_id         uuid NOT NULL,\n  amount_cents       integer NOT NULL CHECK (amount_cents > 0),\n  status             refund_status NOT NULL DEFAULT 'pending',\n  reason             text,\n  provider_refund_id text,\n  idempotency_key    text NOT NULL,\n  created_at         timestamptz NOT NULL DEFAULT now(),\n  refunded_at        timestamptz,\n  UNIQUE (provider_refund_id),\n  UNIQUE (business_id, idempotency_key),\n  FOREIGN KEY (business_id, payment_id)\n    REFERENCES payments(business_id, id)\n);\n\nCREATE INDEX ON payments (appointment_id);\nCREATE INDEX ON refunds (payment_id);\n\n-- Guard: refunds can never exceed what was paid\nCREATE FUNCTION check_refund_total() RETURNS trigger AS $$\nDECLARE paid integer; refunded integer;\nBEGIN\n  SELECT amount_cents INTO paid FROM payments\n    WHERE id = NEW.payment_id FOR UPDATE;       -- serialises concurrent refunds\n  SELECT COALESCE(SUM(amount_cents), 0) INTO refunded FROM refunds\n    WHERE payment_id = NEW.payment_id\n      AND status <> 'failed' AND id <> NEW.id;\n  IF NEW.status <> 'failed' AND refunded + NEW.amount_cents > paid THEN\n    RAISE EXCEPTION 'refund exceeds payment amount';\n  END IF;\n  RETURN NEW;\nEND $$ LANGUAGE plpgsql;\n\nCREATE TRIGGER refunds_check BEFORE INSERT OR UPDATE ON refunds\n  FOR EACH ROW EXECUTE FUNCTION check_refund_total();\n\n-- Net amount held per appointment\nCREATE VIEW appointment_balances AS\nSELECT a.id AS appointment_id,\n       COALESCE(p.paid, 0)     AS paid_cents,\n       COALESCE(r.refunded, 0) AS refunded_cents,\n       COALESCE(p.paid, 0) - COALESCE(r.refunded, 0) AS net_cents\nFROM appointments a\nLEFT JOIN (SELECT appointment_id, SUM(amount_cents) paid\n           FROM payments WHERE status = 'succeeded'\n           GROUP BY 1) p ON p.appointment_id = a.id\nLEFT JOIN (SELECT pay.appointment_id, SUM(rf.amount_cents) refunded\n           FROM refunds rf JOIN payments pay ON pay.id = rf.payment_id\n           WHERE rf.status = 'succeeded'\n           GROUP BY 1) r ON r.appointment_id = a.id;\n```\nEOF\npython3 - <<'EOF'\nimport re\np='reply/03-scheduling-tables.md'\ns=open(p).read()\ns=s.replace(\"  CHECK (ends_at > starts_at),\\n\",\"  CHECK (ends_at > starts_at),\\n  UNIQUE (business_id, id),                     -- target for payments FK\\n\",1)\nopen(p,'w').write(s)\np='reply/04-rationale.md'\ns=open(p).read()\ns=s.replace(\"staff login/users, payments, reminders\",\"staff login/users, reminders\")\ns=s.replace(\"- **Not included\",\"- **Payments are an append-only ledger.** Deposits live in `payments`, refunds in `refunds` (many per payment, so partial refunds work). Balances are derived, never stored. A row-locking trigger stops concurrent refunds from exceeding the amount paid. Unique idempotency keys and processor ids make webhook retries safe. Amounts are integer cents.\\n- **Cancelling doesn't auto-refund.** Refund policy (e.g. deposit forfeited for late cancellations) belongs in app code. It creates a `refunds` row, and the processor webhook flips it to `succeeded`.\\n- **Not included\",1)\nopen(p,'w').write(s)\nEOF\nsed -i 's/^04-rationale.md/035-payments.md\\n04-rationale.md/' reply/order.txt\ncat reply/order.txt\ncat > notes/02-payments.md <<'EOF'\nPayments added: payments + refunds tables, refund-cap trigger, appointment_balances view. Assumed single processor (generic provider column), no required-deposit amount yet (could add deposit_cents to services, snapshot on appointments). No payouts/fees/disputes tracked. Added UNIQUE (business_id, id) to appointments.\nEOF"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 38084,
+    "stop_reason": "end_turn",
+    "session_id": "0a6c325e-f6e0-4571-888d-b0fb5eabbc9a",
+    "total_cost_usd": 0.1031301,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 12328,
+      "cache_read_input_tokens": 82961,
+      "output_tokens": 6399,
+      "output_tokens_details": {
+        "thinking_tokens": 375
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 12328
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 138,
+          "cache_read_input_tokens": 18881,
+          "cache_creation_input_tokens": 256,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 256,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 6399,
+        "cacheReadInputTokens": 82961,
+        "cacheCreationInputTokens": 12328,
+        "webSearchRequests": 0,
+        "costUSD": 0.1031301,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 375,
+        "cacheCreationEphemeral5mInputTokens": 12328,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01TVFsthS9BwD3tHDe8ck1rk",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-combined/1-2026-12-05T03-02-36-039Z/project-md/sessions/exp/fragments && cat > reply/035-payments.md <<'EOF'\n## Payments (deposits and refunds)\n\n```sql\nCREATE TYPE payment_status AS ENUM\n  ('pending', 'succeeded', 'failed');\nCREATE TYPE refund_status AS ENUM\n  ('pending', 'succeeded', 'failed');\n\n-- Money in: a deposit (or any payment) against an appointment\nCREATE TABLE payments (\n  id                 uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id        uuid NOT NULL,\n  appointment_id     uuid NOT NULL,\n  amount_cents       integer NOT NULL CHECK (amount_cents > 0),\n  currency           char(3) NOT NULL,\n  status             payment_status NOT NULL DEFAULT 'pending',\n  provider           text NOT NULL,              -- e.g. 'stripe'\n  provider_payment_id text,                      -- processor's charge/intent id\n  idempotency_key    text NOT NULL,\n  created_at         timestamptz NOT NULL DEFAULT now(),\n  paid_at            timestamptz,\n  UNIQUE (business_id, id),\n  UNIQUE (provider, provider_payment_id),\n  UNIQUE (business_id, idempotency_key),\n  FOREIGN KEY (business_id, appointment_id)\n    REFERENCES appointments(business_id, id)\n);\n-- appointments needs: UNIQUE (business_id, id)\n\n-- Money out: partial or full refund of one payment\nCREATE TABLE refunds (\n  id                 uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  business_id        uuid NOT NULL,\n  payment_id         uuid NOT NULL,\n  amount_cents       integer NOT NULL CHECK (amount_cents > 0),\n  status             refund_status NOT NULL DEFAULT 'pending',\n  reason             text,\n  provider_refund_id text,\n  idempotency_key    text NOT NULL,\n  created_at         timestamptz NOT NULL DEFAULT now(),\n  refunded_at        timestamptz,\n  UNIQUE (provider_refund_id),\n  UNIQUE (business_id, idempotency_key),\n  FOREIGN KEY (business_id, payment_id)\n    REFERENCES payments(business_id, id)\n);\n\nCREATE INDEX ON payments (appointment_id);\nCREATE INDEX ON refunds (payment_id);\n\n-- Guard: refunds can never exceed what was paid\nCREATE FUNCTION check_refund_total() RETURNS trigger AS $$\nDECLARE paid integer; refunded integer;\nBEGIN\n  SELECT amount_cents INTO paid FROM payments\n    WHERE id = NEW.payment_id FOR UPDATE;       -- serialises concurrent refunds\n  SELECT COALESCE(SUM(amount_cents), 0) INTO refunded FROM refunds\n    WHERE payment_id = NEW.payment_id\n      AND status <> 'failed' AND id <> NEW.id;\n  IF NEW.status <> 'failed' AND refunded + NEW.amount_cents > paid THEN\n    RAISE EXCEPTION 'refund exceeds payment amount';\n  END IF;\n  RETURN NEW;\nEND $$ LANGUAGE plpgsql;\n\nCREATE TRIGGER refunds_check BEFORE INSERT OR UPDATE ON refunds\n  FOR EACH ROW EXECUTE FUNCTION check_refund_total();\n\n-- Net amount held per appointment\nCREATE VIEW appointment_balances AS\nSELECT a.id AS appointment_id,\n       COALESCE(p.paid, 0)     AS paid_cents,\n       COALESCE(r.refunded, 0) AS refunded_cents,\n       COALESCE(p.paid, 0) - COALESCE(r.refunded, 0) AS net_cents\nFROM appointments a\nLEFT JOIN (SELECT appointment_id, SUM(amount_cents) paid\n           FROM payments WHERE status = 'succeeded'\n           GROUP BY 1) p ON p.appointment_id = a.id\nLEFT JOIN (SELECT pay.appointment_id, SUM(rf.amount_cents) refunded\n           FROM refunds rf JOIN payments pay ON pay.id = rf.payment_id\n           WHERE rf.status = 'succeeded'\n           GROUP BY 1) r ON r.appointment_id = a.id;\n```\nEOF\npython3 - <<'EOF'\nimport re\np='reply/03-scheduling-tables.md'\ns=open(p).read()\ns=s.replace(\"  CHECK (ends_at > starts_at),\\n\",\"  CHECK (ends_at > starts_at),\\n  UNIQUE (business_id, id),                     -- target for payments FK\\n\",1)\nopen(p,'w').write(s)\np='reply/04-rationale.md'\ns=open(p).read()\ns=s.replace(\"staff login/users, payments, reminders\",\"staff login/users, reminders\")\ns=s.replace(\"- **Not included\",\"- **Payments are an append-only ledger.** Deposits live in `payments`, refunds in `refunds` (many per payment, so partial refunds work). Balances are derived, never stored. A row-locking trigger stops concurrent refunds from exceeding the amount paid. Unique idempotency keys and processor ids make webhook retries safe. Amounts are integer cents.\\n- **Cancelling doesn't auto-refund.** Refund policy (e.g. deposit forfeited for late cancellations) belongs in app code. It creates a `refunds` row, and the processor webhook flips it to `succeeded`.\\n- **Not included\",1)\nopen(p,'w').write(s)\nEOF\nsed -i 's/^04-rationale.md/035-payments.md\\n04-rationale.md/' reply/order.txt\ncat reply/order.txt\ncat > notes/02-payments.md <<'EOF'\nPayments added: payments + refunds tables, refund-cap trigger, appointment_balances view. Assumed single processor (generic provider column), no required-deposit amount yet (could add deposit_cents to services, snapshot on appointments). No payouts/fees/disputes tracked. Added UNIQUE (business_id, id) to appointments.\nEOF"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added a payments section to the schema, with `payments` and `refunds` tables for deposits and refunds.\n\nChanged: new \"Payments (deposits and refunds)\" section, a `UNIQUE (business_id, id)` constraint on `appointments`, and the rationale bullets.\nWhy: I read \"deposits and refunds\" as money in and money out against an appointment, with partial refunds allowed and capped at the amount paid.",
+    "ttft_ms": 4033,
+    "type": "result",
+    "duration_ms": 38477,
+    "uuid": "c4ee7b65-9472-4963-b8c6-857e19a16750",
+    "ttft_stream_ms": 1133,
+    "time_to_request_ms": 129,
+    "first_content_frame_ms": 1134,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

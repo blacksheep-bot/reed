@@ -1,0 +1,1 @@
+I wrote the bookings schema into the reply fragments: seven tables, a double-booking exclusion constraint, and a rationale section.

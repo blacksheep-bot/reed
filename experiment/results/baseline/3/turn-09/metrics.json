@@ -1,0 +1,159 @@
+{
+  "turn": 9,
+  "prompt": "Add an indexes section covering the main query patterns.",
+  "session_id": "ecb62efd-317e-4a58-a05e-02b0b2bc2d6f",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.10952980000000001,
+  "total_cost_usd": 0.6304407000000001,
+  "num_turns": 3,
+  "duration_ms": 46810,
+  "wall_ms": 47811,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 170278,
+    "cache_creation_input_tokens": 8944,
+    "output_tokens": 7013
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 333,
+      "cache_read_input_tokens": 58192,
+      "cache_creation_input_tokens": 6496,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 6496,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsQmWLpqu54VfXkJvHt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 55744,
+      "cache_creation_input_tokens": 598,
+      "output_tokens": 190
+    },
+    {
+      "id": "msg_011ChhsQwBWg9wah8WCWrCui",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 56342,
+      "cache_creation_input_tokens": 1850,
+      "output_tokens": 6490
+    },
+    {
+      "id": "msg_011ChhsTxZhDeecszrZTVQnN",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 58192,
+      "cache_creation_input_tokens": 6496,
+      "output_tokens": 333
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 248963,
+    "stop_reason": "end_turn",
+    "session_id": "ecb62efd-317e-4a58-a05e-02b0b2bc2d6f",
+    "total_cost_usd": 0.6304407000000001,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 8944,
+      "cache_read_input_tokens": 170278,
+      "output_tokens": 7013,
+      "output_tokens_details": {
+        "thinking_tokens": 3248
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 8944
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 333,
+          "cache_read_input_tokens": 58192,
+          "cache_creation_input_tokens": 6496,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6496,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 62,
+        "outputTokens": 40696,
+        "thinkingTokens": 8782,
+        "cacheReadInputTokens": 746767,
+        "cacheCreationInputTokens": 59472,
+        "cacheCreationEphemeral5mInputTokens": 59472,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.6304407000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added an indexes section to `reply.md`, and I haven't run the SQL.\n\n- **SQL:** the scattered `CREATE INDEX` lines are now one named block after the audit log table, grouped by query pattern. It covers calendars, customer history, series, availability, customer search, payments and the audit log. It also adds `pg_trgm` for fuzzy customer-name search.\n- **Query table:** a new \"Indexes\" table before the rationale maps each query pattern to its index. The no-double-booking exclusion constraint and the unique indexes appear in it where they already cover a query.\n- **Rationale:** I added a bullet on the index choices and one on caveats. The main caveat is that partial indexes don't serve foreign-key checks on hard deletes.\n\nI made three changes to the existing indexes. The generator index now leads with `materialized_through`, since that job runs across tenants. I dropped the low-value `time_off (business_id)` index. Working hours are now indexed by `(practitioner_id, weekday)`.",
+    "ttft_ms": 1630,
+    "type": "result",
+    "duration_ms": 46810,
+    "uuid": "d831d15b-2d5d-462a-9253-928c64b193cb",
+    "ttft_stream_ms": 1142,
+    "time_to_request_ms": 389,
+    "first_content_frame_ms": 1142,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

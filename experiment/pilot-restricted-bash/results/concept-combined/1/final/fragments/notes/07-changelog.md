@@ -1,0 +1,1 @@
+Changelog (2026-12-05): reply/05-changelog.md is last in order.txt, after rationale. Keep it short, one line per change; fold new requests in as one-liners. User's 3rd request was "Add a tagging system so customers can be tagged"; dropped in the 8th request, so it is not in the design.

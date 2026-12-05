@@ -1,0 +1,303 @@
+commit a35f8f7b2bcac7d7102882fdfad155d8ef7faca8
+Sat Dec 5 03:30:51 2026 +0000
+
+Your third request was "Add a tagging system so customers can be tagg...
+
+Prompt:
+What did I ask for in my third request, and is it still in the design? Add a short changelog section to the doc.
+
+Reply:
+Your third request was "Add a tagging system so customers can be tagged." It's no longer in the design, because you dropped it later ("Actually drop the tagging system"), and a search of the doc finds no mention of tags.
+
+Changed: added a short "Changelog" section (`07-changelog.md`) at the end of the doc. It lists each change and notes that tagging was added and then removed.
+Why: I read your question as a lookup in the request history, then added the changelog from that history.
+
+
+ fragments/.touch.json               |  6 +++++-
+ fragments/reply/07-changelog.md     | 10 ++++++++++
+ fragments/reply/order.txt           |  1 +
+ replies/2026-12-05T03-30-47-740Z.md | 12 ++++++++++++
+ reply.md                            | 11 +++++++++++
+ 5 files changed, 39 insertions(+), 1 deletion(-)
+commit 852cabb2e553f4bbc8c308659ab4df3cbd1ae84b
+Sat Dec 5 03:30:32 2026 +0000
+
+Added an Indexes section that maps each main query pattern to its ind...
+
+Prompt:
+Add an indexes section covering the main query patterns.
+
+Reply:
+Added an Indexes section that maps each main query pattern to its index. I haven't run the four new index definitions against Postgres.
+
+Changed: new "Indexes" section (`057-indexes.md`), placed after Payments. I also added a notes fragment.
+Why: I read "main query patterns" as a lookup table (calendar, availability, customer history, reminders, series job, payments, audit) with the DDL for the gaps. The four new partial indexes cover upcoming appointments, open-ended series, working hours by weekday, and practitioners by service.
+
+
+ fragments/.touch.json               | 10 ++++++++-
+ fragments/notes/indexes.md          |  3 +++
+ fragments/notes/order.txt           |  1 +
+ fragments/reply/057-indexes.md      | 41 ++++++++++++++++++++++++++++++++++++
+ fragments/reply/order.txt           |  1 +
+ notes.md                            |  4 ++++
+ replies/2026-12-05T03-30-29-579Z.md | 12 +++++++++++
+ reply.md                            | 42 +++++++++++++++++++++++++++++++++++++
+ 8 files changed, 113 insertions(+), 1 deletion(-)
+commit 645e7b6f126085912e7944630fc59e51ce9cda80
+Sat Dec 5 03:30:08 2026 +0000
+
+Added recurring appointments to the schema as a new `appointment_seri...
+
+Prompt:
+Add recurring appointments.
+
+Reply:
+Added recurring appointments to the schema as a new `appointment_series` table plus a function that generates the individual appointments.
+
+Changed: new "Recurring appointments" section. Edited Intro, Appointments (new `series_id` and `occurrence_date` columns), Soft deletes, Audit log (trigger on the series table) and Rationale.
+Why: I read "recurring" as repeating bookings (daily, weekly or monthly, every N, ending by date or count). Each occurrence is a normal `appointments` row, so double-booking protection, payments and per-occurrence cancel or move still work. I also replaced the stale "reminders, recurring appointments…" line in Rationale.
+
+I tested it on Postgres 16:
+- **Daylight saving:** a 09:00 Berlin appointment stays 09:00 local across the March clock change.
+- **Regeneration:** running the function again doesn't bring back an occurrence that was cancelled.
+- **Weekly and monthly rules:** a biweekly rule with a count and a monthly rule on the 31st both produce the right dates. Monthly skips months without that day.
+- **Audit log:** the audit trigger fires on series changes.
+
+I didn't test the case where an occurrence clashes with another booking and is skipped.
+
+
+ fragments/.touch.json                     |  34 +++++---
+ fragments/notes/design-assumptions.md     |   2 +-
+ fragments/notes/order.txt                 |   1 +
+ fragments/notes/recurring-appointments.md |   5 ++
+ fragments/reply/01-intro.md               |   2 +-
+ fragments/reply/045-recurring.md          | 112 ++++++++++++++++++++++++++
+ fragments/reply/05-appointments.md        |   5 ++
+ fragments/reply/058-soft-deletes.md       |   1 +
+ fragments/reply/059-audit-log.md          |   1 +
+ fragments/reply/06-rationale.md           |   4 +-
+ fragments/reply/order.txt                 |   1 +
+ notes.md                                  |   8 +-
+ replies/2026-12-05T03-30-04-922Z.md       |  20 +++++
+ reply.md                                  | 126 +++++++++++++++++++++++++++++-
+ 14 files changed, 303 insertions(+), 19 deletions(-)
+commit e6ee912466b9d816b0209597261ed6dd2320b60b
+Sat Dec 5 03:28:56 2026 +0000
+
+Dropped the tagging system: the `tags` and `customer_tags` tables are...
+
+Prompt:
+Actually drop the tagging system, we're not doing that.
+
+Reply:
+Dropped the tagging system: the `tags` and `customer_tags` tables are gone, along with every mention of them.
+
+Changed: removed the "Customer tags" section. Cleaned up the intro table list, soft-deletes, audit log (tag triggers and record_id comment), rationale, and notes.
+Why: I read "drop the tagging system" as removing tags completely, not just hiding them. The rest of the schema is untouched. A final search found no remaining references to tags.
+
+
+ fragments/.touch.json                 | 26 ++++++--------
+ fragments/notes/design-assumptions.md |  3 +-
+ fragments/reply/01-intro.md           |  2 +-
+ fragments/reply/057-tags.md           | 50 --------------------------
+ fragments/reply/058-soft-deletes.md   |  6 ++--
+ fragments/reply/059-audit-log.md      |  4 +--
+ fragments/reply/06-rationale.md       |  3 +-
+ fragments/reply/order.txt             |  1 -
+ notes.md                              |  3 +-
+ replies/2026-12-05T03-28-53-927Z.md   | 12 +++++++
+ reply.md                              | 66 ++++-------------------------------
+ 11 files changed, 37 insertions(+), 139 deletions(-)
+commit ca7785e8ab09ab7103b104808e74948adfe48ade
+Sat Dec 5 03:28:43 2026 +0000
+
+Every table now has `deleted_at`, and there is an append-only `audit_...
+
+Prompt:
+Add soft deletes to everything, and an audit log.
+
+Reply:
+Every table now has `deleted_at`, and there is an append-only `audit_log` filled by a trigger on every table. I loaded the schema into a Postgres 16 test database and the new behaviour worked there. Soft delete, restore, the unique-email rules and the log's append-only protection all behaved as intended. I removed the test database afterwards.
+
+Changed: Intro, Core tables, Scheduling tables, Appointments, Payments, Customer tags, new "Soft deletes" and "Audit log" sections, Rationale.
+Why: I read "everything" literally, so payments and the join tables get `deleted_at` too. The audit log is one generic trigger that records before/after row images, labels soft deletes and restores, and takes the actor from `app.actor`.
+
+Soft deletes change a few things you may not expect:
+- **Unique rules:** slug, email and tag name are now unique among live rows only. Restoring a deleted row can fail if a live row has since taken its email, slug or name.
+- **No double-booking:** the constraint now ignores soft-deleted appointments, and refunds can't target a deleted deposit.
+- **No cascading:** soft-deleting a customer doesn't hide their appointments or tags. The app has to delete or filter those itself.
+- **Audit log contents:** it copies full rows, including customer emails and notes, so a data-erasure request would need to cover it.
+
+I didn't add `active_*` views or row-level security. Say if you want either.
+
+
+ fragments/.touch.json                   |  42 ++++----
+ fragments/notes/design-assumptions.md   |   2 +
+ fragments/reply/01-intro.md             |   2 +-
+ fragments/reply/03-core-tables.md       |  19 ++--
+ fragments/reply/04-scheduling-tables.md |   3 +
+ fragments/reply/05-appointments.md      |   3 +-
+ fragments/reply/055-payments.md         |   6 +-
+ fragments/reply/057-tags.md             |  18 ++--
+ fragments/reply/058-soft-deletes.md     |  20 ++++
+ fragments/reply/059-audit-log.md        |  86 +++++++++++++++++
+ fragments/reply/06-rationale.md         |   6 +-
+ fragments/reply/order.txt               |   2 +
+ notes.md                                |   2 +
+ replies/2026-12-05T03-28-39-473Z.md     |  20 ++++
+ reply.md                                | 165 ++++++++++++++++++++++++++++----
+ 15 files changed, 339 insertions(+), 57 deletions(-)
+commit 9853843260ece70f874a4b518629daf0b6b9c655
+Sat Dec 5 03:27:22 2026 +0000
+
+Renamed staff to practitioners across the reply and notes fragments.
+
+Prompt:
+Rename staff to practitioners everywhere.
+
+Reply:
+Renamed staff to practitioners across the reply and notes fragments.
+
+Changed: `01-intro`, `03-core-tables`, `04-scheduling-tables`, `05-appointments`, `06-rationale`, and the `design-assumptions` note.
+Why: I read "everywhere" as covering SQL identifiers as well as prose. That meant the `staff` table, `staff_id` columns, the `staff_services`, `staff_working_hours` and `staff_time_off` tables, the index names, and the `'staff'` role value, which is now `'practitioner'`. "Staff member" became "practitioner". I didn't touch `reply.md` or the `replies/` history.
+
+
+ fragments/.touch.json                   | 26 +++++++++---------
+ fragments/notes/design-assumptions.md   |  2 +-
+ fragments/reply/01-intro.md             |  2 +-
+ fragments/reply/03-core-tables.md       |  4 +--
+ fragments/reply/04-scheduling-tables.md | 22 +++++++--------
+ fragments/reply/05-appointments.md      | 12 ++++-----
+ fragments/reply/06-rationale.md         |  8 +++---
+ notes.md                                |  2 +-
+ replies/2026-12-05T03-27-18-664Z.md     | 12 +++++++++
+ reply.md                                | 48 ++++++++++++++++-----------------
+ 10 files changed, 75 insertions(+), 63 deletions(-)
+commit 634fea6e84544ae4a4245dd7dd777f35dc7bebad
+Sat Dec 5 03:27:05 2026 +0000
+
+Every table is now scoped to a business, with composite foreign keys ...
+
+Prompt:
+Make it multi-tenant. Every table needs to be scoped to a business.
+
+Reply:
+Every table is now scoped to a business, with composite foreign keys so rows can't point across tenants.
+
+Changed: Scheduling tables, Appointments, Payments, Rationale
+Why: The schema was already mostly multi-tenant, so I closed the remaining gaps rather than rewriting it.
+- **Working hours and time off:** `staff_working_hours` and `staff_time_off` now carry `business_id`. They reference `staff` through a composite `(business_id, staff_id)` key.
+- **Refunds:** `payments.refunds_payment_id` now uses a composite key, so a refund can't point at another business's deposit.
+- **Appointments:** the `UNIQUE (business_id, id)` constraint moved into the `appointments` table definition, replacing the separate `ALTER TABLE` in the payments section.
+- **Not tested:** I haven't run the SQL against a database.
+- **Row-level security:** I didn't add it. I can if you want the database to enforce the business filter on every query.
+
+
+ fragments/.touch.json                   | 22 +++++++++++-----------
+ fragments/notes/design-assumptions.md   |  1 +
+ fragments/reply/04-scheduling-tables.md | 16 ++++++++++------
+ fragments/reply/05-appointments.md      |  2 ++
+ fragments/reply/055-payments.md         |  9 ++++-----
+ fragments/reply/06-rationale.md         |  2 +-
+ notes.md                                |  1 +
+ replies/2026-12-05T03-27-02-501Z.md     | 17 +++++++++++++++++
+ reply.md                                | 29 +++++++++++++++++------------
+ 9 files changed, 64 insertions(+), 35 deletions(-)
+commit dc3f3e0436a6987523c5f2e121d131389ef12c81
+Sat Dec 5 03:26:43 2026 +0000
+
+Added customer tagging to the schema with a per-business `tags` table...
+
+Prompt:
+Add a tagging system so customers can be tagged.
+
+Reply:
+Added customer tagging to the schema with a per-business `tags` table and a `customer_tags` join table. I haven't run the SQL against a database.
+
+Changed: new "Customer tags" section (tables, index, example queries); intro table list; Rationale; notes.
+Why: I read "customers can be tagged" as free-form labels that each business defines and attaches to its own customers, with tenant-safe foreign keys like the rest of the schema.
+
+
+ fragments/.touch.json                 | 18 ++++++++-----
+ fragments/notes/design-assumptions.md |  1 +
+ fragments/reply/01-intro.md           |  2 +-
+ fragments/reply/057-tags.md           | 46 ++++++++++++++++++++++++++++++++
+ fragments/reply/06-rationale.md       |  1 +
+ fragments/reply/order.txt             |  1 +
+ notes.md                              |  1 +
+ replies/2026-12-05T03-26-40-459Z.md   | 12 +++++++++
+ reply.md                              | 50 ++++++++++++++++++++++++++++++++++-
+ 9 files changed, 123 insertions(+), 9 deletions(-)
+commit 84a5f78b2c88084433203841043fb347efde90f6
+Sat Dec 5 03:26:23 2026 +0000
+
+Added a `payments` ledger for deposits and refunds, and linked servic...
+
+Prompt:
+Add payments. We take deposits and can refund.
+
+Reply:
+Added a `payments` ledger for deposits and refunds, and linked services and appointments to it with a deposit amount.
+
+Changed: intro, core tables (`services.deposit_cents`), appointments (deposit snapshot), a new Payments section (`055-payments.md`), rationale, and the notes.
+Why: I read "take deposits and can refund" as a provider-agnostic, append-only payment record where a refund is its own row linked to the original deposit.
+
+- **Refund cap:** a trigger blocks refunds that exceed the deposit. It only runs on insert, so changing a refund's status to `succeeded` later isn't re-checked.
+- **Partial refunds:** these are allowed.
+- **Deposit amount:** each service sets a required deposit, and each appointment keeps a copy of it from booking time.
+- **Not run:** I haven't run the SQL against Postgres.
+
+
+ fragments/.strikes.json               |  1 +
+ fragments/.touch.json                 | 26 ++++++++------
+ fragments/notes/design-assumptions.md |  3 +-
+ fragments/reply/01-intro.md           |  2 +-
+ fragments/reply/03-core-tables.md     |  4 ++-
+ fragments/reply/05-appointments.md    |  1 +
+ fragments/reply/055-payments.md       | 55 ++++++++++++++++++++++++++++
+ fragments/reply/06-rationale.md       |  4 ++-
+ fragments/reply/order.txt             |  1 +
+ notes.md                              |  3 +-
+ replies/2026-12-05T03-26-18-291Z.md   | 17 +++++++++
+ reply.md                              | 67 +++++++++++++++++++++++++++++++++--
+ 12 files changed, 165 insertions(+), 19 deletions(-)
+commit 5c62a2ace181ac310edb9b71ee503dc8acfd78cf
+Sat Dec 5 03:25:59 2026 +0000
+
+I wrote the full bookings schema as the reply fragments, and I haven'...
+
+Prompt:
+Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.
+
+Reply:
+I wrote the full bookings schema as the reply fragments, and I haven't run the SQL against a database.
+
+Changed: intro, extensions and types, core tables, scheduling tables, appointments, rationale. I also added one notes fragment with the design assumptions.
+Why: you asked for tables with columns and types plus a short rationale. I made it multi-tenant, with a database constraint that stops a staff member being double-booked.
+
+
+ fragments/.touch.json                   |  33 +++++++
+ fragments/notes/design-assumptions.md   |   4 +
+ fragments/notes/order.txt               |   1 +
+ fragments/reply/01-intro.md             |   3 +
+ fragments/reply/02-setup.md             |   9 ++
+ fragments/reply/03-core-tables.md       |  52 +++++++++++
+ fragments/reply/04-scheduling-tables.md |  31 +++++++
+ fragments/reply/05-appointments.md      |  38 ++++++++
+ fragments/reply/06-rationale.md         |  11 +++
+ fragments/reply/order.txt               |   6 ++
+ notes.md                                |   4 +
+ replies/2026-12-05T03-25-59-038Z.md     |  12 +++
+ reply.md                                | 149 ++++++++++++++++++++++++++++++++
+ 13 files changed, 353 insertions(+)
+commit 57458ff16c565f2d4f1195b6b2c798b8ad080b8a
+Sat Dec 5 03:25:31 2026 +0000
+
+Session created
+
+
+ fragments/notes/order.txt | 0
+ fragments/reply/order.txt | 0
+ notes.md                  | 0
+ reply.md                  | 0
+ 4 files changed, 0 insertions(+), 0 deletions(-)

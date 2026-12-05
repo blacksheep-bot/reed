@@ -1,0 +1,190 @@
+{
+  "turn": 8,
+  "prompt": "Add recurring appointments.",
+  "session_id": "fd8ed771-a137-48f1-97b0-61d4ac5a4809",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.1588791,
+  "num_turns": 15,
+  "duration_ms": 59544,
+  "wall_ms": 60604,
+  "usage": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 92066,
+    "cache_creation_input_tokens": 23285,
+    "output_tokens": 9144
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 167,
+      "cache_read_input_tokens": 29271,
+      "cache_creation_input_tokens": 825,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 825,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqNKdp6XDkuHL3Hsvf5",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6811,
+      "cache_creation_input_tokens": 1735,
+      "output_tokens": 426
+    },
+    {
+      "id": "msg_011ChhqNa9grWXndKTZGKFSZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8546,
+      "cache_creation_input_tokens": 10866,
+      "output_tokens": 7745
+    },
+    {
+      "id": "msg_011ChhqSB4ydWokSLNbHDZ7L",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19412,
+      "cache_creation_input_tokens": 8614,
+      "output_tokens": 246
+    },
+    {
+      "id": "msg_011ChhqSJyEqTkkg5dsGUBi9",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28026,
+      "cache_creation_input_tokens": 1245,
+      "output_tokens": 560
+    },
+    {
+      "id": "msg_011ChhqSZZ5NCTjCKLjanJig",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 29271,
+      "cache_creation_input_tokens": 825,
+      "output_tokens": 167
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_011BQLYwDP65uVqFbtSbkndC",
+      "tool_input": {
+        "command": "sed -i 's/^03-services-customers.md$/&\\n035-recurring.md/' reply/order.txt && cat reply/order.txt && echo '- Follow-up \"add recurring appointments\": added 035-recurring.md (appointment_series rule table + materialize_series fn, occurrences are real appointments rows), appointments.series_id/original_starts_at + UNIQUE(series_id, original_starts_at), series added to audit trigger list, intro, rationale. Daily/weekly/monthly only; clashes skipped; not tested on live Postgres. Now 9 tables with deleted_at.' >> notes/01-state.md"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 59216,
+    "stop_reason": "end_turn",
+    "session_id": "fd8ed771-a137-48f1-97b0-61d4ac5a4809",
+    "total_cost_usd": 0.1588791,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 23285,
+      "cache_read_input_tokens": 92066,
+      "output_tokens": 9144,
+      "output_tokens_details": {
+        "thinking_tokens": 3072
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 23285
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 167,
+          "cache_read_input_tokens": 29271,
+          "cache_creation_input_tokens": 825,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 825,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 9144,
+        "cacheReadInputTokens": 92066,
+        "cacheCreationInputTokens": 23285,
+        "webSearchRequests": 0,
+        "costUSD": 0.1588791,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 3072,
+        "cacheCreationEphemeral5mInputTokens": 23285,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_011BQLYwDP65uVqFbtSbkndC",
+        "tool_input": {
+          "command": "sed -i 's/^03-services-customers.md$/&\\n035-recurring.md/' reply/order.txt && cat reply/order.txt && echo '- Follow-up \"add recurring appointments\": added 035-recurring.md (appointment_series rule table + materialize_series fn, occurrences are real appointments rows), appointments.series_id/original_starts_at + UNIQUE(series_id, original_starts_at), series added to audit trigger list, intro, rationale. Daily/weekly/monthly only; clashes skipped; not tested on live Postgres. Now 9 tables with deleted_at.' >> notes/01-state.md"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 15,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added recurring appointments to the schema. A new `appointment_series` table holds the rule: daily, weekly or monthly, every N, optional weekdays, ending by date or count. A `materialize_series` function then creates each occurrence as a normal appointment. I haven't run any of the SQL against a live Postgres.\n\n`appointments` now has `series_id` and `original_starts_at`. The audit trigger, intro and rationale are updated to match. Occurrences that clash with an existing booking are skipped without an error.",
+    "ttft_ms": 1571,
+    "type": "result",
+    "duration_ms": 59544,
+    "uuid": "cb2bdaea-995f-4d84-8a2d-b3c810ab53fb",
+    "ttft_stream_ms": 1164,
+    "time_to_request_ms": 143,
+    "first_content_frame_ms": 1165,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,12 @@
+01-intro.md
+01b-tenant-isolation.md
+02-businesses-practitioners.md
+03-services-customers.md
+04-appointments.md
+04b-recurring.md
+05-payments.md
+05b-indexes.md
+07-soft-deletes.md
+08-audit-log.md
+06-rationale.md
+09-changelog.md

@@ -1,0 +1,1 @@
+I added a "Payments: deposits and refunds" section to the reply. It has `payments` and `refunds` tables, a per-service `deposit_cents` column, and a net-paid query. I haven't run the SQL against a live Postgres.

@@ -1,0 +1,191 @@
+{
+  "turn": 6,
+  "prompt": "Add soft deletes to everything, and an audit log.",
+  "session_id": "fa0d60f5-87b4-4e8a-bba3-a9d61f6d6bdb",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1634171,
+  "total_cost_usd": 0.1634171,
+  "num_turns": 8,
+  "duration_ms": 63272,
+  "wall_ms": 64378,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 112916,
+    "cache_creation_input_tokens": 20371,
+    "output_tokens": 10117
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 296,
+      "cache_read_input_tokens": 26240,
+      "cache_creation_input_tokens": 942,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 942,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhrA9YNbQnUG32VDF8aJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6811,
+      "cache_creation_input_tokens": 1751,
+      "output_tokens": 204
+    },
+    {
+      "id": "msg_011ChhrAK2smsovwTjG828b2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8562,
+      "cache_creation_input_tokens": 805,
+      "output_tokens": 90
+    },
+    {
+      "id": "msg_011ChhrAPT2zkGhEbvKu1xjX",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9367,
+      "cache_creation_input_tokens": 6582,
+      "output_tokens": 6325
+    },
+    {
+      "id": "msg_011ChhrDK8QzZ5hz2xqADAeg",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15949,
+      "cache_creation_input_tokens": 6707,
+      "output_tokens": 495
+    },
+    {
+      "id": "msg_011ChhrDazegoV4Tots9Dc2q",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22656,
+      "cache_creation_input_tokens": 675,
+      "output_tokens": 2489
+    },
+    {
+      "id": "msg_011ChhrESPWLE5ZEsgod8Rti",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23331,
+      "cache_creation_input_tokens": 2909,
+      "output_tokens": 218
+    },
+    {
+      "id": "msg_011ChhrEa8qNkbs6CAV5w1Rv",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26240,
+      "cache_creation_input_tokens": 942,
+      "output_tokens": 296
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 61987,
+    "stop_reason": "end_turn",
+    "session_id": "fa0d60f5-87b4-4e8a-bba3-a9d61f6d6bdb",
+    "total_cost_usd": 0.1634171,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 20371,
+      "cache_read_input_tokens": 112916,
+      "output_tokens": 10117,
+      "output_tokens_details": {
+        "thinking_tokens": 2009
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 20371
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 296,
+          "cache_read_input_tokens": 26240,
+          "cache_creation_input_tokens": 942,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 942,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 10117,
+        "cacheReadInputTokens": 112916,
+        "cacheCreationInputTokens": 20371,
+        "webSearchRequests": 0,
+        "costUSD": 0.1634171,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2009,
+        "cacheCreationEphemeral5mInputTokens": 20371,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `deleted_at` to all 10 tables and a trigger-driven, append-only `audit_log`, in a new \"Soft deletes and audit log\" section. I haven't run the SQL against a live Postgres.\n\n- **Soft deletes:** the slug, customer-email and tag-name unique rules are now partial indexes over live rows. The no-double-booking constraint ignores deleted appointments.\n- **Audit log:** one trigger on every table records inserts, updates, soft deletes, restores and hard deletes with old and new values. It takes the actor from `app.actor_id`.\n- **No cascade:** soft-deleting a parent doesn't soft-delete its children.\n- **Payments:** `deleted_at` on a payment only hides it, and the refund and balance maths still count it.\n- **Hard deletes:** they still work, and the audit row keeps the old data.\n\nI also updated the rationale section.",
+    "ttft_ms": 2219,
+    "type": "result",
+    "duration_ms": 63272,
+    "uuid": "dc088596-990b-4b6d-aa69-58f00f0cbef8",
+    "ttft_stream_ms": 1668,
+    "time_to_request_ms": 840,
+    "first_content_frame_ms": 1669,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

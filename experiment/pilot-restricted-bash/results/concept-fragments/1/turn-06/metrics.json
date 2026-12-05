@@ -1,0 +1,266 @@
+{
+  "turn": 6,
+  "prompt": "Add soft deletes to everything, and an audit log.",
+  "session_id": "29f7f3f8-e278-4b89-960f-0c1a1c45e79e",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.2876816,
+  "num_turns": 27,
+  "duration_ms": 99440,
+  "wall_ms": 100387,
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 221701,
+    "cache_creation_input_tokens": 33991,
+    "output_tokens": 18049
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 585,
+      "cache_read_input_tokens": 38847,
+      "cache_creation_input_tokens": 1955,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1955,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqDBtyQrLMLZX3VqhLw",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6811,
+      "cache_creation_input_tokens": 1717,
+      "output_tokens": 172
+    },
+    {
+      "id": "msg_011ChhqDKhn9yMyDjoGZA9Fj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8528,
+      "cache_creation_input_tokens": 989,
+      "output_tokens": 162
+    },
+    {
+      "id": "msg_011ChhqDS9yBux3Aiszmk3kj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9517,
+      "cache_creation_input_tokens": 188,
+      "output_tokens": 185
+    },
+    {
+      "id": "msg_011ChhqDZYicZCfgiPAZq1eC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9705,
+      "cache_creation_input_tokens": 5957,
+      "output_tokens": 4389
+    },
+    {
+      "id": "msg_011ChhqFQwrBHHpd4W5hLLRM",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15662,
+      "cache_creation_input_tokens": 4441,
+      "output_tokens": 2972
+    },
+    {
+      "id": "msg_011ChhqGRjkoDtveSbLw31uH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20103,
+      "cache_creation_input_tokens": 3068,
+      "output_tokens": 189
+    },
+    {
+      "id": "msg_011ChhqGYmRcn5A5zZC8NLrn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23171,
+      "cache_creation_input_tokens": 206,
+      "output_tokens": 1221
+    },
+    {
+      "id": "msg_011ChhqH7VB8rCoCnvS4FfaK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23377,
+      "cache_creation_input_tokens": 7558,
+      "output_tokens": 3572
+    },
+    {
+      "id": "msg_011ChhqJLX2tnnd8mnSJrQZ2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30935,
+      "cache_creation_input_tokens": 4110,
+      "output_tokens": 3272
+    },
+    {
+      "id": "msg_011ChhqKdWGBvzw5qnH2re7v",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 35045,
+      "cache_creation_input_tokens": 3802,
+      "output_tokens": 1330
+    },
+    {
+      "id": "msg_011ChhqLAHvsjE5DugLzfx81",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 38847,
+      "cache_creation_input_tokens": 1955,
+      "output_tokens": 585
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_0135x2fq372Py6NmtVYqSSXP",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-fragments/1-2026-12-05T02-57-15-375Z/project-md/sessions/exp/fragments/reply && for f in 01* 02* 03* 035* 04* 045* 05*; do echo \"=== $f\"; cat $f; done"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01CiHS2cWdRyieqVEkF3YjP4",
+      "tool_input": {
+        "command": "cat > /tmp/edit_frag.py <<'EOF'\nimport sys\ndef sub(f, pairs):\n    s = open(f).read()\n    for a, b in pairs:\n        assert s.count(a) == 1, (f, a)\n        s = s.replace(a, b)\n    open(f, 'w').write(s)\n\nDEL = \"  deleted_at   timestamptz,                    -- soft delete; NULL = live\\n\"\n\nsub('01-intro.md', [(\"so tenant isolation is enforced by constraints.\",\n \"so tenant isolation is enforced by constraints. Every table except `audit_log` also has a nullable `deleted_at` (soft delete; `NULL` = live), and every change is recorded in `audit_log`. Uniqueness rules that should only apply to live rows are partial unique indexes (`WHERE deleted_at IS NULL`).\")])\n\nsub('02-businesses-practitioners.md', [\n (\"  slug        text NOT NULL UNIQUE,\", \"  slug        text NOT NULL,\"),\n (\"  updated_at  timestamptz NOT NULL DEFAULT now()\\n);\\n\\nCREATE TABLE practitioners\",\n  \"  updated_at  timestamptz NOT NULL DEFAULT now(),\\n  deleted_at  timestamptz\\n);\\nCREATE UNIQUE INDEX businesses_slug_live ON businesses (slug) WHERE deleted_at IS NULL;\\n\\nCREATE TABLE practitioners\"),\n (\"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  UNIQUE (business_id, id),                      -- target for composite FKs\\n  UNIQUE (business_id, email)\\n);\",\n  \"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  deleted_at   timestamptz,\\n  UNIQUE (business_id, id)                       -- target for composite FKs\\n);\\nCREATE UNIQUE INDEX practitioners_email_live ON practitioners (business_id, email) WHERE deleted_at IS NULL;\"),\n (\"  end_time        time NOT NULL,\\n  CHECK\", \"  end_time        time NOT NULL,\\n  deleted_at      timestamptz,\\n  CHECK\"),\n])\n\nsub('03-services-customers.md', [\n (\"  created_at       timestamptz NOT NULL DEFAULT now(),\\n  UNIQUE (business_id, id)\\n);\",\n  \"  created_at       timestamptz NOT NULL DEFAULT now(),\\n  deleted_at       timestamptz,\\n  UNIQUE (business_id, id)\\n);\"),\n (\"CREATE TABLE practitioner_services (\\n  business_id     uuid NOT NULL,\\n  practitioner_id uuid NOT NULL,\\n  service_id      uuid NOT NULL,\\n  PRIMARY KEY (practitioner_id, service_id),\\n\",\n  \"CREATE TABLE practitioner_services (\\n  id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),\\n  business_id     uuid NOT NULL,\\n  practitioner_id uuid NOT NULL,\\n  service_id      uuid NOT NULL,\\n  deleted_at      timestamptz,\\n\"),\n (\"REFERENCES services(business_id, id)      ON DELETE CASCADE\\n);\\n\",\n  \"REFERENCES services(business_id, id)      ON DELETE CASCADE\\n);\\nCREATE UNIQUE INDEX practitioner_services_live ON practitioner_services (practitioner_id, service_id) WHERE deleted_at IS NULL;\\n\"),\n (\"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  UNIQUE (business_id, id),\\n  UNIQUE (business_id, email)\\n);\",\n  \"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  deleted_at   timestamptz,\\n  UNIQUE (business_id, id)\\n);\\nCREATE UNIQUE INDEX customers_email_live ON customers (business_id, email) WHERE deleted_at IS NULL;\"),\n])\n\nsub('035-customer-tags.md', [\n (\"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  UNIQUE (business_id, id),\\n  UNIQUE (business_id, name)          -- \\\"VIP\\\" and \\\"vip\\\" are the same tag\\n);\",\n  \"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  deleted_at   timestamptz,\\n  UNIQUE (business_id, id)\\n);\\n-- \\\"VIP\\\" and \\\"vip\\\" are the same tag (citext)\\nCREATE UNIQUE INDEX tags_name_live ON tags (business_id, name) WHERE deleted_at IS NULL;\"),\n (\"CREATE TABLE customer_tags (\\n  business_id  uuid NOT NULL,\\n  customer_id  uuid NOT NULL,\\n  tag_id       uuid NOT NULL,\\n  created_at   timestamptz NOT NULL DEFAULT now(),\\n  PRIMARY KEY (customer_id, tag_id),\\n\",\n  \"CREATE TABLE customer_tags (\\n  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),\\n  business_id  uuid NOT NULL,\\n  customer_id  uuid NOT NULL,\\n  tag_id       uuid NOT NULL,\\n  created_at   timestamptz NOT NULL DEFAULT now(),\\n  deleted_at   timestamptz,\\n\"),\n (\"CREATE INDEX customer_tags_tag_idx ON customer_tags (tag_id, customer_id);\",\n  \"CREATE UNIQUE INDEX customer_tags_live ON customer_tags (customer_id, tag_id) WHERE deleted_at IS NULL;\\nCREATE INDEX customer_tags_tag_idx ON customer_tags (tag_id, customer_id) WHERE deleted_at IS NULL;\"),\n (\"JOIN customer_tags ct ON ct.customer_id = c.id\\nJOIN tags t ON t.id = ct.tag_id\\nWHERE c.business_id = $1 AND t.name\",\n  \"JOIN customer_tags ct ON ct.customer_id = c.id AND ct.deleted_at IS NULL\\nJOIN tags t ON t.id = ct.tag_id AND t.deleted_at IS NULL\\nWHERE c.business_id = $1 AND c.deleted_at IS NULL AND t.name\"),\n])\n\nsub('04-appointments.md', [\n (\"  updated_at   timestamptz NOT NULL DEFAULT now(),\\n  CHECK (ends_at\", \"  updated_at   timestamptz NOT NULL DEFAULT now(),\\n  deleted_at   timestamptz,\\n  CHECK (ends_at\"),\n (\"WHERE (status IN ('pending','confirmed'))\", \"WHERE (status IN ('pending','confirmed') AND deleted_at IS NULL)\"),\n (\"-- a practitioner cannot have overlapping active appointments\", \"-- a practitioner cannot have overlapping active, non-deleted appointments\"),\n])\n\nsub('045-payments.md', [\n (\"  updated_at         timestamptz NOT NULL DEFAULT now(),\\n\\n  UNIQUE (business_id, id),\",\n  \"  updated_at         timestamptz NOT NULL DEFAULT now(),\\n  deleted_at         timestamptz,\\n\\n  UNIQUE (business_id, id),\"),\n (\"     AND status <> 'failed' AND id <> NEW.id;\", \"     AND status <> 'failed' AND deleted_at IS NULL AND id <> NEW.id;\"),\n (\"  IF NEW.kind <> 'refund' OR NEW.status = 'failed' THEN\", \"  IF NEW.kind <> 'refund' OR NEW.status = 'failed' OR NEW.deleted_at IS NOT NULL THEN\"),\n (\"WHERE status = 'succeeded'\\nGROUP BY\", \"WHERE status = 'succeeded' AND deleted_at IS NULL\\nGROUP BY\"),\n])\nEOF\npython3 -I /tmp/edit_frag.py && echo ok"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01SqxpaNzdg7V1Un2cFv62Fq",
+      "tool_input": {
+        "command": "python3 -I /tmp/claude-0/s/794509531196/scratchpad/exp/tools/edit_frag.py /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-fragments/1-2026-12-05T02-57-15-375Z/project-md/sessions/exp/fragments/reply"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 98900,
+    "stop_reason": "end_turn",
+    "session_id": "29f7f3f8-e278-4b89-960f-0c1a1c45e79e",
+    "total_cost_usd": 0.2876816,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 33991,
+      "cache_read_input_tokens": 221701,
+      "output_tokens": 18049,
+      "output_tokens_details": {
+        "thinking_tokens": 2033
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 33991
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 585,
+          "cache_read_input_tokens": 38847,
+          "cache_creation_input_tokens": 1955,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1955,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 18049,
+        "cacheReadInputTokens": 221701,
+        "cacheCreationInputTokens": 33991,
+        "webSearchRequests": 0,
+        "costUSD": 0.2876816,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2033,
+        "cacheCreationEphemeral5mInputTokens": 33991,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_0135x2fq372Py6NmtVYqSSXP",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-fragments/1-2026-12-05T02-57-15-375Z/project-md/sessions/exp/fragments/reply && for f in 01* 02* 03* 035* 04* 045* 05*; do echo \"=== $f\"; cat $f; done"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01CiHS2cWdRyieqVEkF3YjP4",
+        "tool_input": {
+          "command": "cat > /tmp/edit_frag.py <<'EOF'\nimport sys\ndef sub(f, pairs):\n    s = open(f).read()\n    for a, b in pairs:\n        assert s.count(a) == 1, (f, a)\n        s = s.replace(a, b)\n    open(f, 'w').write(s)\n\nDEL = \"  deleted_at   timestamptz,                    -- soft delete; NULL = live\\n\"\n\nsub('01-intro.md', [(\"so tenant isolation is enforced by constraints.\",\n \"so tenant isolation is enforced by constraints. Every table except `audit_log` also has a nullable `deleted_at` (soft delete; `NULL` = live), and every change is recorded in `audit_log`. Uniqueness rules that should only apply to live rows are partial unique indexes (`WHERE deleted_at IS NULL`).\")])\n\nsub('02-businesses-practitioners.md', [\n (\"  slug        text NOT NULL UNIQUE,\", \"  slug        text NOT NULL,\"),\n (\"  updated_at  timestamptz NOT NULL DEFAULT now()\\n);\\n\\nCREATE TABLE practitioners\",\n  \"  updated_at  timestamptz NOT NULL DEFAULT now(),\\n  deleted_at  timestamptz\\n);\\nCREATE UNIQUE INDEX businesses_slug_live ON businesses (slug) WHERE deleted_at IS NULL;\\n\\nCREATE TABLE practitioners\"),\n (\"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  UNIQUE (business_id, id),                      -- target for composite FKs\\n  UNIQUE (business_id, email)\\n);\",\n  \"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  deleted_at   timestamptz,\\n  UNIQUE (business_id, id)                       -- target for composite FKs\\n);\\nCREATE UNIQUE INDEX practitioners_email_live ON practitioners (business_id, email) WHERE deleted_at IS NULL;\"),\n (\"  end_time        time NOT NULL,\\n  CHECK\", \"  end_time        time NOT NULL,\\n  deleted_at      timestamptz,\\n  CHECK\"),\n])\n\nsub('03-services-customers.md', [\n (\"  created_at       timestamptz NOT NULL DEFAULT now(),\\n  UNIQUE (business_id, id)\\n);\",\n  \"  created_at       timestamptz NOT NULL DEFAULT now(),\\n  deleted_at       timestamptz,\\n  UNIQUE (business_id, id)\\n);\"),\n (\"CREATE TABLE practitioner_services (\\n  business_id     uuid NOT NULL,\\n  practitioner_id uuid NOT NULL,\\n  service_id      uuid NOT NULL,\\n  PRIMARY KEY (practitioner_id, service_id),\\n\",\n  \"CREATE TABLE practitioner_services (\\n  id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),\\n  business_id     uuid NOT NULL,\\n  practitioner_id uuid NOT NULL,\\n  service_id      uuid NOT NULL,\\n  deleted_at      timestamptz,\\n\"),\n (\"REFERENCES services(business_id, id)      ON DELETE CASCADE\\n);\\n\",\n  \"REFERENCES services(business_id, id)      ON DELETE CASCADE\\n);\\nCREATE UNIQUE INDEX practitioner_services_live ON practitioner_services (practitioner_id, service_id) WHERE deleted_at IS NULL;\\n\"),\n (\"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  UNIQUE (business_id, id),\\n  UNIQUE (business_id, email)\\n);\",\n  \"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  deleted_at   timestamptz,\\n  UNIQUE (business_id, id)\\n);\\nCREATE UNIQUE INDEX customers_email_live ON customers (business_id, email) WHERE deleted_at IS NULL;\"),\n])\n\nsub('035-customer-tags.md', [\n (\"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  UNIQUE (business_id, id),\\n  UNIQUE (business_id, name)          -- \\\"VIP\\\" and \\\"vip\\\" are the same tag\\n);\",\n  \"  created_at   timestamptz NOT NULL DEFAULT now(),\\n  deleted_at   timestamptz,\\n  UNIQUE (business_id, id)\\n);\\n-- \\\"VIP\\\" and \\\"vip\\\" are the same tag (citext)\\nCREATE UNIQUE INDEX tags_name_live ON tags (business_id, name) WHERE deleted_at IS NULL;\"),\n (\"CREATE TABLE customer_tags (\\n  business_id  uuid NOT NULL,\\n  customer_id  uuid NOT NULL,\\n  tag_id       uuid NOT NULL,\\n  created_at   timestamptz NOT NULL DEFAULT now(),\\n  PRIMARY KEY (customer_id, tag_id),\\n\",\n  \"CREATE TABLE customer_tags (\\n  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),\\n  business_id  uuid NOT NULL,\\n  customer_id  uuid NOT NULL,\\n  tag_id       uuid NOT NULL,\\n  created_at   timestamptz NOT NULL DEFAULT now(),\\n  deleted_at   timestamptz,\\n\"),\n (\"CREATE INDEX customer_tags_tag_idx ON customer_tags (tag_id, customer_id);\",\n  \"CREATE UNIQUE INDEX customer_tags_live ON customer_tags (customer_id, tag_id) WHERE deleted_at IS NULL;\\nCREATE INDEX customer_tags_tag_idx ON customer_tags (tag_id, customer_id) WHERE deleted_at IS NULL;\"),\n (\"JOIN customer_tags ct ON ct.customer_id = c.id\\nJOIN tags t ON t.id = ct.tag_id\\nWHERE c.business_id = $1 AND t.name\",\n  \"JOIN customer_tags ct ON ct.customer_id = c.id AND ct.deleted_at IS NULL\\nJOIN tags t ON t.id = ct.tag_id AND t.deleted_at IS NULL\\nWHERE c.business_id = $1 AND c.deleted_at IS NULL AND t.name\"),\n])\n\nsub('04-appointments.md', [\n (\"  updated_at   timestamptz NOT NULL DEFAULT now(),\\n  CHECK (ends_at\", \"  updated_at   timestamptz NOT NULL DEFAULT now(),\\n  deleted_at   timestamptz,\\n  CHECK (ends_at\"),\n (\"WHERE (status IN ('pending','confirmed'))\", \"WHERE (status IN ('pending','confirmed') AND deleted_at IS NULL)\"),\n (\"-- a practitioner cannot have overlapping active appointments\", \"-- a practitioner cannot have overlapping active, non-deleted appointments\"),\n])\n\nsub('045-payments.md', [\n (\"  updated_at         timestamptz NOT NULL DEFAULT now(),\\n\\n  UNIQUE (business_id, id),\",\n  \"  updated_at         timestamptz NOT NULL DEFAULT now(),\\n  deleted_at         timestamptz,\\n\\n  UNIQUE (business_id, id),\"),\n (\"     AND status <> 'failed' AND id <> NEW.id;\", \"     AND status <> 'failed' AND deleted_at IS NULL AND id <> NEW.id;\"),\n (\"  IF NEW.kind <> 'refund' OR NEW.status = 'failed' THEN\", \"  IF NEW.kind <> 'refund' OR NEW.status = 'failed' OR NEW.deleted_at IS NOT NULL THEN\"),\n (\"WHERE status = 'succeeded'\\nGROUP BY\", \"WHERE status = 'succeeded' AND deleted_at IS NULL\\nGROUP BY\"),\n])\nEOF\npython3 -I /tmp/edit_frag.py && echo ok"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01SqxpaNzdg7V1Un2cFv62Fq",
+        "tool_input": {
+          "command": "python3 -I /tmp/claude-0/s/794509531196/scratchpad/exp/tools/edit_frag.py /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-fragments/1-2026-12-05T02-57-15-375Z/project-md/sessions/exp/fragments/reply"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 27,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `deleted_at` to every table and a new `audit_log` table with triggers. I haven't run any of it on a live Postgres.\n\n- **Soft deletes:** all 10 tables now have a nullable `deleted_at`, where `NULL` means live. Hard `DELETE` is blocked by trigger unless a purge job sets `app.allow_hard_delete`.\n- **Unique rules:** emails, slugs, tag names and the two join-table pairs are now partial unique indexes on live rows, so a deleted value can be re-used. `practitioner_services` and `customer_tags` got an `id` primary key so rows can be deleted and re-added. The double-booking constraint ignores deleted appointments.\n- **Queries updated:** the tag search, the net-deposit query and the refund total now skip deleted rows.\n- **Audit log:** one trigger records every insert, update, soft delete, restore and purge, with the old and new row, the changed columns and the actor. The actor comes from `app.actor_id`, which your app sets per transaction. The log is append-only and has no foreign key to `businesses`, so it survives a purge.\n- **Limits to know:**\n  - Soft deletes don't cascade. Deleting a customer leaves their appointments live, so do that explicitly if you want it.\n  - Foreign keys don't check `deleted_at`.\n  - The audit log copies full rows, including customer details, so it needs its own retention and redaction policy.\n\nThe changes are in the schema fragments, the new `055-audit-log.md`, and the rationale.",
+    "ttft_ms": 1133,
+    "type": "result",
+    "duration_ms": 99440,
+    "uuid": "a0cc6b13-99d3-4dac-a30b-6a56a46f9efa",
+    "ttft_stream_ms": 695,
+    "time_to_request_ms": 123,
+    "first_content_frame_ms": 695,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

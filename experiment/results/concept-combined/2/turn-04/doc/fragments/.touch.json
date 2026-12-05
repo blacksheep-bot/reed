@@ -1,0 +1,41 @@
+{
+  "turn": 4,
+  "files": {
+    "reply/01-intro.md": {
+      "hash": "5e1023fd4d0081a08fd2c74cbd87c5cd71338d1d",
+      "turn": 3
+    },
+    "reply/02-setup.md": {
+      "hash": "f85d3ee2ed73b1acd7ae20c42bc59b774a0b6838",
+      "turn": 1
+    },
+    "reply/03-core-tables.md": {
+      "hash": "e470e66ef4a788800929a765b3aa8165e27697ae",
+      "turn": 2
+    },
+    "reply/04-scheduling-tables.md": {
+      "hash": "bcfc29fdfda1d01813089736e155deea17b408a6",
+      "turn": 4
+    },
+    "reply/05-appointments.md": {
+      "hash": "5b75cd3c0c07bd0cdf9bfba859742ed1c104cfb6",
+      "turn": 4
+    },
+    "reply/055-payments.md": {
+      "hash": "4cbad9a0f6d97d6c6753601bff43870ada3a36e2",
+      "turn": 4
+    },
+    "reply/057-tags.md": {
+      "hash": "4fb298ef5e10cf32526fc51e0f105aca19f25ffe",
+      "turn": 3
+    },
+    "reply/06-rationale.md": {
+      "hash": "194bde6bbc0e5afe70ca9200a056b6a2e0072598",
+      "turn": 4
+    },
+    "notes/design-assumptions.md": {
+      "hash": "44cbb100b02c5afdfd2f3ec429ecd6782f47b09a",
+      "turn": 4
+    }
+  }
+}

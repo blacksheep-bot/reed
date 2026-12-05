@@ -1,0 +1,7 @@
+I added an indexes section to `reply.md`, and I haven't run the SQL.
+
+- **SQL:** the scattered `CREATE INDEX` lines are now one named block after the audit log table, grouped by query pattern. It covers calendars, customer history, series, availability, customer search, payments and the audit log. It also adds `pg_trgm` for fuzzy customer-name search.
+- **Query table:** a new "Indexes" table before the rationale maps each query pattern to its index. The no-double-booking exclusion constraint and the unique indexes appear in it where they already cover a query.
+- **Rationale:** I added a bullet on the index choices and one on caveats. The main caveat is that partial indexes don't serve foreign-key checks on hard deletes.
+
+I made three changes to the existing indexes. The generator index now leads with `materialized_through`, since that job runs across tenants. I dropped the low-value `time_off (business_id)` index. Working hours are now indexed by `(practitioner_id, weekday)`.

@@ -1,0 +1,10 @@
+# Notes
+- Task: Postgres schema for bookings app (businesses, practitioners, services, customers, appointments) with columns/types + short rationale.
+- Delivered in reply.md. Added extras: practitioner_working_hours, practitioner_services (join).
+- Payments request: "we take deposits and can refund". Added services.deposit_cents, appointments.deposit_cents, payments, refunds tables + enums.
+- Assumptions: multi-tenant by business_id; customers scoped per business; cents for money; provider assumed Stripe-like with webhooks (provider not confirmed); deposits only (no full-payment/tips/payouts); no external sources used.
+- Tagging request was made, then withdrawn by user ("we're not doing that"); tags/customer_tags removed everywhere.
+- Possible follow-ups: ask which provider, forfeit-deposit/cancellation policy (refund window), time off table, RLS policies, recurring appointments, full runnable DDL.
+- Multi-tenant request: added business_id + composite FKs to practitioner_working_hours and practitioner_services (the only tables lacking it); idempotency keys now unique per business; RLS described in rationale, no policy DDL written. Practitioner/user auth for tenants not modeled.
+- Recurring request: added appointment_series table (freq/interval/weekdays/start_date/start_time local, until or max_occurrences, materialized_through horizon) + appointments.series_id/occurrence_date/is_exception, unique(series_id, occurrence_date), series operations list. Assumed: materialize occurrences on rolling horizon (~12 wks), conflicts skipped and reported, edit-following = split series, deposit-per-occurrence charging timing undecided. Audit trigger should also be attached to appointment_series.
+- Soft delete + audit request: added deleted_at(/deleted_by) to all tables, partial uniques, Soft deletes section, audit_log table + generic trigger (jsonb snapshots, append-only). Assumed: no DELETE by app, payments/refunds blocked from soft delete, deleted_by only on actor-facing tables, RLS tenant-only.

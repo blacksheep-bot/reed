@@ -1,0 +1,256 @@
+{
+  "turn": 5,
+  "prompt": "Rename staff to practitioners everywhere.",
+  "session_id": "b1684e3c-3b17-4f08-a6ba-0697fd2b3986",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.1378084,
+  "num_turns": 25,
+  "duration_ms": 42737,
+  "wall_ms": 43720,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 101014,
+    "cache_creation_input_tokens": 20994,
+    "output_tokens": 7519
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 205,
+      "cache_read_input_tokens": 21521,
+      "cache_creation_input_tokens": 6286,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 6286,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqTHCc9b2K1RrFJo4Ye",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1772,
+      "output_tokens": 140
+    },
+    {
+      "id": "msg_011ChhqTRdc7XnrjKuzNBdS6",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8585,
+      "cache_creation_input_tokens": 199,
+      "output_tokens": 182
+    },
+    {
+      "id": "msg_011ChhqTXTrKbyPxRWDmKsq8",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8784,
+      "cache_creation_input_tokens": 2400,
+      "output_tokens": 500
+    },
+    {
+      "id": "msg_011ChhqTpY1YsYbvo86tDTHr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11184,
+      "cache_creation_input_tokens": 761,
+      "output_tokens": 316
+    },
+    {
+      "id": "msg_011ChhqTyupYuC2nGqeoJfG4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11945,
+      "cache_creation_input_tokens": 864,
+      "output_tokens": 287
+    },
+    {
+      "id": "msg_011ChhqU8hQg8XBh2wVRnN5V",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 12809,
+      "cache_creation_input_tokens": 6564,
+      "output_tokens": 1483
+    },
+    {
+      "id": "msg_011ChhqUmr4PDvAufhKLnZ7F",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19373,
+      "cache_creation_input_tokens": 2148,
+      "output_tokens": 4406
+    },
+    {
+      "id": "msg_011ChhqWEmqQuZTx2qor2GtQ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 21521,
+      "cache_creation_input_tokens": 6286,
+      "output_tokens": 205
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01H5KuPZqzj6WoFWpGvqivLJ",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp && git log --oneline | head; grep -n -i staff reply.md notes.md"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01BU6BmcVP6D8wd3AsPx9WN2",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp && sed -i -E \"s/staff_(id|services|availability|time_off)/practitioner_\\1/g; s/'staff'/'practitioner'/g; s/\\bstaff\\b/practitioners/g; s/practitioners member/practitioner/g; s/practitioners email/practitioner email/g; s/practitioners login/practitioner login/g; s/Staff/Practitioners/g\" reply.md notes.md && grep -n -i -E \"practitioner\" reply.md notes.md | grep -E \"practitioners (member|email|login)|role|DEFAULT|CREATE TABLE practitioners|which\""
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01XL7QQPGMNrCvg2uhC87KzQ",
+      "tool_input": {
+        "command": "D=/tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp; sed -i -E \"s/staff_(id|services|availability|time_off)/practitioner_\\1/g; s/'staff'/'practitioner'/g; s/\\bstaff\\b/practitioners/g; s/practitioners member/practitioner/g; s/practitioners email/practitioner email/g; s/practitioners login/practitioner login/g; s/Staff/Practitioners/g\" $D/reply.md $D/notes.md; grep -n -i staff $D/reply.md $D/notes.md; grep -n -E \"role|which pract\" $D/reply.md"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01PkcSDEGDX3uFH7fiRiT6WE",
+      "tool_input": {
+        "command": "cp /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp/reply.md /tmp/reply.bak && python3 -I - <<'EOF'\nimport re\np='/tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp/reply.md'\ns=open(p).read()\ns=re.sub(r\"staff_(id|services|availability|time_off)\",r\"practitioner_\\1\",s)\ns=s.replace(\"'staff'\",\"'practitioner'\")\ns=s.replace(\"a staff member\",\"a practitioner\").replace(\"which staff can\",\"which practitioners can\")\ns=s.replace(\"tenant's staff\",\"tenant's practitioner\")\ns=s.replace(\"(staff and customer email\",\"(practitioner and customer email\").replace(\"staff login\",\"practitioner login\")\ns=s.replace(\"on staff and services\",\"on practitioners and services\")\ns=re.sub(r\"\\bstaff\\b\",\"practitioners\",s)\nopen(p,'w').write(s)\nEOF\ngrep -n -i -E \"staff|practitioner\" /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp/reply.md | head -60"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 42328,
+    "stop_reason": "end_turn",
+    "session_id": "b1684e3c-3b17-4f08-a6ba-0697fd2b3986",
+    "total_cost_usd": 0.1378084,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 20994,
+      "cache_read_input_tokens": 101014,
+      "output_tokens": 7519,
+      "output_tokens_details": {
+        "thinking_tokens": 393
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 20994
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 205,
+          "cache_read_input_tokens": 21521,
+          "cache_creation_input_tokens": 6286,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6286,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 7519,
+        "cacheReadInputTokens": 101014,
+        "cacheCreationInputTokens": 20994,
+        "webSearchRequests": 0,
+        "costUSD": 0.1378084,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 393,
+        "cacheCreationEphemeral5mInputTokens": 20994,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01H5KuPZqzj6WoFWpGvqivLJ",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp && git log --oneline | head; grep -n -i staff reply.md notes.md"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01BU6BmcVP6D8wd3AsPx9WN2",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp && sed -i -E \"s/staff_(id|services|availability|time_off)/practitioner_\\1/g; s/'staff'/'practitioner'/g; s/\\bstaff\\b/practitioners/g; s/practitioners member/practitioner/g; s/practitioners email/practitioner email/g; s/practitioners login/practitioner login/g; s/Staff/Practitioners/g\" reply.md notes.md && grep -n -i -E \"practitioner\" reply.md notes.md | grep -E \"practitioners (member|email|login)|role|DEFAULT|CREATE TABLE practitioners|which\""
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01XL7QQPGMNrCvg2uhC87KzQ",
+        "tool_input": {
+          "command": "D=/tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp; sed -i -E \"s/staff_(id|services|availability|time_off)/practitioner_\\1/g; s/'staff'/'practitioner'/g; s/\\bstaff\\b/practitioners/g; s/practitioners member/practitioner/g; s/practitioners email/practitioner email/g; s/practitioners login/practitioner login/g; s/Staff/Practitioners/g\" $D/reply.md $D/notes.md; grep -n -i staff $D/reply.md $D/notes.md; grep -n -E \"role|which pract\" $D/reply.md"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01PkcSDEGDX3uFH7fiRiT6WE",
+        "tool_input": {
+          "command": "cp /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp/reply.md /tmp/reply.bak && python3 -I - <<'EOF'\nimport re\np='/tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp/reply.md'\ns=open(p).read()\ns=re.sub(r\"staff_(id|services|availability|time_off)\",r\"practitioner_\\1\",s)\ns=s.replace(\"'staff'\",\"'practitioner'\")\ns=s.replace(\"a staff member\",\"a practitioner\").replace(\"which staff can\",\"which practitioners can\")\ns=s.replace(\"tenant's staff\",\"tenant's practitioner\")\ns=s.replace(\"(staff and customer email\",\"(practitioner and customer email\").replace(\"staff login\",\"practitioner login\")\ns=s.replace(\"on staff and services\",\"on practitioners and services\")\ns=re.sub(r\"\\bstaff\\b\",\"practitioners\",s)\nopen(p,'w').write(s)\nEOF\ngrep -n -i -E \"staff|practitioner\" /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-commit-history/1-2026-12-05T03-01-48-790Z/project-md/sessions/exp/reply.md | head -60"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 25,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Renamed staff to practitioners throughout the schema and rationale, and in my notes.\n\nChanged: the SQL block, the Rationale section and `notes.md`.\nWhy: I took \"everywhere\" to mean every use of the word, not just the table name. That covers the table, the `practitioner_id` columns, the `practitioner_services`, `practitioner_availability` and `practitioner_time_off` tables, and the indexes, foreign keys and row-level-security list. It also covers the `role` value, which is now `'practitioner'`. I left the older snapshots in `replies/` alone because they're history. I haven't run the SQL.",
+    "ttft_ms": 2014,
+    "type": "result",
+    "duration_ms": 42737,
+    "uuid": "b83accd1-9933-4017-b455-bae061eb4004",
+    "ttft_stream_ms": 1186,
+    "time_to_request_ms": 128,
+    "first_content_frame_ms": 1188,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

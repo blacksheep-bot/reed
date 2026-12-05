@@ -1,0 +1,4 @@
+I scoped the two remaining unscoped objects to a business: `staff_hours` now has `business_id` with a composite FK, and the `appointment_balances` view now exposes it. I haven't run any of the SQL against a live Postgres.
+
+Changed: "services, customers and join tables", "payments", and "Rationale".
+Why: Every other table was already scoped, so I fixed only these two gaps. `businesses` is the tenant root and stays exempt. I didn't add row-level security because you didn't ask for it.

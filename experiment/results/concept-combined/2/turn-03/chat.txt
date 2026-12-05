@@ -1,0 +1,4 @@
+Added customer tagging to the schema with a per-business `tags` table and a `customer_tags` join table. I haven't run the SQL against a database.
+
+Changed: new "Customer tags" section (tables, index, example queries); intro table list; Rationale; notes.
+Why: I read "customers can be tagged" as free-form labels that each business defines and attaches to its own customers, with tenant-safe foreign keys like the rest of the schema.

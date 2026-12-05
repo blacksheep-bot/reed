@@ -1,0 +1,191 @@
+{
+  "turn": 4,
+  "prompt": "Make it multi-tenant. Every table needs to be scoped to a business.",
+  "session_id": "d198e278-bea7-4df1-9d28-81bbba3722a4",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0649289,
+  "total_cost_usd": 0.0649289,
+  "num_turns": 7,
+  "duration_ms": 25790,
+  "wall_ms": 27070,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 89234,
+    "cache_creation_input_tokens": 10031,
+    "output_tokens": 3090
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 55,
+      "cache_read_input_tokens": 16690,
+      "cache_creation_input_tokens": 154,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 154,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhr82tDmcApjVdAjSken",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1699,
+      "output_tokens": 160
+    },
+    {
+      "id": "msg_011Chhr8BwBphSTfMoFPGsDr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8512,
+      "cache_creation_input_tokens": 4380,
+      "output_tokens": 234
+    },
+    {
+      "id": "msg_011Chhr8NWBEsGfuhJ3BPpys",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 12892,
+      "cache_creation_input_tokens": 546,
+      "output_tokens": 1744
+    },
+    {
+      "id": "msg_011Chhr9Bh5c3amAj1fL5Nv7",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13438,
+      "cache_creation_input_tokens": 1759,
+      "output_tokens": 438
+    },
+    {
+      "id": "msg_011Chhr9RW2y128uj1ALWyf1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15197,
+      "cache_creation_input_tokens": 495,
+      "output_tokens": 320
+    },
+    {
+      "id": "msg_011Chhr9gQUUyosDPvnbQcGs",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15692,
+      "cache_creation_input_tokens": 998,
+      "output_tokens": 139
+    },
+    {
+      "id": "msg_011Chhr9oXMUCZZoDM5TYK7w",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16690,
+      "cache_creation_input_tokens": 154,
+      "output_tokens": 55
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 25228,
+    "stop_reason": "end_turn",
+    "session_id": "d198e278-bea7-4df1-9d28-81bbba3722a4",
+    "total_cost_usd": 0.0649289,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 10031,
+      "cache_read_input_tokens": 89234,
+      "output_tokens": 3090,
+      "output_tokens_details": {
+        "thinking_tokens": 383
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 10031
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 55,
+          "cache_read_input_tokens": 16690,
+          "cache_creation_input_tokens": 154,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 154,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 3090,
+        "cacheReadInputTokens": 89234,
+        "cacheCreationInputTokens": 10031,
+        "webSearchRequests": 0,
+        "costUSD": 0.0649289,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 383,
+        "cacheCreationEphemeral5mInputTokens": 10031,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Every table except `businesses` now carries `business_id`, and all cross-table foreign keys are composite on `(business_id, id)`. I haven't run the SQL.",
+    "ttft_ms": 1481,
+    "type": "result",
+    "duration_ms": 25790,
+    "uuid": "705a631f-6418-4ed5-9f3f-ba2264baa721",
+    "ttft_stream_ms": 1330,
+    "time_to_request_ms": 173,
+    "first_content_frame_ms": 1331,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

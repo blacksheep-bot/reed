@@ -1,0 +1,4 @@
+Renamed staff to practitioners throughout the schema and notes.
+
+Changed: the `practitioners` table, `practitioner_availability`, `practitioner_services`, every `practitioner_id` column and foreign key, the index, the comments, the rationale bullets, and `notes.md`.
+Why: I read "everywhere" as identifiers and prose alike. "Staff member" became "practitioner", and the `role` default and its comment changed to the singular `'practitioner'`. I haven't run the SQL against Postgres.

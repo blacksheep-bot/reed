@@ -1,0 +1,4 @@
+Added customer tagging to the schema: a per-business `tags` table and a `customer_tags` join table. I haven't run the SQL against a live Postgres.
+
+Changed: new section "customer tags", plus the intro, Rationale and notes.
+Why: I read "customers can be tagged" as free-form labels that each business defines for its own customers. Tags aren't added for appointments or staff, and they have no categories or built-in behaviour.

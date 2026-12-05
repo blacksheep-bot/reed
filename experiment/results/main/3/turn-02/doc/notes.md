@@ -1,0 +1,7 @@
+# Notes
+- Task: Postgres schema for bookings app (businesses, staff, services, customers, appointments) + short rationale.
+- Assumptions: single-location businesses, multi-tenant by business_id, no auth/user tables.
+- Payments added: deposit_cents on services/appointments, payments + refunds tables (provider-agnostic, provider_ref/idempotency unique). Assumed deposit-only (no full-balance/tips/invoices). Refund-total limit left to trigger/app code, not written.
+- Added beyond request: staff_services, staff_working_hours, staff_time_off (needed for availability).
+- SQL not executed against a live Postgres; written from knowledge (needs btree_gist, citext).
+- Possible follow-ups: locations, RLS policies, reminders, refund-limit trigger, cancellation-policy rules for auto-refund.

@@ -1,0 +1,1 @@
+I wrote the Postgres schema and a short rationale section to `reply.md`. I haven't run the SQL against a database.

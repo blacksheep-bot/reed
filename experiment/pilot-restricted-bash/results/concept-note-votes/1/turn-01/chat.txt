@@ -1,0 +1,1 @@
+I wrote the bookings schema as reply fragments: tables and columns for all five entities plus working hours and a staff-services join, a double-booking exclusion constraint, and a rationale section. I haven't run any of the SQL.

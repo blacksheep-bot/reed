@@ -1,0 +1,244 @@
+{
+  "turn": 6,
+  "prompt": "Add soft deletes to everything, and an audit log.",
+  "session_id": "5138d51f-ac2b-473d-93d9-53aa87e11f86",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.18899090000000002,
+  "num_turns": 18,
+  "duration_ms": 73978,
+  "wall_ms": 75002,
+  "usage": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 172209,
+    "cache_creation_input_tokens": 20632,
+    "output_tokens": 12015
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 59,
+      "cache_read_input_tokens": 27185,
+      "cache_creation_input_tokens": 260,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 260,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqB1U7P9nVzaiBPaG8z",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1695,
+      "output_tokens": 316
+    },
+    {
+      "id": "msg_011ChhqBB7YY5hHNV4uLC7MJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8508,
+      "cache_creation_input_tokens": 892,
+      "output_tokens": 150
+    },
+    {
+      "id": "msg_011ChhqBH8wW52Xy4TRFBbvG",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9400,
+      "cache_creation_input_tokens": 176,
+      "output_tokens": 190
+    },
+    {
+      "id": "msg_011ChhqBNpzLfGPF8NkG3FLV",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9576,
+      "cache_creation_input_tokens": 4228,
+      "output_tokens": 5912
+    },
+    {
+      "id": "msg_011ChhqEHW6cdvZQ6SpmGqum",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13804,
+      "cache_creation_input_tokens": 5942,
+      "output_tokens": 4477
+    },
+    {
+      "id": "msg_011ChhqFkdXZBTJPEzfZGhca",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19746,
+      "cache_creation_input_tokens": 5471,
+      "output_tokens": 162
+    },
+    {
+      "id": "msg_011ChhqFtAi89z5kM3BEAb4H",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25217,
+      "cache_creation_input_tokens": 585,
+      "output_tokens": 244
+    },
+    {
+      "id": "msg_011ChhqG1ksAfLwF3KvBFq7q",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25802,
+      "cache_creation_input_tokens": 356,
+      "output_tokens": 349
+    },
+    {
+      "id": "msg_011ChhqGESMTdE48s4JnyCpW",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26158,
+      "cache_creation_input_tokens": 1027,
+      "output_tokens": 156
+    },
+    {
+      "id": "msg_011ChhqGMRnxc6rEmRAUU9Kz",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27185,
+      "cache_creation_input_tokens": 260,
+      "output_tokens": 59
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01RQ6FTagz61Pc4HzSt1Wurd",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-note-votes/1-2026-12-05T02-57-15-412Z/project-md/sessions/exp/fragments/reply && for f in $(cat order.txt); do echo \"=== $f\"; cat $f; done"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01UJF2iUiKBH9qPoErfyvwiL",
+      "tool_input": {
+        "command": "cat > 046-soft-deletes.md <<'EOF'\n## soft deletes (every table)\n\nEvery table, including `businesses`, both join tables and `payments`, has `deleted_at timestamptz` (null = live). Like `created_at`, it is omitted from the other tables above for brevity. `practitioners`, `customers` and `tags` already showed it. `is_active` and `is_bookable` stay: they mean \"temporarily off\", `deleted_at` means \"removed\".\n\n```sql\n-- applied to all tables (businesses, practitioners, practitioner_working_hours, services,\n-- practitioner_services, customers, tags, customer_tags, appointments, payments)\nalter table customers add column deleted_at timestamptz;\n```\n\nRules that make it work:\n\n- **Uniqueness only among live rows.** Business-rule uniques become partial: `unique (business_id, email) where deleted_at is null`, same for `businesses.slug`, `practitioners.email`, `customers.email`, `tags (business_id, name)`. The PKs of `practitioner_services` and `customer_tags` are (`practitioner_id`, `service_id`) and (`customer_id`, `tag_id`), so re-adding a removed link would collide. Give those tables a surrogate `id` PK plus a partial unique index on the pair `where deleted_at is null`. Keep `unique (id, business_id)` (the composite FK target), `idempotency_key` and `(provider, provider_payment_id)` unconditional.\n- **No cascade.** Postgres FKs ignore `deleted_at`. Soft-deleting a parent does not touch children, so the app (or a trigger) must cascade it where wanted: a business takes its practitioners, services, customers and appointments with it, and a customer takes its `customer_tags`. Past appointments keep pointing at soft-deleted practitioners, services and customers, so history still renders.\n- **Double-booking constraint:** add `and deleted_at is null` to the exclusion constraint's `where`, so a deleted appointment frees the slot.\n- **Payments are the exception in practice.** A `succeeded` row must never be deleted, since it is money history. A trigger rejects setting `deleted_at` on a succeeded payment. `pending` and `failed` rows may be hidden. The derived-amounts query is unaffected.\n- **Reading live data:** the app must always filter. To make that hard to forget, expose views (`create view live_customers as select * from customers where deleted_at is null`) or add `deleted_at is null` to the RLS policy. Add `where deleted_at is null` to hot-path indexes such as `(business_id, starts_at)`.\n- **Restore** is `update ... set deleted_at = null`, and fails if it would break a partial unique index. The app then reports the conflict.\n- **Purge:** a scheduled job hard-deletes rows soft-deleted longer than the retention period (say 90 days), children first. Erasure requests for customers still use anonymisation (see the audit log for PII).\nEOF\ncat > 047-audit-log.md <<'EOF'\n## audit log\n\nOne append-only table, filled by a row-level trigger on every table above, so nothing the app does can skip it.\n\n**audit_log**\n\n| Column | Type | Notes |\n|---|---|---|\n| id | bigint | PK, generated always as identity |\n| occurred_at | timestamptz | not null default now() |\n| business_id | uuid | not null; for `businesses` rows it is the row's own id. No FK, so entries outlive purged tenants |\n| table_name | text | not null |\n| row_pk | jsonb | not null, e.g. `{\"id\": \"...\"}` or `{\"customer_id\": \"...\", \"tag_id\": \"...\"}` |\n| action | text | check in (`insert`,`update`,`soft_delete`,`restore`,`hard_delete`) |\n| changed_columns | text[] | for updates, which columns changed |\n| old_data | jsonb | row before, null on insert |\n| new_data | jsonb | row after, null on hard delete |\n| actor_type | text | check in (`practitioner`,`customer`,`system`,`webhook`) |\n| actor_id | uuid | nullable, the practitioner or customer |\n| request_id | text | ties together all changes from one request |\n\nThe app sets context at the start of each transaction: `select set_config('app.actor_type', 'practitioner', true), set_config('app.actor_id', $1, true), set_config('app.request_id', $2, true);`. Unset means `system`.\n\n```sql\ncreate function audit_trigger() returns trigger language plpgsql as $$\ndeclare\n  v_old jsonb := case when tg_op <> 'INSERT' then to_jsonb(old) end;\n  v_new jsonb := case when tg_op <> 'DELETE' then to_jsonb(new) end;\n  v_row jsonb := coalesce(v_new, v_old);\n  v_action text;\n  v_changed text[];\nbegin\n  if tg_op = 'INSERT' then v_action := 'insert';\n  elsif tg_op = 'DELETE' then v_action := 'hard_delete';\n  elsif old.deleted_at is null and new.deleted_at is not null then v_action := 'soft_delete';\n  elsif old.deleted_at is not null and new.deleted_at is null then v_action := 'restore';\n  else v_action := 'update';\n  end if;\n\n  if tg_op = 'UPDATE' then\n    select array_agg(n.key) into v_changed\n    from jsonb_each(v_new) n\n    where v_old -> n.key is distinct from n.value and n.key <> 'updated_at';\n    if v_changed is null then return null; end if;  -- no-op update\n  end if;\n\n  insert into audit_log (business_id, table_name, row_pk, action, changed_columns,\n                         old_data, new_data, actor_type, actor_id, request_id)\n  values (\n    coalesce((v_row ->> 'business_id')::uuid, (v_row ->> 'id')::uuid),\n    tg_table_name,\n    (select jsonb_object_agg(k, v_row -> k) from unnest(tg_argv) k),  -- pk columns\n    v_action, v_changed, v_old, v_new,\n    coalesce(nullif(current_setting('app.actor_type', true), ''), 'system'),\n    nullif(current_setting('app.actor_id', true), '')::uuid,\n    nullif(current_setting('app.request_id', true), '')\n  );\n  return null;\nend $$;\n\ncreate trigger customers_audit after insert or update or delete on customers\n  for each row execute function audit_trigger('id');\ncreate trigger customer_tags_audit after insert or update or delete on customer_tags\n  for each row execute function audit_trigger('id');  -- surrogate PK, see soft deletes\n-- repeat for every table\n\n-- append-only\nrevoke update, delete, truncate on audit_log from app_role;\ncreate index audit_log_row_idx on audit_log (business_id, table_name, occurred_at desc);\ncreate index audit_log_actor_idx on audit_log (business_id, actor_id, occurred_at desc);\n```\n\nNotes:\n\n- **PII:** `old_data`/`new_data` copy customer name, email and phone, which conflicts with erasure. Either drop those keys in the trigger for `customers` (log only `changed_columns`), or have the anonymisation routine also scrub that customer's audit rows. Decide before launch.\n- **Volume:** partition `audit_log` by month on `occurred_at` and detach old partitions to cold storage. `payments` and `appointments` give the most rows.\n- **Scope:** `audit_log` itself is not audited. Changes made by superusers or direct DB access bypass the app context (actor shows as `system`) but are still logged by the trigger.\n- **History view:** \"who cancelled this appointment\" is `select * from audit_log where table_name = 'appointments' and row_pk = '{\"id\": \"<id>\"}' order by id`.\nEOF\npython3 - <<'EOF'\nimport re\np='order.txt'\ns=open(p).read().replace('045-payments.md\\n','045-payments.md\\n046-soft-deletes.md\\n047-audit-log.md\\n')\nopen(p,'w').write(s)\n\np='01-overview.md'\ns=open(p).read()\ns=s.replace(\"`created_at`/`updated_at timestamptz not null default now()` on every table (omitted below for brevity)\",\"`created_at`/`updated_at timestamptz not null default now()` and a nullable `deleted_at timestamptz` (soft delete, see below) on every table (omitted below for brevity unless relevant), every change recorded by trigger in `audit_log`\")\nopen(p,'w').write(s)\n\np='035-customer-tags.md'\ns=open(p).read()\ns=s.replace(\"Deleting a tag is a soft delete, and the app hides soft-deleted tags. Hard-deleting one cascades to its `customer_tags` rows.\",\"Deleting a tag is a soft delete, and the app hides soft-deleted tags. Removing a tag from a customer soft-deletes the `customer_tags` row. Its PK changes to a surrogate `id`, see soft deletes. Hard-deleting a tag (purge) cascades to its `customer_tags` rows.\")\nopen(p,'w').write(s)\n\np='04-appointments.md'\ns=open(p).read()\ns=s.replace(\"where (status in ('booked'));\",\"where (status in ('booked') and deleted_at is null);\")\nopen(p,'w').write(s)\n\np='05-rationale.md'\ns=open(p).read()\ns=s.replace(\"- **Soft deletes on practitioners and customers:** history stays intact for past appointments. Use anonymisation for erasure requests.\",\"- **Soft deletes everywhere:** one nullable `deleted_at` per table keeps history intact and deletes reversible. The cost is that uniqueness must be partial and parent-child cascades are manual. Use anonymisation for erasure requests.\\n- **Trigger-based audit log:** triggers catch every write regardless of code path, and actor context comes from per-transaction settings. Soft delete and restore are distinct actions so they are easy to query.\")\nopen(p,'w').write(s)\nEOF\ncat order.txt; grep -c deleted_at 04-appointments.md\ncd ../notes && cat >> 01-assumptions.md <<'EOF'\n- Soft deletes + audit log added on request (\"soft deletes to everything, and an audit log\"): `deleted_at` on all 10 tables, partial uniques, manual cascade, succeeded payments can't be soft-deleted (my call). Audit log is one trigger-filled append-only table with jsonb old/new data; actor via `set_config('app.*')`. Open: PII in audit rows vs erasure, retention periods (90 days purge is a placeholder).\nEOF"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 73296,
+    "stop_reason": "end_turn",
+    "session_id": "5138d51f-ac2b-473d-93d9-53aa87e11f86",
+    "total_cost_usd": 0.18899090000000002,
+    "usage": {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 20632,
+      "cache_read_input_tokens": 172209,
+      "output_tokens": 12015,
+      "output_tokens_details": {
+        "thinking_tokens": 2306
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 20632
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 59,
+          "cache_read_input_tokens": 27185,
+          "cache_creation_input_tokens": 260,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 260,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 12015,
+        "cacheReadInputTokens": 172209,
+        "cacheCreationInputTokens": 20632,
+        "webSearchRequests": 0,
+        "costUSD": 0.18899090000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2306,
+        "cacheCreationEphemeral5mInputTokens": 20632,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01RQ6FTagz61Pc4HzSt1Wurd",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-note-votes/1-2026-12-05T02-57-15-412Z/project-md/sessions/exp/fragments/reply && for f in $(cat order.txt); do echo \"=== $f\"; cat $f; done"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01UJF2iUiKBH9qPoErfyvwiL",
+        "tool_input": {
+          "command": "cat > 046-soft-deletes.md <<'EOF'\n## soft deletes (every table)\n\nEvery table, including `businesses`, both join tables and `payments`, has `deleted_at timestamptz` (null = live). Like `created_at`, it is omitted from the other tables above for brevity. `practitioners`, `customers` and `tags` already showed it. `is_active` and `is_bookable` stay: they mean \"temporarily off\", `deleted_at` means \"removed\".\n\n```sql\n-- applied to all tables (businesses, practitioners, practitioner_working_hours, services,\n-- practitioner_services, customers, tags, customer_tags, appointments, payments)\nalter table customers add column deleted_at timestamptz;\n```\n\nRules that make it work:\n\n- **Uniqueness only among live rows.** Business-rule uniques become partial: `unique (business_id, email) where deleted_at is null`, same for `businesses.slug`, `practitioners.email`, `customers.email`, `tags (business_id, name)`. The PKs of `practitioner_services` and `customer_tags` are (`practitioner_id`, `service_id`) and (`customer_id`, `tag_id`), so re-adding a removed link would collide. Give those tables a surrogate `id` PK plus a partial unique index on the pair `where deleted_at is null`. Keep `unique (id, business_id)` (the composite FK target), `idempotency_key` and `(provider, provider_payment_id)` unconditional.\n- **No cascade.** Postgres FKs ignore `deleted_at`. Soft-deleting a parent does not touch children, so the app (or a trigger) must cascade it where wanted: a business takes its practitioners, services, customers and appointments with it, and a customer takes its `customer_tags`. Past appointments keep pointing at soft-deleted practitioners, services and customers, so history still renders.\n- **Double-booking constraint:** add `and deleted_at is null` to the exclusion constraint's `where`, so a deleted appointment frees the slot.\n- **Payments are the exception in practice.** A `succeeded` row must never be deleted, since it is money history. A trigger rejects setting `deleted_at` on a succeeded payment. `pending` and `failed` rows may be hidden. The derived-amounts query is unaffected.\n- **Reading live data:** the app must always filter. To make that hard to forget, expose views (`create view live_customers as select * from customers where deleted_at is null`) or add `deleted_at is null` to the RLS policy. Add `where deleted_at is null` to hot-path indexes such as `(business_id, starts_at)`.\n- **Restore** is `update ... set deleted_at = null`, and fails if it would break a partial unique index. The app then reports the conflict.\n- **Purge:** a scheduled job hard-deletes rows soft-deleted longer than the retention period (say 90 days), children first. Erasure requests for customers still use anonymisation (see the audit log for PII).\nEOF\ncat > 047-audit-log.md <<'EOF'\n## audit log\n\nOne append-only table, filled by a row-level trigger on every table above, so nothing the app does can skip it.\n\n**audit_log**\n\n| Column | Type | Notes |\n|---|---|---|\n| id | bigint | PK, generated always as identity |\n| occurred_at | timestamptz | not null default now() |\n| business_id | uuid | not null; for `businesses` rows it is the row's own id. No FK, so entries outlive purged tenants |\n| table_name | text | not null |\n| row_pk | jsonb | not null, e.g. `{\"id\": \"...\"}` or `{\"customer_id\": \"...\", \"tag_id\": \"...\"}` |\n| action | text | check in (`insert`,`update`,`soft_delete`,`restore`,`hard_delete`) |\n| changed_columns | text[] | for updates, which columns changed |\n| old_data | jsonb | row before, null on insert |\n| new_data | jsonb | row after, null on hard delete |\n| actor_type | text | check in (`practitioner`,`customer`,`system`,`webhook`) |\n| actor_id | uuid | nullable, the practitioner or customer |\n| request_id | text | ties together all changes from one request |\n\nThe app sets context at the start of each transaction: `select set_config('app.actor_type', 'practitioner', true), set_config('app.actor_id', $1, true), set_config('app.request_id', $2, true);`. Unset means `system`.\n\n```sql\ncreate function audit_trigger() returns trigger language plpgsql as $$\ndeclare\n  v_old jsonb := case when tg_op <> 'INSERT' then to_jsonb(old) end;\n  v_new jsonb := case when tg_op <> 'DELETE' then to_jsonb(new) end;\n  v_row jsonb := coalesce(v_new, v_old);\n  v_action text;\n  v_changed text[];\nbegin\n  if tg_op = 'INSERT' then v_action := 'insert';\n  elsif tg_op = 'DELETE' then v_action := 'hard_delete';\n  elsif old.deleted_at is null and new.deleted_at is not null then v_action := 'soft_delete';\n  elsif old.deleted_at is not null and new.deleted_at is null then v_action := 'restore';\n  else v_action := 'update';\n  end if;\n\n  if tg_op = 'UPDATE' then\n    select array_agg(n.key) into v_changed\n    from jsonb_each(v_new) n\n    where v_old -> n.key is distinct from n.value and n.key <> 'updated_at';\n    if v_changed is null then return null; end if;  -- no-op update\n  end if;\n\n  insert into audit_log (business_id, table_name, row_pk, action, changed_columns,\n                         old_data, new_data, actor_type, actor_id, request_id)\n  values (\n    coalesce((v_row ->> 'business_id')::uuid, (v_row ->> 'id')::uuid),\n    tg_table_name,\n    (select jsonb_object_agg(k, v_row -> k) from unnest(tg_argv) k),  -- pk columns\n    v_action, v_changed, v_old, v_new,\n    coalesce(nullif(current_setting('app.actor_type', true), ''), 'system'),\n    nullif(current_setting('app.actor_id', true), '')::uuid,\n    nullif(current_setting('app.request_id', true), '')\n  );\n  return null;\nend $$;\n\ncreate trigger customers_audit after insert or update or delete on customers\n  for each row execute function audit_trigger('id');\ncreate trigger customer_tags_audit after insert or update or delete on customer_tags\n  for each row execute function audit_trigger('id');  -- surrogate PK, see soft deletes\n-- repeat for every table\n\n-- append-only\nrevoke update, delete, truncate on audit_log from app_role;\ncreate index audit_log_row_idx on audit_log (business_id, table_name, occurred_at desc);\ncreate index audit_log_actor_idx on audit_log (business_id, actor_id, occurred_at desc);\n```\n\nNotes:\n\n- **PII:** `old_data`/`new_data` copy customer name, email and phone, which conflicts with erasure. Either drop those keys in the trigger for `customers` (log only `changed_columns`), or have the anonymisation routine also scrub that customer's audit rows. Decide before launch.\n- **Volume:** partition `audit_log` by month on `occurred_at` and detach old partitions to cold storage. `payments` and `appointments` give the most rows.\n- **Scope:** `audit_log` itself is not audited. Changes made by superusers or direct DB access bypass the app context (actor shows as `system`) but are still logged by the trigger.\n- **History view:** \"who cancelled this appointment\" is `select * from audit_log where table_name = 'appointments' and row_pk = '{\"id\": \"<id>\"}' order by id`.\nEOF\npython3 - <<'EOF'\nimport re\np='order.txt'\ns=open(p).read().replace('045-payments.md\\n','045-payments.md\\n046-soft-deletes.md\\n047-audit-log.md\\n')\nopen(p,'w').write(s)\n\np='01-overview.md'\ns=open(p).read()\ns=s.replace(\"`created_at`/`updated_at timestamptz not null default now()` on every table (omitted below for brevity)\",\"`created_at`/`updated_at timestamptz not null default now()` and a nullable `deleted_at timestamptz` (soft delete, see below) on every table (omitted below for brevity unless relevant), every change recorded by trigger in `audit_log`\")\nopen(p,'w').write(s)\n\np='035-customer-tags.md'\ns=open(p).read()\ns=s.replace(\"Deleting a tag is a soft delete, and the app hides soft-deleted tags. Hard-deleting one cascades to its `customer_tags` rows.\",\"Deleting a tag is a soft delete, and the app hides soft-deleted tags. Removing a tag from a customer soft-deletes the `customer_tags` row. Its PK changes to a surrogate `id`, see soft deletes. Hard-deleting a tag (purge) cascades to its `customer_tags` rows.\")\nopen(p,'w').write(s)\n\np='04-appointments.md'\ns=open(p).read()\ns=s.replace(\"where (status in ('booked'));\",\"where (status in ('booked') and deleted_at is null);\")\nopen(p,'w').write(s)\n\np='05-rationale.md'\ns=open(p).read()\ns=s.replace(\"- **Soft deletes on practitioners and customers:** history stays intact for past appointments. Use anonymisation for erasure requests.\",\"- **Soft deletes everywhere:** one nullable `deleted_at` per table keeps history intact and deletes reversible. The cost is that uniqueness must be partial and parent-child cascades are manual. Use anonymisation for erasure requests.\\n- **Trigger-based audit log:** triggers catch every write regardless of code path, and actor context comes from per-transaction settings. Soft delete and restore are distinct actions so they are easy to query.\")\nopen(p,'w').write(s)\nEOF\ncat order.txt; grep -c deleted_at 04-appointments.md\ncd ../notes && cat >> 01-assumptions.md <<'EOF'\n- Soft deletes + audit log added on request (\"soft deletes to everything, and an audit log\"): `deleted_at` on all 10 tables, partial uniques, manual cascade, succeeded payments can't be soft-deleted (my call). Audit log is one trigger-filled append-only table with jsonb old/new data; actor via `set_config('app.*')`. Open: PII in audit rows vs erasure, retention periods (90 days purge is a placeholder).\nEOF"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 18,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added soft deletes (`deleted_at` on all tables) and a trigger-filled append-only `audit_log` to the schema reply; I haven't run the SQL against a database.",
+    "ttft_ms": 1438,
+    "type": "result",
+    "duration_ms": 73978,
+    "uuid": "52033485-1555-4540-8bd7-92e237ec2329",
+    "ttft_stream_ms": 912,
+    "time_to_request_ms": 306,
+    "first_content_frame_ms": 913,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,1 @@
+Renamed staff to practitioners throughout `reply.md` and `notes.md`. That covers the tables, the `practitioner_id` columns, the foreign keys and indexes, the `'practitioner'` role default, and the prose. I didn't run the SQL, and some column alignment in the SQL block is now uneven.

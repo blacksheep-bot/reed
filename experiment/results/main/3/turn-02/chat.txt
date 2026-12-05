@@ -1,0 +1,1 @@
+I added deposit payments and refunds to the schema in reply.md: `payments` and `refunds` tables, a deposit amount on services and appointments, and rationale bullets. I haven't run the SQL against Postgres. The "refunds can't exceed the payment" rule isn't in the schema, because a CHECK can't see other rows. It needs a trigger or a row lock in the refund code.

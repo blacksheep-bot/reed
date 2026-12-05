@@ -1,0 +1,5 @@
+The tagging system is gone from `reply.md`, and no mentions of tags remain. I haven't run the SQL.
+
+- **Removed:** the `tags` and `customer_tags` tables, their indexes, and the rationale bullet about tags.
+- **Table lists:** `tags` and `customer_tags` are out of the audit-trigger list and the row-level security list. Both lists now cover the remaining tables, and the rationale says the audit log covers 9 tables.
+- **Wording:** I took tags out of the sentences about per-business uniqueness, soft-delete behaviour and cascading. `practitioner_services` is now the only join table that got a surrogate `id`.

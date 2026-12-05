@@ -1,0 +1,1 @@
+I added an "Indexes" section to `reply.md`. It has the missing index definitions, a table mapping each main query pattern to its index, and short notes on range queries, write cost and what I left unindexed. I haven't run any of it against a real Postgres, so check the plans with `EXPLAIN` first.

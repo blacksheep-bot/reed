@@ -1,0 +1,8 @@
+I renamed staff to practitioners throughout `reply.md`, in the SQL and the rationale. I haven't run the SQL.
+
+- **Tables:** `staff` is now `practitioners`. The child tables are `practitioner_working_hours`, `practitioner_time_off` and `practitioner_services`.
+- **Columns:** every `staff_id` is now `practitioner_id`.
+- **Role value:** the default `'staff'` role is now `'practitioner'`.
+- **Other references:** the RLS table list, the indexes, the composite foreign keys, the double-booking constraint and the rationale text were all updated to match.
+
+A final search found no remaining "staff" references.

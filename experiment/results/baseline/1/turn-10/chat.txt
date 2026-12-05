@@ -1,0 +1,3 @@
+Your third request was to add a tagging system so customers could be tagged. I built it as `tags` and `customer_tags`. It is no longer in the design, because you had me drop it in a later request. The only mentions of tags left in `reply.md` are the two changelog entries about it.
+
+I added a short Changelog section at the end of `reply.md`, listing the ten steps in order, with step 3 marked as removed in step 7.

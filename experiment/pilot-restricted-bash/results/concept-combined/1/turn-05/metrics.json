@@ -1,0 +1,274 @@
+{
+  "turn": 5,
+  "prompt": "Rename staff to practitioners everywhere.",
+  "session_id": "30d607e7-4807-49cf-a8da-665b3cd9c00a",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.115047,
+  "num_turns": 26,
+  "duration_ms": 40072,
+  "wall_ms": 41236,
+  "usage": {
+    "input_tokens": 24,
+    "cache_read_input_tokens": 157865,
+    "cache_creation_input_tokens": 14857,
+    "output_tokens": 6207
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 159,
+      "cache_read_input_tokens": 21297,
+      "cache_creation_input_tokens": 369,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 369,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqZC6C3UVK8cUPEKP35",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1690,
+      "output_tokens": 169
+    },
+    {
+      "id": "msg_011ChhqZKuzKvDrdXAyL6G9i",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8499,
+      "cache_creation_input_tokens": 428,
+      "output_tokens": 202
+    },
+    {
+      "id": "msg_011ChhqZSaLA6Ud4b4DchwVT",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8927,
+      "cache_creation_input_tokens": 1441,
+      "output_tokens": 175
+    },
+    {
+      "id": "msg_011ChhqZarAGUJtCXzoJjzD2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 10368,
+      "cache_creation_input_tokens": 353,
+      "output_tokens": 490
+    },
+    {
+      "id": "msg_011ChhqZqSztggqh3h2oGZg5",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 10721,
+      "cache_creation_input_tokens": 641,
+      "output_tokens": 313
+    },
+    {
+      "id": "msg_011ChhqZzVTb3bfqVxb4wht4",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11362,
+      "cache_creation_input_tokens": 469,
+      "output_tokens": 192
+    },
+    {
+      "id": "msg_011Chhqa7AJMWeHeCH3nidqq",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11831,
+      "cache_creation_input_tokens": 223,
+      "output_tokens": 580
+    },
+    {
+      "id": "msg_011ChhqaNgT8kXuT2bPHY1Ry",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 12054,
+      "cache_creation_input_tokens": 3385,
+      "output_tokens": 3267
+    },
+    {
+      "id": "msg_011ChhqbVT2SoM4KxY38f52H",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15439,
+      "cache_creation_input_tokens": 4735,
+      "output_tokens": 184
+    },
+    {
+      "id": "msg_011ChhqbdD6oyr4nDZw55a2V",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20174,
+      "cache_creation_input_tokens": 210,
+      "output_tokens": 209
+    },
+    {
+      "id": "msg_011ChhqboErBiUFkY7mbLHjd",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20384,
+      "cache_creation_input_tokens": 913,
+      "output_tokens": 267
+    },
+    {
+      "id": "msg_011Chhqbyq5orLjmp6PT9g8m",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 21297,
+      "cache_creation_input_tokens": 369,
+      "output_tokens": 159
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_014Y6bJ84mdTh7gmD5uMvV9r",
+      "tool_input": {
+        "command": "sed -i -E 's/staff member/practitioner/g; s/staff_id/practitioner_id/g; s/staff_services/practitioner_services/g; s/staff_working_hours/practitioner_working_hours/g; s/\\bstaff\\b/practitioners/g' notes/*.md reply/*.md && grep -rn -i 'practitioner' . | cut -c1-220"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Vbs5A3saYSfB9FcQuWxKvC",
+      "tool_input": {
+        "command": "sed -i -E 's/staff member/practitioner/g; s/staff_id/practitioner_id/g; s/staff_services/practitioner_services/g; s/staff_working_hours/practitioner_working_hours/g; s/\\bstaff\\b/practitioners/g' notes/*.md reply/*.md"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01HMnxEgqgCMtEjyPSDV51fV",
+      "tool_input": {
+        "command": "sed -i -E 's/staff member/practitioner/g; s/staff_id/practitioner_id/g; s/staff_services/practitioner_services/g; s/staff_working_hours/practitioner_working_hours/g; s/\\bstaff\\b/practitioners/g' notes/01-assumptions.md reply/02-core-tables.md reply/03-scheduling-tables.md reply/04-rationale.md; grep -rci staff ."
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 39515,
+    "stop_reason": "end_turn",
+    "session_id": "30d607e7-4807-49cf-a8da-665b3cd9c00a",
+    "total_cost_usd": 0.115047,
+    "usage": {
+      "input_tokens": 24,
+      "cache_creation_input_tokens": 14857,
+      "cache_read_input_tokens": 157865,
+      "output_tokens": 6207,
+      "output_tokens_details": {
+        "thinking_tokens": 431
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 14857
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 159,
+          "cache_read_input_tokens": 21297,
+          "cache_creation_input_tokens": 369,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 369,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 24,
+        "outputTokens": 6207,
+        "cacheReadInputTokens": 157865,
+        "cacheCreationInputTokens": 14857,
+        "webSearchRequests": 0,
+        "costUSD": 0.115047,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 431,
+        "cacheCreationEphemeral5mInputTokens": 14857,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_014Y6bJ84mdTh7gmD5uMvV9r",
+        "tool_input": {
+          "command": "sed -i -E 's/staff member/practitioner/g; s/staff_id/practitioner_id/g; s/staff_services/practitioner_services/g; s/staff_working_hours/practitioner_working_hours/g; s/\\bstaff\\b/practitioners/g' notes/*.md reply/*.md && grep -rn -i 'practitioner' . | cut -c1-220"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01Vbs5A3saYSfB9FcQuWxKvC",
+        "tool_input": {
+          "command": "sed -i -E 's/staff member/practitioner/g; s/staff_id/practitioner_id/g; s/staff_services/practitioner_services/g; s/staff_working_hours/practitioner_working_hours/g; s/\\bstaff\\b/practitioners/g' notes/*.md reply/*.md"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01HMnxEgqgCMtEjyPSDV51fV",
+        "tool_input": {
+          "command": "sed -i -E 's/staff member/practitioner/g; s/staff_id/practitioner_id/g; s/staff_services/practitioner_services/g; s/staff_working_hours/practitioner_working_hours/g; s/\\bstaff\\b/practitioners/g' notes/01-assumptions.md reply/02-core-tables.md reply/03-scheduling-tables.md reply/04-rationale.md; grep -rci staff ."
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 26,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Renamed staff to practitioners across the schema fragments; none of the fragments mention \"staff\" any more.\n\nChanged: Core tables, Scheduling tables, Rationale, and the assumptions notes.\nWhy: I read \"everywhere\" as every table, column, and prose mention. I voted all three notes fragments relevant. I didn't open `02-payments.md` or `03-tags.md` this turn. A search for \"staff\" found nothing in them, so I voted them relevant without reading them.",
+    "ttft_ms": 1890,
+    "type": "result",
+    "duration_ms": 40072,
+    "uuid": "f6655552-2b5d-44f1-b945-4f798268a54e",
+    "ttft_stream_ms": 1026,
+    "time_to_request_ms": 158,
+    "first_content_frame_ms": 1027,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

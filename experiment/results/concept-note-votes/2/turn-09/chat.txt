@@ -1,0 +1,1 @@
+I added an Indexes section that maps each main query pattern to an index. It also lists the new `CREATE INDEX` statements, and I haven't run any of them against a database.

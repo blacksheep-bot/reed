@@ -1,0 +1,1 @@
+I added `tags` and `customer_tags` tables to the schema in reply.md, with a matching rationale bullet. I haven't run the SQL against a live Postgres.

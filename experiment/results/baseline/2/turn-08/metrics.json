@@ -1,0 +1,151 @@
+{
+  "turn": 8,
+  "prompt": "Add recurring appointments.",
+  "session_id": "eb292c6f-b32e-4418-97c9-f0a01cfefea5",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.08828160000000007,
+  "total_cost_usd": 0.5970204,
+  "num_turns": 9,
+  "duration_ms": 42746,
+  "wall_ms": 44019,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 115396,
+    "cache_creation_input_tokens": 6432,
+    "output_tokens": 6065
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 483,
+      "cache_read_input_tokens": 57755,
+      "cache_creation_input_tokens": 6318,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 6318,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhs6KombxKvFzqoHNjjy",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 57641,
+      "cache_creation_input_tokens": 114,
+      "output_tokens": 5582
+    },
+    {
+      "id": "msg_011Chhs9Bp95wkWqwKpVFTGo",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 57755,
+      "cache_creation_input_tokens": 6318,
+      "output_tokens": 483
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 232268,
+    "stop_reason": "end_turn",
+    "session_id": "eb292c6f-b32e-4418-97c9-f0a01cfefea5",
+    "total_cost_usd": 0.5970204,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 6432,
+      "cache_read_input_tokens": 115396,
+      "output_tokens": 6065,
+      "output_tokens_details": {
+        "thinking_tokens": 2107
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 6432
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 483,
+          "cache_read_input_tokens": 57755,
+          "cache_creation_input_tokens": 6318,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6318,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 60,
+        "outputTokens": 37856,
+        "thinkingTokens": 8227,
+        "cacheReadInputTokens": 711979,
+        "cacheCreationInputTokens": 58857,
+        "cacheCreationEphemeral5mInputTokens": 58857,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.5970204,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added recurring appointments to `reply.md`. I haven't run the SQL against a database.\n\n- **Rule table:** a new `appointment_series` table holds the rule. It supports daily, weekly or monthly repeats, every N intervals, and optional weekdays. A series can end on a date or after a count, or be open-ended.\n- **Generated rows:** a background job turns each rule into ordinary `appointments` rows a few weeks ahead. Appointments gained `series_id` and `original_starts_at`. Double-booking checks, per-visit payments and edits all work as before.\n- **Local time:** the rule stores local date and time, so a 9:00 slot stays at 9:00 across daylight-saving changes.\n- **No resurrection:** `UNIQUE (series_id, original_starts_at)` is deliberately not partial, so a cancelled or deleted occurrence is never regenerated.\n- **Conflicts:** an occurrence that clashes with an existing booking is rejected by the double-booking constraint. The generator job has to skip and report it. The schema doesn't record skipped occurrences. The rationale suggests an `appointment_series_conflicts` table if you need that.\n- **Editing:** the rationale explains how to edit \"this one\", \"this and following\", or \"the whole series\".\n- **Not modelled:** rules like \"first Monday of the month\" aren't supported.\n- **Wiring:** the new table is included in the row-level security and soft-delete/audit trigger lists.",
+    "ttft_ms": 17737,
+    "type": "result",
+    "duration_ms": 42746,
+    "uuid": "663517cf-f767-440c-bcb4-b35084a2f5ca",
+    "ttft_stream_ms": 707,
+    "time_to_request_ms": 164,
+    "first_content_frame_ms": 708,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

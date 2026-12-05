@@ -1,0 +1,8 @@
+I added soft deletes and an audit log to `reply.md`. I haven't run any of the SQL against a database.
+
+- **Soft deletes:** every table now has `deleted_at`. A trigger turns any `DELETE` into setting `deleted_at`, so nothing can be hard-deleted by accident.
+- **Uniqueness:** the unique rules on email, tag name and slug now apply to live rows only, so a deleted row doesn't block reuse. The join tables got an `id` column for the same reason.
+- **Double-booking:** the double-booking constraint ignores soft-deleted appointments. `ON DELETE CASCADE` is gone because it can no longer fire. The app has to soft-delete child rows itself, and the rationale says so.
+- **Audit log:** a new append-only `audit_log` table is filled by a generic trigger on every table. It stores the old and new row, the changed columns, and who did it, taken from transaction settings. It marks soft-deletes and restores separately from ordinary updates.
+- **Audit access:** tenants can read only their own history. Updates, deletes and truncates on the log are blocked.
+- **Exempt and flagged:** `audit_log` itself has no soft delete, so it outlives the rows it describes. The audit snapshots hold customer personal data, so a true erasure request has to scrub them too. The rationale says so.

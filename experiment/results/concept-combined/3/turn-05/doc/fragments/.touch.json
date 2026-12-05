@@ -1,0 +1,61 @@
+{
+  "turn": 5,
+  "files": {
+    "reply/01-intro.md": {
+      "hash": "ca56b92fab6e61e812d09204b3f834cead8284ca",
+      "turn": 4
+    },
+    "reply/015-tenancy.md": {
+      "hash": "82b14b132827e1d2675c28603b045f6c83ec6ee6",
+      "turn": 5
+    },
+    "reply/02-businesses.md": {
+      "hash": "a1a44a1aeaea60752aa175c2e62ccfa0e19b4f87",
+      "turn": 1
+    },
+    "reply/03-practitioners.md": {
+      "hash": "81346f45fc9c536655b77136ab0dc1a492f5356c",
+      "turn": 5
+    },
+    "reply/04-services.md": {
+      "hash": "1b21b57a24ded8dd7aafdb545d4bab7a19567e35",
+      "turn": 2
+    },
+    "reply/05-customers.md": {
+      "hash": "8dc75f5310ae54f99c56758d759542c04b24c3a0",
+      "turn": 1
+    },
+    "reply/055-tags.md": {
+      "hash": "13d7cb0d32bb6c3115653d3f8be8ccdf606c3997",
+      "turn": 5
+    },
+    "reply/06-appointments.md": {
+      "hash": "4187aef980a163e0629558ea708884b4ac5e52b0",
+      "turn": 5
+    },
+    "reply/065-payments.md": {
+      "hash": "c88d697e255e7860caa66031a580aa91bd1cd713",
+      "turn": 5
+    },
+    "reply/07-rationale.md": {
+      "hash": "b263dbfe8a9a27ed28acaa73b76437df97278057",
+      "turn": 5
+    },
+    "notes/01-assumptions.md": {
+      "hash": "5f634edbfe2d4df07ffb5038ede67429a2c3e4cb",
+      "turn": 5
+    },
+    "notes/02-payments.md": {
+      "hash": "904c0a1f9ba859e91c3622a54219551a8dbfa945",
+      "turn": 2
+    },
+    "notes/03-tags.md": {
+      "hash": "1200139a6cab713d23e7907002d75a5bc54b5834",
+      "turn": 5
+    },
+    "notes/04-tenancy.md": {
+      "hash": "fd89d654fdb370c0b9c3f8d67a33112d7ceed126",
+      "turn": 5
+    }
+  }
+}

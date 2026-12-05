@@ -1,0 +1,1 @@
+I wrote the Postgres schema to `reply.md`. It covers businesses, staff, services, customers and appointments, plus tables for staff availability, time off and which staff do which services, with a short rationale section. I haven't run the SQL against a database.

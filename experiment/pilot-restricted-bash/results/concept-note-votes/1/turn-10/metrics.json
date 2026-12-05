@@ -1,0 +1,258 @@
+{
+  "turn": 10,
+  "prompt": "What did I ask for in my third request, and is it still in the design? Add a short changelog section to the doc.",
+  "session_id": "dab91d5a-bf2a-4886-96a8-19428037fa1c",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.0631929,
+  "num_turns": 13,
+  "duration_ms": 22202,
+  "wall_ms": 23266,
+  "usage": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 123929,
+    "cache_creation_input_tokens": 9440,
+    "output_tokens": 2716
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 58,
+      "cache_read_input_tokens": 15959,
+      "cache_creation_input_tokens": 294,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 294,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqQN7wEQBuzKrTdcxTn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1708,
+      "output_tokens": 228
+    },
+    {
+      "id": "msg_011ChhqQXZDiAsVMoGKGxRgj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8521,
+      "cache_creation_input_tokens": 1499,
+      "output_tokens": 451
+    },
+    {
+      "id": "msg_011ChhqQk3Z7ADxR472zjbB5",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 10020,
+      "cache_creation_input_tokens": 1835,
+      "output_tokens": 356
+    },
+    {
+      "id": "msg_011ChhqQxqVuZbUqXSyMT9tf",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11855,
+      "cache_creation_input_tokens": 447,
+      "output_tokens": 419
+    },
+    {
+      "id": "msg_011ChhqR9cPbAssHiHMMz3oK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 12302,
+      "cache_creation_input_tokens": 1479,
+      "output_tokens": 574
+    },
+    {
+      "id": "msg_011ChhqRQqBWivC11Etyr4Bt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13781,
+      "cache_creation_input_tokens": 835,
+      "output_tokens": 149
+    },
+    {
+      "id": "msg_011ChhqRWgfBAk1YGh1eUWkP",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14616,
+      "cache_creation_input_tokens": 264,
+      "output_tokens": 192
+    },
+    {
+      "id": "msg_011ChhqRdqGt8YDDWnbtRXgw",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14880,
+      "cache_creation_input_tokens": 302,
+      "output_tokens": 99
+    },
+    {
+      "id": "msg_011ChhqRjUMQn4G14V7yR85R",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15182,
+      "cache_creation_input_tokens": 777,
+      "output_tokens": 190
+    },
+    {
+      "id": "msg_011ChhqRsofAyYEnEjivus8p",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15959,
+      "cache_creation_input_tokens": 294,
+      "output_tokens": 58
+    }
+  ],
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01JkRDRRy8oaijrqh68vSJWb",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/homes/concept-note-votes/1-2026-12-05T02-57-15-412Z/.claude/projects/*/; ls; for f in *.jsonl; do python3 -I -c \"\nimport json,sys\nfor l in open(sys.argv[1]):\n    d=json.loads(l)\n    if d.get('type')=='user':\n        c=d['message']['content']\n        if isinstance(c,list): c=' '.join(x.get('text','') for x in c if x.get('type')=='text')\n        print('USER:',c[:300].replace('\\n',' '))\n\" $f; done"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01HPELfzKaDJMm4L9PEXSq5N",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-note-votes/1-2026-12-05T02-57-15-412Z/project-md/sessions/exp; grep -A2 '^## Prompt' replies/*Z.md | grep -v -e Prompt -e '^--' -e '-$'; grep -ril 'tag' fragments/reply; tail -5 fragments/reply/05-rationale.md"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01VCag9HsL1xKsRc1QTbpyqy",
+      "tool_input": {
+        "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-note-votes/1-2026-12-05T02-57-15-412Z/project-md/sessions/exp/fragments/reply; echo 06-changelog.md >> order.txt; tail -3 order.txt"
+      }
+    }
+  ],
+  "raw": {
+    "duration_api_ms": 21706,
+    "stop_reason": "end_turn",
+    "session_id": "dab91d5a-bf2a-4886-96a8-19428037fa1c",
+    "total_cost_usd": 0.0631929,
+    "usage": {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 9440,
+      "cache_read_input_tokens": 123929,
+      "output_tokens": 2716,
+      "output_tokens_details": {
+        "thinking_tokens": 387
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 9440
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 58,
+          "cache_read_input_tokens": 15959,
+          "cache_creation_input_tokens": 294,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 294,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 2716,
+        "cacheReadInputTokens": 123929,
+        "cacheCreationInputTokens": 9440,
+        "webSearchRequests": 0,
+        "costUSD": 0.0631929,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 387,
+        "cacheCreationEphemeral5mInputTokens": 9440,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01JkRDRRy8oaijrqh68vSJWb",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/homes/concept-note-votes/1-2026-12-05T02-57-15-412Z/.claude/projects/*/; ls; for f in *.jsonl; do python3 -I -c \"\nimport json,sys\nfor l in open(sys.argv[1]):\n    d=json.loads(l)\n    if d.get('type')=='user':\n        c=d['message']['content']\n        if isinstance(c,list): c=' '.join(x.get('text','') for x in c if x.get('type')=='text')\n        print('USER:',c[:300].replace('\\n',' '))\n\" $f; done"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01HPELfzKaDJMm4L9PEXSq5N",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-note-votes/1-2026-12-05T02-57-15-412Z/project-md/sessions/exp; grep -A2 '^## Prompt' replies/*Z.md | grep -v -e Prompt -e '^--' -e '-$'; grep -ril 'tag' fragments/reply; tail -5 fragments/reply/05-rationale.md"
+        }
+      },
+      {
+        "tool_name": "Bash",
+        "tool_use_id": "toolu_01VCag9HsL1xKsRc1QTbpyqy",
+        "tool_input": {
+          "command": "cd /tmp/claude-0/s/794509531196/scratchpad/exp/runs/concept-note-votes/1-2026-12-05T02-57-15-412Z/project-md/sessions/exp/fragments/reply; echo 06-changelog.md >> order.txt; tail -3 order.txt"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 13,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Your third request was to add customer tagging, and it's no longer in the design because you dropped it in request 7. I added a short changelog section at the end of the doc listing all nine requests.",
+    "ttft_ms": 1533,
+    "type": "result",
+    "duration_ms": 22202,
+    "uuid": "9f94da5e-b3cd-450b-8526-a820fb0cf3f4",
+    "ttft_stream_ms": 833,
+    "time_to_request_ms": 143,
+    "first_content_frame_ms": 834,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

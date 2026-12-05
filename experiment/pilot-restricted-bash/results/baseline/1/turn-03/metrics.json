@@ -1,0 +1,151 @@
+{
+  "turn": 3,
+  "prompt": "Add a tagging system so customers can be tagged.",
+  "session_id": "bf7fc2da-9a69-43fe-be2a-196223e138f7",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.1083465,
+  "num_turns": 3,
+  "duration_ms": 8131,
+  "wall_ms": 9143,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 29015,
+    "cache_creation_input_tokens": 1410,
+    "output_tokens": 1166
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 81,
+      "cache_read_input_tokens": 14575,
+      "cache_creation_input_tokens": 1275,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1275,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhq2c9gYhsdxmP3YE4E2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 14440,
+      "cache_creation_input_tokens": 135,
+      "output_tokens": 1085
+    },
+    {
+      "id": "msg_011Chhq37mQEgouebZxxA1dR",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14575,
+      "cache_creation_input_tokens": 1275,
+      "output_tokens": 81
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 44997,
+    "stop_reason": "end_turn",
+    "session_id": "bf7fc2da-9a69-43fe-be2a-196223e138f7",
+    "total_cost_usd": 0.1083465,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 1410,
+      "cache_read_input_tokens": 29015,
+      "output_tokens": 1166,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 1410
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 81,
+          "cache_read_input_tokens": 14575,
+          "cache_creation_input_tokens": 1275,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1275,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 7540,
+        "thinkingTokens": 416,
+        "cacheReadInputTokens": 63295,
+        "cacheCreationInputTokens": 10634,
+        "cacheCreationEphemeral5mInputTokens": 10634,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.1083465,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added customer tagging to `reply.md`: a per-business `tags` table and a `customer_tags` join table, with a rationale note. I haven't run the SQL. The composite foreign keys make the database reject a tag from one business on another business's customer.",
+    "ttft_ms": 3879,
+    "type": "result",
+    "duration_ms": 8131,
+    "uuid": "3ce7f567-8517-480d-865e-518f20f1853f",
+    "ttft_stream_ms": 754,
+    "time_to_request_ms": 128,
+    "first_content_frame_ms": 755,
+    "queued_turn_count": 0,
+    "result_index": 0
+  },
+  "turn_cost_usd": 0.018098500000000003
+}

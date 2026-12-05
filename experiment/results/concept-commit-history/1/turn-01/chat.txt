@@ -1,0 +1,4 @@
+Wrote the first version of the bookings schema into reply.md: 9 tables with columns, types and constraints, plus a rationale section.
+
+Changed: reply.md (Tables, Rationale) and notes.md (assumptions).
+Why: You asked for the five core tables, so I added `staff_services`, `staff_working_hours` and `staff_time_off`, which availability needs. I didn't run the SQL against a real Postgres. It needs the `citext` and `btree_gist` extensions.

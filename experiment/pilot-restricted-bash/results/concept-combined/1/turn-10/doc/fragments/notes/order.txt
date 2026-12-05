@@ -1,0 +1,6 @@
+01-assumptions.md
+02-payments.md
+04-soft-delete-audit.md
+05-recurring.md
+06-indexes.md
+07-changelog.md

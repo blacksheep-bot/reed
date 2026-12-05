@@ -1,0 +1,3 @@
+I added recurring appointments to the schema. A new `appointment_series` table holds the rule: daily, weekly or monthly, every N, optional weekdays, ending by date or count. A `materialize_series` function then creates each occurrence as a normal appointment. I haven't run any of the SQL against a live Postgres.
+
+`appointments` now has `series_id` and `original_starts_at`. The audit trigger, intro and rationale are updated to match. Occurrences that clash with an existing booking are skipped without an error.

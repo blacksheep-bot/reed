@@ -1,0 +1,8 @@
+I added an "Indexes" section to `reply.md`, grouped by query pattern. I haven't run the SQL against a database.
+
+- **Patterns covered:** practitioner calendar, business-wide schedule, slot search, booking-flow pickers, customer lookup, payments, recurring series, background jobs, and the audit log.
+- **Moved:** the index statements that were scattered through the table definitions and the audit-log block now live in this section.
+- **Added:** `pg_trgm` for fuzzy customer-name search, plus indexes for phone lookup, service-to-practitioner lookup, reminders, stale pending payments, and extending open-ended series.
+- **Dropped:** the generic `business_id` indexes on child tables. Real queries already lead with a more selective column. The section lists these and a few other deliberate omissions.
+- **Query predicates:** most indexes are partial on `deleted_at IS NULL`, so every query has to repeat that filter. The slot-search query also has to repeat the exclusion constraint's status predicate to use its index. The comments and the rationale say so.
+- **Admin role:** the reminder, stale-payment and series-extension indexes have no `business_id`, so those jobs must run as the admin role.

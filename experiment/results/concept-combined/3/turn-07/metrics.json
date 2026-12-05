@@ -1,0 +1,183 @@
+{
+  "turn": 7,
+  "prompt": "Actually drop the tagging system, we're not doing that.",
+  "session_id": "bc5410f9-e121-4ef8-b81c-c57b602093ae",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0933113,
+  "total_cost_usd": 0.0933113,
+  "num_turns": 7,
+  "duration_ms": 21516,
+  "wall_ms": 22887,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 117298,
+    "cache_creation_input_tokens": 21143,
+    "output_tokens": 2870
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 164,
+      "cache_read_input_tokens": 27658,
+      "cache_creation_input_tokens": 294,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 294,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhss3h9hn5pcS8baThqh",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1700,
+      "output_tokens": 443
+    },
+    {
+      "id": "msg_011ChhssHfnEQmEe4ngwC9PH",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8509,
+      "cache_creation_input_tokens": 14705,
+      "output_tokens": 319
+    },
+    {
+      "id": "msg_011ChhssVTTAgdMj6g3gL6LC",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 23214,
+      "cache_creation_input_tokens": 1284,
+      "output_tokens": 1440
+    },
+    {
+      "id": "msg_011ChhstA6tkBHtX96NCgnAM",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 24498,
+      "cache_creation_input_tokens": 2112,
+      "output_tokens": 312
+    },
+    {
+      "id": "msg_011ChhstNVXHSWWDjtgpzdRA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 26610,
+      "cache_creation_input_tokens": 1048,
+      "output_tokens": 192
+    },
+    {
+      "id": "msg_011ChhstWB8hoBqrVqxLHQ26",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 27658,
+      "cache_creation_input_tokens": 294,
+      "output_tokens": 164
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 20919,
+    "stop_reason": "end_turn",
+    "session_id": "bc5410f9-e121-4ef8-b81c-c57b602093ae",
+    "total_cost_usd": 0.0933113,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 21143,
+      "cache_read_input_tokens": 117298,
+      "output_tokens": 2870,
+      "output_tokens_details": {
+        "thinking_tokens": 455
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 21143
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 164,
+          "cache_read_input_tokens": 27658,
+          "cache_creation_input_tokens": 294,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 294,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 2870,
+        "cacheReadInputTokens": 117298,
+        "cacheCreationInputTokens": 21143,
+        "webSearchRequests": 0,
+        "costUSD": 0.0933113,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 455,
+        "cacheCreationEphemeral5mInputTokens": 21143,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 7,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I removed the tagging system: the `customer_tags` and `customer_tag_assignments` tables and every mention of them are gone.\n\nChanged: deleted the tags section, removed tag references from Tenant scoping, Soft deletes, Audit log and Rationale, and added a short \"tags dropped\" note in the notes.\nWhy: I read \"drop the tagging system\" as removing the feature entirely, not hiding it. The examples that used tags now use other tables. Soft deletes now apply to 11 tables.",
+    "ttft_ms": 1324,
+    "type": "result",
+    "duration_ms": 21516,
+    "uuid": "6a0dc717-52ff-4b0d-b737-a52183b77a79",
+    "ttft_stream_ms": 791,
+    "time_to_request_ms": 172,
+    "first_content_frame_ms": 792,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

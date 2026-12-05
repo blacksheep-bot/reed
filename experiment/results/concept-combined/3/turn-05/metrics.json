@@ -1,0 +1,199 @@
+{
+  "turn": 5,
+  "prompt": "Rename staff to practitioners everywhere.",
+  "session_id": "a6dc104b-d1f1-4f84-b352-eda73c6ba519",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0507161,
+  "total_cost_usd": 0.0507161,
+  "num_turns": 8,
+  "duration_ms": 18846,
+  "wall_ms": 19810,
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 89391,
+    "cache_creation_input_tokens": 7778,
+    "output_tokens": 2230
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 172,
+      "cache_read_input_tokens": 14299,
+      "cache_creation_input_tokens": 288,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 288,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsiT6ZyJxjcgaR7wdCJ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1698,
+      "output_tokens": 96
+    },
+    {
+      "id": "msg_011ChhsiZghJpLYwDgxFm9mA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8507,
+      "cache_creation_input_tokens": 536,
+      "output_tokens": 247
+    },
+    {
+      "id": "msg_011ChhsihtonJxcvAaYJ5xAi",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 9043,
+      "cache_creation_input_tokens": 2533,
+      "output_tokens": 806
+    },
+    {
+      "id": "msg_011Chhsj7qU5FskFqnxz1BU3",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11576,
+      "cache_creation_input_tokens": 1105,
+      "output_tokens": 333
+    },
+    {
+      "id": "msg_011ChhsjKMksNRjexFe27RBL",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 12681,
+      "cache_creation_input_tokens": 458,
+      "output_tokens": 152
+    },
+    {
+      "id": "msg_011ChhsjRX6Eojvnmwvq2d62",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13139,
+      "cache_creation_input_tokens": 198,
+      "output_tokens": 238
+    },
+    {
+      "id": "msg_011ChhsjaxsR7HUpXALvAMLe",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13337,
+      "cache_creation_input_tokens": 962,
+      "output_tokens": 186
+    },
+    {
+      "id": "msg_011ChhsjibFi974EuU7stFiR",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14299,
+      "cache_creation_input_tokens": 288,
+      "output_tokens": 172
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 18283,
+    "stop_reason": "end_turn",
+    "session_id": "a6dc104b-d1f1-4f84-b352-eda73c6ba519",
+    "total_cost_usd": 0.0507161,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 7778,
+      "cache_read_input_tokens": 89391,
+      "output_tokens": 2230,
+      "output_tokens_details": {
+        "thinking_tokens": 584
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 7778
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 172,
+          "cache_read_input_tokens": 14299,
+          "cache_creation_input_tokens": 288,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 288,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 2230,
+        "cacheReadInputTokens": 89391,
+        "cacheCreationInputTokens": 7778,
+        "webSearchRequests": 0,
+        "costUSD": 0.0507161,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 584,
+        "cacheCreationEphemeral5mInputTokens": 7778,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Renamed staff to practitioners across the reply and notes fragments, and voted to keep all four notes fragments.\n\nChanged: 03-practitioners (renamed from 03-staff), 015-tenancy, 055-tags, 06-appointments, 065-payments, 07-rationale, order.txt, and the assumptions, tags and tenancy notes.\nWhy: I read \"everywhere\" as every table, column, constraint and prose mention. I left the generated `reply.md` and `notes.md` and the past-turn history alone.",
+    "ttft_ms": 1511,
+    "type": "result",
+    "duration_ms": 18846,
+    "uuid": "643af12a-ef66-4c8d-bf6d-7db145a78754",
+    "ttft_stream_ms": 867,
+    "time_to_request_ms": 134,
+    "first_content_frame_ms": 867,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

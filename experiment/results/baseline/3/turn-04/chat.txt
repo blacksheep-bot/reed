@@ -1,0 +1,8 @@
+I made every table business-scoped in `reply.md`, and I haven't run the SQL.
+
+- **`business_id` added:** `staff_working_hours`, `staff_time_off` and `staff_services` were the tables missing it. They now carry it, with composite foreign keys to their parents.
+- **Refunds:** `payments.refund_of_id` is now a composite foreign key too, so a refund can't point at another business's payment.
+- **Row-level security:** every table, including `businesses`, now has a tenant-isolation policy keyed on `app.business_id`. The app must run as a role without `BYPASSRLS`, and migrations should use a separate role.
+- **Rationale:** I rewrote the multi-tenant bullet and added bullets for RLS and tenant-scoped cascade deletes. I also changed the "left out" note, since RLS is now included.
+
+If `app.business_id` is unset, the policies raise an error rather than returning no rows. The rationale notes how to switch that.

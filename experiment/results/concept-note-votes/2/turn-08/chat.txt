@@ -1,0 +1,1 @@
+I added a "Recurring appointments" section to the reply (a series table plus materialized occurrences on `appointments`), and updated the intro and rationale to match.

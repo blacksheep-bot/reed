@@ -1,0 +1,4 @@
+I added `deleted_at` to every table and a trigger-based `audit_log`, as fragment edits in the schema doc. The SQL has not been run against a real Postgres.
+
+Changed: Soft deletes (new), Audit log (new), `businesses`, `practitioners` and its three child tables, `services`, `customers`, tags, `appointments`, payments/refunds, Tenant scoping, Rationale. Notes: new soft-delete/audit fragment, and the tags note updated.
+Why: I read "everything" literally, so all 13 tables get `deleted_at`. For payments and refunds it only hides a row entered by mistake, and net-paid sums ignore it. Unique keys became partial indexes that skip deleted rows, and tag assignments no longer cascade on delete.

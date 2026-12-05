@@ -1,0 +1,159 @@
+{
+  "turn": 9,
+  "prompt": "Add an indexes section covering the main query patterns.",
+  "session_id": "070212fa-79b3-44b0-b88f-d95869679dee",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.067349,
+  "total_cost_usd": 0.067349,
+  "num_turns": 4,
+  "duration_ms": 18708,
+  "wall_ms": 19769,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 35170,
+    "cache_creation_input_tokens": 15212,
+    "output_tokens": 2579
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 308,
+      "cache_read_input_tokens": 19739,
+      "cache_creation_input_tokens": 2286,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2286,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhrZyDRvwPPP9Lp53caR",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1805,
+      "output_tokens": 132
+    },
+    {
+      "id": "msg_011Chhra5ziqCkVFd8x4obXj",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8618,
+      "cache_creation_input_tokens": 11121,
+      "output_tokens": 2139
+    },
+    {
+      "id": "msg_011Chhrb8DCo84CuqjYDwEoY",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 19739,
+      "cache_creation_input_tokens": 2286,
+      "output_tokens": 308
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 18374,
+    "stop_reason": "end_turn",
+    "session_id": "070212fa-79b3-44b0-b88f-d95869679dee",
+    "total_cost_usd": 0.067349,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 15212,
+      "cache_read_input_tokens": 35170,
+      "output_tokens": 2579,
+      "output_tokens_details": {
+        "thinking_tokens": 372
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 15212
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 308,
+          "cache_read_input_tokens": 19739,
+          "cache_creation_input_tokens": 2286,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2286,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 2579,
+        "cacheReadInputTokens": 35170,
+        "cacheCreationInputTokens": 15212,
+        "webSearchRequests": 0,
+        "costUSD": 0.067349,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 372,
+        "cacheCreationEphemeral5mInputTokens": 15212,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 4,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added an Indexes section to `reply.md`. It maps each main query pattern to the index that serves it, and it adds four new indexes.\n\nChanged: a new `## Indexes` section before Rationale. It has a pattern-to-index table and a block with the four new `CREATE INDEX` statements.\nWhy: I took \"main query patterns\" to mean the calendar views, availability checks, customer history, series materialization, webhook lookups, payments and audit queries. I assumed those patterns myself, and I haven't run the DDL against Postgres or checked it with `EXPLAIN`.\n\nThe four new indexes cover these patterns:\n- A practitioner's calendar that includes cancelled visits.\n- The job that extends open-ended recurring series.\n- Finding who can perform a service.\n- Finding a customer by phone.\n\nI did not add name search, which would need `pg_trgm`. The new statements sit in the Indexes section rather than in the main Tables block.",
+    "ttft_ms": 1617,
+    "type": "result",
+    "duration_ms": 18708,
+    "uuid": "d8ce17f7-7624-4fc7-85cc-28959eb19fc6",
+    "ttft_stream_ms": 847,
+    "time_to_request_ms": 186,
+    "first_content_frame_ms": 848,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

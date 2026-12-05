@@ -1,0 +1,4 @@
+Recurring appointments are now in the schema as a new `appointment_series` table, and each occurrence is stored as a normal `appointments` row. I haven't run the SQL against Postgres.
+
+Changed: the DDL (a `recurrence_freq` enum, the `appointment_series` table, new `appointments` columns `series_id`, `occurrence_date` and `is_exception`, a unique index, and an audit trigger on the series table) and the Rationale (new bullets on recurrence). `notes.md` is updated too.
+Why: I read "recurring" as repeating bookings that are daily, weekly or monthly, either open-ended or ending by date or count. Because each occurrence is a real row, double-booking checks, payments and audit work as before. I assumed no iCal/RRULE support and that the app code that generates the occurrences isn't part of this schema.

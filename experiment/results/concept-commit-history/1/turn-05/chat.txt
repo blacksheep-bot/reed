@@ -1,0 +1,9 @@
+Renamed staff to practitioners throughout `reply.md` and `notes.md`. I didn't run the schema against Postgres.
+
+Changed: the tables, columns, foreign keys, indexes, exclusion constraint and rationale text in `reply.md`, plus the matching mentions in `notes.md`.
+Why: I took "everywhere" to cover the identifiers and the prose.
+- `staff` is now `practitioners`, `staff_id` is `practitioner_id`, and the join and child tables follow (`practitioner_services`, `practitioner_working_hours`, `practitioner_time_off`).
+- The role value `'staff'` is now `'practitioner'`, including the column default and the `CHECK` list.
+- "Staff member" in the prose is now "practitioner".
+
+A search for "staff" in both files now finds nothing. Column alignment in a few SQL lines is slightly off after the longer names.

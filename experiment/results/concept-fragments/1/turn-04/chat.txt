@@ -1,0 +1,8 @@
+The schema was already mostly tenant-scoped. I fixed the remaining gaps, so every table except `businesses` (the tenant root) now has a `NOT NULL business_id` and a composite foreign key to its parent. I haven't run the SQL against a database.
+
+- **`staff_working_hours`:** it had no `business_id`. It now has one, a composite foreign key to `staff`, and an index starting with `business_id`.
+- **`appointment_balances` view:** it now returns `business_id` and joins `payments` on it.
+- **Appointments key:** the `UNIQUE (business_id, id)` that `payments` needs is now inside the `appointments` table definition, instead of a later `ALTER`.
+- **Rationale:** the section now states the rule that every table has `business_id`.
+
+I didn't add row-level security.

@@ -1,0 +1,150 @@
+{
+  "turn": 1,
+  "prompt": "Design a Postgres schema for a bookings app: businesses, staff, services, customers, appointments. Give me tables with columns and types, plus a short rationale section.",
+  "session_id": "192ae091-ca5b-4197-a484-ca2b1363008c",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.0672928,
+  "num_turns": 8,
+  "duration_ms": 26646,
+  "wall_ms": 27937,
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 13723,
+    "cache_creation_input_tokens": 8477,
+    "output_tokens": 4472
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 198,
+      "cache_read_input_tokens": 8516,
+      "cache_creation_input_tokens": 5168,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 5168,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhqPLVvmAX2JzxWVBCrV",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 5207,
+      "cache_creation_input_tokens": 3309,
+      "output_tokens": 4274
+    },
+    {
+      "id": "msg_011ChhqR85cqUgQmTwvRXqzE",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8516,
+      "cache_creation_input_tokens": 5168,
+      "output_tokens": 198
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 26341,
+    "stop_reason": "end_turn",
+    "session_id": "192ae091-ca5b-4197-a484-ca2b1363008c",
+    "total_cost_usd": 0.0672928,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 8477,
+      "cache_read_input_tokens": 13723,
+      "output_tokens": 4472,
+      "output_tokens_details": {
+        "thinking_tokens": 617
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 8477
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 198,
+          "cache_read_input_tokens": 8516,
+          "cache_creation_input_tokens": 5168,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 5168,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 4472,
+        "cacheReadInputTokens": 13723,
+        "cacheCreationInputTokens": 8477,
+        "webSearchRequests": 0,
+        "costUSD": 0.0672928,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 617,
+        "cacheCreationEphemeral5mInputTokens": 8477,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I wrote the Postgres schema for businesses, staff, services, customers and appointments, plus a rationale section. I haven't run the SQL against a database.\n\nChanged: new reply sections for the intro (extensions and status enum), core tables, scheduling tables and rationale, plus one notes fragment recording my assumptions.\nWhy: I read this as a request for a fresh schema design. I assumed multi-tenant, one location per business, and no payments or auth tables. I added `staff_services` and `staff_working_hours` because appointments need them to be useful. The schema stops double-booking with an exclusion constraint.",
+    "ttft_ms": 5630,
+    "type": "result",
+    "duration_ms": 26646,
+    "uuid": "072f9045-1d10-47dc-8a88-908aaba91ee7",
+    "ttft_stream_ms": 1157,
+    "time_to_request_ms": 184,
+    "first_content_frame_ms": 1158,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

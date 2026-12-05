@@ -1,0 +1,1 @@
+I added an indexes section after the audit log, with a table of query patterns and the index for each, plus the `create index` SQL. I haven't run the SQL against a database. The appointments and payments sections now point to it, and I voted to keep the assumptions notes.

@@ -1,0 +1,3 @@
+I added customer tagging to `reply.md`: a per-business `tags` table and a `customer_tags` join table, plus rationale bullets. I haven't run the SQL.
+
+Composite foreign keys keep a customer from being given another business's tag.

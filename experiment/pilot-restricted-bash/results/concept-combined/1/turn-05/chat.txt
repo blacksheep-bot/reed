@@ -1,0 +1,4 @@
+Renamed staff to practitioners across the schema fragments; none of the fragments mention "staff" any more.
+
+Changed: Core tables, Scheduling tables, Rationale, and the assumptions notes.
+Why: I read "everywhere" as every table, column, and prose mention. I voted all three notes fragments relevant. I didn't open `02-payments.md` or `03-tags.md` this turn. A search for "staff" found nothing in them, so I voted them relevant without reading them.

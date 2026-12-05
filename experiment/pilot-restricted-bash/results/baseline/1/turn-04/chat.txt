@@ -1,0 +1,3 @@
+I made `reply.md` fully multi-tenant. `staff_working_hours` and `staff_services` were the two tables still missing `business_id`, so I added it to both, with composite foreign keys to their parents. I also added `business_id` to the `appointment_balances` view.
+
+On top of that, I added row-level security policies on every tenant table, keyed on `app.business_id`, which the app sets per transaction. The rationale now covers connection pooling, the separate role that cross-tenant jobs need, and user roles, which aren't modeled. I haven't run the SQL.

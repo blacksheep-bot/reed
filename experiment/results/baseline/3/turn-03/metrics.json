@@ -1,0 +1,151 @@
+{
+  "turn": 3,
+  "prompt": "Add a tagging system so customers can be tagged.",
+  "session_id": "ecb62efd-317e-4a58-a05e-02b0b2bc2d6f",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.017398499999999997,
+  "total_cost_usd": 0.11140929999999999,
+  "num_turns": 3,
+  "duration_ms": 7189,
+  "wall_ms": 8427,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 29765,
+    "cache_creation_input_tokens": 1368,
+    "output_tokens": 1099
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 80,
+      "cache_read_input_tokens": 14962,
+      "cache_creation_input_tokens": 1209,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 1209,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsC163sv1DBR7QLokNZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 14803,
+      "cache_creation_input_tokens": 159,
+      "output_tokens": 1019
+    },
+    {
+      "id": "msg_011ChhsCSiARvACw8MnoLnNZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 14962,
+      "cache_creation_input_tokens": 1209,
+      "output_tokens": 80
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 46251,
+    "stop_reason": "end_turn",
+    "session_id": "ecb62efd-317e-4a58-a05e-02b0b2bc2d6f",
+    "total_cost_usd": 0.11140929999999999,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 1368,
+      "cache_read_input_tokens": 29765,
+      "output_tokens": 1099,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 1368
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 80,
+          "cache_read_input_tokens": 14962,
+          "cache_creation_input_tokens": 1209,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1209,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 7752,
+        "thinkingTokens": 388,
+        "cacheReadInputTokens": 64698,
+        "cacheCreationInputTokens": 10955,
+        "cacheCreationEphemeral5mInputTokens": 10955,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.11140929999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added customer tagging to `reply.md`: a per-business `tags` table and a `customer_tags` join table, plus rationale bullets. I haven't run the SQL.\n\nComposite foreign keys keep a customer from being given another business's tag.",
+    "ttft_ms": 3899,
+    "type": "result",
+    "duration_ms": 7189,
+    "uuid": "642e43fb-7332-4114-9b5d-a74195ba3150",
+    "ttft_stream_ms": 970,
+    "time_to_request_ms": 157,
+    "first_content_frame_ms": 971,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

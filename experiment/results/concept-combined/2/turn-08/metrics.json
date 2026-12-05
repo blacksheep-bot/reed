@@ -1,0 +1,215 @@
+{
+  "turn": 8,
+  "prompt": "Add recurring appointments.",
+  "session_id": "e05049c1-6a45-4a76-b1ef-527ae1cca73b",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.184876,
+  "total_cost_usd": 0.184876,
+  "num_turns": 11,
+  "duration_ms": 70363,
+  "wall_ms": 71394,
+  "usage": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 199885,
+    "cache_creation_input_tokens": 24055,
+    "output_tokens": 10471
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 225,
+      "cache_read_input_tokens": 30608,
+      "cache_creation_input_tokens": 256,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 256,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsPt7gjNMMQYrjdRcmZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6809,
+      "cache_creation_input_tokens": 1692,
+      "output_tokens": 426
+    },
+    {
+      "id": "msg_011ChhsQ8CWpwjsgox7KPyqS",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8501,
+      "cache_creation_input_tokens": 2737,
+      "output_tokens": 193
+    },
+    {
+      "id": "msg_011ChhsQEwKiVAZBtTN98K6y",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 11238,
+      "cache_creation_input_tokens": 6874,
+      "output_tokens": 1620
+    },
+    {
+      "id": "msg_011ChhsR94tNezWBfVcjR4VD",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 18112,
+      "cache_creation_input_tokens": 2257,
+      "output_tokens": 120
+    },
+    {
+      "id": "msg_011ChhsREVZPTL4WiHrNechr",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20369,
+      "cache_creation_input_tokens": 457,
+      "output_tokens": 4066
+    },
+    {
+      "id": "msg_011ChhsSyEqwh296W1MAs9Dn",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 20826,
+      "cache_creation_input_tokens": 4668,
+      "output_tokens": 2320
+    },
+    {
+      "id": "msg_011ChhsU2ij6AJPMg5ZDgcwK",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 25494,
+      "cache_creation_input_tokens": 2910,
+      "output_tokens": 935
+    },
+    {
+      "id": "msg_011ChhsUYGizDipJX9Earo1Z",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 28404,
+      "cache_creation_input_tokens": 1120,
+      "output_tokens": 412
+    },
+    {
+      "id": "msg_011ChhsUp8i74rfRrwbGhNrm",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 29524,
+      "cache_creation_input_tokens": 1084,
+      "output_tokens": 154
+    },
+    {
+      "id": "msg_011ChhsUvMmBUDcLYKJ413bc",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 30608,
+      "cache_creation_input_tokens": 256,
+      "output_tokens": 225
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 68187,
+    "stop_reason": "end_turn",
+    "session_id": "e05049c1-6a45-4a76-b1ef-527ae1cca73b",
+    "total_cost_usd": 0.184876,
+    "usage": {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 24055,
+      "cache_read_input_tokens": 199885,
+      "output_tokens": 10471,
+      "output_tokens_details": {
+        "thinking_tokens": 1875
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 24055
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 225,
+          "cache_read_input_tokens": 30608,
+          "cache_creation_input_tokens": 256,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 256,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 10471,
+        "cacheReadInputTokens": 199885,
+        "cacheCreationInputTokens": 24055,
+        "webSearchRequests": 0,
+        "costUSD": 0.184876,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1875,
+        "cacheCreationEphemeral5mInputTokens": 24055,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added recurring appointments to the schema as an `appointment_series` table plus a function that generates the individual appointments.\n\nChanged: new \"Recurring appointments\" section. Edited Intro, Appointments, Soft deletes, Audit log and Rationale.\nWhy: I read \"recurring\" as daily, weekly or monthly repeating bookings. Each occurrence is a normal `appointments` row, so double-booking protection, payments and per-occurrence cancel or move still work.\n\nI tested the daylight-saving handling, regeneration, weekly and monthly rules, and the audit trigger on Postgres 16. I didn't test the case where an occurrence clashes with another booking and is skipped.",
+    "ttft_ms": 1068,
+    "type": "result",
+    "duration_ms": 70363,
+    "uuid": "eb0525e1-eaeb-462c-8284-2e62cf484286",
+    "ttft_stream_ms": 920,
+    "time_to_request_ms": 159,
+    "first_content_frame_ms": 921,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

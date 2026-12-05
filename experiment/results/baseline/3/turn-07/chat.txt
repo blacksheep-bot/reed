@@ -1,0 +1,3 @@
+I removed the tagging system from `reply.md`. A search for "tag" now finds nothing left.
+
+I dropped the `tags` and `customer_tags` tables and their audit triggers, indexes and RLS entries. I also took the tag bullet out of the rationale and edited the other bullets that mentioned tags.

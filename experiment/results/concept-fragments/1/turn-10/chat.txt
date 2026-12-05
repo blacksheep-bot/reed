@@ -1,0 +1,1 @@
+Your third request was "Add a tagging system so customers can be tagged." The tags aren't in the design any more: no `tags` or `customer_tags` table appears anywhere in the current fragments. I added a Changelog section that lists seven changes and marks tags as dropped. I haven't restored them. Do you want me to add them back, with composite tenant keys and soft delete?

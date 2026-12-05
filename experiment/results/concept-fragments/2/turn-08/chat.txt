@@ -1,0 +1,1 @@
+Added a "Recurring appointments" section with an `appointment_series` table and `series_id`/`occurrence_date` columns on appointments. I also added the new table to the audit and RLS lists and updated the rationale and notes. I haven't run any of the SQL against Postgres, and the generator job is described in the section but not written.

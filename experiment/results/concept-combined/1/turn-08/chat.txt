@@ -1,0 +1,4 @@
+Recurring appointments are now in the schema as an `appointment_series` rule table plus one real appointment row per occurrence. I haven't run any of the SQL against a live Postgres, so `materialize_series` is untested.
+
+Changed: new sections "recurring appointments: the series" and "generating and editing occurrences"; edited appointments, soft deletes and audit, rationale and intro.
+Why: I read "recurring" as daily, weekly or monthly repeats that end by date or count, or never end. Each occurrence is a normal appointment, so the double-booking constraint, payments, deposits and audit apply to it unchanged.

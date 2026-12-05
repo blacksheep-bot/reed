@@ -1,0 +1,159 @@
+{
+  "turn": 6,
+  "prompt": "Add soft deletes to everything, and an audit log.",
+  "session_id": "db9a7b73-6721-4144-8fb4-cd072b684d6f",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.0768227,
+  "total_cost_usd": 0.0768227,
+  "num_turns": 3,
+  "duration_ms": 33401,
+  "wall_ms": 34441,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 29257,
+    "cache_creation_input_tokens": 10910,
+    "output_tokens": 4661
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 628,
+      "cache_read_input_tokens": 13816,
+      "cache_creation_input_tokens": 3907,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3907,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhsbJyDknAqh3HEpKK81",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1815,
+      "output_tokens": 132
+    },
+    {
+      "id": "msg_011ChhsbTGJ9Ay1Gvq9Y5Wr2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8628,
+      "cache_creation_input_tokens": 5188,
+      "output_tokens": 3901
+    },
+    {
+      "id": "msg_011ChhsdNb4Xd8YDFhHaUnHt",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 13816,
+      "cache_creation_input_tokens": 3907,
+      "output_tokens": 628
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 33036,
+    "stop_reason": "end_turn",
+    "session_id": "db9a7b73-6721-4144-8fb4-cd072b684d6f",
+    "total_cost_usd": 0.0768227,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 10910,
+      "cache_read_input_tokens": 29257,
+      "output_tokens": 4661,
+      "output_tokens_details": {
+        "thinking_tokens": 543
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 10910
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 628,
+          "cache_read_input_tokens": 13816,
+          "cache_creation_input_tokens": 3907,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3907,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 4661,
+        "cacheReadInputTokens": 29257,
+        "cacheCreationInputTokens": 10910,
+        "webSearchRequests": 0,
+        "costUSD": 0.0768227,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 543,
+        "cacheCreationEphemeral5mInputTokens": 10910,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added soft deletes and an audit log to the schema in `reply.md`. I didn't run any of the SQL.\n\nChanged: every table, plus new \"Soft deletes\" and \"audit_log\" sections and updates to the Rationale. `notes.md` has the assumptions.\nWhy: I read \"everything\" as every table, including the join tables and `payments`, and the audit log as a trigger-written history of all changes.\n\n- **Soft deletes:** each table gets a `deleted_at` column.\n  - Uniqueness now applies only to live rows, so a deleted email or slug can be reused. The exception is the `payments` idempotency key, which stays fully unique so a retry can't double-charge.\n  - Soft-deleting a parent also soft-deletes its link and hours rows.\n  - Appointments and payments are not soft-deleted along with a practitioner, service or customer, since they record what happened.\n  - A deleted appointment frees its slot.\n  - A deleted payment does not undo the money movement, so the net-paid query ignores `deleted_at`.\n- **Audit log:** an append-only `audit_log` table, filled by one generic trigger attached to every table.\n  - It records who, when, old and new values, and the changed fields, and separates soft deletes and restores from ordinary updates.\n  - The app role can't update or delete log rows.\n  - The log holds customer PII, so the section covers how to scrub it for erasure requests.\n- **My assumptions:** the app sets `app.actor_id` and `app.request_id` per transaction, next to `app.business_id`. The trigger sketch is partly pseudocode: the `VALUES (...)` line is not filled in.",
+    "ttft_ms": 1968,
+    "type": "result",
+    "duration_ms": 33401,
+    "uuid": "dc504199-7202-41df-9264-a9c1ed4212fd",
+    "ttft_stream_ms": 1193,
+    "time_to_request_ms": 162,
+    "first_content_frame_ms": 1195,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

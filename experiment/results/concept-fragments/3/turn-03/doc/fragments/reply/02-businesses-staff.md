@@ -1,0 +1,38 @@
+## Businesses and staff
+
+```sql
+CREATE TABLE businesses (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name        text NOT NULL,
+  slug        citext NOT NULL UNIQUE,
+  timezone    text NOT NULL DEFAULT 'UTC',   -- IANA name, e.g. 'America/New_York'
+  email       citext,
+  phone       text,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  updated_at  timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE staff (
+  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  business_id  uuid NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  name         text NOT NULL,
+  email        citext,
+  phone        text,
+  role         text NOT NULL DEFAULT 'staff' CHECK (role IN ('owner','admin','staff')),
+  active       boolean NOT NULL DEFAULT true,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  updated_at   timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (business_id, id),                  -- target for composite FKs
+  UNIQUE (business_id, email)
+);
+
+CREATE TABLE staff_working_hours (
+  id        uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  staff_id  uuid NOT NULL REFERENCES staff(id) ON DELETE CASCADE,
+  weekday   smallint NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = Sunday
+  starts_at time NOT NULL,                   -- local to business timezone
+  ends_at   time NOT NULL,
+  CHECK (ends_at > starts_at)
+);
+CREATE INDEX ON staff_working_hours (staff_id, weekday);
+```

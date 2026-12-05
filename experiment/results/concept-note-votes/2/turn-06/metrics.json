@@ -1,0 +1,183 @@
+{
+  "turn": 6,
+  "prompt": "Add soft deletes to everything, and an audit log.",
+  "session_id": "15877b7e-b34c-437c-b0fc-21030c4852e3",
+  "is_error": false,
+  "subtype": "success",
+  "turn_cost_usd": 0.1072634,
+  "total_cost_usd": 0.1072634,
+  "num_turns": 6,
+  "duration_ms": 42123,
+  "wall_ms": 43305,
+  "usage": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 91469,
+    "cache_creation_input_tokens": 15705,
+    "output_tokens": 5883
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 75,
+      "cache_read_input_tokens": 22258,
+      "cache_creation_input_tokens": 260,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 260,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011ChhryQmiqnv1y5jSPve6g",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 6813,
+      "cache_creation_input_tokens": 1629,
+      "output_tokens": 285
+    },
+    {
+      "id": "msg_011ChhrycNyD65JTtLHRSa2a",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 8442,
+      "cache_creation_input_tokens": 7180,
+      "output_tokens": 909
+    },
+    {
+      "id": "msg_011ChhrzDX5KoDk4KZ5vR94J",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 15622,
+      "cache_creation_input_tokens": 1237,
+      "output_tokens": 4353
+    },
+    {
+      "id": "msg_011Chhs28H7VYaDS5E5hp7iM",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 16859,
+      "cache_creation_input_tokens": 4616,
+      "output_tokens": 105
+    },
+    {
+      "id": "msg_011Chhs2GNHM77fb2pbkfdWA",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 21475,
+      "cache_creation_input_tokens": 783,
+      "output_tokens": 156
+    },
+    {
+      "id": "msg_011Chhs2Q4PkYMMQvrunxepu",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 22258,
+      "cache_creation_input_tokens": 260,
+      "output_tokens": 75
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 41558,
+    "stop_reason": "end_turn",
+    "session_id": "15877b7e-b34c-437c-b0fc-21030c4852e3",
+    "total_cost_usd": 0.1072634,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 15705,
+      "cache_read_input_tokens": 91469,
+      "output_tokens": 5883,
+      "output_tokens_details": {
+        "thinking_tokens": 791
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 15705
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 75,
+          "cache_read_input_tokens": 22258,
+          "cache_creation_input_tokens": 260,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 260,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 5883,
+        "cacheReadInputTokens": 91469,
+        "cacheCreationInputTokens": 15705,
+        "webSearchRequests": 0,
+        "costUSD": 0.1072634,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 791,
+        "cacheCreationEphemeral5mInputTokens": 15705,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added \"Soft deletes\" and \"Audit log\" sections to the reply, and updated the intro and rationale to match. Nothing has been run, and sections 02–05 don't yet show `deleted_at` or the partial uniques.",
+    "ttft_ms": 1301,
+    "type": "result",
+    "duration_ms": 42123,
+    "uuid": "be1fe0ee-7dbf-4c1e-9fa3-ad67338e2ea0",
+    "ttft_stream_ms": 921,
+    "time_to_request_ms": 177,
+    "first_content_frame_ms": 922,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

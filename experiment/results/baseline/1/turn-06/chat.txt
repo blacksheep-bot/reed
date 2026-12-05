@@ -1,0 +1,6 @@
+I added soft deletes and an audit log to `reply.md`. I haven't run the SQL against Postgres.
+
+- **Soft deletes:** every table now has a `deleted_at` column. Uniqueness for emails, tag names and link pairs became partial indexes that ignore deleted rows. The double-booking constraint, balance view and common indexes also skip deleted rows. The two link tables got an `id` column, and `ON DELETE CASCADE` is gone.
+- **Audit log:** a new append-only `audit_log` table, written by one trigger on all 11 tables. Each row records the old and new values, the changed columns, the actor and the transaction. Soft deletes and restores are logged as their own actions. The actor comes from a new `app.actor` setting that the app sets alongside `app.business_id`. Updates, deletes and truncates are blocked, and it is covered by row-level security.
+- **Soft delete doesn't cascade:** deleting a practitioner, customer or service leaves their dependent rows live, so the app has to handle that. The rationale also covers soft-deleting payments, which I'd avoid.
+- **Not done:** I didn't write partitioning for `audit_log` or redaction of sensitive fields, and the rationale says so. Sensitive fields like customer email and phone are copied into the log.

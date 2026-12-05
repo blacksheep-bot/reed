@@ -1,0 +1,1 @@
+I added a `payments` section to the reply: one ledger table where a deposit is a charge row and a refund is a row linked to the charge it reverses. I also added `deposit_cents` to services and appointments, and updated the rationale and notes. I haven't run any of the SQL.

@@ -1,0 +1,151 @@
+{
+  "turn": 2,
+  "prompt": "Add payments. We take deposits and can refund.",
+  "session_id": "bf7fc2da-9a69-43fe-be2a-196223e138f7",
+  "is_error": false,
+  "subtype": "success",
+  "total_cost_usd": 0.090248,
+  "num_turns": 5,
+  "duration_ms": 19915,
+  "wall_ms": 20903,
+  "usage": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 21423,
+    "cache_creation_input_tokens": 3757,
+    "output_tokens": 3377
+  },
+  "iterations": [
+    {
+      "input_tokens": 2,
+      "output_tokens": 117,
+      "cache_read_input_tokens": 10740,
+      "cache_creation_input_tokens": 3700,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 3700,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+    }
+  ],
+  "requests": [
+    {
+      "id": "msg_011Chhq14wC63av9PDykFzsk",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 10683,
+      "cache_creation_input_tokens": 57,
+      "output_tokens": 3260
+    },
+    {
+      "id": "msg_011Chhq2RgPfJyajWykkkGq9",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 10740,
+      "cache_creation_input_tokens": 3700,
+      "output_tokens": 117
+    }
+  ],
+  "permission_denials": [],
+  "raw": {
+    "duration_api_ms": 37061,
+    "stop_reason": "end_turn",
+    "session_id": "bf7fc2da-9a69-43fe-be2a-196223e138f7",
+    "total_cost_usd": 0.090248,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 3757,
+      "cache_read_input_tokens": 21423,
+      "output_tokens": 3377,
+      "output_tokens_details": {
+        "thinking_tokens": 416
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 3757
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 117,
+          "cache_read_input_tokens": 10740,
+          "cache_creation_input_tokens": 3700,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3700,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 6374,
+        "thinkingTokens": 416,
+        "cacheReadInputTokens": 34280,
+        "cacheCreationInputTokens": 9224,
+        "cacheCreationEphemeral5mInputTokens": 9224,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.090248,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added payments to `reply.md`: an append-only `payments` ledger with deposit, balance and refund rows, plus a `deposit_cents` field on services and appointments. I haven't run the SQL.\n\nThe schema doesn't stop a payment from being refunded for more than it was worth. That needs a trigger or a row lock in the app, and the rationale says so.",
+    "ttft_ms": 3634,
+    "type": "result",
+    "duration_ms": 19915,
+    "uuid": "3a1e092b-9e38-42e8-aba4-9297562c0cdd",
+    "ttft_stream_ms": 660,
+    "time_to_request_ms": 154,
+    "first_content_frame_ms": 661,
+    "queued_turn_count": 0,
+    "result_index": 0
+  },
+  "turn_cost_usd": 0.0453168
+}
