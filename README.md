@@ -4,9 +4,12 @@ Claude Code answers in a living `reply.md` and resets to a fresh, primed session
 Built from the spec "Living Reply Doc: tmux reset wrapper for Claude Code".
 
 ## Use
+In any project:
 ```bash
-bin/reed            # tmux session "reed" running claude in this repo
+bunx github:blacksheep-bot/reed init   # installs hooks into .claude/ (merges settings.json)
+bunx github:blacksheep-bot/reed        # tmux session "reed" running claude here
 ```
+Or, inside this repo: `bin/reed`.
 Then `/reed-new <name>`, open `project-md/sessions/<name>/reply.md` in a markdown preview, and prompt away.
 `/reed-switch <name>` changes session.
 
