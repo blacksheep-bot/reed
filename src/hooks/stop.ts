@@ -1,7 +1,10 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { PRIME_PROMPT, log, readState, readStdin, sessionsRoot, writeState } from "../state";
+import { PRIME_PROMPT, log, projectDir, readState, readStdin, sessionsRoot, writeState } from "../state";
+import { build, recordTouches } from "../fragments";
+import { applyVotes, voteRequest } from "../votes";
 import { startReset } from "../reset";
+import { commitTurn } from "../history";
 
 function readTranscript(path?: string): any[] {
   if (!path) return [];
@@ -57,12 +60,32 @@ const entries = readTranscript(input.transcript_path);
 const prompt = lastUserPrompt(entries);
 const wasPriming = state.phase === "priming" || prompt.startsWith(PRIME_PROMPT.slice(0, 20));
 
-if (state.activeSession) {
-  const reply = input.last_assistant_message ?? lastAssistantReply(entries);
-  await recordReply(state.activeSession, prompt, reply, wasPriming);
+const dir = state.activeSession ? join(await sessionsRoot(), state.activeSession) : "";
+const realTurn = !wasPriming && state.phase === "idle" && !!dir && existsSync(dir);
+
+// The reply to commit is the one from the first stop, not the post-vote repeat.
+const pending = join(projectDir(), ".reed", "pending-turn.json");
+let turn = { prompt, reply: input.last_assistant_message ?? lastAssistantReply(entries) };
+
+// Second stop of a turn: the agent has just voted.
+if (realTurn && input.stop_hook_active) {
+  applyVotes(dir);
+  try { turn = JSON.parse(readFileSync(pending, "utf8")); } catch {}
+} else if (state.activeSession) {
+  await recordReply(state.activeSession, turn.prompt, turn.reply, wasPriming);
+  // First stop of a real turn: send the agent back to vote before resetting.
+  const ask = realTurn ? voteRequest(dir) : null;
+  if (ask) {
+    writeFileSync(pending, JSON.stringify(turn));
+    console.log(JSON.stringify({ decision: "block", reason: ask }));
+    process.exit(0);
+  }
 }
 
 if (wasPriming) writeState({ phase: "idle" });
-else if (state.phase === "idle" && state.activeSession) {
+else if (realTurn) {
+  build(dir);
+  recordTouches(dir);
+  commitTurn(dir, turn.prompt, turn.reply);
   if (startReset()) writeState({ phase: "resetting" });
 }

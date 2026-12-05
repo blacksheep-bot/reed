@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from "bun:test";
-import { mkdtempSync, existsSync, readFileSync, cpSync } from "node:fs";
+import { mkdtempSync, existsSync, readFileSync, cpSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -56,6 +56,20 @@ test("stop: priming -> idle (loop guard); idle without pane stays idle", () => {
   expect(state().phase).toBe("idle"); // TMUX_PANE unset -> reset skipped
 });
 
+test("fragments: rebuilt in document order, injected least-recently-touched first", () => {
+  ups("/reed-new s");
+  const f = join(dir, "project-md/sessions/s/fragments/reply");
+  writeFileSync(join(f, "a.md"), "## A\none");
+  writeFileSync(join(f, "b.md"), "## B\ntwo");
+  writeFileSync(join(f, "order.txt"), "b.md\na.md\n");
+  run("hooks/stop.ts", {});
+  expect(readFileSync(join(dir, "project-md/sessions/s/reply.md"), "utf8")).toBe("## B\ntwo\n\n## A\none\n");
+  writeFileSync(join(f, "b.md"), "## B\nchanged");
+  run("hooks/stop.ts", {});
+  const ctx: string = run("hooks/session-start.ts", { source: "startup" }).hookSpecificOutput.additionalContext;
+  expect(ctx.indexOf("fragments/reply/a.md")).toBeLessThan(ctx.indexOf("fragments/reply/b.md"));
+});
+
 test("stop records the agent reply in <session>/replies/", () => {
   const { writeFileSync, readdirSync } = require("node:fs");
   ups("/reed-new s");
@@ -90,4 +104,39 @@ test("reed-fork hands the agent instructions and switches to the new session", (
   expect(existsSync(join(dir, "project-md/sessions/b"))).toBe(true);
   expect(state()).toEqual({ activeSession: "b", phase: "idle" });
   expect(ups("/reed-fork a again").reason).toContain("already exists");
+});
+
+test("votes: notes fragment deleted after 3 irrelevant votes in a row, reply never", () => {
+  ups("/reed-new s");
+  const fr = join(dir, "project-md/sessions/s/fragments");
+  writeFileSync(join(fr, "notes/stale.md"), "## Stale\nold");
+  writeFileSync(join(fr, "notes/keep.md"), "## Keep\nuseful");
+  writeFileSync(join(fr, "reply/a.md"), "## A\none");
+  expect(run("hooks/stop.ts", {})).toBeNull(); // nothing known yet, so no vote
+  for (let i = 0; i < 3; i++) {
+    expect(existsSync(join(fr, "notes/stale.md"))).toBe(true);
+    const ask = run("hooks/stop.ts", {});
+    expect(ask.decision).toBe("block");
+    expect(ask.reason).toContain("stale.md");
+    writeFileSync(join(fr, "votes.json"), JSON.stringify({ "stale.md": false, "keep.md": true }));
+    run("hooks/stop.ts", { stop_hook_active: true });
+  }
+  expect(existsSync(join(fr, "notes/stale.md"))).toBe(false);
+  expect(existsSync(join(fr, "notes/keep.md"))).toBe(true);
+  expect(existsSync(join(fr, "reply/a.md"))).toBe(true);
+  expect(readFileSync(join(dir, "project-md/sessions/s/notes.md"), "utf8")).toBe("## Keep\nuseful\n");
+});
+
+test("history: each turn is committed with prompt and reply", () => {
+  const { writeFileSync } = require("node:fs");
+  ups("/reed-new s");
+  const sdir = join(dir, "project-md/sessions/s");
+  const t = join(dir, "t.jsonl");
+  writeFileSync(t, JSON.stringify({ type: "user", message: { content: "add tags" } }));
+  writeFileSync(join(sdir, "fragments/reply/a.md"), "# Doc");
+  run("hooks/stop.ts", { transcript_path: t, last_assistant_message: "Added tags table.\n\nChanged: schema" });
+  const out = Bun.spawnSync(["git", "-C", sdir, "log", "--format=%B"]).stdout.toString();
+  expect(out).toContain("Added tags table.");
+  expect(out).toContain("Prompt:\nadd tags");
+  expect(out).toContain("Session created");
 });

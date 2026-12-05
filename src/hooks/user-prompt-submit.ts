@@ -1,7 +1,9 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
+import { initFragments } from "../fragments";
 import { join } from "node:path";
 import { PRIME_PROMPT, SLUG, readState, readStdin, sessionsRoot, writeState } from "../state";
 import { startReset } from "../reset";
+import { initHistory } from "../history";
 
 const CMD = /^\/(reed-new|reed-switch)\s+(\S+)$/;
 const FORK = /^\/reed-fork\s+(\S+)\s+([\s\S]+)$/;
@@ -13,11 +15,13 @@ const context = (ctx: string) => {
 export function forkInstructions(from: string, fromDir: string, name: string, dir: string, ask: string): string {
   return `reed fork: the user is starting a new session "${name}" from "${from}".
 
-Write two new files, then reply with one line saying what you wrote:
-- ${dir}/reply.md: a brand new reply.md that answers the user's instructions below.
-  Do not copy the old reply.md over; reuse only what these instructions need.
-- ${dir}/notes.md: only the notes from ${fromDir}/notes.md that are relevant
-  to the new session, plus anything the next session needs from this one.
+Write the new session's fragment files (one \`##\` section per file, filenames
+listed in order.txt in document order), then reply with one line saying what you wrote:
+- ${dir}/fragments/reply/: fragments for a brand new reply.md that answers the
+  user's instructions below. Do not copy the old reply over; reuse only what
+  these instructions need.
+- ${dir}/fragments/notes/: only the notes from ${fromDir}/notes.md that are
+  relevant to the new session, plus anything the next session needs from this one.
 
 Leave the files in ${fromDir} unchanged. After this reply the context is cleared
 and the session continues in "${name}".
@@ -41,11 +45,11 @@ if (m) {
   else {
     if (cmd === "reed-new") {
       mkdirSync(dir, { recursive: true });
-      writeFileSync(join(dir, "reply.md"), "");
-      writeFileSync(join(dir, "notes.md"), "");
+      initFragments(dir);
+      initHistory(dir);
     }
-    writeState({ activeSession: name, phase: "resetting" });
-    startReset();
+    writeState({ activeSession: name, phase: "idle" });
+    if (startReset()) writeState({ phase: "resetting" });
     block(cmd === "reed-new" ? `Created and switched to ${name}.` : `Switched to ${name}.`);
   }
 } else if (f) {
@@ -57,6 +61,7 @@ if (m) {
   else if (!from) block("No reed session to fork. Run /reed-new <name>.");
   else {
     mkdirSync(dir, { recursive: true });
+    initFragments(dir);
     // The agent writes the files this turn; Stop then resets into the new session.
     writeState({ activeSession: name, phase: "idle" });
     context(forkInstructions(from, join(root, from), name, dir, ask));
