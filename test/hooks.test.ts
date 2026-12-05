@@ -105,3 +105,24 @@ test("reed-fork hands the agent instructions and switches to the new session", (
   expect(state()).toEqual({ activeSession: "b", phase: "idle" });
   expect(ups("/reed-fork a again").reason).toContain("already exists");
 });
+
+test("votes: notes fragment deleted after 3 irrelevant votes in a row, reply never", () => {
+  ups("/reed-new s");
+  const fr = join(dir, "project-md/sessions/s/fragments");
+  writeFileSync(join(fr, "notes/stale.md"), "## Stale\nold");
+  writeFileSync(join(fr, "notes/keep.md"), "## Keep\nuseful");
+  writeFileSync(join(fr, "reply/a.md"), "## A\none");
+  expect(run("hooks/stop.ts", {})).toBeNull(); // nothing known yet, so no vote
+  for (let i = 0; i < 3; i++) {
+    expect(existsSync(join(fr, "notes/stale.md"))).toBe(true);
+    const ask = run("hooks/stop.ts", {});
+    expect(ask.decision).toBe("block");
+    expect(ask.reason).toContain("stale.md");
+    writeFileSync(join(fr, "votes.json"), JSON.stringify({ "stale.md": false, "keep.md": true }));
+    run("hooks/stop.ts", { stop_hook_active: true });
+  }
+  expect(existsSync(join(fr, "notes/stale.md"))).toBe(false);
+  expect(existsSync(join(fr, "notes/keep.md"))).toBe(true);
+  expect(existsSync(join(fr, "reply/a.md"))).toBe(true);
+  expect(readFileSync(join(dir, "project-md/sessions/s/notes.md"), "utf8")).toBe("## Keep\nuseful\n");
+});
