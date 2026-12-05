@@ -1,4 +1,5 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
+import { initFragments } from "../fragments";
 import { join } from "node:path";
 import { PRIME_PROMPT, SLUG, readState, readStdin, sessionsRoot, writeState } from "../state";
 import { startReset } from "../reset";
@@ -20,11 +21,10 @@ if (m) {
   else {
     if (cmd === "reed-new") {
       mkdirSync(dir, { recursive: true });
-      writeFileSync(join(dir, "reply.md"), "");
-      writeFileSync(join(dir, "notes.md"), "");
+      initFragments(dir);
     }
-    writeState({ activeSession: name, phase: "resetting" });
-    startReset();
+    writeState({ activeSession: name, phase: "idle" });
+    if (startReset()) writeState({ phase: "resetting" });
     block(cmd === "reed-new" ? `Created and switched to ${name}.` : `Switched to ${name}.`);
   }
 } else if (/^\/reed-(new|switch)\b/.test(prompt)) {

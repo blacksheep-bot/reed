@@ -1,5 +1,8 @@
 import { readFileSync } from "node:fs";
-import { PRIME_PROMPT, readState, readStdin, writeState } from "../state";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { PRIME_PROMPT, readState, readStdin, sessionsRoot, writeState } from "../state";
+import { build, recordTouches } from "../fragments";
 import { startReset } from "../reset";
 
 /** Last real user prompt text from the transcript (jsonl). */
@@ -25,5 +28,7 @@ const wasPriming = state.phase === "priming" || lastUserPrompt(input.transcript_
 
 if (wasPriming) writeState({ phase: "idle" });
 else if (state.phase === "idle" && state.activeSession) {
+  const dir = join(await sessionsRoot(), state.activeSession);
+  if (existsSync(dir)) { build(dir); recordTouches(dir); }
   if (startReset()) writeState({ phase: "resetting" });
 }
