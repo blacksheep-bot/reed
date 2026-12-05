@@ -55,3 +55,23 @@ test("stop: priming -> idle (loop guard); idle without pane stays idle", () => {
   run("hooks/stop.ts", {});
   expect(state().phase).toBe("idle"); // TMUX_PANE unset -> reset skipped
 });
+
+test("stop records the agent reply in <session>/replies/", () => {
+  const { writeFileSync, readdirSync } = require("node:fs");
+  ups("/reed-new s");
+  run("hooks/session-start.ts", { source: "clear" });
+  run("hooks/stop.ts", {}); // priming -> idle
+  const t = join(dir, "t.jsonl");
+  writeFileSync(t, [
+    { type: "user", message: { content: "compare cars" } },
+    { type: "assistant", message: { content: [{ type: "text", text: "Updated reply.md with a table." }] } },
+  ].map((e) => JSON.stringify(e)).join("\n"));
+  run("hooks/stop.ts", { transcript_path: t });
+  const rdir = join(dir, "project-md/sessions/s/replies");
+  const files = readdirSync(rdir).sort();
+  expect(files.length).toBe(2);
+  expect(files[0]).toContain("priming");
+  const body = readFileSync(join(rdir, files[1]), "utf8");
+  expect(body).toContain("compare cars");
+  expect(body).toContain("Updated reply.md with a table.");
+});
