@@ -22,8 +22,17 @@ export function instructions(name: string, dir: string): string {
 - At the end of each turn you will be asked to vote on whether each notes
   fragment is still relevant. Fragments voted irrelevant several turns
   running are deleted for you, so keep one topic per fragment.
-- Your chat reply is one line saying what changed. Never put the answer in
-  chat.
+- Never put the answer in chat. Your chat reply has this format:
+    <one line saying what changed>
+
+    Changed: <the sections you touched>
+    Why: <one or two lines on how you read the request>
+  A hook commits every turn in ${dir} with the user's prompt and this
+  reply as the commit message.
+- That commit log is the history of what the user has asked for. When a
+  request refers to something earlier, or you need to know how the answer
+  got to its current state, run \`git -C ${dir} log\` (and
+  \`git -C ${dir} show <sha>\`) before answering.
 
 The fragments follow, least recently changed first. That is NOT document
 order; the document order is listed at the end.`;

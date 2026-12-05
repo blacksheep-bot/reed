@@ -126,3 +126,17 @@ test("votes: notes fragment deleted after 3 irrelevant votes in a row, reply nev
   expect(existsSync(join(fr, "reply/a.md"))).toBe(true);
   expect(readFileSync(join(dir, "project-md/sessions/s/notes.md"), "utf8")).toBe("## Keep\nuseful\n");
 });
+
+test("history: each turn is committed with prompt and reply", () => {
+  const { writeFileSync } = require("node:fs");
+  ups("/reed-new s");
+  const sdir = join(dir, "project-md/sessions/s");
+  const t = join(dir, "t.jsonl");
+  writeFileSync(t, JSON.stringify({ type: "user", message: { content: "add tags" } }));
+  writeFileSync(join(sdir, "fragments/reply/a.md"), "# Doc");
+  run("hooks/stop.ts", { transcript_path: t, last_assistant_message: "Added tags table.\n\nChanged: schema" });
+  const out = Bun.spawnSync(["git", "-C", sdir, "log", "--format=%B"]).stdout.toString();
+  expect(out).toContain("Added tags table.");
+  expect(out).toContain("Prompt:\nadd tags");
+  expect(out).toContain("Session created");
+});

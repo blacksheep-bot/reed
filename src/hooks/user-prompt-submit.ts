@@ -3,6 +3,7 @@ import { initFragments } from "../fragments";
 import { join } from "node:path";
 import { PRIME_PROMPT, SLUG, readState, readStdin, sessionsRoot, writeState } from "../state";
 import { startReset } from "../reset";
+import { initHistory } from "../history";
 
 const CMD = /^\/(reed-new|reed-switch)\s+(\S+)$/;
 const FORK = /^\/reed-fork\s+(\S+)\s+([\s\S]+)$/;
@@ -45,6 +46,7 @@ if (m) {
     if (cmd === "reed-new") {
       mkdirSync(dir, { recursive: true });
       initFragments(dir);
+      initHistory(dir);
     }
     writeState({ activeSession: name, phase: "idle" });
     if (startReset()) writeState({ phase: "resetting" });

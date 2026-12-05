@@ -27,3 +27,6 @@ Then `/reed-new <name>`, open `project-md/sessions/<name>/reply.md` in a markdow
 
 ## Concept: notes voting (this branch)
 After each real turn the Stop hook sends the agent back once to vote on the notes fragments it was given (`fragments/votes.json`, filename → true/false). A notes fragment with `REED_VOTE_THRESHOLD` (default 3) false votes in a row is deleted; a true vote resets its count. Reply fragments are never deleted automatically.
+
+## Concept: prompt history as commits (this branch)
+Each session folder is its own git repo. The Stop hook commits every turn; the commit message is the agent's one-line summary, then the user's prompt and the agent's full reply. The agent is told to read `git log` there when it needs to know what was asked before.
