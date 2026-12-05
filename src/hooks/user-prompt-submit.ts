@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PRIME_PROMPT, SLUG, readState, readStdin, sessionsRoot, writeState } from "../state";
 import { startReset } from "../reset";
+import { initHistory } from "../history";
 
 const CMD = /^\/(reed-new|reed-switch)\s+(\S+)$/;
 const FORK = /^\/reed-fork\s+(\S+)\s+([\s\S]+)$/;
@@ -43,6 +44,7 @@ if (m) {
       mkdirSync(dir, { recursive: true });
       writeFileSync(join(dir, "reply.md"), "");
       writeFileSync(join(dir, "notes.md"), "");
+      initHistory(dir);
     }
     writeState({ activeSession: name, phase: "resetting" });
     startReset();

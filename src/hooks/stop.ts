@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PRIME_PROMPT, log, readState, readStdin, sessionsRoot, writeState } from "../state";
 import { startReset } from "../reset";
+import { commitTurn } from "../history";
 
 function readTranscript(path?: string): any[] {
   if (!path) return [];
@@ -60,6 +61,7 @@ const wasPriming = state.phase === "priming" || prompt.startsWith(PRIME_PROMPT.s
 if (state.activeSession) {
   const reply = input.last_assistant_message ?? lastAssistantReply(entries);
   await recordReply(state.activeSession, prompt, reply, wasPriming);
+  if (!wasPriming) commitTurn(join(await sessionsRoot(), state.activeSession), prompt, reply);
 }
 
 if (wasPriming) writeState({ phase: "idle" });

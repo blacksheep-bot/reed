@@ -91,3 +91,17 @@ test("reed-fork hands the agent instructions and switches to the new session", (
   expect(state()).toEqual({ activeSession: "b", phase: "idle" });
   expect(ups("/reed-fork a again").reason).toContain("already exists");
 });
+
+test("history: each turn is committed with prompt and reply", () => {
+  const { writeFileSync } = require("node:fs");
+  ups("/reed-new s");
+  const sdir = join(dir, "project-md/sessions/s");
+  const t = join(dir, "t.jsonl");
+  writeFileSync(t, JSON.stringify({ type: "user", message: { content: "add tags" } }));
+  writeFileSync(join(sdir, "reply.md"), "# Doc");
+  run("hooks/stop.ts", { transcript_path: t, last_assistant_message: "Added tags table.\n\nChanged: schema" });
+  const out = Bun.spawnSync(["git", "-C", sdir, "log", "--format=%B"]).stdout.toString();
+  expect(out).toContain("Added tags table.");
+  expect(out).toContain("Prompt:\nadd tags");
+  expect(out).toContain("Session created");
+});
