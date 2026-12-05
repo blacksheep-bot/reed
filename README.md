@@ -11,7 +11,7 @@ bunx github:blacksheep-bot/reed        # tmux session "reed" running claude here
 ```
 Or, inside this repo: `bin/reed`.
 Then `/reed-new <name>`, open `project-md/sessions/<name>/reply.md` in a markdown preview, and prompt away.
-`/reed-switch <name>` changes session. `/reed-fork <name>` copies the current session's `reply.md` and `notes.md` into a new session and switches to it; later replies go to the fork.
+`/reed-switch <name>` changes session. `/reed-fork <name> <instructions>` starts a new session from the current one: the agent writes a brand new `reply.md` for your instructions and carries over only the relevant notes, then reed resets into the new session. Its replies are saved in the new session's `replies/`.
 
 ## Pieces
 - `.claude/settings.json` — UserPromptSubmit, Stop, SessionStart hooks + status line (needs `bun`).

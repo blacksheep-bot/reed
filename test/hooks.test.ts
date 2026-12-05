@@ -76,16 +76,18 @@ test("stop records the agent reply in <session>/replies/", () => {
   expect(body).toContain("Updated reply.md with a table.");
 });
 
-test("reed-fork copies reply and notes into a new session and switches", () => {
-  const { writeFileSync } = require("node:fs");
-  expect(ups("/reed-fork x").reason).toContain("No reed session to fork");
+test("reed-fork hands the agent instructions and switches to the new session", () => {
+  expect(ups("/reed-fork x do it").reason).toContain("No reed session to fork");
+  expect(ups("/reed-fork x").reason).toContain("Usage");
   ups("/reed-new a");
-  const root = join(dir, "project-md/sessions");
-  writeFileSync(join(root, "a/reply.md"), "the answer");
-  writeFileSync(join(root, "a/notes.md"), "the notes");
-  expect(ups("/reed-fork b").reason).toBe("Forked a into b and switched to it.");
-  expect(readFileSync(join(root, "b/reply.md"), "utf8")).toBe("the answer");
-  expect(readFileSync(join(root, "b/notes.md"), "utf8")).toBe("the notes");
-  expect(state().activeSession).toBe("b");
-  expect(ups("/reed-fork a").reason).toContain("already exists");
+  run("hooks/session-start.ts", { source: "clear" });
+  run("hooks/stop.ts", {}); // priming -> idle
+  const out = ups("/reed-fork b just the costs table");
+  const ctx = out.hookSpecificOutput.additionalContext;
+  expect(ctx).toContain("brand new reply.md");
+  expect(ctx).toContain("just the costs table");
+  expect(ctx).toContain("project-md/sessions/a/notes.md");
+  expect(existsSync(join(dir, "project-md/sessions/b"))).toBe(true);
+  expect(state()).toEqual({ activeSession: "b", phase: "idle" });
+  expect(ups("/reed-fork a again").reason).toContain("already exists");
 });

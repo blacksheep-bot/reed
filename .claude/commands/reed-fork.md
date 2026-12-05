@@ -1,5 +1,7 @@
 ---
-description: Fork the current reed session into a new one (handled by a hook)
-argument-hint: <name>
+description: Start a new reed session from this one, with a fresh reply.md (set up by a hook)
+argument-hint: <name> <instructions>
 ---
-Handled by the reed UserPromptSubmit hook. If you see this, reply: "reed hook not installed."
+/reed-fork $ARGUMENTS
+
+Follow the "reed fork" instructions in your context. If there are none, reply: "reed hook not installed."
