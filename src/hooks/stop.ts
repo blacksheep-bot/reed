@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PRIME_PROMPT, log, readState, readStdin, sessionsRoot, writeState } from "../state";
 import { build, recordTouches } from "../fragments";
+import { applyVotes, voteRequest } from "../votes";
 import { startReset } from "../reset";
 
 function readTranscript(path?: string): any[] {
@@ -58,14 +59,25 @@ const entries = readTranscript(input.transcript_path);
 const prompt = lastUserPrompt(entries);
 const wasPriming = state.phase === "priming" || prompt.startsWith(PRIME_PROMPT.slice(0, 20));
 
-if (state.activeSession) {
+const dir = state.activeSession ? join(await sessionsRoot(), state.activeSession) : "";
+const realTurn = !wasPriming && state.phase === "idle" && !!dir && existsSync(dir);
+
+// Second stop of a turn: the agent has just voted.
+if (realTurn && input.stop_hook_active) applyVotes(dir);
+else if (state.activeSession) {
   const reply = input.last_assistant_message ?? lastAssistantReply(entries);
   await recordReply(state.activeSession, prompt, reply, wasPriming);
+  // First stop of a real turn: send the agent back to vote before resetting.
+  const ask = realTurn ? voteRequest(dir) : null;
+  if (ask) {
+    console.log(JSON.stringify({ decision: "block", reason: ask }));
+    process.exit(0);
+  }
 }
 
 if (wasPriming) writeState({ phase: "idle" });
-else if (state.phase === "idle" && state.activeSession) {
-  const dir = join(await sessionsRoot(), state.activeSession);
-  if (existsSync(dir)) { build(dir); recordTouches(dir); }
+else if (realTurn) {
+  build(dir);
+  recordTouches(dir);
   if (startReset()) writeState({ phase: "resetting" });
 }

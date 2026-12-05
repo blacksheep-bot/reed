@@ -19,6 +19,9 @@ export function instructions(name: string, dir: string): string {
   assumptions and anything the next session needs, one topic per fragment.
   Your context is cleared after every reply; anything not in a fragment is
   lost.
+- At the end of each turn you will be asked to vote on whether each notes
+  fragment is still relevant. Fragments voted irrelevant several turns
+  running are deleted for you, so keep one topic per fragment.
 - Your chat reply is one line saying what changed. Never put the answer in
   chat.
 
