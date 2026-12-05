@@ -75,3 +75,17 @@ test("stop records the agent reply in <session>/replies/", () => {
   expect(body).toContain("compare cars");
   expect(body).toContain("Updated reply.md with a table.");
 });
+
+test("reed-fork copies reply and notes into a new session and switches", () => {
+  const { writeFileSync } = require("node:fs");
+  expect(ups("/reed-fork x").reason).toContain("No reed session to fork");
+  ups("/reed-new a");
+  const root = join(dir, "project-md/sessions");
+  writeFileSync(join(root, "a/reply.md"), "the answer");
+  writeFileSync(join(root, "a/notes.md"), "the notes");
+  expect(ups("/reed-fork b").reason).toBe("Forked a into b and switched to it.");
+  expect(readFileSync(join(root, "b/reply.md"), "utf8")).toBe("the answer");
+  expect(readFileSync(join(root, "b/notes.md"), "utf8")).toBe("the notes");
+  expect(state().activeSession).toBe("b");
+  expect(ups("/reed-fork a").reason).toContain("already exists");
+});
