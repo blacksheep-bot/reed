@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from "bun:test";
-import { mkdtempSync, existsSync, readFileSync, cpSync } from "node:fs";
+import { mkdtempSync, existsSync, readFileSync, cpSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -54,6 +54,20 @@ test("stop: priming -> idle (loop guard); idle without pane stays idle", () => {
   expect(state().phase).toBe("idle");
   run("hooks/stop.ts", {});
   expect(state().phase).toBe("idle"); // TMUX_PANE unset -> reset skipped
+});
+
+test("fragments: rebuilt in document order, injected least-recently-touched first", () => {
+  ups("/reed-new s");
+  const f = join(dir, "project-md/sessions/s/fragments/reply");
+  writeFileSync(join(f, "a.md"), "## A\none");
+  writeFileSync(join(f, "b.md"), "## B\ntwo");
+  writeFileSync(join(f, "order.txt"), "b.md\na.md\n");
+  run("hooks/stop.ts", {});
+  expect(readFileSync(join(dir, "project-md/sessions/s/reply.md"), "utf8")).toBe("## B\ntwo\n\n## A\none\n");
+  writeFileSync(join(f, "b.md"), "## B\nchanged");
+  run("hooks/stop.ts", {});
+  const ctx: string = run("hooks/session-start.ts", { source: "startup" }).hookSpecificOutput.additionalContext;
+  expect(ctx.indexOf("fragments/reply/a.md")).toBeLessThan(ctx.indexOf("fragments/reply/b.md"));
 });
 
 test("stop records the agent reply in <session>/replies/", () => {
