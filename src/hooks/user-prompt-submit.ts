@@ -3,6 +3,7 @@ import { initFragments } from "../fragments";
 import { join } from "node:path";
 import { PRIME_PROMPT, SLUG, readState, readStdin, sessionsRoot, writeState } from "../state";
 import { startReset } from "../reset";
+import { writeSystemPrompt } from "../systemPrompt";
 
 const CMD = /^\/(reed-new|reed-switch)\s+(\S+)$/;
 const FORK = /^\/reed-fork\s+(\S+)\s+([\s\S]+)$/;
@@ -47,6 +48,7 @@ if (m) {
       initFragments(dir);
     }
     writeState({ activeSession: name, phase: "idle" });
+    await writeSystemPrompt();
     if (startReset()) writeState({ phase: "resetting" });
     block(cmd === "reed-new" ? `Created and switched to ${name}.` : `Switched to ${name}.`);
   }

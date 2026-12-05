@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { PRIME_PROMPT, log, readState, readStdin, sessionsRoot, writeState } from "../state";
 import { build, recordTouches } from "../fragments";
 import { startReset } from "../reset";
+import { writeSystemPrompt } from "../systemPrompt";
 
 function readTranscript(path?: string): any[] {
   if (!path) return [];
@@ -66,6 +67,6 @@ if (state.activeSession) {
 if (wasPriming) writeState({ phase: "idle" });
 else if (state.phase === "idle" && state.activeSession) {
   const dir = join(await sessionsRoot(), state.activeSession);
-  if (existsSync(dir)) { build(dir); recordTouches(dir); }
+  if (existsSync(dir)) { build(dir); recordTouches(dir); await writeSystemPrompt(); }
   if (startReset()) writeState({ phase: "resetting" });
 }

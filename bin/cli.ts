@@ -12,6 +12,7 @@ function init(target: string) {
   mkdirSync(lib, { recursive: true });
   cpSync(join(pkg, "src"), join(lib, "src"), { recursive: true });
   cpSync(join(pkg, "bin", "reset.sh"), join(lib, "bin", "reset.sh"));
+  cpSync(join(pkg, "bin", "loop.sh"), join(lib, "bin", "loop.sh"));
 
   const cmds = join(claude, "commands");
   mkdirSync(cmds, { recursive: true });
@@ -43,12 +44,12 @@ function init(target: string) {
   const gi = join(target, ".gitignore");
   if (!readFileSync(gi, { flag: "a+", encoding: "utf8" }).split("\n").includes(".reed/")) appendFileSync(gi, ".reed/\n");
 
-  console.log(`reed installed in ${target}\nStart it with: bunx github:blacksheep-bot/reed  (or: tmux new-session -A -s reed claude)`);
+  console.log(`reed installed in ${target}\nStart it with: bunx github:blacksheep-bot/reed  (or: tmux new-session -A -s reed .claude/reed/bin/loop.sh)`);
 }
 
 if (cmd === "init") init(resolve(arg ?? process.cwd()));
 else if (cmd === "-h" || cmd === "--help") console.log("usage: reed init [dir] | reed [dir]");
 else {
-  const p = Bun.spawn(["tmux", "new-session", "-A", "-s", "reed", "-c", resolve(cmd ?? process.cwd()), "claude"], { stdio: ["inherit", "inherit", "inherit"] });
+  const p = Bun.spawn(["tmux", "new-session", "-A", "-s", "reed", "-c", resolve(cmd ?? process.cwd()), join(pkg, "bin", "loop.sh")], { stdio: ["inherit", "inherit", "inherit"] });
   process.exit(await p.exited);
 }
