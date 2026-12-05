@@ -16,6 +16,7 @@ Then `/reed-new <name>`, open `project-md/sessions/<name>/reply.md` in a markdow
 ## Pieces
 - `.claude/settings.json` — UserPromptSubmit, Stop, SessionStart hooks + status line (needs `bun`).
 - `src/hooks/*` — hook logic; state in `.reed/state.json` (gitignored), log in `.reed/reed.log`.
+- `<session>/replies/` — every agent reply (with its prompt) is saved here by the Stop hook as `<timestamp>.md`, so you can see what is happening.
 - `bin/reset.sh` — `C-u`, `/clear`, priming prompt via `tmux send-keys`. Tune delay with `REED_DELAY`.
 - `.reed-rc.ts` — `sessionsRoot`.
 
