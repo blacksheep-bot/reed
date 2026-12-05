@@ -1,0 +1,22 @@
+# blacksheep-bot — `reed`
+
+Claude Code answers in a living `reply.md` and resets to a fresh, primed session after every reply.
+Built from the spec "Living Reply Doc: tmux reset wrapper for Claude Code".
+
+## Use
+```bash
+bin/reed            # tmux session "reed" running claude in this repo
+```
+Then `/reed-new <name>`, open `project-md/sessions/<name>/reply.md` in a markdown preview, and prompt away.
+`/reed-switch <name>` changes session.
+
+## Pieces
+- `.claude/settings.json` — UserPromptSubmit, Stop, SessionStart hooks + status line (needs `bun`).
+- `src/hooks/*` — hook logic; state in `.reed/state.json` (gitignored), log in `.reed/reed.log`.
+- `bin/reset.sh` — `C-u`, `/clear`, priming prompt via `tmux send-keys`. Tune delay with `REED_DELAY`.
+- `.reed-rc.ts` — `sessionsRoot`.
+
+## Still to verify against a real Claude Code (from the spec)
+- Stop/SessionStart fire after a tmux-sent `/clear`; SessionStart `source: clear` context survives into priming.
+- UserPromptSubmit sees slash commands (stub files in `.claude/commands/` are the fallback).
+- Prompts sent during priming are queued; cache hits after priming (`cache_read_input_tokens`).

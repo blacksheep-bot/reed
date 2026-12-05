@@ -1,0 +1,9 @@
+{
+  "name": "blacksheep-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "reed: living-reply-doc tmux reset wrapper for Claude Code",
+  "scripts": { "test": "bun test" },
+  "devDependencies": { "@types/bun": "latest" }
+}
